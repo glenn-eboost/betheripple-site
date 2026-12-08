@@ -35,10 +35,11 @@ a{color:inherit}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:60;background:var(--ink);color:var(--navy);padding:10px 14px;border-radius:8px}
 :focus-visible{outline:2px solid var(--tq);outline-offset:3px}
 .snap{scroll-margin-top:var(--nav)}
-.cta{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:var(--coral);color:var(--navy);font-weight:700;font-family:Manrope,sans-serif;border-radius:99px;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 0 var(--navy),0 0 0 0 rgba(241,113,77,0);transition:background-color .3s ease,box-shadow .5s cubic-bezier(.2,.8,.2,1)}
-/* hover: one thin ring opens around the button, like a ripple */
-.cta:hover{background:#F48464;box-shadow:0 0 0 4px var(--navy),0 0 0 5.5px rgba(241,113,77,.85)}
-.cta:active{background:#F1714D;box-shadow:0 0 0 2px var(--navy),0 0 0 3.5px rgba(241,113,77,.85)}
+.slide.snap{scroll-margin-top:0}
+.cta{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:var(--coral);color:var(--navy);font-weight:700;font-family:Manrope,sans-serif;border-radius:99px;text-decoration:none;white-space:nowrap;transition:background-color .35s ease}
+/* hover: the button only gets a touch lighter, nothing around it */
+.cta:hover{background:#F48464}
+.cta:active{background:#E9673F}
 .plus{display:inline-block;transition:transform .25s ease}
 
 /* navigation */
@@ -51,7 +52,7 @@ a{color:inherit}
 @media (max-width:760px){.topnav .links{display:none}.topnav .cta{margin-left:auto}}
 
 /* 1 · mission */
-.hero{position:relative;overflow:hidden;height:clamp(560px,57vw,820px);margin-top:calc(-1*var(--nav))}
+.hero{position:relative;overflow:hidden;height:100vh;height:100svh;min-height:560px;margin-top:calc(-1*var(--nav))}
 .hero .ph{position:absolute;inset:0;background:url(hero.jpg) right bottom/auto 112% no-repeat;background-image:image-set(url(hero.webp) type("image/webp"),url(hero.jpg) type("image/jpeg"));filter:contrast(1.15) brightness(.9) saturate(1.05)}
 @media (max-width:820px){.hero .ph{background-image:url(hero-820.jpg);background-image:image-set(url(hero-820.webp) type("image/webp"),url(hero-820.jpg) type("image/jpeg"));background-size:auto 100%;background-position:70% bottom}}
 .hero .l1{position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(120deg,rgba(150,70,210,.5),rgba(220,70,150,.5) 55%,rgba(150,70,210,.5))}
@@ -65,8 +66,12 @@ a{color:inherit}
 .usp .roi{color:var(--ink);white-space:nowrap}
 .usp svg{width:1em;height:1em;vertical-align:-.14em;margin-right:.3em}
 
+/* slides: every message gets the whole screen */
+.slide{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + 40px) var(--pad) 56px;background:radial-gradient(900px 620px at 50% 52%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy)}
+.slide.ask{background:radial-gradient(820px 420px at 50% 55%,rgba(41,52,67,.95) 0%,rgba(41,52,67,0) 72%),var(--navy)}
+.slide.people{background:radial-gradient(1400px 520px at 50% 62%,rgba(44,56,72,.95) 0%,rgba(41,52,67,.45) 45%,rgba(38,49,63,0) 72%),var(--navy)}
+.slide.end{background:radial-gradient(900px 380px at 50% 52%,rgba(41,52,67,.85) 0%,rgba(41,52,67,0) 70%),linear-gradient(180deg,var(--navy) 0%,#171E28 70%,#12171F 100%)}
 /* 2 · what nicotine takes */
-.impact{padding:72px var(--pad) 120px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,var(--navy) 0px,rgba(27,35,46,0) 240px),linear-gradient(0deg,var(--navy) 0px,rgba(27,35,46,0) 110px),radial-gradient(1050px 730px at 50% 410px,#293443 0%,rgba(41,52,67,.52) 44%,rgba(27,35,46,0) 74%),radial-gradient(760px 300px at 50% calc(100% - 220px),rgba(41,52,67,.7) 0%,rgba(41,52,67,0) 70%),var(--navy)}
 .big2{font-weight:700;font-size:clamp(48px,6.7vw,96px);line-height:1;letter-spacing:-.03em}
 .when{margin-top:clamp(48px,4.4vw,64px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 16px;font:600 clamp(24px,2.8vw,40px)/1.2 Outfit,sans-serif;color:var(--mute)}
 .when .who{color:var(--ink)}
@@ -95,16 +100,15 @@ a{color:inherit}
 .lab{display:flex;align-items:center;gap:12px;font:600 17px/1.35 Manrope,sans-serif;color:var(--soft)}
 .more{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:rgba(244,242,237,.12);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font:500 22px/1 Outfit,sans-serif;transition:background-color .2s}
 .more:hover{background:rgba(244,242,237,.22)}.more:hover .plus{transform:rotate(90deg)}
-.ask{margin-top:clamp(80px,8.3vw,120px);max-width:980px;font-weight:700;font-size:clamp(32px,3.9vw,56px);line-height:1.08;letter-spacing:-.02em}
-.ask span{color:var(--mute)}
+.ask h2{max-width:1100px;font-weight:700;font-size:clamp(40px,5.6vw,80px);line-height:1.04;letter-spacing:-.025em}
+.ask h2 span{color:var(--mute)}
 .sub{margin:20px 0 0;font:500 clamp(18px,1.7vw,24px)/1.4 Manrope,sans-serif;color:var(--mute)}
-.impact .cta{margin-top:36px;font-size:19px;padding:18px 34px;min-height:60px}
+.ask .cta{margin-top:44px;font-size:19px;padding:18px 34px;min-height:60px}
 
 /* 3 · your people */
-.people{padding:40px var(--pad) 160px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,var(--navy) 0px,rgba(27,35,46,0) 220px),radial-gradient(1400px 520px at 50% 470px,rgba(44,56,72,.95) 0%,rgba(41,52,67,.45) 45%,rgba(38,49,63,0) 72%),radial-gradient(900px 380px at 50% calc(100% - 226px),rgba(41,52,67,.85) 0%,rgba(41,52,67,0) 70%),linear-gradient(180deg,var(--navy) 0%,#171E28 61%,#12171F 100%)}
 .people .lead{margin:28px 0 0;font:600 clamp(24px,2.8vw,40px)/1.2 Outfit,sans-serif;color:var(--mute)}
 .people .lead span{color:var(--tq)}.people .lead b{font-weight:inherit;color:var(--ink)}
-.rail{align-self:stretch;margin:72px calc(-1*var(--pad)) 0;text-align:left}
+.rail{align-self:stretch;margin:56px calc(-1*var(--pad)) 0;text-align:left}
 .row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:8px var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .row::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(380px,82vw);scroll-snap-align:start;cursor:pointer}
@@ -126,8 +130,9 @@ a{color:inherit}
 .arrows{display:flex;justify-content:flex-end;gap:14px;margin:32px var(--pad) 0 0}
 .arrows button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(244,242,237,.1);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .2s}
 .arrows button:hover{background:rgba(244,242,237,.18)}
-.closing{margin:120px 0 0;font-weight:700;font-size:clamp(30px,3.9vw,56px);line-height:1.12;letter-spacing:-.02em;color:var(--mute)}
-.closing b{font-weight:inherit;color:var(--ink)}.closing span{color:var(--coral)}
+.closing{margin:0;font-weight:700;font-size:clamp(36px,5.6vw,80px);line-height:1.12;letter-spacing:-.02em;color:var(--mute)}
+.closing b{font-weight:inherit;color:var(--ink)}.closing span{color:var(--coral);white-space:nowrap}
+@media (max-width:600px){.closing span{white-space:normal}}
 
 footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);font-size:13px;color:rgba(244,242,237,.6);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;background:#12171F}
 
@@ -178,8 +183,8 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   </div>
 </section>
 
-<section class="impact" id="impact" aria-labelledby="impact-t">
-  <h2 class="big2 snap" id="impact-t">What nicotine takes.</h2>
+<section class="slide impact snap" id="impact" aria-labelledby="impact-t">
+  <h2 class="big2" id="impact-t">What nicotine takes.</h2>
   <div class="when">
     <span>When</span>
     <span class="stepper">
@@ -193,13 +198,16 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   <div class="seg" id="seg" role="group" aria-label="Time period"></div>
   <div class="groups" id="groups"></div>
 
-  <h3 class="ask snap" id="calc"><span>These are averages.</span> What about your organisation?</h3>
+</section>
+
+<section class="slide ask snap" id="calc" aria-labelledby="calc-t">
+  <h2 id="calc-t"><span>These are averages.</span><br>What about your organisation?</h2>
   <p class="sub">Find out what nicotine costs you, in just a few minutes.</p>
   <a class="cta" href="mailto:glenn@joneshumaninnovation.be?subject=Calculate%20our%20annual%20losses">Calculate your annual losses</a>
 </section>
 
-<section class="people" id="people" aria-labelledby="people-t">
-  <h2 class="big2 snap" id="people-t">Your people.</h2>
+<section class="slide people snap" id="people" aria-labelledby="people-t">
+  <h2 class="big2" id="people-t">Your people.</h2>
   <p class="lead">Part of your team <span>answers to nicotine.</span><br><b>More than you think.</b></p>
   <div class="rail">
     <div class="row" id="row"></div>
@@ -208,7 +216,10 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       <button type="button" id="next" aria-label="Next"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6.2v11.6c0 .8.9 1.3 1.6.8l8-5.8a1 1 0 0 0 0-1.6l-8-5.8C9.9 4.9 9 5.4 9 6.2z" fill="#F5F5F7"/></svg></button>
     </div>
   </div>
-  <p class="closing snap">Not because they are weak.<br><b>Because a product was </b><span>designed to keep them.</span></p>
+</section>
+
+<section class="slide end snap" aria-label="Why">
+  <p class="closing">Not because they are weak.<br><b>Because a product was </b><span>designed to keep them.</span></p>
 </section>
 </main>
 <footer>
@@ -349,7 +360,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     function stops(){
       var els=[].slice.call(document.querySelectorAll('.snap')), y=window.scrollY, out=[];
       els.forEach(function(el,i){
-        var cs=getComputedStyle(el), off=(parseFloat(cs.scrollMarginTop)||0)+24;
+        var cs=getComputedStyle(el), off=el.classList.contains('slide')?0:(parseFloat(cs.scrollMarginTop)||0)+24;
         var top=el.getBoundingClientRect().top+y-off;
         var end=els[i+1]?els[i+1].getBoundingClientRect().top+y-(parseFloat(getComputedStyle(els[i+1]).scrollMarginTop)||0):root.scrollHeight;
         out.push({p:Math.max(0,Math.round(top)),end:end});

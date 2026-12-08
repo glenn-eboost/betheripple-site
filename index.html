@@ -7,6 +7,9 @@
 <meta name="description" content="One live day. Three years of support. ROI guaranteed. See what nicotine takes from your organisation, and your people.">
 <meta name="theme-color" content="#1B232E">
 <link rel="canonical" href="https://www.betheripple.be/">
+<link rel="alternate" hreflang="en" href="https://www.betheripple.be/">
+<link rel="alternate" hreflang="nl-BE" href="https://www.betheripple.be/nl/">
+<link rel="alternate" hreflang="x-default" href="https://www.betheripple.be/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.betheripple.be/">
 <meta property="og:title" content="Be the Ripple · Helping 1,000 people break free from nicotine">
@@ -50,6 +53,8 @@ a{color:inherit}
 .topnav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .topnav .logo{height:38px;width:auto;display:block}
 .topnav .logo.icon{display:none}
+.topnav .lang{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mute);text-decoration:none;border:1px solid rgba(245,245,247,.22);border-radius:99px;padding:5px 11px;transition:color .2s,border-color .2s}.topnav .lang:hover{color:var(--ink);border-color:rgba(245,245,247,.5)}
+@media (max-width:760px){.topnav .lang{display:none}}
 .topnav .links{margin-left:auto;display:flex;gap:28px;font-size:14px;font-weight:500}
 .topnav .links a{color:var(--mute);text-decoration:none;transition:color .2s}
 .topnav .links a:hover,.topnav .links a.on{color:var(--ink)}
@@ -345,6 +350,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     <a href="#challenge" data-s="challenge">The challenge</a>
     <a href="#behind" data-s="behind">Behind the ripple</a>
   </div>
+  <a class="lang" href="/nl/" hreflang="nl-BE" lang="nl-BE">NL</a>
   <a class="cta" href="#calc">Run your Nicotine Impact Report</a>
 </nav>
 
@@ -491,7 +497,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 </main>
 <footer>
   <span>© 2026 Be the Ripple · a brand of E-boost bv · VAT BE 0876.562.373</span>
-  <a href="mailto:glenn@joneshumaninnovation.be">glenn@joneshumaninnovation.be</a>
+  <span><a href="/nl/" hreflang="nl-BE" lang="nl-BE">Nederlands</a> · <a href="mailto:glenn@joneshumaninnovation.be">glenn@joneshumaninnovation.be</a></span>
 </footer>
 
 <div class="shade" id="shade" hidden></div>

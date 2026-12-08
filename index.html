@@ -276,7 +276,7 @@ footer a{color:inherit}
     var yrs=YR[seg]+(YR[seg+1]-YR[seg])*Math.min(1,Math.max(0,(pct-PT[seg])/(PT[seg+1]-PT[seg])));
     var fte=94*n/1672, fteTxt=fte>=10?Math.round(fte)+'':fte.toFixed(1);
     var V={prod:eur(3900*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 yrs'};
-    for(var k in V){var el=$('v-'+k); if(el.textContent!==V[k]){var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];el.innerHTML='<span class="u">'+pv[1]+'</span>'+pv[2]+'<span class="u">'+pv[3]+'</span>';fit(el)}}
+    for(var k in V){var el=$('v-'+k); if(el.textContent!==V[k]){var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];el.innerHTML=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';fit(el)}}
     $('who').textContent=n===1?'employee is kept hooked on nicotine':'employees are kept hooked on nicotine';
     $('fill').style.width=pct+'%';
     [].forEach.call($('pts').children,function(b,k){

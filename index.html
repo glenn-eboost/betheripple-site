@@ -63,7 +63,7 @@ button{font:inherit;color:inherit}
 .qty{height:56px;border:1.5px solid rgba(244,242,237,.25);border-radius:16px;background:transparent;color:var(--tq);text-align:center;font:800 40px Outfit,sans-serif;padding:0;-moz-appearance:textfield;appearance:textfield}
 .qty::-webkit-outer-spin-button,.qty::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .qty:focus{outline:none;border-color:var(--tq)}
-.play{position:absolute;right:16px;bottom:calc(100% + 21px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:var(--lime);pointer-events:none;white-space:nowrap}
+.play{position:absolute;right:16px;bottom:calc(100% + 21px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:var(--lime);opacity:.62;pointer-events:none;white-space:nowrap}
 .play span{font:400 21px/1.6 "Homemade Apple",cursive}
 .play svg{flex:none;margin-bottom:-26px}
 @media (max-width:480px){.play span{font-size:17px}}
@@ -240,9 +240,9 @@ footer a{color:inherit}
   };
   var GROUPS=[{t:'Cost for your organisation',col:'#F1714D',k:['prod','fte']},{t:'Cost for each person',col:'#55C7C7',k:['pay','life']}];
   var STORIES=[
-    {id:'out',k:'Breaks',alt:'A group of colleagues smoking and vaping in the smoking shelter outside, on a cold wet morning',t:'Nicotine calls them outside. Again and again.'},
-    {id:'sick',k:'Sick days',alt:'An empty workstation, someone is missing today',t:'Nicotine costs them\n3 extra sick days a year.'},
-    {id:'mind',k:'Focus',alt:'An employee typing with one hand, the other hand holding a vape under the desk, his eyes drifting from the screen',t:'Nicotine pulls their mind away from work.'}
+    {id:'out',k:'Breaks',alt:'A group of colleagues smoking and vaping in the smoking shelter outside, on a cold wet morning',t:'Nicotine calls them\noutside. Every day.'},
+    {id:'sick',k:'Sick days',alt:'An empty workstation, someone is missing today',t:'Nicotine costs them\n3 extra sick days.'},
+    {id:'mind',k:'Focus',alt:'An employee typing with one hand, the other hand holding a vape under the desk, his eyes drifting from the screen',t:'Nicotine pulls their\nmind away from work.'}
   ];
   var $=function(id){return document.getElementById(id)};
   var esc=function(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};

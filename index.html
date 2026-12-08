@@ -67,7 +67,7 @@ a{color:inherit}
 .usp svg{width:1em;height:1em;vertical-align:-.14em;margin-right:.3em}
 
 /* slides: every message gets the whole screen */
-.slide{min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + clamp(28px,5vh,56px)) var(--pad) clamp(32px,6vh,64px);background:radial-gradient(900px 620px at 50% 52%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy)}
+.slide{min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + clamp(28px,5vh,56px)) var(--pad) calc(clamp(32px,6vh,64px) + var(--tb,0px));transition:padding-bottom .25s ease;background:radial-gradient(900px 620px at 50% 52%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy)}
 .slide.ask{background:radial-gradient(820px 420px at 50% 55%,rgba(41,52,67,.95) 0%,rgba(41,52,67,0) 72%),var(--navy)}
 .slide.people{background:radial-gradient(1400px 520px at 50% 62%,rgba(44,56,72,.95) 0%,rgba(41,52,67,.45) 45%,rgba(38,49,63,0) 72%),var(--navy)}
 .slide.end{background:radial-gradient(900px 380px at 50% 52%,rgba(41,52,67,.85) 0%,rgba(41,52,67,0) 70%),linear-gradient(180deg,var(--navy) 0%,#171E28 70%,#12171F 100%)}
@@ -236,7 +236,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.br .card2 img.on{transform:scaleX(-1) scale(1)}}
 
 /* phones and tablets: every slide brakes into place, like on desktop */
-@media (pointer:coarse){html{scroll-snap-type:y mandatory}.snap{scroll-snap-align:start}.hero.snap{scroll-snap-align:start;scroll-margin-top:0}footer{scroll-snap-align:end}}
+@media (pointer:coarse){html.snapdown{scroll-snap-type:y mandatory}.snap{scroll-snap-align:start}.hero.snap{scroll-snap-align:start;scroll-margin-top:0}footer{scroll-snap-align:end}}
 
 /* menu jumps: a quick fade through navy instead of a hard cut */
 main,footer{transition:opacity .26s ease}
@@ -247,7 +247,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 /* detail sheet: rises from the bottom of the screen, on every device */
 .shade{position:fixed;inset:0;z-index:40;background:rgba(10,14,20,.5);-webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);opacity:0;transition:opacity .3s ease}
 .shade.show{opacity:1}
-.sheet{position:fixed;z-index:41;left:50%;bottom:-120px;width:min(980px,100%);max-height:calc(90vh + 120px);max-height:calc(90dvh + 120px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#1D1D1F;border-radius:36px 36px 0 0;padding:56px 72px calc(164px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.45);text-align:left;transform:translate(-50%,100%);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.sheet{position:fixed;z-index:41;left:50%;bottom:-120px;width:min(980px,100%);max-height:calc(90vh + 120px);max-height:calc(90dvh + 120px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#1D1D1F;border-radius:36px 36px 0 0;padding:56px 72px calc(164px + var(--tb,0px) + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.45);text-align:left;transform:translate(-50%,100%);transition:transform .45s cubic-bezier(.32,.72,0,1)}
 .sheet.show{transform:translate(-50%,0)}
 .sheet.wide{width:min(1240px,100%)}
 .sheet .vh{position:relative;margin:-56px -72px 44px;height:280px;overflow:hidden;background:radial-gradient(700px 300px at 50% 100%,#2C3848 0%,rgba(44,56,72,0) 70%),#1B232E;color:#F5F5F7}
@@ -286,7 +286,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 .sheet .foot div{font:600 19px/1.35 Outfit,sans-serif}
 .sheet .foot span{color:#6E6E73}
 .sheet .cta{font-size:17px;padding:14px 28px;min-height:52px}
-@media (max-width:720px){.sheet{border-radius:24px 24px 0 0;padding:40px 22px calc(148px + env(safe-area-inset-bottom))}.sheet .vh{margin:-40px -22px 28px;height:200px}.sheet .vh.img{height:220px}.sheet .vh .bar{left:22px;right:22px}.sheet .vh .keys{font-size:12px}.sheet .vh .dots{gap:20px}.sheet .vh .dots .g{grid-template-columns:repeat(10,9px);gap:5px}.sheet .vh .dots .g i{width:9px;height:9px}.sheet .vh .dots b{font-size:56px}.sheet .vh .dots span{font-size:15px}.sheet.wide .grid{grid-template-columns:1fr}.sheet .x{top:14px;right:12px}.sheet .cta{width:100%}}
+@media (max-width:720px){.sheet{border-radius:24px 24px 0 0;padding:40px 22px calc(148px + var(--tb,0px) + env(safe-area-inset-bottom))}.sheet .vh{margin:-40px -22px 28px;height:200px}.sheet .vh.img{height:220px}.sheet .vh .bar{left:22px;right:22px}.sheet .vh .keys{font-size:12px}.sheet .vh .dots{gap:20px}.sheet .vh .dots .g{grid-template-columns:repeat(10,9px);gap:5px}.sheet .vh .dots .g i{width:9px;height:9px}.sheet .vh .dots b{font-size:56px}.sheet .vh .dots span{font-size:15px}.sheet.wide .grid{grid-template-columns:1fr}.sheet .x{top:14px;right:12px}.sheet .cta{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -731,8 +731,10 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     }
     window.addEventListener('wheel',function(e){
       if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||locked!==null||e.target.closest&&e.target.closest('.sheet,.tl'))return;
-      e.preventDefault();
       var t=performance.now(), dir=e.deltaY>0?1:-1;
+      // scrolling up is a normal scroll: no braking, no stops
+      if(dir<0){if(anim){cancelAnimationFrame(anim);anim=0}lockDir=0;cur=target=window.scrollY;return}
+      e.preventDefault();
       if(t-lastWheel>250)from=window.scrollY;
       if(!anim){cur=window.scrollY;target=cur}
       var dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
@@ -748,6 +750,28 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       if(!anim)anim=requestAnimationFrame(tick);
     },{passive:false});
     window.addEventListener('scroll',function(){if(!anim){cur=target=window.scrollY}},{passive:true});
+  })();
+
+  // phones: the browser's bottom bar comes and goes. The slide always fills the whole screen,
+  // and its content stays centred in the part you can actually see: --tb = the hidden strip under the bar
+  (function(){
+    var probe=document.createElement('div'), root=document.documentElement, last=-1, q=0;
+    probe.style.cssText='position:fixed;left:0;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    function upd(){q=0;var tb=Math.min(140,Math.max(0,Math.round(probe.offsetHeight-window.innerHeight)));if(tb!==last){last=tb;root.style.setProperty('--tb',tb+'px')}}
+    function soon(){if(!q)q=requestAnimationFrame(upd)}
+    window.addEventListener('resize',soon); window.addEventListener('scroll',soon,{passive:true});
+    if(window.visualViewport)window.visualViewport.addEventListener('resize',soon);
+    upd();
+  })();
+
+  // phones: slides brake into place on the way down; on the way up it is a normal scroll
+  (function(){
+    if(!window.matchMedia('(pointer:coarse)').matches)return;
+    var root=document.documentElement, y0=null;
+    root.classList.add('snapdown');
+    window.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
+    window.addEventListener('touchmove',function(e){if(y0===null)return;var dy=e.touches[0].clientY-y0;if(Math.abs(dy)<6)return;root.classList.toggle('snapdown',dy<0);y0=null},{passive:true});
   })();
 
   setN(1);

@@ -371,7 +371,7 @@ footer a{color:inherit}
   (function(){
     var fine=window.matchMedia('(pointer:fine)'), calm=window.matchMedia('(prefers-reduced-motion: reduce)');
     if(!fine.matches||calm.matches)return;
-    var root=document.documentElement, cur=window.scrollY, target=cur, anim=0, lockDir=0, lockUntil=0, lastWheel=0, from=0;
+    var root=document.documentElement, cur=window.scrollY, target=cur, anim=0, lockDir=0, lockUntil=0, lastWheel=0, from=0, lastAbs=0;
     function stops(){
       var els=[].slice.call(document.querySelectorAll('.snap')), y=window.scrollY, out=[];
       els.forEach(function(el,i){
@@ -401,7 +401,7 @@ footer a{color:inherit}
           if(target<=s.p+vh*0.18&&target>=s.p-vh*0.42&&(!best||s.p>best.p))best=s;
         }
       });
-      if(best){target=best.p;lockDir=dir;lockUntil=performance.now()+220}
+      if(best){target=best.p;lockDir=dir;lockUntil=performance.now()+1500}
     }
     window.addEventListener('wheel',function(e){
       if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest&&e.target.closest('.pop,.stories'))return;
@@ -410,9 +410,14 @@ footer a{color:inherit}
       if(t-lastWheel>250)from=window.scrollY; // a new swipe starts here
       if(!anim){cur=window.scrollY;target=cur}
       var dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
-      // after a stop, swallow the rest of the same swipe (trackpad momentum) until the wheel goes quiet
-      if(lockDir===dir&&t<lockUntil){lockUntil=t+220;lastWheel=t;return}
-      lockDir=0; lastWheel=t;
+      var abs=Math.abs(dy);
+      // after a stop, swallow only the fading tail of the same swipe (trackpad momentum, max 1.5 s);
+      // a fresh push releases the stop at once and that stop is not used again in this swipe
+      if(lockDir){
+        if(lockDir===dir&&t<lockUntil&&abs<=lastAbs*1.15&&t-lastWheel<180){lastAbs=Math.min(lastAbs,abs)||abs;lastWheel=t;return}
+        from=target; lockDir=0;
+      }
+      lastAbs=abs; lastWheel=t;
       target=Math.max(0,Math.min(maxY(),target+dy));
       magnet(dir);
       if(!anim)anim=requestAnimationFrame(tick);

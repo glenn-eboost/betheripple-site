@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Be the Ripple · Helping 1,000 people break free from nicotine</title>
-<meta name="description" content="One live day. Three years of support. ROI guaranteed. See what nicotine costs your organisation, and your people.">
+<meta name="description" content="One live day. Three years of support. ROI guaranteed. See what nicotine takes from your organisation, and your people.">
 <meta name="theme-color" content="#1B232E">
 <link rel="canonical" href="https://www.betheripple.be/">
 <meta property="og:type" content="website">
@@ -24,188 +24,185 @@
 @font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Manrope;src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Homemade Apple";src:url(hand.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--navy:#1B232E;--ink:#F4F2ED;--tq:#55C7C7;--lime:#B9DD37;--yel:#F0C82F;--coral:#F1714D;--pad:clamp(20px,7.8vw,112px)}
+:root{--navy:#1B232E;--ink:#F5F5F7;--mute:#8A95A3;--soft:#A9B1BC;--tq:#55C7C7;--coral:#F1714D;--pad:clamp(20px,7.8vw,112px);--nav:56px}
 *{box-sizing:border-box}
-/* soft scroll stops: only when the visitor stops near a block, never forced */
-html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav)}
 body{margin:0;background:var(--navy);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;margin:0}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0}
 img{max-width:100%}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:20;background:var(--ink);color:var(--navy);padding:10px 14px;border-radius:8px}
-:focus-visible{outline:2px solid var(--tq);outline-offset:3px}
 button{font:inherit;color:inherit}
-.snap{scroll-snap-align:start}
+a{color:inherit}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:60;background:var(--ink);color:var(--navy);padding:10px 14px;border-radius:8px}
+:focus-visible{outline:2px solid var(--tq);outline-offset:3px}
+.snap{scroll-margin-top:var(--nav)}
+.cta{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:var(--coral);color:var(--navy);font-weight:700;font-family:Manrope,sans-serif;border-radius:99px;text-decoration:none;white-space:nowrap;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.cta:hover{transform:translateY(-1px);background:#F48464;box-shadow:0 10px 28px rgba(241,113,77,.35)}
+.plus{display:inline-block;transition:transform .25s ease}
 
-/* hero */
-.hero{position:relative;overflow:hidden;min-height:clamp(500px,54vw,780px)}
-.hero .ph{position:absolute;inset:0;background:url(hero.jpg) right bottom/auto 115% no-repeat;background-image:image-set(url(hero.webp) type("image/webp"),url(hero.jpg) type("image/jpeg"));filter:contrast(1.22) brightness(.92) saturate(1.05)}
+/* navigation */
+.topnav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:32px;padding:0 clamp(20px,4.4vw,64px);background:rgba(27,35,46,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(245,245,247,.08)}
+.topnav .logo{height:24px;width:auto;display:block}
+.topnav .links{margin-left:auto;display:flex;gap:28px;font-size:14px;font-weight:500}
+.topnav .links a{color:var(--mute);text-decoration:none;transition:color .2s}
+.topnav .links a:hover,.topnav .links a.on{color:var(--ink)}
+.topnav .cta{font-size:14px;padding:8px 16px;min-height:36px}
+@media (max-width:760px){.topnav .links{display:none}.topnav .cta{margin-left:auto}}
+
+/* 1 · mission */
+.hero{position:relative;overflow:hidden;height:clamp(560px,57vw,820px);margin-top:calc(-1*var(--nav))}
+.hero .ph{position:absolute;inset:0;background:url(hero.jpg) right bottom/auto 112% no-repeat;background-image:image-set(url(hero.webp) type("image/webp"),url(hero.jpg) type("image/jpeg"));filter:contrast(1.15) brightness(.9) saturate(1.05)}
 @media (max-width:820px){.hero .ph{background-image:url(hero-820.jpg);background-image:image-set(url(hero-820.webp) type("image/webp"),url(hero-820.jpg) type("image/jpeg"));background-size:auto 100%;background-position:70% bottom}}
-.hero .l1{position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(120deg,rgba(150,70,210,.55),rgba(220,70,150,.55) 55%,rgba(150,70,210,.55))}
-.hero .l2{position:absolute;inset:0;mix-blend-mode:screen;opacity:.55;background:radial-gradient(820px 560px at 94% 6%,rgba(200,70,180,.7),transparent 70%),radial-gradient(620px 420px at 40% 6%,rgba(174,63,116,.5),transparent 70%),radial-gradient(520px 380px at 72% 2%,rgba(70,110,230,.35),transparent 70%),radial-gradient(760px 420px at 62% 38%,rgba(130,70,200,.32),transparent 70%),radial-gradient(520px 320px at 66% 22%,rgba(241,113,77,.22),transparent 70%)}
-.hero .l3{position:absolute;inset:0;background:linear-gradient(0deg,var(--navy) 0%,rgba(27,35,46,.85) 22%,rgba(27,35,46,0) 55%),linear-gradient(90deg,rgba(20,26,34,.92) 0%,rgba(20,26,34,.55) 40%,rgba(20,26,34,0) 65%)}
-@media (max-width:820px){.hero .l3{background:linear-gradient(0deg,var(--navy) 0%,rgba(27,35,46,.9) 30%,rgba(27,35,46,.35) 62%,rgba(20,26,34,.75) 100%)}}
-.hero .txt{position:relative;padding:clamp(24px,3.4vw,48px) var(--pad) 0;max-width:calc(760px + 2*var(--pad));display:flex;flex-direction:column;gap:16px}
-.logo{display:block;align-self:flex-start;height:clamp(30px,2.7vw,38px);width:auto;margin-bottom:clamp(28px,4.4vw,60px)}
-.eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--tq)}
-.hero h1{font-size:clamp(36px,4.2vw,60px);line-height:1.04;max-width:729px}
-.hero h1 span{font-weight:800;color:var(--tq)}
-.usp{margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:600;font-size:clamp(19px,1.7vw,24px);line-height:1.35;color:rgba(244,242,237,.88)}
-.usp .roi{color:var(--tq);white-space:nowrap}
-.usp svg{vertical-align:-3px;margin-right:6px}
+.hero .l1{position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(120deg,rgba(150,70,210,.5),rgba(220,70,150,.5) 55%,rgba(150,70,210,.5))}
+.hero .l2{position:absolute;inset:0;background:linear-gradient(0deg,var(--navy) 0%,rgba(27,35,46,.9) 18%,rgba(27,35,46,0) 52%),linear-gradient(90deg,rgba(27,35,46,.94) 0%,rgba(27,35,46,.6) 42%,rgba(27,35,46,0) 68%)}
+@media (max-width:820px){.hero .l2{background:linear-gradient(0deg,var(--navy) 0%,rgba(27,35,46,.92) 34%,rgba(27,35,46,.35) 64%,rgba(27,35,46,.6) 100%)}}
+.hero .txt{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(48px,8.3vw,120px);max-width:820px;display:flex;flex-direction:column;gap:clamp(12px,1.4vw,20px)}
+.eyebrow{font:600 clamp(17px,1.5vw,21px) Outfit,sans-serif;color:var(--tq)}
+.hero h1{font-weight:700;font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.02em}
+.hero h1 span{color:var(--tq)}
+.usp{margin:8px 0 0;font:500 clamp(19px,1.95vw,28px)/1.35 Outfit,sans-serif;color:var(--mute)}
+.usp .roi{color:var(--ink);white-space:nowrap}
+.usp svg{width:1em;height:1em;vertical-align:-.14em;margin-right:.3em}
 
-/* meter */
-.meter{position:relative;margin-top:clamp(-120px,-8vw,-60px);padding:0 var(--pad) clamp(64px,6.7vw,96px);display:flex;flex-direction:column;gap:clamp(32px,3vw,44px);max-width:1440px;margin-left:auto;margin-right:auto}
-.q{position:relative;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding-top:56px;scroll-margin-top:16px}
-.q h2{font-size:clamp(28px,3.1vw,44px);line-height:1.1}
-.stepper{position:relative;display:flex;align-items:center;gap:6px;background:rgba(244,242,237,.06);border-radius:99px;padding:4px}
-.step{width:44px;height:44px;border:0;border-radius:50%;background:rgba(244,242,237,.08);font:700 22px Outfit,sans-serif;cursor:pointer;transition:background-color .2s,transform .2s}
-.step:hover{background:rgba(244,242,237,.16);transform:scale(1.06)}
-.qty{height:56px;border:1.5px solid rgba(244,242,237,.25);border-radius:16px;background:transparent;color:var(--tq);text-align:center;font:800 40px Outfit,sans-serif;padding:0;-moz-appearance:textfield;appearance:textfield}
+/* 2 · what nicotine takes */
+.impact{padding:72px var(--pad) 120px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,var(--navy) 0px,rgba(27,35,46,0) 240px),linear-gradient(0deg,var(--navy) 0px,rgba(27,35,46,0) 110px),radial-gradient(1050px 730px at 50% 410px,#293443 0%,rgba(41,52,67,.52) 44%,rgba(27,35,46,0) 74%),radial-gradient(760px 300px at 50% calc(100% - 220px),rgba(41,52,67,.7) 0%,rgba(41,52,67,0) 70%),var(--navy)}
+.big2{font-weight:700;font-size:clamp(48px,6.7vw,96px);line-height:1;letter-spacing:-.03em}
+.when{margin-top:clamp(48px,4.4vw,64px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 16px;font:600 clamp(24px,2.8vw,40px)/1.2 Outfit,sans-serif;color:var(--mute)}
+.when .who{color:var(--ink)}
+.stepper{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(244,242,237,.06);border-radius:99px;padding:5px}
+.play{position:absolute;right:14px;bottom:calc(100% + 22px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:#DCEE9B;white-space:nowrap;pointer-events:none}
+.play span{font:400 20px/1.6 "Homemade Apple",cursive}
+.play svg{margin-bottom:-26px}
+@media (max-width:480px){.play span{font-size:16px}.play svg{width:38px;height:33px;margin-bottom:-22px}}
+.step{width:48px;height:48px;border:0;border-radius:50%;background:rgba(245,245,247,.08);color:var(--ink);font:600 24px Outfit,sans-serif;cursor:pointer;transition:background-color .2s}
+.step:hover{background:rgba(245,245,247,.16)}
+.qty{height:48px;border:1.5px solid rgba(245,245,247,.18);border-radius:99px;background:transparent;color:var(--tq);text-align:center;font:800 34px Outfit,sans-serif;padding:0 14px;-moz-appearance:textfield}
 .qty::-webkit-outer-spin-button,.qty::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .qty:focus{outline:none;border-color:var(--tq)}
-.play{position:absolute;right:16px;bottom:calc(100% + 21px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:#DCEE9B;pointer-events:none;white-space:nowrap}
-.play span{font:400 21px/1.6 "Homemade Apple",cursive}
-.play svg{flex:none;margin-bottom:-26px}
-@media (max-width:480px){.play span{font-size:17px}}
-
-.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.seg{margin-top:56px;display:inline-flex;gap:4px;padding:4px;background:rgba(244,242,237,.06);border-radius:99px;max-width:100%}
+.seg button{border:0;cursor:pointer;border-radius:99px;padding:12px 26px;min-height:44px;font:600 17px Manrope,sans-serif;background:transparent;color:var(--mute);white-space:nowrap;transition:background-color .25s,color .25s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--navy)}
+@media (max-width:520px){.seg{margin-top:44px}.seg button{padding:10px 13px;font-size:15px}}
+.groups{margin-top:32px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left}
 @media (max-width:900px){.groups{grid-template-columns:1fr;gap:16px}}
-.card{border-radius:24px;padding:clamp(20px,2.2vw,28px) clamp(20px,2.2vw,32px) clamp(22px,2.2vw,30px);background:rgba(244,242,237,.05);display:flex;flex-direction:column;gap:22px}
-.ttl{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-.ttl i{width:10px;height:10px;border-radius:50%;background:currentColor}
-.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.it{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
-.v .u{opacity:.45}
-.v{font-family:Outfit,sans-serif;font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.lab{font-size:15px;font-weight:600;line-height:1.35;color:rgba(244,242,237,.88)}
-.nw{white-space:nowrap}
-.mb{display:none}
-@media (max-width:600px){.mb{display:inline}}
-.info{display:inline-flex;vertical-align:middle;width:40px;height:40px;margin:-11px -10px -11px -6px;border:0;background:transparent;cursor:pointer;align-items:center;justify-content:center}
-.info span{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(244,242,237,.5);font:700 11px Outfit,sans-serif;color:rgba(244,242,237,.85);display:flex;align-items:center;justify-content:center;transition:transform .2s,border-color .2s}
-.info:hover span{transform:scale(1.15);border-color:currentColor}
+.group{background:rgba(244,242,237,.06);border-radius:28px;padding:clamp(24px,2.8vw,36px) clamp(22px,2.8vw,40px) clamp(28px,2.8vw,40px);display:flex;flex-direction:column;gap:28px}
+.group .ttl{font:600 clamp(20px,1.7vw,24px)/1.2 Outfit,sans-serif;letter-spacing:-.01em}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.it{display:flex;flex-direction:column;gap:10px;min-width:0}
+.v{font:600 80px/1 Outfit,sans-serif;letter-spacing:-.025em;white-space:nowrap}
+.v .u{font-size:.6em;letter-spacing:-.01em;margin-left:.08em;color:var(--mute)}
+.lab{display:flex;align-items:center;gap:12px;font:600 17px/1.35 Manrope,sans-serif;color:var(--soft)}
+.more{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:rgba(244,242,237,.12);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font:500 22px/1 Outfit,sans-serif;transition:background-color .2s}
+.more:hover{background:rgba(244,242,237,.22)}.more:hover .plus{transform:rotate(90deg)}
+.ask{margin-top:clamp(80px,8.3vw,120px);max-width:980px;font-weight:700;font-size:clamp(32px,3.9vw,56px);line-height:1.08;letter-spacing:-.02em}
+.ask span{color:var(--mute)}
+.sub{margin:20px 0 0;font:500 clamp(18px,1.7vw,24px)/1.4 Manrope,sans-serif;color:var(--mute)}
+.impact .cta{margin-top:36px;font-size:19px;padding:18px 34px;min-height:60px}
 
-.tl{position:relative;height:84px;margin:0 clamp(8px,2.8vw,40px)}
-.tl .base,.tl .fill{position:absolute;left:0;top:21px;height:2px}
-.tl .base{right:0;background:rgba(244,242,237,.15)}
-.tl .fill{width:0;background:linear-gradient(90deg,var(--tq),var(--lime));box-shadow:0 0 10px rgba(85,199,199,.6)}
-.tl .pts{position:absolute;left:-22px;right:-22px;top:0;display:flex;justify-content:space-between}
-.tl button{background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;width:44px;min-height:44px;padding:0}
-.tl .dot{width:12px;height:12px;margin-top:16px;border-radius:50%;background:#3B4757;transition:all .25s}
-.tl .on .dot{width:22px;height:22px;margin-top:11px;box-shadow:0 0 0 6px rgba(85,199,199,.2)}
-.tl .lit .dot{background:var(--tq)}
-.tl .tlab{font-size:15px;font-weight:500;color:rgba(244,242,237,.62);white-space:nowrap;transition:color .2s}
-.tl button:hover .tlab{color:var(--ink)}
-.tl [aria-pressed="true"] .tlab{font-weight:700;color:var(--ink)}
-@media (max-width:480px){.tl .tlab{font-size:14px}}
+/* 3 · your people */
+.people{padding:40px var(--pad) 160px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,var(--navy) 0px,rgba(27,35,46,0) 220px),radial-gradient(1400px 520px at 50% 470px,rgba(44,56,72,.95) 0%,rgba(41,52,67,.45) 45%,rgba(38,49,63,0) 72%),radial-gradient(900px 380px at 50% calc(100% - 226px),rgba(41,52,67,.85) 0%,rgba(41,52,67,0) 70%),linear-gradient(180deg,var(--navy) 0%,#171E28 61%,#12171F 100%)}
+.people .lead{margin:28px 0 0;font:600 clamp(24px,2.8vw,40px)/1.2 Outfit,sans-serif;color:var(--mute)}
+.people .lead span{color:var(--tq)}.people .lead b{font-weight:inherit;color:var(--ink)}
+.rail{align-self:stretch;margin:72px calc(-1*var(--pad)) 0 0;text-align:left}
+.row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--pad) 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(380px,82vw);scroll-snap-align:start;cursor:pointer;transition:transform .3s ease}
+.card .pic{position:relative;aspect-ratio:380/300;border-radius:28px;overflow:hidden;isolation:isolate;background:var(--navy)}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.95) contrast(1.2) saturate(1.18);transition:transform .6s ease}
+.card .pic .tone{position:absolute;inset:0;background:linear-gradient(45deg,#55C7C7 0%,#C9585F 100%);mix-blend-mode:soft-light;opacity:.3}
+.card .pic .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(15,20,28,0) 45%,rgba(15,20,28,.6) 100%)}
+.card .go{position:absolute;right:20px;bottom:20px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(245,245,247,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);font:500 30px/1 Outfit,sans-serif;color:var(--navy)}
+.card.fail .pic{background:var(--coral);color:var(--navy);display:flex;align-items:center;justify-content:center}
+.card.fail .pic b{font:800 clamp(110px,10.4vw,150px)/1 Outfit,sans-serif;letter-spacing:-.04em}
+.card.fail .go{background:var(--navy);color:var(--ink);box-shadow:none}
+.card p{margin:24px 4px 0;font:600 clamp(22px,1.95vw,28px)/1.3 Outfit,sans-serif;letter-spacing:-.01em;color:var(--soft)}
+.card p b{font-weight:inherit;color:var(--ink)}
+@media (hover:hover){.card:hover{transform:translateY(-4px)}.card:hover img{transform:scale(1.04)}.card:hover .plus{transform:rotate(90deg)}}
+.arrows{display:flex;justify-content:flex-end;gap:14px;margin:32px var(--pad) 0 0}
+.arrows button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(244,242,237,.1);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .2s}
+.arrows button:hover{background:rgba(244,242,237,.18)}
+.closing{margin:120px 0 0;font-weight:700;font-size:clamp(30px,3.9vw,56px);line-height:1.12;letter-spacing:-.02em;color:var(--mute)}
+.closing b{font-weight:inherit;color:var(--ink)}.closing span{color:var(--coral)}
 
-.cta{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin-top:8px;scroll-margin-top:12px}
-.cta h2{font-size:clamp(26px,2.5vw,36px);line-height:1.15;max-width:780px}
-.cta h2 span{color:rgba(244,242,237,.62)}
-.cta p{margin:0;font-size:17px;color:rgba(244,242,237,.75)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;background:var(--coral);color:var(--navy);font:700 16px Manrope,sans-serif;border-radius:99px;padding:16px 28px;min-height:48px;text-decoration:none;transition:transform .2s,box-shadow .2s,background-color .2s}
-.btn .arr{display:inline-block;transition:transform .2s}
-.btn:hover{transform:translateY(-2px);background:#F48464;box-shadow:0 10px 24px rgba(241,113,77,.35)}
-.btn:hover .arr{transform:translateX(4px)}
-.btn:active{transform:none;box-shadow:none}
+footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);font-size:13px;color:rgba(244,242,237,.6);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;background:#12171F}
 
-/* awareness */
-.aw{border-top:1px solid rgba(244,242,237,.08)}
-.aw .in{max-width:1440px;margin:0 auto;padding:clamp(56px,5vw,72px) var(--pad) clamp(72px,7.2vw,104px);display:flex;flex-direction:column;gap:32px}
-.aw h2{font-size:clamp(28px,2.8vw,40px);line-height:1.15;scroll-margin-top:56px}
-.aw h2 span{color:var(--tq)}
-.stories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media (max-width:1100px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.stories{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 12px;scroll-padding:0 var(--pad);scrollbar-width:none}.stories::-webkit-scrollbar{display:none}.story{flex:0 0 82%;scroll-snap-align:start}}
-.story{position:relative;border-radius:24px;background:rgba(244,242,237,.05);display:flex;flex-direction:column;transition:transform .25s}
-.story picture,.story img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:24px 24px 0 0;transition:filter .3s}
-.story .body{position:relative;padding:20px 48px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.story .k{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--tq)}
-.story h3{font-weight:600;font-size:21px;line-height:1.25;white-space:pre-line}
-.story .info{position:absolute;top:10px;right:8px;margin:0}
-.story.coral{background:var(--coral);color:var(--navy);padding:28px 48px 24px 24px;gap:10px}
-.story.coral .k{color:var(--navy)}
-.story.coral .big{font-family:Outfit,sans-serif;font-weight:800;font-size:64px;line-height:1;letter-spacing:-.02em;margin-top:auto}
-.story.coral p{margin:0;font-family:Outfit,sans-serif;font-weight:600;font-size:21px;line-height:1.25}
-.story.coral .info{top:14px;right:10px}
-.story.coral .info span{border-color:rgba(27,35,46,.55);color:var(--navy)}
-@media (max-width:640px){.story.coral{min-height:280px}}
-@media (hover:hover){.story:hover{transform:translateY(-4px)}.story:hover img{filter:brightness(1.08) saturate(1.08)}}
-.closing{margin:8px 0 0;font-family:Outfit,sans-serif;font-weight:700;font-size:clamp(24px,2.3vw,32px);line-height:1.2}
-.closing span{color:var(--coral)}
-
-/* explanation: popover on desktop, bottom sheet on mobile */
-.pop{position:absolute;z-index:30;width:340px;background:#F7F6F2;color:#242E3B;border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.5;box-shadow:0 16px 40px rgba(0,0,0,.45)}
-.pop h3{font-size:16px;padding:0 28px 8px 0;margin-bottom:10px;border-bottom:1px solid rgba(36,46,59,.12)}
-.pop ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.pop li{display:flex;gap:8px}.pop li:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--tq);margin-top:8px}
-.pop .src{margin-top:10px;padding-top:8px;border-top:1px solid rgba(36,46,59,.12);font-size:12px;color:#4E5D6D}
-.pop .tip{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;width:100%;background:var(--navy);color:var(--ink);font:700 14px Manrope,sans-serif;border-radius:99px;padding:10px 14px;min-height:44px;text-decoration:none;transition:background-color .2s,box-shadow .2s}
-.pop .tip .arr{display:inline-block;transition:transform .2s}
-.pop .tip:hover{background:#2A3647;box-shadow:0 6px 16px rgba(27,35,46,.25)}
-.pop .tip:hover .arr{transform:translateX(4px)}
-.pop .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:transparent;cursor:pointer;font:400 24px/1 Outfit,sans-serif;color:#5B6B7C;border-radius:50%}
-.pop .grab{display:none}
-.pop[hidden],.scrim[hidden]{display:none}
-.scrim{position:fixed;inset:0;z-index:29;background:rgba(10,14,20,.5);opacity:0;transition:opacity .25s}
-.scrim.show{opacity:1}
-@media (max-width:720px){
-  .pop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:82vh;overflow:auto;border-radius:22px 22px 0 0;padding:8px 22px calc(22px + env(safe-area-inset-bottom));font-size:15px;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
-  .pop.show{transform:none}
-  .pop .grab{display:block;width:44px;height:5px;border-radius:3px;background:rgba(36,46,59,.22);margin:6px auto 14px}
-  .pop .x{top:14px;right:10px}
-}
-
-footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);font-size:13px;color:rgba(244,242,237,.6);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1440px;margin:0 auto}
-footer a{color:inherit}
+/* detail sheet: rises from the bottom of the screen, on every device */
+.shade{position:fixed;inset:0;z-index:40;background:rgba(6,9,13,.62);opacity:0;transition:opacity .3s ease}
+.shade.show{opacity:1}
+.sheet{position:fixed;z-index:41;left:50%;bottom:0;width:min(760px,100%);max-height:88vh;overflow:auto;overscroll-behavior:contain;background:#fff;color:#1D1D1F;border-radius:32px 32px 0 0;padding:48px 56px calc(40px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.45);text-align:left;transform:translate(-50%,100%);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.sheet.show{transform:translate(-50%,0)}
+.shade[hidden],.sheet[hidden]{display:none}
+.sheet .grab{position:absolute;top:10px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:99px;background:#D2D2D7}
+.sheet .x{position:absolute;top:22px;right:22px;width:40px;height:40px;border:0;border-radius:50%;background:#E8E8ED;cursor:pointer;font:500 24px/1 Outfit,sans-serif;color:#1D1D1F}
+.sheet .kick{font:600 17px Outfit,sans-serif;color:var(--tq)}
+.sheet h3{margin:8px 0 0;padding-right:44px;font:700 clamp(30px,3.1vw,44px)/1.08 Outfit,sans-serif;letter-spacing:-.02em}
+.sheet ul{margin:32px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.sheet li{display:flex;gap:14px;font:500 clamp(17px,1.35vw,19px)/1.45 Manrope,sans-serif;color:#424245}
+.sheet li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--tq);margin-top:11px}
+.sheet .src{margin-top:28px;padding:16px 22px;border-radius:18px;background:#F5F5F7;display:flex;gap:12px;align-items:flex-start}
+.sheet .src p{margin:0;font:500 14px/1.6 Manrope,sans-serif;color:#6E6E73}
+.sheet .src strong{font-weight:700;color:#1D1D1F}
+.sheet .foot{margin-top:36px;padding-top:28px;border-top:1px solid rgba(29,29,31,.1);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sheet .foot div{font:600 19px/1.35 Outfit,sans-serif}
+.sheet .foot span{color:#6E6E73}
+.sheet .cta{font-size:17px;padding:14px 28px;min-height:52px}
+@media (max-width:720px){.sheet{border-radius:24px 24px 0 0;padding:40px 22px calc(24px + env(safe-area-inset-bottom))}.sheet .x{top:14px;right:12px}.sheet .cta{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#meter">Skip to the impact meter</a>
+<a class="skip" href="#impact">Skip to what nicotine takes</a>
+
+<nav class="topnav" aria-label="Page">
+  <a href="#top" aria-label="Be the Ripple, back to top"><img class="logo" src="logo.svg" alt="Be the Ripple" width="87" height="24"></a>
+  <div class="links">
+    <a href="#top" data-s="top">Mission</a>
+    <a href="#impact" data-s="impact">The impact</a>
+    <a href="#people" data-s="people">Your people</a>
+  </div>
+  <a class="cta" href="#calc">Calculate your losses</a>
+</nav>
+
 <main>
-<section class="hero snap" aria-labelledby="mission">
-  <div class="ph" aria-hidden="true"></div><div class="l1" aria-hidden="true"></div><div class="l2" aria-hidden="true"></div><div class="l3" aria-hidden="true"></div>
+<section class="hero snap" id="top" aria-labelledby="mission">
+  <div class="ph" aria-hidden="true"></div><div class="l1" aria-hidden="true"></div><div class="l2" aria-hidden="true"></div>
   <div class="txt">
-    <img class="logo" src="logo.svg" alt="Be the Ripple" width="137" height="38">
     <div class="eyebrow">Our mission 2027</div>
-    <h1 id="mission">Helping 1,000 people break free from nicotine, <span>together.</span></h1>
-    <p class="usp">One live day. Three years of support. <span class="roi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ROI guaranteed.</span></p>
+    <h1 id="mission">Helping 1,000 people break free from nicotine. <span>Together.</span></h1>
+    <p class="usp">One live day. Three years of support. <span class="roi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ROI guaranteed.</span></p>
   </div>
 </section>
 
-<section class="meter" id="meter" aria-labelledby="q">
-  <div class="q snap">
-    <h2 id="q">When</h2>
-    <div class="stepper">
-      <div class="play" aria-hidden="true"><span>play with it</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<section class="impact" id="impact" aria-labelledby="impact-t">
+  <h2 class="big2 snap" id="impact-t">What nicotine takes.</h2>
+  <div class="when">
+    <span>When</span>
+    <span class="stepper">
+      <span class="play" aria-hidden="true"><span>play with it</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <button type="button" class="step" id="minus" aria-label="Ten employees less">−</button>
-      <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Number of employees hooked on nicotine" style="width:72px">
+      <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Number of employees hooked on nicotine" style="width:80px">
       <button type="button" class="step" id="plus" aria-label="Ten employees more">+</button>
-    </div>
-    <h2 id="who" aria-live="polite">employee is kept hooked on nicotine</h2>
+    </span>
+    <span class="who" id="who" aria-live="polite">employee is kept hooked on nicotine.</span>
   </div>
-
+  <div class="seg" id="seg" role="group" aria-label="Time period"></div>
   <div class="groups" id="groups"></div>
 
-  <div class="tl" id="tl">
-    <div class="base"></div><div class="fill" id="fill"></div>
-    <div class="pts" id="pts" role="group" aria-label="Time period"></div>
-  </div>
-
-  <div class="cta snap" id="calc">
-    <h2><span>These are averages.</span> What about your organisation?</h2>
-    <p>Find out what nicotine costs you, in just a few minutes.</p>
-    <a class="btn" id="cta" href="mailto:glenn@joneshumaninnovation.be?subject=Calculate%20our%20annual%20losses">Calculate your annual losses <span class="arr" aria-hidden="true">→</span></a>
-  </div>
+  <h3 class="ask snap" id="calc"><span>These are averages.</span> What about your organisation?</h3>
+  <p class="sub">Find out what nicotine costs you, in just a few minutes.</p>
+  <a class="cta" href="mailto:glenn@joneshumaninnovation.be?subject=Calculate%20our%20annual%20losses">Calculate your annual losses</a>
 </section>
 
-<section class="aw" aria-labelledby="aw">
-  <div class="in">
-    <h2 id="aw" class="snap">Part of your team <span>answers to nicotine.</span><br>More than you think.</h2>
-    <div class="stories" id="stories"></div>
-    <p class="closing">Not because they are weak.<br>Because a product was <span>designed to keep them.</span></p>
+<section class="people" id="people" aria-labelledby="people-t">
+  <h2 class="big2 snap" id="people-t">Your people.</h2>
+  <p class="lead">Part of your team <span>answers to nicotine.</span><br><b>More than you think.</b></p>
+  <div class="rail">
+    <div class="row" id="row"></div>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="Previous"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M15 6.2v11.6c0 .8-.9 1.3-1.6.8l-8-5.8a1 1 0 0 1 0-1.6l8-5.8c.7-.5 1.6 0 1.6.8z" fill="#F5F5F7"/></svg></button>
+      <button type="button" id="next" aria-label="Next"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6.2v11.6c0 .8.9 1.3 1.6.8l8-5.8a1 1 0 0 0 0-1.6l-8-5.8C9.9 4.9 9 5.4 9 6.2z" fill="#F5F5F7"/></svg></button>
+    </div>
   </div>
+  <p class="closing snap">Not because they are weak.<br><b>Because a product was </b><span>designed to keep them.</span></p>
 </section>
 </main>
 <footer>
@@ -213,158 +210,127 @@ footer a{color:inherit}
   <a href="mailto:glenn@joneshumaninnovation.be">glenn@joneshumaninnovation.be</a>
 </footer>
 
-<div class="scrim" id="scrim" hidden></div>
-<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" tabindex="-1" hidden>
+<div class="shade" id="shade" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" tabindex="-1" hidden>
   <div class="grab" aria-hidden="true"></div>
-  <button type="button" class="x" id="pop-x" aria-label="Close">×</button>
-  <h3 id="pop-t"></h3>
-  <ul id="pop-ul"></ul>
-  <div class="src" id="pop-src"></div>
-  <a class="tip" href="#calc" id="pop-go">Find out yours <span class="arr" aria-hidden="true">→</span></a>
+  <button type="button" class="x" id="sheet-x" aria-label="Close">×</button>
+  <div class="kick" id="sheet-k"></div>
+  <h3 id="sheet-t"></h3>
+  <ul id="sheet-ul"></ul>
+  <div class="src"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex:none;margin-top:-1px"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="#1B232E"/></svg><p id="sheet-src"></p></div>
+  <div class="foot">
+    <div>These are averages.<br><span>Your organisation has its own numbers.</span></div>
+    <a class="cta" href="mailto:glenn@joneshumaninnovation.be?subject=Calculate%20our%20annual%20losses">Calculate your annual losses</a>
+  </div>
 </div>
 
 <script>
 (function(){
-  var S={n:1,i:2,shown:2,pct:66.66}, raf=0;
-  var PT=[0,33.33,66.66,100], YR=[1/12,1,3,5], LABELS=['1 month','1 year','3 years','5 years'];
+  var S={n:1,i:2};
+  var YR=[1/12,1,3,5], LABELS=['1 month','1 year','3 years','5 years'];
   var SRC_ORG='Sources: Berman et al., Tobacco Control 2014 · Weng et al., Addiction 2013 · Statbel, labour cost 2024';
   var INFO={
-    prod:{l:'productivity <span class="nw">lost',tl:'Productivity lost',pts:['Per smoking employee, about 94 working hours are lost each year:','55 h of extra smoke breaks (15 min a day), 22 h of extra sick leave (2.9 days), 17 h of lost focus (1%).','At €38 an hour for workers and €54 for staff, in a 250+ company with 60% workers: ≈ €3,900 a year.','All of it comes back when they break free.'],src:SRC_ORG},
-    fte:{l:'extra hires <span class="nw">needed',tl:'Extra hires needed',pts:['94 hours a year per smoking employee.','One full-time job is about 1,672 hours a year (220 days × 7.6 h).','So every 18 employees who smoke take about one full-time job of time.'],src:SRC_ORG},
-    pay:{l:'pay rise lost to <span class="nw">nicotine',tl:'A pay rise, lost to nicotine',pts:['A smoker spends about €235 net a month (13.9 cigarettes a day).','To have €235 net, an average Belgian employee needs ≈ €520 gross.','That is like losing a €520 gross raise every month. Today’s prices.'],src:'Sources: Sciensano 2023-24 · Belgian pack prices'},
-    life:{l:'of life<br class="mb"> at <span class="nw">stake',tl:'Years of life at stake',pts:['About half of all smokers die early because of it.','On average they lose 14 years of life.','Quitting gives years back: the sooner, the more.'],src:'Source: European Commission, Public Health · Tobacco overview'},
-    out:{tl:'Smoke breaks',pts:['On average 15 extra minutes a day, on top of normal breaks.','Over a year that is about 55 working hours.','Studies find 8 to 30 minutes a day; 15 is a mid-range average.'],src:'Source: Berman et al., Tobacco Control 2014'},
-    sick:{tl:'Extra sick leave',pts:['On average 2.9 more sick days a year than colleagues who don’t smoke.','That is about 22 working hours a year.'],src:'Sources: Weng et al., Addiction 2013 · Rookvrije Generatie (NL)'},
-    mind:{tl:'Lost focus',pts:['When nicotine levels drop, cravings kick in and concentration slips. One smoke after the other.','On average 1% of working time: about 17 hours a year.','Breaks, sick days and focus together: on average about 94 hours a year per person.'],src:'Source: Berman et al., Tobacco Control 2014 (presenteeism)'},
-    tried:{tl:'Most have tried before',pts:['39% of daily smokers in Belgium plan to quit in the next year.','36% already tried and didn’t make it.','Without help, only about 3 to 5 in 100 quit attempts last a year: 95 or more fail.'],src:'Sources: Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004 · West, BMJ 2004'}
+    prod:{l:'productivity lost',k:'Cost for your organisation',tl:'Productivity lost',pts:['Per smoking employee, about 94 working hours are lost each year:','55 h of extra smoke breaks (15 min a day), 22 h of extra sick leave (2.9 days), 17 h of lost focus (1%).','At €38 an hour for workers and €54 for staff, in a 250+ company with 60% workers: ≈ €3,900 a year.','All of it comes back when they break free.'],src:SRC_ORG},
+    fte:{l:'extra hires needed',k:'Cost for your organisation',tl:'Extra hires needed',pts:['94 hours a year per smoking employee.','One full-time job is about 1,672 hours a year (220 days × 7.6 h).','So every 18 employees who smoke take about one full-time job of time.'],src:SRC_ORG},
+    pay:{l:'pay rise lost to nicotine',k:'Cost for each person',tl:'A pay rise, lost to nicotine',pts:['A smoker spends about €235 net a month (13.9 cigarettes a day).','To have €235 net, an average Belgian employee needs ≈ €520 gross.','That is like losing a €520 gross raise every month. Today’s prices.'],src:'Sources: Sciensano 2023-24 · Belgian pack prices'},
+    life:{l:'of life at stake',k:'Cost for each person',tl:'Years of life at stake',pts:['About half of all smokers die early because of it.','On average they lose 14 years of life.','Quitting gives years back: the sooner, the more.'],src:'Source: European Commission, Public Health · Tobacco overview'},
+    out:{k:'Breaks',tl:'Smoke breaks',pts:['On average 15 extra minutes a day, on top of normal breaks.','Over a year that is about 55 working hours.','Studies find 8 to 30 minutes a day; 15 is a mid-range average.'],src:'Source: Berman et al., Tobacco Control 2014'},
+    sick:{k:'Sick days',tl:'Extra sick leave',pts:['On average 2.9 more sick days a year than colleagues who don’t smoke.','That is about 22 working hours a year.'],src:'Sources: Weng et al., Addiction 2013 · Rookvrije Generatie (NL)'},
+    mind:{k:'Focus',tl:'Lost focus',pts:['When nicotine levels drop, cravings kick in and concentration slips. One smoke after the other.','On average 1% of working time: about 17 hours a year.','Breaks, sick days and focus together: on average about 94 hours a year per person.'],src:'Source: Berman et al., Tobacco Control 2014 (presenteeism)'},
+    tried:{k:'Most have tried before',tl:'Most have tried before',pts:['39% of daily smokers in Belgium plan to quit in the next year.','36% already tried and didn’t make it.','Without help, only about 3 to 5 in 100 quit attempts last a year: 95 or more fail.'],src:'Sources: Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004 · West, BMJ 2004'}
   };
   var GROUPS=[{t:'Cost for your organisation',col:'#F1714D',k:['prod','fte']},{t:'Cost for each person',col:'#55C7C7',k:['pay','life']}];
   var STORIES=[
-    {id:'out',k:'Breaks',alt:'A group of colleagues smoking and vaping in the smoking shelter outside, on a cold wet morning',t:'Nicotine calls them\noutside. Every day.'},
-    {id:'sick',k:'Sick days',alt:'An empty workstation, someone is missing today',t:'Nicotine costs them\n3 extra sick days.'},
-    {id:'mind',k:'Focus',alt:'An employee typing with one hand, the other hand holding a vape under the desk, his eyes drifting from the screen',t:'Nicotine pulls their\nmind away from work.'}
+    {id:'out',pos:'30% 50%',alt:'A group of colleagues smoking and vaping in the smoking shelter outside, on a cold wet morning',t:'Nicotine calls them outside. Every day.'},
+    {id:'sick',pos:'78% 50%',alt:'An empty workstation, someone is missing today',t:'Nicotine costs them 3 extra sick days.'},
+    {id:'mind',pos:'10% 50%',alt:'An employee typing with one hand, the other hand holding a vape under the desk, his eyes drifting from the screen',t:'Nicotine pulls their mind away from work.'}
   ];
   var $=function(id){return document.getElementById(id)};
-  var esc=function(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var ib=function(k,label){return '<button type="button" class="info" data-k="'+k+'" aria-haspopup="dialog" aria-expanded="false" aria-label="'+esc(label)+'"><span>i</span></button>'};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var plus='<span class="plus" aria-hidden="true">+</span>';
 
-  // meter cards
-  var html='';
-  GROUPS.forEach(function(g){
-    html+='<div class="card"><div class="ttl" style="color:'+g.col+'"><i></i>'+g.t+'</div><div class="items">';
-    g.k.forEach(function(k){
-      html+='<div class="it"><div class="v" id="v-'+k+'"></div><div class="lab">'+INFO[k].l+ib(k,'How we calculate: '+INFO[k].tl)+'</span></div></div>';
-    });
-    html+='</div></div>';
-  });
-  $('groups').innerHTML=html;
-  $('pts').innerHTML=LABELS.map(function(l,k){return '<button type="button" data-k="'+k+'" aria-pressed="false"><span class="dot"></span><span class="tlab">'+l+'</span></button>'}).join('');
+  // the four numbers, each with its own explanation
+  $('groups').innerHTML=GROUPS.map(function(g){
+    return '<div class="group"><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
+      return '<div class="it"><div class="v" id="v-'+k+'"></div><div class="lab"><span>'+INFO[k].l+'</span><button type="button" class="more" data-k="'+k+'" aria-haspopup="dialog" aria-label="How we calculate: '+esc(INFO[k].l)+'">'+plus+'</button></div></div>';
+    }).join('')+'</div></div>';
+  }).join('');
+  $('seg').innerHTML=LABELS.map(function(l,k){return '<button type="button" data-k="'+k+'" aria-pressed="false">'+l+'</button>'}).join('');
 
-  // awareness cards
-  $('stories').innerHTML=STORIES.map(function(c){
-    return '<article class="story"><picture><source type="image/webp" srcset="'+c.id+'-480.webp 480w, '+c.id+'-800.webp 800w" sizes="(max-width:640px) 82vw, (max-width:1100px) 45vw, 300px"><img src="'+c.id+'-800.jpg" srcset="'+c.id+'-480.jpg 480w, '+c.id+'-800.jpg 800w" sizes="(max-width:640px) 82vw, (max-width:1100px) 45vw, 300px" alt="'+esc(c.alt)+'" width="800" height="600" loading="lazy" decoding="async"></picture>'+
-      '<div class="body">'+ib(c.id,'Explain and source: '+INFO[c.id].tl)+'<div class="k">'+c.k+'</div><h3>'+esc(c.t)+'</h3></div></article>';
+  // your people: photos in one style, text underneath
+  $('row').innerHTML=STORIES.map(function(c){
+    var d=INFO[c.id];
+    return '<div class="card" data-k="'+c.id+'"><div class="pic"><picture><source type="image/webp" srcset="'+c.id+'-480.webp 480w, '+c.id+'-800.webp 800w" sizes="(max-width:520px) 82vw, 380px"><img src="'+c.id+'-800.jpg" srcset="'+c.id+'-480.jpg 480w, '+c.id+'-800.jpg 800w" sizes="(max-width:520px) 82vw, 380px" alt="'+esc(c.alt)+'" width="800" height="600" loading="lazy" decoding="async" style="object-position:'+c.pos+'"></picture><div class="tone" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><button type="button" class="go" data-k="'+c.id+'" aria-haspopup="dialog" aria-label="More about '+esc(d.tl)+'">'+plus+'</button></div><p><b>'+d.k+'.</b> '+esc(c.t)+'</p></div>';
   }).join('')+
-    '<article class="story coral">'+ib('tried','Explain and source: Most have tried before')+'<div class="k">Most have tried before</div><div class="big">95%</div><p>fail without help.</p></article>';
+    '<div class="card fail" data-k="tried"><div class="pic"><b>95%</b><button type="button" class="go" data-k="tried" aria-haspopup="dialog" aria-label="More about: most have tried before">'+plus+'</button></div><p><b>Attempts.</b> Without help, 95 in 100 attempts to quit fail.</p></div>';
+  $('prev').onclick=function(){$('row').scrollBy({left:-404,behavior:'smooth'})};
+  $('next').onclick=function(){$('row').scrollBy({left:404,behavior:'smooth'})};
 
   function eur(v){return v>=1e6?'€'+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e4?'€'+Math.round(v/1e3)+'K':'€'+Math.round(v).toLocaleString('en-US')}
-  function fit(el){var w=el.parentNode.clientWidth||200, max=w<170?40:56; el.style.fontSize=Math.min(max,Math.floor(w/(el.textContent.length*0.6)))+'px'}
-
+  // all four numbers share one size: the largest that lets every one of them fit
+  function fitAll(){var els=[].slice.call(document.querySelectorAll('.v')),f=80;els.forEach(function(el){el.style.fontSize='80px';var w=el.parentNode.clientWidth||200;if(el.scrollWidth>w)f=Math.min(f,Math.floor(80*w/el.scrollWidth))});els.forEach(function(el){el.style.fontSize=f+'px'})}
   function render(){
-    var n=S.n,pct=S.pct,sh=S.shown;
-    var seg=Math.min(2,Math.max(0,Math.floor(pct/33.33)));
-    var yrs=YR[seg]+(YR[seg+1]-YR[seg])*Math.min(1,Math.max(0,(pct-PT[seg])/(PT[seg+1]-PT[seg])));
-    var fte=94*n/1672, fteTxt=fte>=10?Math.round(fte)+'':fte.toFixed(1);
+    var n=S.n,yrs=YR[S.i],fte=94*n/1672,fteTxt=fte>=10?Math.round(fte)+'':fte.toFixed(1);
     var V={prod:eur(3900*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 yrs'};
-    for(var k in V){var el=$('v-'+k); if(el.textContent!==V[k]){var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];el.innerHTML=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';fit(el)}}
-    $('who').textContent=n===1?'employee is kept hooked on nicotine':'employees are kept hooked on nicotine';
-    $('fill').style.width=pct+'%';
-    [].forEach.call($('pts').children,function(b,k){
-      b.setAttribute('aria-pressed',k===S.i);
-      b.classList.toggle('on',k===sh);
-      b.classList.toggle('lit',k*33.33<=pct+0.5);
-    });
+    for(var k in V){var el=$('v-'+k);var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];var h=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';if(el.innerHTML!==h)el.innerHTML=h}
+    fitAll();
+    $('who').textContent=n===1?'employee is kept hooked on nicotine.':'employees are kept hooked on nicotine.';
+    [].forEach.call($('seg').children,function(b,k){b.setAttribute('aria-pressed',k===S.i)});
   }
   function setN(v){
     S.n=Math.max(1,Math.min(10000,Math.round(v)||1));
-    var inp=$('n'); if(document.activeElement!==inp||+inp.value!==S.n) inp.value=S.n;
-    inp.style.width=Math.max(72,30+26*String(S.n).length)+'px';
+    var inp=$('n'); if(document.activeElement!==inp||+inp.value!==S.n)inp.value=S.n;
+    inp.style.width=Math.max(80,34+26*String(S.n).length)+'px';
     render();
-  }
-  function go(k){
-    cancelAnimationFrame(raf);
-    var from=S.pct,to=PT[k]; S.i=k;
-    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce||from===to){S.pct=to;S.shown=k;render();return}
-    var dur=Math.max(260,Math.abs(to-from)*9),t0=performance.now();
-    (function step(now){
-      var x=Math.min(1,((now||performance.now())-t0)/dur),e=1-Math.pow(1-x,3);
-      S.pct=from+(to-from)*e; if(x>=1)S.shown=k; render();
-      if(x<1)raf=requestAnimationFrame(step);
-    })(t0);
   }
   $('minus').onclick=function(){var n=S.n;setN(n<=10?1:Math.ceil(n/10)*10-10)};
   $('plus').onclick=function(){var n=S.n;setN(n<10?10:Math.floor(n/10)*10+10)};
-  $('n').oninput=function(e){var v=parseInt(e.target.value,10); if(!isNaN(v))setN(v)};
+  $('n').oninput=function(e){var v=parseInt(e.target.value,10);if(!isNaN(v))setN(v)};
   $('n').onblur=function(){$('n').value=S.n};
-  $('pts').onclick=function(e){var b=e.target.closest('button'); if(b)go(+b.dataset.k)};
-  window.addEventListener('resize',function(){document.querySelectorAll('.v').forEach(fit)});
+  $('seg').onclick=function(e){var b=e.target.closest('button');if(b){S.i=+b.dataset.k;render()}};
+  window.addEventListener('resize',fitAll);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 
-  // explanation: popover that always fits the screen on desktop, bottom sheet on mobile
-  var pop=$('pop'), scrim=$('scrim'), opener=null, mq=window.matchMedia('(max-width:720px)');
-  function place(btn){
-    var r=btn.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight, vw=document.documentElement.clientWidth, vh=window.innerHeight, m=12;
-    var below=vh-r.bottom-m, above=r.top-m, top;
-    if(below>=h+8) top=r.bottom+8; else if(above>=h+8) top=r.top-h-8; else top=Math.max(m,Math.min(vh-h-m,(below>above?r.bottom+8:r.top-h-8)));
-    var left=Math.max(m,Math.min(vw-w-m,r.left+r.width/2-40));
-    pop.style.top=(top+window.scrollY)+'px'; pop.style.left=(left+window.scrollX)+'px';
-  }
-  // while the sheet is open on mobile, the page behind it stays exactly where it is
-  var locked=null, bs=document.body.style;
+  // the sheet: one explanation at a time, rising from the bottom
+  var sheet=$('sheet'),shade=$('shade'),opener=null,locked=null,bs=document.body.style;
   function lock(){if(locked!==null)return;locked=window.scrollY;bs.position='fixed';bs.top=-locked+'px';bs.left='0';bs.right='0';bs.width='100%'}
   function unlock(){if(locked===null)return;var y=locked;locked=null;bs.position=bs.top=bs.left=bs.right=bs.width='';window.scrollTo(0,y)}
-  function open(btn){
-    var k=btn.dataset.k, d=INFO[k];
-    if(opener===btn){close();return}
-    if(opener)opener.setAttribute('aria-expanded','false');
-    $('pop-t').textContent=d.tl;
-    $('pop-ul').innerHTML=d.pts.map(function(p){return '<li>'+esc(p)+'</li>'}).join('');
-    $('pop-src').textContent=d.src;
-    opener=btn; btn.setAttribute('aria-expanded','true');
-    pop.hidden=false; pop.style.transform='';
-    if(mq.matches){
-      pop.style.top='';pop.style.left='';
-      scrim.hidden=false; lock();
-      requestAnimationFrame(function(){requestAnimationFrame(function(){scrim.classList.add('show');pop.classList.add('show')})});
-      pop.focus({preventScroll:true});
-    }else{
-      scrim.hidden=true; pop.classList.remove('show'); place(btn);
-    }
+  function open(k,btn){
+    var d=INFO[k]; if(!d)return;
+    $('sheet-k').textContent=d.k; $('sheet-t').textContent=d.tl+'.';
+    $('sheet-ul').innerHTML=d.pts.map(function(p){return '<li>'+esc(p)+'</li>'}).join('');
+    var list=String(d.src).replace(/^Sources?:\s*/,'').split(' · ');
+    $('sheet-src').innerHTML='<strong>'+(list.length>1?'Sources:':'Source:')+'</strong> '+esc(list.join(', '));
+    opener=btn||null; sheet.hidden=false; shade.hidden=false; sheet.style.transform=''; sheet.scrollTop=0; lock();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){shade.classList.add('show');sheet.classList.add('show')})});
+    sheet.focus({preventScroll:true});
   }
   function close(){
-    if(!opener)return;
-    opener.setAttribute('aria-expanded','false');
-    var was=opener; opener=null;
-    if(mq.matches){
-      pop.classList.remove('show'); scrim.classList.remove('show');
-      setTimeout(function(){if(!opener){pop.hidden=true;scrim.hidden=true;unlock()}},300);
-      was.focus({preventScroll:true});
-    }else{pop.hidden=true}
+    if(sheet.hidden)return;
+    sheet.classList.remove('show'); shade.classList.remove('show'); sheet.style.transform='';
+    setTimeout(function(){if(!sheet.classList.contains('show')){sheet.hidden=true;shade.hidden=true;unlock()}},420);
+    if(opener)opener.focus({preventScroll:true}); opener=null;
   }
   document.addEventListener('click',function(e){
-    var b=e.target.closest('.info'); if(b){e.preventDefault();open(b);return}
-    if(e.target.closest('#pop-x')||e.target===scrim){close();return}
-    if(e.target.closest('#pop-go')){close();return}
-    if(opener&&!e.target.closest('#pop'))close();
+    var b=e.target.closest('.more,.go'); if(b){e.preventDefault();e.stopPropagation();open(b.dataset.k,b);return}
+    var c=e.target.closest('.card'); if(c){open(c.dataset.k,c.querySelector('.go'));return}
+    if(e.target.closest('#sheet-x')||e.target===shade){close();return}
+    if(e.target.closest('.sheet .cta')){close();return}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  window.addEventListener('resize',function(){if(opener&&!mq.matches)place(opener)});
-  // swipe the sheet down to close it
+  // swipe the sheet down to close it; the page behind never moves
   var y0=null,dy=0;
-  pop.addEventListener('touchstart',function(e){if(!mq.matches||pop.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;pop.style.transition='none'},{passive:true});
-  pop.addEventListener('touchmove',function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0&&e.cancelable)e.preventDefault();pop.style.transform='translateY('+dy+'px)'},{passive:false});
-  scrim.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault()},{passive:false});
-  pop.addEventListener('touchend',function(){if(y0===null)return;pop.style.transition='';pop.style.transform='';if(dy>80)close();y0=null});
+  sheet.addEventListener('touchstart',function(e){if(sheet.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;sheet.style.transition='none'},{passive:true});
+  sheet.addEventListener('touchmove',function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0&&e.cancelable)e.preventDefault();sheet.style.transform='translate(-50%,'+dy+'px)'},{passive:false});
+  shade.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault()},{passive:false});
+  sheet.addEventListener('touchend',function(){if(y0===null)return;sheet.style.transition='';if(dy>80)close();else sheet.style.transform='';y0=null});
+
+  // navigation: the link of the part you are reading lights up
+  if('IntersectionObserver' in window){
+    var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.dataset.s===en.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    ['top','impact','people'].forEach(function(id){io.observe($(id))});
+  }
 
   // Desktop: soft braking. The wheel drives a smooth scroll that decelerates
   // straight into the next stop, instead of stopping first and correcting after.
@@ -378,7 +344,6 @@ footer a{color:inherit}
       els.forEach(function(el,i){
         var cs=getComputedStyle(el), off=(parseFloat(cs.scrollMarginTop)||0)+24;
         var top=el.getBoundingClientRect().top+y-off;
-        // the block's content ends where the spacing before the next stop begins
         var end=els[i+1]?els[i+1].getBoundingClientRect().top+y-(parseFloat(getComputedStyle(els[i+1]).scrollMarginTop)||0):root.scrollHeight;
         out.push({p:Math.max(0,Math.round(top)),end:end});
       });
@@ -394,8 +359,8 @@ footer a{color:inherit}
       var vh=window.innerHeight, now=from, best=null;
       stops().forEach(function(s){
         if(dir>0){
-          if(s.p<=now+2)return;                       // already passed
-          if(s.end<=now+vh+2)return;                  // whole block already visible: no reason to stop
+          if(s.p<=now+2)return;
+          if(s.end<=now+vh+2)return;
           if(target>=s.p-vh*0.18&&target<=s.p+vh*0.42&&(!best||s.p<best.p))best=s;
         }else{
           if(s.p>=now-2)return;
@@ -405,15 +370,13 @@ footer a{color:inherit}
       if(best){target=best.p;lockDir=dir;lockUntil=performance.now()+1500}
     }
     window.addEventListener('wheel',function(e){
-      if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest&&e.target.closest('.pop,.stories'))return;
+      if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||locked!==null||e.target.closest&&e.target.closest('.sheet,.row'))return;
       e.preventDefault();
       var t=performance.now(), dir=e.deltaY>0?1:-1;
-      if(t-lastWheel>250)from=window.scrollY; // a new swipe starts here
+      if(t-lastWheel>250)from=window.scrollY;
       if(!anim){cur=window.scrollY;target=cur}
       var dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
       var abs=Math.abs(dy);
-      // after a stop, swallow only the fading tail of the same swipe (trackpad momentum, max 1.5 s);
-      // a fresh push releases the stop at once and that stop is not used again in this swipe
       if(lockDir){
         if(lockDir===dir&&t<lockUntil&&abs<=lastAbs*1.15&&t-lastWheel<180){lastAbs=Math.min(lastAbs,abs)||abs;lastWheel=t;return}
         from=target; lockDir=0;
@@ -423,7 +386,6 @@ footer a{color:inherit}
       magnet(dir);
       if(!anim)anim=requestAnimationFrame(tick);
     },{passive:false});
-    // keyboard, scrollbar and anchor jumps stay native: keep in sync
     window.addEventListener('scroll',function(){if(!anim){cur=target=window.scrollY}},{passive:true});
   })();
 

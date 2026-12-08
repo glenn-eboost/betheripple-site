@@ -44,12 +44,17 @@ a{color:inherit}
 
 /* navigation */
 .topnav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:32px;padding:0 clamp(20px,4.4vw,64px);background:rgba(27,35,46,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(245,245,247,.08)}
-.topnav .logo{height:24px;width:auto;display:block}
+/* the logo: icon plus the words in real text, big enough to read */
+.topnav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.topnav .logo{height:38px;width:auto;display:block}
+.topnav .brand span{font:500 24px/1 Outfit,sans-serif;color:#F4F2ED;letter-spacing:-.01em;white-space:nowrap}.topnav .brand b{font-weight:800}
 .topnav .links{margin-left:auto;display:flex;gap:28px;font-size:14px;font-weight:500}
 .topnav .links a{color:var(--mute);text-decoration:none;transition:color .2s}
 .topnav .links a:hover,.topnav .links a.on{color:var(--ink)}
 .topnav .cta{font-size:14px;padding:8px 16px;min-height:36px}
-@media (max-width:760px){.topnav .links{display:none}.topnav .cta{margin-left:auto;font-size:13px;padding:8px 14px}}
+/* phones: only the icon, as high as the button next to it */
+@media (max-width:760px){.topnav{padding:0 16px;gap:12px}.topnav .brand span{display:none}.topnav .logo{height:38px}.topnav .links{display:none}.topnav .cta{margin-left:auto;font-size:14px;padding:8px 16px}}
+@media (max-width:359px){.topnav .cta{font-size:13px;padding:8px 12px}}
 
 /* 1 · mission */
 .hero{position:relative;overflow:hidden;height:100vh;height:100svh;min-height:560px;margin-top:calc(-1*var(--nav))}
@@ -295,7 +300,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 <a class="skip" href="#impact">Skip to what nicotine takes</a>
 
 <nav class="topnav" aria-label="Page">
-  <a href="#top" aria-label="Be the Ripple, back to top"><img class="logo" src="logo.svg" alt="Be the Ripple" width="87" height="24"></a>
+  <a class="brand" href="#top" aria-label="Be the Ripple, back to top"><img class="logo" src="logo-icon.svg" alt="" width="31" height="28"><span aria-hidden="true"><b>be</b> the ripple</span></a>
   <div class="links">
     <a href="#top" data-s="top">Mission</a>
     <a href="#impact" data-s="impact">The impact</a>

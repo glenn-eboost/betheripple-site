@@ -247,8 +247,8 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){.br .card2 img.on{transform:scaleX(-1) scale(1)}}
 
-/* phones and tablets: every slide brakes into place, like on desktop */
-@media (pointer:coarse){html.snapdown{scroll-snap-type:y mandatory}.snap{scroll-snap-align:start}.hero.snap{scroll-snap-align:start;scroll-margin-top:0}footer{scroll-snap-align:end}}
+/* normal scroll everywhere; only full-screen picture slides hold for a moment when you come close */
+html{scroll-snap-type:y proximity}.hero,.slide.story2{scroll-snap-align:start;scroll-snap-stop:normal;scroll-margin-top:0}
 
 /* menu jumps: a quick fade through navy instead of a hard cut */
 main,footer{transition:opacity .26s ease}
@@ -705,66 +705,6 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     });
   });
 
-  // Desktop: soft braking. The wheel drives a smooth scroll that decelerates
-  // straight into the next stop, instead of stopping first and correcting after.
-  // A stop is skipped when its whole block is already on screen.
-  (function(){
-    var fine=window.matchMedia('(pointer:fine)'), calm=window.matchMedia('(prefers-reduced-motion: reduce)');
-    if(!fine.matches||calm.matches)return;
-    var root=document.documentElement, cur=window.scrollY, target=cur, anim=0, lockDir=0, lockUntil=0, lastWheel=0, from=0, lastAbs=0;
-    function stops(){
-      var els=[].slice.call(document.querySelectorAll('.snap')), y=window.scrollY, out=[];
-      els.forEach(function(el,i){
-        var cs=getComputedStyle(el), off=el.classList.contains('slide')?0:(parseFloat(cs.scrollMarginTop)||0)+24;
-        var top=el.getBoundingClientRect().top+y-off;
-        var end=els[i+1]?els[i+1].getBoundingClientRect().top+y-(parseFloat(getComputedStyle(els[i+1]).scrollMarginTop)||0):root.scrollHeight;
-        out.push({p:Math.max(0,Math.round(top)),end:end});
-      });
-      return out;
-    }
-    function maxY(){return root.scrollHeight-window.innerHeight}
-    function tick(){
-      var d=target-cur;
-      if(Math.abs(d)<0.5){cur=target;window.scrollTo(0,cur);anim=0;return}
-      cur+=d*0.2; window.scrollTo(0,cur); anim=requestAnimationFrame(tick);
-    }
-    function magnet(dir){
-      var vh=window.innerHeight, now=from, best=null;
-      stops().forEach(function(s){
-        if(dir>0){
-          if(s.p<=now+2)return;
-          if(s.end<=now+vh+2)return;
-          if(target>=s.p-vh*0.45&&target<=s.p+vh*0.7&&(!best||s.p<best.p))best=s;
-        }else{
-          if(s.p>=now-2)return;
-          if(target<=s.p+vh*0.45&&target>=s.p-vh*0.7&&(!best||s.p>best.p))best=s;
-        }
-      });
-      if(best){target=best.p;lockDir=dir;lockUntil=performance.now()+3000}
-    }
-    window.addEventListener('wheel',function(e){
-      if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||locked!==null||e.target.closest&&e.target.closest('.sheet,.tl'))return;
-      var t=performance.now(), dir=e.deltaY>0?1:-1;
-      // scrolling up is a normal scroll: no braking, no stops
-      if(dir<0){if(anim){cancelAnimationFrame(anim);anim=0}lockDir=0;cur=target=window.scrollY;return}
-      e.preventDefault();
-      if(t-lastWheel>250)from=window.scrollY;
-      if(!anim){cur=window.scrollY;target=cur}
-      var dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
-      var abs=Math.abs(dy);
-      if(lockDir){
-        if(lockDir===dir&&t<lockUntil&&t-lastWheel<220){lastWheel=t;return} // same gesture still running: it ends at the stop
-        if(lockDir!==dir&&t<lockUntil&&abs<10&&t-lastWheel<220){lastWheel=t;return}
-        from=target; lockDir=0;
-      }
-      lastAbs=abs; lastWheel=t;
-      target=Math.max(0,Math.min(maxY(),target+dy));
-      magnet(dir);
-      if(!anim)anim=requestAnimationFrame(tick);
-    },{passive:false});
-    window.addEventListener('scroll',function(){if(!anim){cur=target=window.scrollY}},{passive:true});
-  })();
-
   // phones: the browser's bottom bar comes and goes. The slide always fills the whole screen,
   // and its content stays centred in the part you can actually see: --tb = the hidden strip under the bar
   (function(){
@@ -780,15 +720,6 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     window.addEventListener('resize',soon); window.addEventListener('scroll',soon,{passive:true});
     if(window.visualViewport){window.visualViewport.addEventListener('resize',soon);window.visualViewport.addEventListener('scroll',soon)}
     upd();
-  })();
-
-  // phones: slides brake into place on the way down; on the way up it is a normal scroll
-  (function(){
-    if(!window.matchMedia('(pointer:coarse)').matches)return;
-    var root=document.documentElement, y0=null;
-    root.classList.add('snapdown');
-    window.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
-    window.addEventListener('touchmove',function(e){if(y0===null)return;var dy=e.touches[0].clientY-y0;if(Math.abs(dy)<6)return;root.classList.toggle('snapdown',dy<0);y0=null},{passive:true});
   })();
 
   setN(1);

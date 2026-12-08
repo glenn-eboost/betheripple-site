@@ -44,16 +44,16 @@ a{color:inherit}
 
 /* navigation */
 .topnav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:32px;padding:0 clamp(20px,4.4vw,64px);background:rgba(27,35,46,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(245,245,247,.08)}
-/* the logo: icon plus the words in real text, big enough to read */
+/* the logo: the original lockup, as high as the button; on phones only the icon, in white */
 .topnav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .topnav .logo{height:38px;width:auto;display:block}
-.topnav .brand span{font:500 24px/1 Outfit,sans-serif;color:#F4F2ED;letter-spacing:-.01em;white-space:nowrap}.topnav .brand b{font-weight:800}
+.topnav .logo.icon{display:none}
 .topnav .links{margin-left:auto;display:flex;gap:28px;font-size:14px;font-weight:500}
 .topnav .links a{color:var(--mute);text-decoration:none;transition:color .2s}
 .topnav .links a:hover,.topnav .links a.on{color:var(--ink)}
 .topnav .cta{font-size:14px;padding:8px 16px;min-height:36px}
 /* phones: only the icon, as high as the button next to it */
-@media (max-width:760px){.topnav{padding:0 16px;gap:12px}.topnav .brand span{display:none}.topnav .logo{height:38px}.topnav .links{display:none}.topnav .cta{margin-left:auto;font-size:14px;padding:8px 16px}}
+@media (max-width:760px){.topnav{padding:0 16px;gap:12px}.topnav .logo.full{display:none}.topnav .logo.icon{display:block;height:34px}.topnav .links{display:none}.topnav .cta{margin-left:auto;font-size:14px;padding:8px 16px}}
 @media (max-width:359px){.topnav .cta{font-size:13px;padding:8px 12px}}
 
 /* 1 · mission */
@@ -98,6 +98,10 @@ a{color:inherit}
 .groups{margin-top:clamp(20px,3.5vh,32px);width:100%;max-width:1080px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left}
 @media (max-width:900px){.groups{grid-template-columns:1fr;gap:16px}}
 .group{background:rgba(244,242,237,.06);border-radius:28px;padding:clamp(22px,min(2.5vw,3.6vh),34px) clamp(22px,2.6vw,38px);display:flex;flex-direction:column;gap:clamp(16px,2.6vh,24px)}
+.group{position:relative}
+/* a quiet icon top right: the organisation, or one person */
+.group .gi{position:absolute;top:26px;right:30px;width:64px;height:64px;opacity:.12}
+@media (max-width:600px){.group .gi{top:18px;right:20px;width:44px;height:44px}}
 .group .ttl{font:600 clamp(20px,1.7vw,24px)/1.2 Outfit,sans-serif;letter-spacing:-.01em}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .it{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -105,7 +109,8 @@ a{color:inherit}
 .v .u{font-size:.6em;letter-spacing:-.01em;margin-left:.08em;color:var(--mute)}
 .lab{display:flex;align-items:center;gap:12px;font:600 17px/1.35 Manrope,sans-serif;color:var(--soft)}
 .howcalc{margin-top:clamp(20px,3vh,28px);border:0;cursor:pointer;display:inline-flex;align-items:center;gap:12px;background:rgba(244,242,237,.1);color:var(--ink);font:600 17px Manrope,sans-serif;border-radius:99px;padding:10px 12px 10px 22px;min-height:48px;transition:background-color .2s}
-.howcalc:hover{background:rgba(244,242,237,.18)}.howcalc:hover .plus{transform:rotate(90deg)}
+.howcalc:hover{background:rgba(244,242,237,.18)}
+@media (max-width:600px){.howcalc{font-size:15px;white-space:nowrap;padding:8px 10px 8px 18px}}.howcalc:hover .plus{transform:rotate(90deg)}
 .howcalc i{font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(244,242,237,.16);display:inline-flex;align-items:center;justify-content:center;font:500 20px/1 Outfit,sans-serif}
 .more{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:rgba(244,242,237,.12);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font:500 22px/1 Outfit,sans-serif;transition:background-color .2s}
 .more:hover{background:rgba(244,242,237,.22)}.more:hover .plus{transform:rotate(90deg)}
@@ -300,7 +305,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 <a class="skip" href="#impact">Skip to what nicotine takes</a>
 
 <nav class="topnav" aria-label="Page">
-  <a class="brand" href="#top" aria-label="Be the Ripple, back to top"><img class="logo" src="logo-icon.svg" alt="" width="31" height="28"><span aria-hidden="true"><b>be</b> the ripple</span></a>
+  <a class="brand" href="#top" aria-label="Be the Ripple, back to top"><img class="logo full" src="logo.svg" alt="" width="137" height="38"><img class="logo icon" src="logo-icon-white.svg" alt="" width="41" height="38"></a>
   <div class="links">
     <a href="#top" data-s="top">Mission</a>
     <a href="#impact" data-s="impact">The impact</a>
@@ -480,7 +485,8 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     mind:{k:'Focus',tl:'Lost focus',pts:['When nicotine levels drop, cravings kick in and concentration slips. One smoke after the other.','On average 1% of working time: about 17 hours a year.','Breaks, sick days and focus together: on average about 94 hours a year per person.'],src:'Source: Berman et al., Tobacco Control 2014 (presenteeism)'},
     tried:{k:'Most have tried before',tl:'Most have tried before',pts:['39% of daily smokers in Belgium plan to quit in the next year.','36% already tried and didn’t make it.','Without help, only about 3 to 5 in 100 quit attempts last a year: 95 or more fail.'],src:'Sources: Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004 · West, BMJ 2004'}
   };
-  var GROUPS=[{t:'Cost for your organisation',col:'#F1714D',k:['prod','fte']},{t:'Cost for each person',col:'#55C7C7',k:['pay','life']}];
+  var ICON={org:'<path fill="#F5F5F7" fill-rule="evenodd" d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21h.5a1 1 0 1 1 0 2h-17a1 1 0 1 1 0-2H4zM7 7h2v2H7zM11 7h2v2h-2zM7 11h2v2H7zM11 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM16.5 12h2v2h-2zM16.5 16h2v2h-2zM8.5 19h2v2h-2z"/>',person:'<circle cx="12" cy="7.5" r="4" fill="#F5F5F7"/><path fill="#F5F5F7" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/>'};
+  var GROUPS=[{t:'Cost for your organisation',col:'#F1714D',ic:'org',k:['prod','fte']},{t:'Cost for each person',col:'#55C7C7',ic:'person',k:['pay','life']}];
   var STORIES=[
     {id:'out',pos:'30% 50%',alt:'A group of colleagues smoking and vaping in the smoking shelter outside, on a cold wet morning',t:'Nicotine calls them outside. Every day.'},
     {id:'sick',pos:'78% 50%',alt:'An empty workstation, someone is missing today',t:'Nicotine costs them 3 extra sick days.'},
@@ -492,7 +498,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 
   // the four numbers, each with its own explanation
   $('groups').innerHTML=GROUPS.map(function(g){
-    return '<div class="group"><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
+    return '<div class="group"><svg class="gi" aria-hidden="true" viewBox="0 0 24 24">'+ICON[g.ic]+'</svg><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
       return '<div class="it"><div class="v" id="v-'+k+'"></div><div class="lab"><span>'+INFO[k].l+'</span></div></div>';
     }).join('')+'</div></div>';
   }).join('');

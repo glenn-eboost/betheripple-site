@@ -137,7 +137,8 @@ a{color:inherit}
 .closing{margin:0;display:flex;flex-direction:column;align-items:center;gap:.25em;font-weight:700;font-size:clamp(40px,min(5.2vw,9vh),76px);line-height:1.12;letter-spacing:-.02em;color:var(--mute)}
 /* two sizes only: the first two sentences on one line, then the coral one */
 .closing .l1{font-size:.5em;line-height:1.25;letter-spacing:-.015em}.closing small{font-size:1em;font-weight:600;color:var(--mute)}.closing b{font-weight:700;color:var(--ink)}.closing .kp{color:var(--coral);white-space:nowrap;line-height:1;margin-top:.12em}
-@media (max-width:600px){.closing{font-size:clamp(40px,12.4vw,60px)}.closing .l1{font-size:.48em}.closing small{display:block}.closing .kp{white-space:normal}}
+/* phones: one calm block in one size (Apple style), only the colour changes: grey, white, coral */
+@media (max-width:600px){.closing{display:block;max-width:11em;margin:0 auto;font-size:clamp(32px,9.4vw,44px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}.closing .l1{display:inline;font-size:1em;line-height:inherit;letter-spacing:inherit}.closing small{font-weight:700}.closing .kp{display:inline;white-space:normal;line-height:inherit;margin:0}.closing .l1:after{content:" "}}
 
 
 /* stories that play themselves (The challenge, Behind the ripple): one shared stage */

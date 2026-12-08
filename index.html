@@ -35,8 +35,10 @@ a{color:inherit}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:60;background:var(--ink);color:var(--navy);padding:10px 14px;border-radius:8px}
 :focus-visible{outline:2px solid var(--tq);outline-offset:3px}
 .snap{scroll-margin-top:var(--nav)}
-.cta{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:var(--coral);color:var(--navy);font-weight:700;font-family:Manrope,sans-serif;border-radius:99px;text-decoration:none;white-space:nowrap;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
-.cta:hover{transform:translateY(-1px);background:#F48464;box-shadow:0 10px 28px rgba(241,113,77,.35)}
+.cta{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:var(--coral);color:var(--navy);font-weight:700;font-family:Manrope,sans-serif;border-radius:99px;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 0 var(--navy),0 0 0 0 rgba(241,113,77,0);transition:background-color .3s ease,box-shadow .5s cubic-bezier(.2,.8,.2,1)}
+/* hover: one thin ring opens around the button, like a ripple */
+.cta:hover{background:#F48464;box-shadow:0 0 0 4px var(--navy),0 0 0 5.5px rgba(241,113,77,.85)}
+.cta:active{background:#F1714D;box-shadow:0 0 0 2px var(--navy),0 0 0 3.5px rgba(241,113,77,.85)}
 .plus{display:inline-block;transition:transform .25s ease}
 
 /* navigation */
@@ -102,12 +104,12 @@ a{color:inherit}
 .people{padding:40px var(--pad) 160px;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,var(--navy) 0px,rgba(27,35,46,0) 220px),radial-gradient(1400px 520px at 50% 470px,rgba(44,56,72,.95) 0%,rgba(41,52,67,.45) 45%,rgba(38,49,63,0) 72%),radial-gradient(900px 380px at 50% calc(100% - 226px),rgba(41,52,67,.85) 0%,rgba(41,52,67,0) 70%),linear-gradient(180deg,var(--navy) 0%,#171E28 61%,#12171F 100%)}
 .people .lead{margin:28px 0 0;font:600 clamp(24px,2.8vw,40px)/1.2 Outfit,sans-serif;color:var(--mute)}
 .people .lead span{color:var(--tq)}.people .lead b{font-weight:inherit;color:var(--ink)}
-.rail{align-self:stretch;margin:72px calc(-1*var(--pad)) 0 0;text-align:left}
-.row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--pad) 8px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail{align-self:stretch;margin:72px calc(-1*var(--pad)) 0;text-align:left}
+.row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);padding:8px var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .row::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(380px,82vw);scroll-snap-align:start;cursor:pointer;transition:transform .3s ease}
+.card{flex:0 0 min(380px,82vw);scroll-snap-align:start;cursor:pointer}
 .card .pic{position:relative;aspect-ratio:380/300;border-radius:28px;overflow:hidden;isolation:isolate;background:var(--navy)}
-.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.95) contrast(1.2) saturate(1.18);transition:transform .6s ease}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.95) contrast(1.2) saturate(1.18)}
 .card .pic .tone{position:absolute;inset:0;background:linear-gradient(45deg,#55C7C7 0%,#C9585F 100%);mix-blend-mode:soft-light;opacity:.3}
 .card .pic .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(15,20,28,0) 45%,rgba(15,20,28,.6) 100%)}
 .card .go{position:absolute;right:20px;bottom:20px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(245,245,247,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);font:500 30px/1 Outfit,sans-serif;color:var(--navy)}
@@ -116,7 +118,11 @@ a{color:inherit}
 .card.fail .go{background:var(--navy);color:var(--ink);box-shadow:none}
 .card p{margin:24px 4px 0;font:600 clamp(22px,1.95vw,28px)/1.3 Outfit,sans-serif;letter-spacing:-.01em;color:var(--soft)}
 .card p b{font-weight:inherit;color:var(--ink)}
-@media (hover:hover){.card:hover{transform:translateY(-4px)}.card:hover img{transform:scale(1.04)}.card:hover .plus{transform:rotate(90deg)}}
+/* wider screens: three photos fill the width, the fourth card only peeks in */
+@media (min-width:761px){.card{flex-basis:calc((100vw - var(--pad) - 96px - 48px) / 3)}}
+.card .pic .vig{transition:opacity .5s ease}.card .go{transition:background-color .25s ease,transform .25s ease}.card .pic{transition:transform .15s ease}
+@media (hover:hover){.card:hover .vig{opacity:.35}.card:hover .go{background:#fff}.card:hover .plus{transform:rotate(90deg)}.card.fail:hover .go{background:#0F151C}}
+.card:active .pic{transform:scale(.985)}
 .arrows{display:flex;justify-content:flex-end;gap:14px;margin:32px var(--pad) 0 0}
 .arrows button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(244,242,237,.1);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .2s}
 .arrows button:hover{background:rgba(244,242,237,.18)}
@@ -263,8 +269,9 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     return '<div class="card" data-k="'+c.id+'"><div class="pic"><picture><source type="image/webp" srcset="'+c.id+'-480.webp 480w, '+c.id+'-800.webp 800w" sizes="(max-width:520px) 82vw, 380px"><img src="'+c.id+'-800.jpg" srcset="'+c.id+'-480.jpg 480w, '+c.id+'-800.jpg 800w" sizes="(max-width:520px) 82vw, 380px" alt="'+esc(c.alt)+'" width="800" height="600" loading="lazy" decoding="async" style="object-position:'+c.pos+'"></picture><div class="tone" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><button type="button" class="go" data-k="'+c.id+'" aria-haspopup="dialog" aria-label="More about '+esc(d.tl)+'">'+plus+'</button></div><p><b>'+d.k+'.</b> '+esc(c.t)+'</p></div>';
   }).join('')+
     '<div class="card fail" data-k="tried"><div class="pic"><b>95%</b><button type="button" class="go" data-k="tried" aria-haspopup="dialog" aria-label="More about: most have tried before">'+plus+'</button></div><p><b>Attempts.</b> Without help, 95 in 100 attempts to quit fail.</p></div>';
-  $('prev').onclick=function(){$('row').scrollBy({left:-404,behavior:'smooth'})};
-  $('next').onclick=function(){$('row').scrollBy({left:404,behavior:'smooth'})};
+  function step(){var c=$('row').firstElementChild;return c?c.getBoundingClientRect().width+24:404}
+  $('prev').onclick=function(){$('row').scrollBy({left:-step(),behavior:'smooth'})};
+  $('next').onclick=function(){$('row').scrollBy({left:step(),behavior:'smooth'})};
 
   function eur(v){return v>=1e6?'€'+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e4?'€'+Math.round(v/1e3)+'K':'€'+Math.round(v).toLocaleString('en-US')}
   // all four numbers share one size: the largest that lets every one of them fit
@@ -361,10 +368,10 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
         if(dir>0){
           if(s.p<=now+2)return;
           if(s.end<=now+vh+2)return;
-          if(target>=s.p-vh*0.18&&target<=s.p+vh*0.42&&(!best||s.p<best.p))best=s;
+          if(target>=s.p-vh*0.25&&target<=s.p+vh*0.7&&(!best||s.p<best.p))best=s;
         }else{
           if(s.p>=now-2)return;
-          if(target<=s.p+vh*0.18&&target>=s.p-vh*0.42&&(!best||s.p>best.p))best=s;
+          if(target<=s.p+vh*0.25&&target>=s.p-vh*0.7&&(!best||s.p>best.p))best=s;
         }
       });
       if(best){target=best.p;lockDir=dir;lockUntil=performance.now()+1500}

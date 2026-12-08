@@ -318,6 +318,10 @@ footer a{color:inherit}
     var left=Math.max(m,Math.min(vw-w-m,r.left+r.width/2-40));
     pop.style.top=(top+window.scrollY)+'px'; pop.style.left=(left+window.scrollX)+'px';
   }
+  // while the sheet is open on mobile, the page behind it stays exactly where it is
+  var locked=null, bs=document.body.style;
+  function lock(){if(locked!==null)return;locked=window.scrollY;bs.position='fixed';bs.top=-locked+'px';bs.left='0';bs.right='0';bs.width='100%'}
+  function unlock(){if(locked===null)return;var y=locked;locked=null;bs.position=bs.top=bs.left=bs.right=bs.width='';window.scrollTo(0,y)}
   function open(btn){
     var k=btn.dataset.k, d=INFO[k];
     if(opener===btn){close();return}
@@ -329,7 +333,7 @@ footer a{color:inherit}
     pop.hidden=false; pop.style.transform='';
     if(mq.matches){
       pop.style.top='';pop.style.left='';
-      scrim.hidden=false;
+      scrim.hidden=false; lock();
       requestAnimationFrame(function(){requestAnimationFrame(function(){scrim.classList.add('show');pop.classList.add('show')})});
       pop.focus({preventScroll:true});
     }else{
@@ -342,7 +346,7 @@ footer a{color:inherit}
     var was=opener; opener=null;
     if(mq.matches){
       pop.classList.remove('show'); scrim.classList.remove('show');
-      setTimeout(function(){if(!opener){pop.hidden=true;scrim.hidden=true}},300);
+      setTimeout(function(){if(!opener){pop.hidden=true;scrim.hidden=true;unlock()}},300);
       was.focus({preventScroll:true});
     }else{pop.hidden=true}
   }
@@ -357,7 +361,8 @@ footer a{color:inherit}
   // swipe the sheet down to close it
   var y0=null,dy=0;
   pop.addEventListener('touchstart',function(e){if(!mq.matches||pop.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;pop.style.transition='none'},{passive:true});
-  pop.addEventListener('touchmove',function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);pop.style.transform='translateY('+dy+'px)'},{passive:true});
+  pop.addEventListener('touchmove',function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0&&e.cancelable)e.preventDefault();pop.style.transform='translateY('+dy+'px)'},{passive:false});
+  scrim.addEventListener('touchmove',function(e){if(e.cancelable)e.preventDefault()},{passive:false});
   pop.addEventListener('touchend',function(){if(y0===null)return;pop.style.transition='';pop.style.transform='';if(dy>80)close();y0=null});
 
   // Desktop: soft braking. The wheel drives a smooth scroll that decelerates

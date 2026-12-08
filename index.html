@@ -80,7 +80,17 @@ a{color:inherit}
 
 /* slides: every message gets the whole screen */
 .slide{min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + clamp(28px,5vh,56px)) var(--pad) calc(clamp(32px,6vh,64px) + var(--tb,0px));transition:padding-bottom .25s ease;background:radial-gradient(900px 620px at 50% 52%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy)}
-.slide.ask{background:radial-gradient(820px 420px at 50% 55%,rgba(41,52,67,.95) 0%,rgba(41,52,67,0) 72%),var(--navy)}
+.slide.ask{background:var(--navy)}
+/* these are averages: many organisations (dots) fold into one grey line, then one dot breaks out: yours */
+.ask.pin{display:block;padding:0;height:230vh}
+.ask .stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + 20px) var(--pad) 40px;overflow:hidden;background:radial-gradient(820px 420px at 50% 55%,rgba(41,52,67,.95) 0%,rgba(41,52,67,0) 72%),var(--navy)}
+.ask canvas.avg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ask .stick>h2,.ask .stick>p,.ask .stick>a{position:relative;z-index:1}
+.ask h2 em{font-style:normal;display:block}
+.ask .l2,.ask .sub,.ask .cta{transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s ease}
+.ask.go .l2{opacity:0;transform:translateY(22px);filter:blur(8px)}.ask.go.s2 .l2{opacity:1;transform:none;filter:none}
+.ask.go .sub,.ask.go .cta{opacity:0;transform:translateY(16px)}.ask.go.s3 .sub,.ask.go.s3 .cta{opacity:1;transform:none}.ask.go.s3 .cta{transition-delay:.15s}
+@media (prefers-reduced-motion:reduce){.ask.pin{height:auto}.ask .stick{position:static;min-height:100lvh;height:auto}.ask canvas.avg{display:none}}
 .slide.people{background:var(--navy)}
 /* your people: the screen holds while you scroll, and the line under the title changes once */
 .people.pin{display:block;padding:0;height:210vh}
@@ -176,6 +186,24 @@ a{color:inherit}
 @media (max-width:600px){.closing{display:block;max-width:11em;margin:0 auto;font-size:clamp(32px,9.4vw,44px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}.closing .l1{display:inline;font-size:1em;line-height:inherit;letter-spacing:inherit}.closing small{font-weight:700}.closing .kp{display:inline;white-space:normal;line-height:inherit;margin:0}.closing .l1:after{content:" "}}
 
 
+/* the challenge as a chapter: one sentence, the part you are in lights up */
+.chap{height:170vh;background:var(--navy);position:relative}
+.chap .stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--pad);background:radial-gradient(900px 420px at 50% 50%,rgba(41,52,67,.9) 0%,rgba(41,52,67,0) 70%),var(--navy)}
+.chap-t{margin:0;max-width:16em;font-weight:700;font-size:clamp(40px,min(6vw,9vh),88px);line-height:1.04;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.chap-t span{display:block}.chap-t em{font-style:normal}
+.chap-t .c1,.chap-t .c2{transition:opacity .9s ease,filter .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.chap-t em{transition:color .9s ease}
+.chap.wait .c1{opacity:0;transform:translateY(28px)}.chap.wait .c2{opacity:0;transform:translateY(28px)}.chap .c2{transition-delay:.12s}
+.chap.f .cf{color:var(--tq)}.chap.f .c2{opacity:.2;filter:blur(3px);transform:translateY(6px)}
+.chap.o .co{color:var(--tq)}.chap.o .c1{opacity:.2;filter:blur(3px);transform:translateY(-6px)}
+.chap-go{display:flex;gap:12px;margin-top:clamp(28px,5vh,48px);transition:opacity .6s ease}
+.chap-go a{font:600 16px Manrope,sans-serif;color:var(--ink);text-decoration:none;padding:12px 22px;border-radius:99px;background:rgba(244,242,237,.1);transition:background-color .2s}
+.chap-go a:hover{background:rgba(244,242,237,.2)}.chap-go a:after{content:" ↓";color:var(--mute)}
+.chap.wait .chap-go,.chap.f .chap-go{opacity:0;pointer-events:none}
+.skipto{position:absolute;right:calc(80 * var(--u));bottom:calc(96 * var(--u));z-index:3;display:inline-flex;align-items:center;gap:8px;font:600 15px Manrope,sans-serif;color:#F5F5F7;text-decoration:none;padding:12px 18px;border-radius:99px;background:rgba(27,35,46,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .2s}
+.skipto:hover{background:rgba(27,35,46,.7)}
+@media (max-width:760px){.chap-t{font-size:clamp(34px,10vw,48px)}.chap-go{flex-direction:column;align-items:center}.skipto{right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom));font-size:14px;padding:10px 14px}}
+@media (prefers-reduced-motion:reduce){.chap{height:auto}.chap .stick{position:static;min-height:100lvh;height:auto}.chap.two{display:none}}
 /* stories that play themselves (The challenge, Behind the ripple): one shared stage */
 .slide.story2{display:block;padding:0;text-align:left;position:relative;overflow:hidden;height:100vh;height:100dvh;min-height:560px;background:var(--navy);--u:min(calc(100vw / 1440),calc(100svh / 900))}
 .stage{position:absolute;left:50%;top:50%;width:calc(1440 * var(--u));height:calc(900 * var(--u));transform:translate(-50%,-50%)}
@@ -345,9 +373,9 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   <a class="brand" href="#top" aria-label="Be the Ripple, back to top"><img class="logo full" src="logo.svg" alt="" width="137" height="38"><img class="logo icon" src="logo-icon-white.svg" alt="" width="41" height="38"></a>
   <div class="links">
     <a href="#top" data-s="top">Mission</a>
+    <a href="#chapter" data-s="chapter">The challenge</a>
     <a href="#impact" data-s="impact">The impact</a>
     <a href="#people" data-s="people">Your people</a>
-    <a href="#challenge" data-s="challenge">The challenge</a>
     <a href="#behind" data-s="behind">Behind the ripple</a>
   </div>
   <a class="lang" href="/nl/" hreflang="nl-BE" lang="nl-BE">NL</a>
@@ -362,6 +390,29 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     <h1 id="mission">Helping 1,000 people break free from nicotine. <span>Together.</span></h1>
     <p class="usp">One live day. Three years of support. <span class="roi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ROI guaranteed.</span></p>
   </div>
+</section>
+
+<section class="chap" id="chapter" aria-labelledby="chap-t">
+ <div class="stick">
+  <h2 class="chap-t" id="chap-t"><span class="c1">The challenge for <em class="cf">Flanders</em></span> <span class="c2">and <em class="co">your organisation.</em></span></h2>
+  <div class="chap-go"><a href="#challenge" class="g1">Flanders</a><a href="#yours" class="g2">Your organisation</a></div>
+ </div>
+</section>
+
+<section class="slide story2 fl snap" id="challenge" aria-labelledby="fl-kick">
+  <div id="fl-ph"></div>
+  <div class="stage">
+    <div class="s-kick" id="fl-kick">Flanders</div>
+    <div id="fl-lines" aria-live="polite"></div>
+  </div>
+  <div class="s-ctrl"><button type="button" class="pp" id="fl-pp" aria-label="Pause"></button><div class="s-segs" id="fl-segs" role="tablist" aria-label="Story"></div></div>
+  <a class="skipto" href="#yours">Skip to your organisation<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 4v15m0 0l-6-6m6 6l6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
+
+<section class="chap two" id="yours" aria-label="The challenge for your organisation">
+ <div class="stick">
+  <p class="chap-t" aria-hidden="true"><span class="c1">The challenge for <em class="cf">Flanders</em></span> <span class="c2">and <em class="co">your organisation.</em></span></p>
+ </div>
 </section>
 
 <section class="slide impact snap" id="impact" aria-labelledby="impact-t">
@@ -382,10 +433,13 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 
 </section>
 
-<section class="slide ask snap" id="calc" aria-labelledby="calc-t">
-  <h2 id="calc-t"><span>These are averages.</span><br>Find out what nicotine costs your organisation.</h2>
+<section class="slide ask pin snap" id="calc" aria-labelledby="calc-t">
+ <div class="stick">
+  <canvas class="avg" aria-hidden="true"></canvas>
+  <h2 id="calc-t"><span>These are averages.</span><br><em class="l2">Find out what nicotine costs your organisation.</em></h2>
   <p class="sub">It only takes a few minutes.</p>
   <a class="cta" href="mailto:glenn@joneshumaninnovation.be?subject=Our%20Nicotine%20Impact%20Report">Run your Nicotine Impact Report</a>
+ </div>
 </section>
 
 <section class="slide people pin snap" id="people" aria-labelledby="people-t">
@@ -411,14 +465,6 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
  </div>
 </section>
 
-<section class="slide story2 fl snap" id="challenge" aria-labelledby="fl-kick">
-  <div id="fl-ph"></div>
-  <div class="stage">
-    <div class="s-kick" id="fl-kick">The challenge · Flanders</div>
-    <div id="fl-lines" aria-live="polite"></div>
-  </div>
-  <div class="s-ctrl"><button type="button" class="pp" id="fl-pp" aria-label="Pause"></button><div class="s-segs" id="fl-segs" role="tablist" aria-label="Story"></div></div>
-</section>
 
 <section class="slide story2 br snap" id="behind" aria-labelledby="br-kick">
   <div class="stage">
@@ -566,6 +612,47 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       if(p>.42)sec.classList.add('b');else if(p<.3)sec.classList.remove('b')}
     window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true});f();
   })();
+  // the challenge as a chapter: first Flanders lights up, after the story your organisation does
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    [['chapter','f'],['yours','o']].forEach(function(c){
+      var sec=$(c[0]); if(!sec)return; var q=0, two=c[0]==='yours';
+      if(!two)sec.classList.add('wait'); else sec.classList.add('f');
+      function f(){q=0;var r=sec.getBoundingClientRect(),vh=window.innerHeight,run=sec.offsetHeight-vh,p=run>0?-r.top/run:0;
+        if(!two){if(r.top<vh*.55)sec.classList.remove('wait');sec.classList.toggle('f',p>.42)}
+        else{var on=p>.3;sec.classList.toggle('o',on);sec.classList.toggle('f',!on)}}
+      window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true});f();
+    });
+  })();
+  // these are averages: the dots tell it. Many organisations, all different; they fold into one average line;
+  // then one dot lights up and breaks out of the line: yours
+  (function(){
+    var sec=$('calc'); if(!sec||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    sec.classList.add('go');
+    var cv=sec.querySelector('canvas.avg'), cx=cv.getContext('2d'), W=0, H=0, dpr=1, D=[], N=44, raf=0, vis=false, P=0, seed=7;
+    function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+    for(var i=0;i<N;i++)D.push({x:.05+rnd()*.9,y:.14+rnd()*.74,r:2.5+rnd()*6.5,ph:rnd()*6.28,sp:.4+rnd()*.6});
+    var order=D.map(function(d,i){return i}).sort(function(a,b){return D[a].x-D[b].x}); order.forEach(function(k,j){D[k].lx=.1+.8*j/(N-1)});
+    var you=order[Math.floor(N/2)];
+    function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+    var cl=function(x){return x<0?0:x>1?1:x}, ease=function(x){x=cl(x);return x*x*(3-2*x)}, mix=function(a,b,t){return a+(b-a)*t};
+    function draw(t){
+      raf=0; if(!vis)return; if(!W)size();
+      var m=ease((P-.1)/.3), k=ease((P-.46)/.16), ly=H*(W<761?.9:.86);
+      cx.clearRect(0,0,W,H);
+      for(var i=0;i<N;i++){var d=D[i], dr=(1-m), x=mix(d.x*W+Math.sin(t/1600*d.sp+d.ph)*14*dr, d.lx*W, m), y=mix(d.y*H+Math.cos(t/1900*d.sp+d.ph)*10*dr, ly, m), r=mix(d.r,3,m), a=mix(.26,.5,m);
+        if(i===you){y-=k*H*.1;r+=k*6;cx.shadowColor='rgba(85,199,199,'+(.7*k)+')';cx.shadowBlur=24*k;cx.fillStyle='rgba('+Math.round(mix(138,85,k))+','+Math.round(mix(149,199,k))+','+Math.round(mix(163,199,k))+','+mix(a,1,k)+')'}
+        else{cx.shadowBlur=0;cx.fillStyle='rgba(138,149,163,'+(a*(1-.55*k))+')'}
+        cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill()}
+      cx.shadowBlur=0;
+      if(m>0){cx.strokeStyle='rgba(138,149,163,'+(.18*m*(1-.5*k))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(W*.1,ly);cx.lineTo(W*.9,ly);cx.stroke()}
+      raf=requestAnimationFrame(draw)}
+    var q=0;
+    function f(){q=0;var r=sec.getBoundingClientRect(),vh=window.innerHeight,run=sec.offsetHeight-vh;P=run>0?cl(-r.top/run):0;
+      vis=r.bottom>0&&r.top<vh; if(vis&&!raf)raf=requestAnimationFrame(draw);
+      sec.classList.toggle('s2',P>.44); sec.classList.toggle('s3',P>.6)}
+    window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true}); window.addEventListener('resize',function(){size();f()}); f();
+  })();
   // progress line under the menu
   (function(){var bar=document.querySelector('.prog'),q=0;if(!bar)return;
     function f(){q=0;var d=document.documentElement,max=d.scrollHeight-window.innerHeight,p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;bar.style.clipPath='inset(0 '+((1-p)*100).toFixed(2)+'% 0 0)'}
@@ -657,8 +744,8 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   // navigation: the link of the part you are reading lights up
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.dataset.s===en.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-    ['top','impact','people','challenge','behind'].forEach(function(id){io.observe($(id))});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={challenge:'chapter',yours:'impact',calc:'impact',why:'people'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    ['top','chapter','challenge','yours','impact','calc','people','why','behind'].forEach(function(id){io.observe($(id))});
   }
 
 
@@ -818,7 +905,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     a.addEventListener('click',function(e){
       var el=document.getElementById(a.getAttribute('href').slice(1)); if(!el)return;
       e.preventDefault();
-      var jump=function(){var y=el.id==='top'?0:el.getBoundingClientRect().top+window.scrollY-(el.classList.contains('slide')?0:56);window.scrollTo(0,y);history.replaceState(null,'','#'+el.id)};
+      var jump=function(){var y=el.id==='top'?0:el.getBoundingClientRect().top+window.scrollY-(el.classList.contains('slide')||el.classList.contains('chap')?0:56);window.scrollTo(0,y);history.replaceState(null,'','#'+el.id)};
       if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){jump();return}
       document.body.classList.add('jump');
       setTimeout(function(){jump();requestAnimationFrame(function(){document.body.classList.remove('jump')})},150);

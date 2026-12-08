@@ -619,7 +619,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       {h:'Today, 910,000 people in Flanders smoke.',img:'ch-square',vid:'ch-square.mp4',pos:'50% 30%',box:[112,96,820],alt:'A busy square in Flanders, people around you'},
       {h:'Up to half will die from it. 14 years too early.',img:'ch-hospital',pos:'50% 0%',box:[112,76,640],fs:68,alt:'A family together at a hospital bed'},
       {h:'And only 210 tobacco specialists.',img:'ch-specialist',pos:'50% 50%',box:[112,96,760],alt:'A tobacco specialist standing strong in front of a crowd'},
-      {h:'We need a solution at scale.',img:'ch-hero-fl',pos:'50% 50%',box:[112,110,700],alt:'A full venue, people standing up together'}
+      {h:'We need a solution at scale. And we’ve built it.',acc:1,img:'ch-hero-fl',pos:'50% 50%',box:[112,110,1100],alt:'A full venue, people standing up together'}
     ];
     var ph=$('fl-ph'), ln=$('fl-lines'); if(!ph)return;
     ph.innerHTML=B.map(function(b,k){
@@ -628,7 +628,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       return '<div class="ph2" data-k="'+k+'">'+pic+'</div>';
     }).join('');
     ln.innerHTML=B.map(function(b,k){
-      return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</h2>';
+      return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t,i,a){return '<span'+(b.acc&&i===a.length-1?' style="color:#55C7C7"':'')+'>'+esc(t)+'</span>'}).join('')+'</h2>';
     }).join('');
     var phs=[].slice.call(ph.children), lns=[].slice.call(ln.children);
     story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:[5500,6500,5500,6500,6000],

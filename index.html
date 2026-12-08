@@ -63,7 +63,7 @@ button{font:inherit;color:inherit}
 .qty{height:56px;border:1.5px solid rgba(244,242,237,.25);border-radius:16px;background:transparent;color:var(--tq);text-align:center;font:800 40px Outfit,sans-serif;padding:0;-moz-appearance:textfield;appearance:textfield}
 .qty::-webkit-outer-spin-button,.qty::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .qty:focus{outline:none;border-color:var(--tq)}
-.play{position:absolute;right:16px;bottom:calc(100% + 21px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:var(--lime);opacity:.62;pointer-events:none;white-space:nowrap}
+.play{position:absolute;right:16px;bottom:calc(100% + 21px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:#DCEE9B;pointer-events:none;white-space:nowrap}
 .play span{font:400 21px/1.6 "Homemade Apple",cursive}
 .play svg{flex:none;margin-bottom:-26px}
 @media (max-width:480px){.play span{font-size:17px}}
@@ -178,7 +178,7 @@ footer a{color:inherit}
   <div class="q snap">
     <h2 id="q">When</h2>
     <div class="stepper">
-      <div class="play" aria-hidden="true"><span>play with it</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="#B9DD37" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="#B9DD37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="play" aria-hidden="true"><span>play with it</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <button type="button" class="step" id="minus" aria-label="Ten employees less">−</button>
       <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Number of employees hooked on nicotine" style="width:72px">
       <button type="button" class="step" id="plus" aria-label="Ten employees more">+</button>

@@ -27,7 +27,7 @@
 :root{--navy:#1B232E;--ink:#F4F2ED;--tq:#55C7C7;--lime:#B9DD37;--yel:#F0C82F;--coral:#F1714D;--pad:clamp(20px,7.8vw,112px)}
 *{box-sizing:border-box}
 /* soft scroll stops: only when the visitor stops near a block, never forced */
-html{-webkit-text-size-adjust:100%;scroll-snap-type:y proximity;scroll-padding-top:24px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
 body{margin:0;background:var(--navy);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:700;margin:0}
 img{max-width:100%}
@@ -157,7 +157,7 @@ button{font:inherit;color:inherit}
 
 footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);font-size:13px;color:rgba(244,242,237,.6);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1440px;margin:0 auto}
 footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-snap-type:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -359,6 +359,62 @@ footer a{color:inherit}
   pop.addEventListener('touchstart',function(e){if(!mq.matches||pop.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;pop.style.transition='none'},{passive:true});
   pop.addEventListener('touchmove',function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);pop.style.transform='translateY('+dy+'px)'},{passive:true});
   pop.addEventListener('touchend',function(){if(y0===null)return;pop.style.transition='';pop.style.transform='';if(dy>80)close();y0=null});
+
+  // Desktop: soft braking. The wheel drives a smooth scroll that decelerates
+  // straight into the next stop, instead of stopping first and correcting after.
+  // A stop is skipped when its whole block is already on screen.
+  (function(){
+    var fine=window.matchMedia('(pointer:fine)'), calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(!fine.matches||calm.matches)return;
+    var root=document.documentElement, cur=window.scrollY, target=cur, anim=0, lockDir=0, lockUntil=0, lastWheel=0, from=0;
+    function stops(){
+      var els=[].slice.call(document.querySelectorAll('.snap')), y=window.scrollY, out=[];
+      els.forEach(function(el,i){
+        var cs=getComputedStyle(el), off=(parseFloat(cs.scrollMarginTop)||0)+24;
+        var top=el.getBoundingClientRect().top+y-off;
+        // the block's content ends where the spacing before the next stop begins
+        var end=els[i+1]?els[i+1].getBoundingClientRect().top+y-(parseFloat(getComputedStyle(els[i+1]).scrollMarginTop)||0):root.scrollHeight;
+        out.push({p:Math.max(0,Math.round(top)),end:end});
+      });
+      return out;
+    }
+    function maxY(){return root.scrollHeight-window.innerHeight}
+    function tick(){
+      var d=target-cur;
+      if(Math.abs(d)<0.5){cur=target;window.scrollTo(0,cur);anim=0;return}
+      cur+=d*0.12; window.scrollTo(0,cur); anim=requestAnimationFrame(tick);
+    }
+    function magnet(dir){
+      var vh=window.innerHeight, now=from, best=null;
+      stops().forEach(function(s){
+        if(dir>0){
+          if(s.p<=now+2)return;                       // already passed
+          if(s.end<=now+vh+2)return;                  // whole block already visible: no reason to stop
+          if(target>=s.p-vh*0.18&&target<=s.p+vh*0.42&&(!best||s.p<best.p))best=s;
+        }else{
+          if(s.p>=now-2)return;
+          if(target<=s.p+vh*0.18&&target>=s.p-vh*0.42&&(!best||s.p>best.p))best=s;
+        }
+      });
+      if(best){target=best.p;lockDir=dir;lockUntil=performance.now()+220}
+    }
+    window.addEventListener('wheel',function(e){
+      if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest&&e.target.closest('.pop,.stories'))return;
+      e.preventDefault();
+      var t=performance.now(), dir=e.deltaY>0?1:-1;
+      if(t-lastWheel>250)from=window.scrollY; // a new swipe starts here
+      if(!anim){cur=window.scrollY;target=cur}
+      var dy=e.deltaMode===1?e.deltaY*32:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
+      // after a stop, swallow the rest of the same swipe (trackpad momentum) until the wheel goes quiet
+      if(lockDir===dir&&t<lockUntil){lockUntil=t+220;lastWheel=t;return}
+      lockDir=0; lastWheel=t;
+      target=Math.max(0,Math.min(maxY(),target+dy));
+      magnet(dir);
+      if(!anim)anim=requestAnimationFrame(tick);
+    },{passive:false});
+    // keyboard, scrollbar and anchor jumps stay native: keep in sync
+    window.addEventListener('scroll',function(){if(!anim){cur=target=window.scrollY}},{passive:true});
+  })();
 
   setN(1);
 })();

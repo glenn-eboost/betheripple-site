@@ -167,10 +167,10 @@ a{color:inherit}
   .slide.story2{--u:calc(100vw / 600)}
   .stage{left:0;top:0;width:100%;height:100%;transform:none}
   .s-segs{gap:6px}.s-segs button{width:clamp(22px,8vw,40px)}
-  .fl .ph2{top:auto;height:60%}
+  .fl .ph2{top:auto;height:58%;bottom:var(--tb,0px)}
   .fl .s-kick{left:var(--pad);right:auto;top:calc(var(--nav) + 18px);font-size:17px}
   .fl h2.line{left:var(--pad)!important;right:var(--pad);width:auto!important;top:calc(var(--nav) + 56px)!important;font-size:clamp(30px,8.6vw,44px)!important;text-shadow:none}
-  .s-ctrl{left:var(--pad);bottom:calc(28px + env(safe-area-inset-bottom))}
+  .s-ctrl{left:var(--pad);bottom:calc(28px + var(--tb,0px) + env(safe-area-inset-bottom))}
 }
 
 /* 7 · behind the ripple: the founder, three worlds, the road so far, our standards */
@@ -615,7 +615,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   // 4 · The challenge, Flanders
   (function(){
     var B=[
-      {h:'It all started with a friend.',img:'ch-friends',pos:'88% 50%',box:[112,330,480],alt:'Friends sharing a cigarette on a street in Flanders at night'},
+      {h:'It all started with a friend, a party, a moment of freedom or belonging.',img:'ch-friends',pos:'88% 50%',box:[112,96,640],fs:54,alt:'Friends sharing a cigarette on a street in Flanders at night'},
       {h:'Today, 910,000 people in Flanders smoke.',img:'ch-square',vid:'ch-square.mp4',pos:'50% 30%',box:[112,96,820],alt:'A busy square in Flanders, people around you'},
       {h:'Up to half will die from it. 14 years too early.',img:'ch-hospital',pos:'50% 0%',box:[112,76,640],fs:68,alt:'A family together at a hospital bed'},
       {h:'And only 210 tobacco specialists.',img:'ch-specialist',pos:'50% 50%',box:[112,96,760],alt:'A tobacco specialist standing strong in front of a crowd'},

@@ -222,6 +222,10 @@ a{color:inherit}
 .br-svg{position:absolute;left:calc(700 * var(--u));top:calc(150 * var(--u));width:calc(704 * var(--u));height:calc(594 * var(--u));overflow:visible}
 .br-svg .dk{opacity:0;transform:var(--off,none);transition-property:opacity,transform;transition-duration:.7s,.8s;transition-timing-function:ease,cubic-bezier(.22,.7,.3,1)}
 .br-svg .dk.on{opacity:1;transform:none}
+/* Behind the ripple follows the scroll as well */
+.br.sc{height:calc(var(--n) * 90vh + 100vh);overflow:visible;min-height:0}
+.br.sc>.stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.br.sc .s-ctrl .pp{display:none}.br.sc .tl{overflow:hidden}
 .br .tl{position:absolute;left:calc(770 * var(--u));top:calc(60 * var(--u));width:calc(600 * var(--u));height:calc(760 * var(--u));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 calc(48 * var(--u)),#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 calc(48 * var(--u)),#000 86%,transparent 100%)}
 .br .tl::-webkit-scrollbar{display:none}
 .tl-in{position:relative;width:100%;height:calc(1640 * var(--u))}
@@ -767,16 +771,39 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     }).join('');
     var DURS=[8000,9000,16000,8500], LP=2400;
     var bts=[].slice.call(W.children), vis=[].slice.call(document.querySelectorAll('#behind .vis')), anim=[].slice.call(document.querySelectorAll('#behind [data-l],#behind [data-r]'));
-    var s=story({id:'behind',pp:'br-pp',segs:'br-segs',durs:DURS,
-      enter:function(k){if(k===2)$('br-tl').scrollTop=0},
-      paint:function(k,el){
+    var paintBR=function(k,el){
         var rp=Math.max(0,(el-LP)/(DURS[k]-LP));
         bts.forEach(function(b,i){b.classList.toggle('cur',i===k);b.setAttribute('aria-hidden',i!==k)});
         vis.forEach(function(v){v.classList.toggle('cur',+v.dataset.b===k)});
         anim.forEach(function(a){var on=+a.dataset.b===k&&(a.dataset.l!=null?el>=+a.dataset.l:(el>LP&&rp>=+a.dataset.r));a.classList.toggle('on',on)});
-      }});
-    // the timeline never moves by itself: the visitor scrolls it, and that pauses the story
-    var tl=$('br-tl'); if(tl&&s)tl.addEventListener('scroll',function(){if(tl.scrollTop>2)s.pause()},{passive:true});
+      };
+    var playMode=function(){
+      var s=story({id:'behind',pp:'br-pp',segs:'br-segs',durs:DURS,enter:function(k){if(k===2)$('br-tl').scrollTop=0},paint:paintBR});
+      var tl=$('br-tl'); if(tl&&s)tl.addEventListener('scroll',function(){if(tl.scrollTop>2)s.pause()},{passive:true});
+    };
+    // Apple-style: the story follows your scroll; the timeline scrolls along with the page
+    var sec=$('behind'); if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){playMode();return}
+    var WT=[1,1.1,1.9,1], SUM=WT.reduce(function(a,b){return a+b},0), N=DURS.length;
+    sec.classList.add('sc'); sec.style.setProperty('--n',SUM);
+    var stk=document.createElement('div'); stk.className='stk'; while(sec.firstChild)stk.appendChild(sec.firstChild); sec.appendChild(stk);
+    var sg=$('br-segs'); sg.innerHTML=DURS.map(function(d,k){return '<button type="button" aria-label="Part '+(k+1)+' of '+N+'"></button>'}).join('');
+    var cl=function(x){return x<0?0:x>1?1:x}, tl=$('br-tl'), q=0, last=-1;
+    function at(k){var a=0;for(var i=0;i<k;i++)a+=WT[i];return a}
+    sg.onclick=function(e){var bt=e.target.closest('button');if(!bt)return;var k=[].indexOf.call(sg.children,bt),run=sec.offsetHeight-window.innerHeight;
+      window.scrollTo({top:sec.getBoundingClientRect().top+window.scrollY+run*(at(k)+.05)/SUM,behavior:'smooth'})};
+    function f(){
+      q=0; var r=sec.getBoundingClientRect(), vh=window.innerHeight, run=sec.offsetHeight-vh, p=run>0?cl(-r.top/run):0, v=p*SUM;
+      if(r.top>vh||r.bottom<0)return;
+      var k=0; while(k<N-1&&v>=at(k+1))k++;
+      var fl=cl((v-at(k))/WT[k]);
+      // the first moments of each part come as soon as you reach it; after that the scroll leads
+      var el=r.top>vh*.35?0:Math.max(Math.min(1800,(fl+.0001)*DURS[k]*4),fl*DURS[k]*1.15);
+      if(k!==last){last=k;[].forEach.call(sg.children,function(bt,i){bt.classList.toggle('done',i<=k)})}
+      paintBR(k,el);
+      if(W)W.style.transform='translateY('+((.4-fl)*(window.innerWidth<761?2:4)).toFixed(2)+'vh)';
+      if(tl&&k===2){var rp=cl((el-LP)/(DURS[2]*1.15-LP)*1.25-.1);tl.scrollTop=rp*(tl.scrollHeight-tl.clientHeight)}
+    }
+    window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true}); window.addEventListener('resize',f); f();
   })();
 
 

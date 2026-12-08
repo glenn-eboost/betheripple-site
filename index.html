@@ -193,6 +193,12 @@ a{color:inherit}
 .fl h2.line.cur{opacity:1}
 .fl h2.line span{display:block;text-wrap:balance}
 .fl h2.line .late{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.fl h2.line .late.on{opacity:1;transform:none}
+/* The challenge follows the scroll: a tall section, the picture holds while the story moves */
+.fl.sc{height:calc(var(--n) * 90vh + 100vh);overflow:visible;min-height:0}
+.fl.sc>.stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0F141B}
+.fl.sc .ph2{transition:none;opacity:0}.fl.sc .ph2 img,.fl.sc .ph2 video{will-change:transform;transform-origin:50% 50%}
+.fl.sc h2.line{transition:none;opacity:0;will-change:transform,opacity}.fl.sc h2.line .late{transition:none}
+.fl.sc .s-ctrl .pp{display:none}
 .fl .s-ctrl .pp{background:rgba(27,35,46,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media (max-width:760px){
   .slide.story2{--u:calc(100vw / 600)}
@@ -699,9 +705,34 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+(b.late?'<span class="late" style="color:'+b.lc+'">'+esc(b.late)+'</span>':'')+'</h2>';
     }).join('');
     var phs=[].slice.call(ph.children), lns=[].slice.call(ln.children);
-    story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:[6500,6500,5500,8000,7000],
+    var playMode=function(){story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:[6500,6500,5500,8000,7000],
       enter:function(k){phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
-      paint:function(k,el){phs.forEach(function(p,i){p.classList.toggle('cur',i===k)});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=2200)})}});
+      paint:function(k,el){phs.forEach(function(p,i){p.classList.toggle('cur',i===k)});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=2200)})}});};
+    // Apple-style: the story follows your scroll. The first photo grows from a card to the whole screen,
+    // each photo drifts in slowly, the words move with you. The self-playing version (playMode) stays for later.
+    var sec=$('challenge'), N=B.length;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){playMode();return}
+    sec.classList.add('sc'); sec.style.setProperty('--n',N);
+    var stk=document.createElement('div'); stk.className='stk'; while(sec.firstChild)stk.appendChild(sec.firstChild); sec.appendChild(stk);
+    var sg=$('fl-segs'); sg.innerHTML=B.map(function(b,k){return '<button type="button" aria-label="Part '+(k+1)+' of '+N+'"></button>'}).join('');
+    sg.onclick=function(e){var bt=e.target.closest('button');if(!bt)return;var k=[].indexOf.call(sg.children,bt),run=sec.offsetHeight-window.innerHeight;
+      window.scrollTo({top:sec.getBoundingClientRect().top+window.scrollY+run*(k+.08)/N,behavior:'smooth'})};
+    lns.forEach(function(l){l.classList.add('cur');l.removeAttribute('aria-hidden')});
+    var cl=function(x){return x<0?0:x>1?1:x}, ease=function(x){x=cl(x);return x*x*(3-2*x)}, q=0, vidOn=-1;
+    function f(){
+      q=0; var r=sec.getBoundingClientRect(), vh=window.innerHeight, run=sec.offsetHeight-vh, p=run>0?cl(-r.top/run):0, b=Math.min(N-.001,p*N);
+      if(r.top>vh||r.bottom<0)return;
+      var e=ease((vh-r.top)/vh), mob=window.innerWidth<761;
+      stk.style.clipPath=e>=.999?'none':'inset('+((1-e)*(mob?4:9))+'vh '+((1-e)*(mob?5:8))+'vw round '+((1-e)*28)+'px)';
+      phs.forEach(function(el,i){var u=cl((b-(i-.25))/1.25);el.style.opacity=i?ease((b-(i-.25))/.25):1;
+        var m=el.querySelector('img,video');if(m)m.style.transform='scale('+(1.09-.09*u+(i?0:(1-e)*.06)).toFixed(4)+')'});
+      lns.forEach(function(l,i){var t=b-i, o=Math.min(i?ease((t+.08)/.16):1, i<N-1?1-ease((t-.76)/.14):1);
+        l.style.opacity=o.toFixed(3); l.style.transform='translateY('+((.45-t)*(mob?3:5)).toFixed(2)+'vh)';
+        var lt=l.querySelector('.late');if(lt){var lo=ease((t-.3)/.12);lt.style.opacity=lo.toFixed(3);lt.style.transform='translateY('+((1-lo)*12).toFixed(1)+'px)'}});
+      var k=Math.floor(b+.25); [].forEach.call(sg.children,function(bt,i){bt.classList.toggle('done',i<=Math.min(k,N-1))});
+      var vk=Math.min(N-1,k); if(vk!==vidOn){vidOn=vk;phs.forEach(function(el,i){var v=el.querySelector('video');if(!v)return;if(i===vk||i===vk+1){if(v.preload==='none')v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})}
+    }
+    window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true}); window.addEventListener('resize',f); f();
   })();
 
   // 7 · Behind the ripple: one thing moves at a time, first the words on the left, then the right side

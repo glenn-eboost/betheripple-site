@@ -186,7 +186,7 @@ footer a{color:inherit}
     var n=S.n,pct=S.pct,sh=S.shown;
     var seg=Math.min(2,Math.max(0,Math.floor(pct/33.33)));
     var yrs=YR[seg]+(YR[seg+1]-YR[seg])*Math.min(1,Math.max(0,(pct-PT[seg])/(PT[seg+1]-PT[seg])));
-    var fte=94*n/1672, fteTxt=fte>=10?Math.round(fte)+'':fte>=1?fte.toFixed(1):fte.toFixed(2);
+    var fte=94*n/1672, fteTxt=fte>=10?Math.round(fte)+'':fte.toFixed(1);
     var per=['in 1 month','in 1 year','in 3 years','in 5 years'][sh];
     var V={prod:eur(3900*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'6 yrs'};
     var SUB={prod:per,fte:'to fill the lost time, every year',pay:'per person, '+per,life:'per person'};

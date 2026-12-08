@@ -43,6 +43,8 @@ a{color:inherit}
 .plus{display:inline-block;transition:transform .25s ease}
 
 /* navigation */
+/* where you are on the page: the spectrum line from the sales deck, filling as you scroll */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#B9DD37,#F0C82F,#F1714D,#AE3F74,#3D5D72,#55C7C7);clip-path:inset(0 100% 0 0);pointer-events:none}
 .topnav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:32px;padding:0 clamp(20px,4.4vw,64px);background:rgba(27,35,46,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(245,245,247,.08)}
 /* the logo: the original lockup, as high as the button; on phones only the icon, in white */
 .topnav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
@@ -324,6 +326,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 <a class="skip" href="#impact">Skip to what nicotine takes</a>
 
 <nav class="topnav" aria-label="Page">
+  <div class="prog" aria-hidden="true"></div>
   <a class="brand" href="#top" aria-label="Be the Ripple, back to top"><img class="logo full" src="logo.svg" alt="" width="137" height="38"><img class="logo icon" src="logo-icon-white.svg" alt="" width="41" height="38"></a>
   <div class="links">
     <a href="#top" data-s="top">Mission</a>
@@ -547,6 +550,10 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       if(p>.42)sec.classList.add('b');else if(p<.3)sec.classList.remove('b')}
     window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true});f();
   })();
+  // progress line under the menu
+  (function(){var bar=document.querySelector('.prog'),q=0;if(!bar)return;
+    function f(){q=0;var d=document.documentElement,max=d.scrollHeight-window.innerHeight,p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;bar.style.clipPath='inset(0 '+((1-p)*100).toFixed(2)+'% 0 0)'}
+    window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true});window.addEventListener('resize',f);f()})();
   // closing line: words light up with the scroll; then the coral line
   (function(){
     var sec=$('why'); if(!sec||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;

@@ -905,6 +905,17 @@ section[hidden]{display:none!important}
 .impact .org-r>*{opacity:0;transition:opacity .8s cubic-bezier(.2,.8,.2,1) .15s}
 .impact.build2 .org-r>*{opacity:1}
 .impact.built .org-r>*{transition:none}
+
+/* 21u45: the line lights up word by word; line 2 on one line; chevron in a coloured circle */
+.impact .grip-t{gap:.5em}
+.impact .grip-t .g1{max-width:15em;text-wrap:balance}
+.impact .grip-t .g2{max-width:none;white-space:nowrap;font-size:.5em;color:#8A95A3;letter-spacing:-.01em}
+.impact .grip-t .gw{display:inline-block;font-style:normal;will-change:opacity,transform,filter}
+.impact .grip-t span+span{font-size:.5em}
+.org-how .chev{width:24px;height:24px;border-radius:50%;background:#55C7C7;color:#1B232E;display:inline-flex;align-items:center;justify-content:center;margin:0 -8px 0 2px;flex:none;transition:transform .25s ease}
+.org-how .chev svg{width:8px;height:12px;display:block;margin-left:1px}
+.org-how:hover .chev{transform:translateX(3px)}
+@media (max-width:760px){.impact .grip-t .g2{white-space:normal}}
 </style>
 </head>
 <body>
@@ -935,7 +946,7 @@ section[hidden]{display:none!important}
 </section>
 
 <div class="iscene" id="iscene">
-<section class="slide impact snap" id="impact" aria-labelledby="impact-t"><p class="grip-t" aria-hidden="true"><span><b>Nicotine</b> heeft meer grip op jouw bedrijf dan je denkt.</span><span>Onzichtbaar. Maar jij betaalt de rekening.</span></p>
+<section class="slide impact snap" id="impact" aria-labelledby="impact-t"><p class="grip-t" aria-hidden="true"><span class="g1"><b>Nicotine</b> heeft meer grip op jouw organisatie dan je denkt.</span><span class="g2">Onzichtbaar. Maar jij betaalt de rekening.</span></p>
  <div class="imx" id="imx">
  <div class="im-a" id="im-a">
  
@@ -958,7 +969,7 @@ section[hidden]{display:none!important}
    <button type="button" class="org-t infobtn" data-k="sick" aria-haspopup="dialog"><b><em id="o-sick"></em> <small>dagen</small></b><span>extra ziekteverzuim</span></button>
    <button type="button" class="org-t infobtn" data-k="out" aria-haspopup="dialog"><b><em id="o-hrs"></em> <small>u</small></b><span>extra pauzes</span></button>
   </div>
-  <div class="org-cta"><button type="button" class="org-how" id="o-how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg><span>Wetenschappelijk onderbouwd</span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="org-cta"><button type="button" class="org-how" id="o-how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg><span>Wetenschappelijk onderbouwd</span><i class="chev" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M3 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></div>
  </div>
  <div class="org-r">
   <div class="org-chart" id="o-chart"><div class="org-bars" id="o-bars" aria-hidden="true"></div><div class="org-hd" id="o-hd" aria-hidden="true"><i id="o-hd-t"></i></div><input class="org-in" id="o-in" type="range" min="1" max="60" step="1" value="12" aria-label="Periode in maanden"></div>
@@ -1600,8 +1611,8 @@ section[hidden]{display:none!important}
     inp.style.width=(.6*Math.max(2,String(S.n).length)+.1).toFixed(2)+'em';
     render();if(window.saveBTR)saveBTR();
   }
-  $('minus').onclick=function(){var n=S.n;setN(n<=10?n-1:Math.ceil(n/10)*10-10)};
-  $('plus').onclick=function(){var n=S.n;setN(n<10?10:Math.floor(n/10)*10+10)};
+  $('minus').onclick=function(){var n=S.n;setN(n<=10?n-1:Math.ceil(n/5)*5-5)};
+  $('plus').onclick=function(){var n=S.n;setN(n<10?n+1:Math.floor(n/5)*5+5)};
   $('n').oninput=function(e){var v=parseInt(e.target.value,10);if(!isNaN(v))setN(v)};
   $('n').onblur=function(){$('n').value=S.n};
   $('seg').onclick=function(e){var b=e.target.closest('button');if(b){S.i=+b.dataset.k;render();if(window.saveBTR)saveBTR()}};
@@ -1725,22 +1736,27 @@ section[hidden]{display:none!important}
       var cs=[].slice.call(vp.querySelectorAll('.hl-card')),i=cs.findIndex(function(c){return !c.classList.contains('off')}),j=i+(acc>0?1:-1);acc=0;
       if(i<0||j<0||j>=cs.length)return;lock=now+900;cs[j].click()},{passive:false})});
 
-  // the impact scene: the slide arrives with one line in its middle (blurry to sharp); the background then stays put while the line makes way and the organisation content builds in two steps; then the page scrolls on (only on the way down, once)
+  // the impact scene (Apple style): as the slide scrolls in, the line lights up word by word in its middle; the slide then holds while the line makes way and the organisation content builds; after that the page scrolls on normally (once)
   (function(){var sc=document.getElementById('iscene'),im=document.getElementById('impact'),t=im&&im.querySelector('.grip-t');if(!sc||!t)return;
-    var q=0,done=false,s2=t.children[1];
+    var q=0,done=false,ws=[];
+    [].forEach.call(t.querySelectorAll('.g1,.g2'),function(sp){var nodes=[].slice.call(sp.childNodes),h='';nodes.forEach(function(n){if(n.nodeType===3){h+=n.textContent.split(/(\s+)/).map(function(w){return /^\s+$/.test(w)||!w?w:'<i class="gw">'+w+'</i>'}).join('')}else{h+='<i class="gw">'+n.outerHTML+'</i>'}});sp.innerHTML=h});
+    ws=[].slice.call(t.querySelectorAll('.gw'));
     function cl(x){return x<0?0:x>1?1:x}
-    function size(){sc.style.height=(im.offsetHeight+innerHeight*1.3)+'px'}
-    function finish(){if(done)return;done=true;im.classList.add('build','build2','gone');window.removeEventListener('scroll',on)}
+    function size(){sc.style.height=done?'':(im.offsetHeight+innerHeight*.9)+'px'}
+    function build(){im.classList.add('build');setTimeout(function(){im.classList.add('build2')},900)}
+    function finish(keep){if(done)return;done=true;im.classList.add('gone');build();window.removeEventListener('scroll',on);
+      var y=sc.offsetTop,was=sc.getBoundingClientRect().top<=0;sc.style.height='';if(keep&&was)window.scrollTo(0,y)}
     function f(){q=0;if(done)return;var vh=innerHeight,r=sc.getBoundingClientRect(),run=sc.offsetHeight-im.offsetHeight;
-      if(im.classList.contains('calc-on')){finish();return}
+      if(im.classList.contains('calc-on')){finish(false);return}
       if(r.top>=vh){t.style.opacity=0;return}
-      if(r.top>0){var p=1-r.top/vh,o=cl((p-.15)/.6),bl=(1-cl((p-.15)/.7))*16;t.style.opacity=o.toFixed(3);t.style.filter=bl>.3?'blur('+bl.toFixed(1)+'px)':'none';s2.style.opacity=cl((p-.5)/.4).toFixed(3);return}
-      var k=-r.top/run;t.style.filter='none';s2.style.opacity=1;t.style.opacity=(1-cl(k/.22)).toFixed(3);t.style.transform='scale('+(1-.04*cl(k/.22)).toFixed(4)+')';
-      if(k>=.24)im.classList.add('build');if(k>=.5){im.classList.add('build2');setTimeout(finish,1600)}}
+      t.style.opacity=1;
+      var p=r.top>0?1-r.top/vh:1,n=ws.length;
+      ws.forEach(function(w,i){var a=cl((p-.25-(i/n)*.62)/.12);w.style.opacity=(.1+.9*a).toFixed(3);w.style.transform='translateY('+((1-a)*.35).toFixed(3)+'em)';w.style.filter=a<.98?'blur('+((1-a)*6).toFixed(1)+'px)':'none'});
+      if(r.top<=0){var k=-r.top/run;t.style.transform='scale('+(1+.08*cl(k/.3)).toFixed(4)+')';t.style.opacity=(1-cl(k/.3)).toFixed(3);if(k>=.32)finish(true)}else t.style.transform=''}
     function on(){if(!q)q=requestAnimationFrame(f)}
     size();window.addEventListener('resize',function(){size();on()});
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||/rapport=/.test(location.hash)||sc.getBoundingClientRect().top<-20){im.classList.add('built');finish();return}
-    document.addEventListener('click',function(e){if(e.target.closest('a[href="#impact"],#o-how,.topnav .cta'))finish()},true);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||/rapport=/.test(location.hash)||sc.getBoundingClientRect().top<-20){im.classList.add('built');finish(false);return}
+    document.addEventListener('click',function(e){if(e.target.closest('a[href="#impact"],#o-how,.topnav .cta'))finish(false)},true);
     window.addEventListener('scroll',on,{passive:true});f()})();
   if($('rk-back'))$('rk-back').addEventListener('click',function(){if(window.closeCalc)closeCalc()});
   // 4 · The challenge, Flanders
@@ -1921,7 +1937,7 @@ section[hidden]{display:none!important}
     upd();
   })();
 
-  setN(1);
+  setN(20);
 })();
 </script>
 </body>

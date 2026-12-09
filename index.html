@@ -427,7 +427,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
  <div class="stick">
   <h2 class="big2 rv" id="people-t">Your people.</h2>
   <div class="swap rv">
-    <p class="lead la">Each person nicotine holds costs you <span>€3,900 a year.</span><br><b>Here’s where it goes.</b></p>
+    <p class="lead la">Each person nicotine holds costs you <span>€3,700 a year.</span><br><b>Here’s where it goes.</b></p>
     <p class="lead lb">Part of your team <span>answers to nicotine.</span><br><b>More than you think.</b></p>
   </div>
   <div class="rail">
@@ -557,7 +557,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   var YR=[1/12,1,3,5], LABELS=['1 month','1 year','3 years','5 years'];
   var SRC_ORG='Sources: Berman et al., Tobacco Control 2014 · Weng et al., Addiction 2013 · Statbel, labour cost 2024';
   var INFO={
-    prod:{l:'productivity lost',k:'Cost for your organisation',tl:'Productivity lost',pts:['Per smoking employee, about 94 working hours are lost each year:','55 h of extra smoke breaks (15 min a day), 22 h of extra sick leave (2.9 days), 17 h of lost focus (1%).','At €38 an hour for workers and €54 for staff, in a 250+ company with 60% workers: ≈ €3,900 a year.','All of it comes back when they break free.'],src:SRC_ORG},
+    prod:{l:'productivity lost',k:'Cost for your organisation',tl:'Productivity lost',pts:['Per smoking employee, about 94 working hours are lost each year:','55 h of extra smoke breaks (15 min a day), 22 h of extra sick leave (2.9 days), 17 h of lost focus (1%).','At €38 an hour for workers and €45 for staff, in a 250+ company with 60% workers: ≈ €3,700 a year.','All of it comes back when they break free.'],src:SRC_ORG},
     fte:{l:'extra hires needed',k:'Cost for your organisation',tl:'Extra hires needed',pts:['94 hours a year per smoking employee.','One full-time job is about 1,672 hours a year (220 days × 7.6 h).','So every 18 employees who smoke take about one full-time job of time.'],src:SRC_ORG},
     pay:{l:'pay rise lost to nicotine',k:'Cost for your employee',tl:'A pay rise, lost to nicotine',pts:['A smoker spends about €235 net a month (13.9 cigarettes a day).','To have €235 net, an average Belgian employee needs ≈ €520 gross.','That is like losing a €520 gross raise every month. Today’s prices.'],src:'Sources: Sciensano 2023-24 · Belgian pack prices'},
     life:{l:'of life at stake',k:'Cost for your employee',tl:'Years of life at stake',pts:['About half of all smokers die early because of it.','On average they lose 14 years of life.','Quitting gives years back: the sooner, the more.'],src:'Source: European Commission, Public Health · Tobacco overview'},
@@ -673,7 +673,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   window.addEventListener('resize',function(){fitQ()});
   function render(){
     var n=S.n,yrs=YR[S.i],fte=94*n/1672,fteTxt=fte>=10?Math.round(fte)+'':fte.toFixed(1);
-    var V={prod:eur(3900*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 yrs'};
+    var V={prod:eur(3700*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 yrs'};
     for(var k in V){var el=$('v-'+k);var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];var h=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';if(el.innerHTML!==h)el.innerHTML=h}
     fitAll(); fitQ();
     $('who').textContent=n===1?'employee.':'employees.';

@@ -82,7 +82,7 @@ a{color:inherit}
 .slide{min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + clamp(28px,5vh,56px)) var(--pad) calc(clamp(32px,6vh,64px) + var(--tb,0px));transition:padding-bottom .25s ease;background:radial-gradient(900px 620px at 50% 52%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy)}
 .slide.ask{background:var(--navy)}
 /* these are averages: many organisations (dots) fold into one grey line, then one dot breaks out: yours */
-.ask.pin{display:block;padding:0;height:230vh}
+.ask.pin{display:block;padding:0;height:160vh}
 .ask .stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + 20px) var(--pad) 40px;overflow:hidden;background:radial-gradient(820px 420px at 50% 55%,rgba(41,52,67,.95) 0%,rgba(41,52,67,0) 72%),var(--navy)}
 .ask canvas.avg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ask .stick>h2,.ask .stick>p,.ask .stick>a{position:relative;z-index:1}
@@ -608,7 +608,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       if(m>0){cx.strokeStyle='rgba(138,149,163,'+(.18*m*(1-.5*k))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(W*.1,ly);cx.lineTo(W*.9,ly);cx.stroke()}
       raf=requestAnimationFrame(draw)}
     var q=0;
-    function f(){q=0;var r=sec.getBoundingClientRect(),vh=window.innerHeight,run=sec.offsetHeight-vh;P=run>0?cl(-r.top/run):0;
+    function f(){q=0;var r=sec.getBoundingClientRect(),vh=window.innerHeight,run=sec.offsetHeight-vh;P=cl((vh*.7-r.top)/(run+vh*.7));
       vis=r.bottom>0&&r.top<vh; if(vis&&!raf)raf=requestAnimationFrame(draw);
       sec.classList.toggle('s2',P>.44); sec.classList.toggle('s3',P>.6)}
     window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true}); window.addEventListener('resize',function(){size();f()}); f();

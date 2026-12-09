@@ -116,16 +116,18 @@ a{color:inherit}
 .when{margin-top:clamp(56px,8vh,76px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 16px;font:600 clamp(22px,min(2.5vw,4vh),36px)/1.2 Outfit,sans-serif;color:var(--mute)}
 .when .who{color:var(--ink)}
 @media (max-width:600px){.when{gap:14px 12px;font-size:24px}.when .who{flex-basis:100%;max-width:15em;margin:0 auto}}
-/* the title is one sentence in two lines, with the number to play with in the middle of it */
-.q{--h:clamp(30px,min(6vw,8.5vh),84px);font-size:var(--h);text-align:center;margin:0 auto}
+/* the title is one sentence in two lines; the number sits in the sentence as a word, with two quiet round buttons */
+.q{--h:clamp(30px,min(6vw,8.5vh),84px);font-size:var(--h);line-height:1.08;text-align:center;margin:0 auto}
 .q .r1,.q .r2{display:block;white-space:nowrap}
-.q .r2{display:flex;justify-content:center;align-items:center;gap:.22em;margin-top:.06em}
-.q .stepper{font-size:16px;letter-spacing:0;height:max(40px,calc(var(--h) * .74));padding:4px;gap:4px;border-radius:999px;box-sizing:border-box}
-.q .step{width:auto;aspect-ratio:1;height:100%;font-size:calc(max(40px,calc(var(--h) * .74)) * .42);line-height:1;padding:0}
-.q .qty{height:100%;border:0;border-radius:999px;background:rgba(245,245,247,.06);font-size:calc(max(40px,calc(var(--h) * .74)) * .66);padding:0 .3em;box-sizing:border-box;width:calc(max(40px,calc(var(--h) * .74)) * 1.25)!important}
-.q .play{bottom:auto;right:auto;top:calc(100% + 10px);left:62%;flex-direction:row-reverse;align-items:flex-start;transform:rotate(-3deg)}
+.q .r2{display:flex;justify-content:center;align-items:center;gap:.26em;margin-top:.1em}
+.q .stepper{font-size:var(--h);letter-spacing:-.03em;height:auto;padding:0;gap:.12em;background:none;border-radius:0}
+.q .step{width:max(38px,.56em);height:max(38px,.56em);aspect-ratio:1;padding:0;border:1.5px solid rgba(245,245,247,.34);background:transparent;font:600 max(18px,.3em)/1 Outfit,sans-serif;transform:translateY(.04em)}
+.q .step:hover{background:rgba(245,245,247,.1);border-color:rgba(245,245,247,.5)}
+.q .qty{height:1.1em;border:0;border-radius:0;background:transparent;font:700 1em/1 Outfit,sans-serif;letter-spacing:-.03em;color:var(--tq);padding:0;text-align:center;box-shadow:inset 0 -.06em 0 rgba(85,199,199,.45)}
+.q .qty:focus{outline:none;box-shadow:inset 0 -.08em 0 var(--tq)}
+.q .play{bottom:auto;right:auto;top:calc(100% + 14px);left:58%;flex-direction:row-reverse;align-items:flex-start;transform:rotate(-3deg)}
 .q .play svg{transform:rotate(180deg);margin:-10px 2px 0 0}
-.impact .seg{margin-top:clamp(40px,6vh,64px)}
+.impact .seg{margin-top:clamp(72px,10vh,104px)}
 
 .stepper{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(244,242,237,.06);border-radius:99px;padding:5px}
 .play{position:absolute;right:14px;bottom:calc(100% + 22px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:#DCEE9B;white-space:nowrap;pointer-events:none}
@@ -392,7 +394,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     <span class="stepper">
       <span class="play" aria-hidden="true"><span>simuleer het zelf</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <button type="button" class="step" id="minus" aria-label="Tien medewerkers minder">−</button>
-      <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Aantal medewerkers in de greep van nicotine" style="width:80px">
+      <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Aantal medewerkers in de greep van nicotine" style="width:.7em">
       <button type="button" class="step" id="plus" aria-label="Tien medewerkers meer">+</button>
     </span>
     <span class="who" id="who" aria-live="polite">medewerker.</span></span></h2>
@@ -570,12 +572,12 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       return '<div class="it"><div class="v" id="v-'+k+'"></div><div class="lab"><span>'+INFO[k].l+'</span></div></div>';
     }).join('')+'</div></div>';
   }).join('');
-  $('seg').innerHTML=LABELS.map(function(l,k){return '<button type="button" data-k="/'+k+'" aria-pressed="false">'+l+'</button>'}).join('');
+  $('seg').innerHTML=LABELS.map(function(l,k){return '<button type="button" data-k="'+k+'" aria-pressed="false">'+l+'</button>'}).join('');
 
   // your people: photos in one style, text underneath
   $('row').innerHTML=STORIES.map(function(c){
     var d=INFO[c.id];
-    return '<div class="card" data-k="/'+c.id+'"><div class="pic"><picture><source type="image/webp" srcset="/'+c.id+'-480.webp 480w, /'+c.id+'-800.webp 800w" sizes="(max-width:520px) 82vw, 380px"><img src="/'+c.id+'-800.jpg" srcset="/'+c.id+'-480.jpg 480w, /'+c.id+'-800.jpg 800w" sizes="(max-width:520px) 82vw, 380px" alt="'+esc(c.alt)+'" width="800" height="600" loading="lazy" decoding="async" style="object-position:'+c.pos+'"></picture><div class="tone" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><button type="button" class="go" data-k="/'+c.id+'" aria-haspopup="dialog" aria-label="Meer over '+esc(d.tl)+'">'+plus+'</button></div><p><b>'+d.k+'.</b> '+esc(c.t)+'</p></div>';
+    return '<div class="card" data-k="'+c.id+'"><div class="pic"><picture><source type="image/webp" srcset="/'+c.id+'-480.webp 480w, /'+c.id+'-800.webp 800w" sizes="(max-width:520px) 82vw, 380px"><img src="/'+c.id+'-800.jpg" srcset="/'+c.id+'-480.jpg 480w, /'+c.id+'-800.jpg 800w" sizes="(max-width:520px) 82vw, 380px" alt="'+esc(c.alt)+'" width="800" height="600" loading="lazy" decoding="async" style="object-position:'+c.pos+'"></picture><div class="tone" aria-hidden="true"></div><div class="vig" aria-hidden="true"></div><button type="button" class="go" data-k="'+c.id+'" aria-haspopup="dialog" aria-label="Meer over '+esc(d.tl)+'">'+plus+'</button></div><p><b>'+d.k+'.</b> '+esc(c.t)+'</p></div>';
   }).join('')+
     '<div class="card fail" data-k="tried"><div class="pic"><b>95%</b><button type="button" class="go" data-k="tried" aria-haspopup="dialog" aria-label="Meer over: de meesten probeerden het al">'+plus+'</button></div><p><b>Stoppen.</b> Zonder hulp wint nicotine 95 op 100 pogingen.</p></div>';
   [].forEach.call($('row').children,function(c,i){c.style.setProperty('--i',i)});
@@ -653,7 +655,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   function setN(v){
     S.n=Math.max(1,Math.min(10000,Math.round(v)||1));
     var inp=$('n'); if(document.activeElement!==inp||+inp.value!==S.n)inp.value=S.n;
-    inp.style.width=Math.max(80,34+26*String(S.n).length)+'px';
+    inp.style.width=(.6*String(S.n).length+.1).toFixed(2)+'em';
     render();
   }
   $('minus').onclick=function(){var n=S.n;setN(n<=10?1:Math.ceil(n/10)*10-10)};
@@ -676,7 +678,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     $('sheet-ul').innerHTML=parts.map(function(p){return '<div>'+(p.h?'<h4>'+esc(p.h)+'</h4>':'')+'<ul>'+p.d.pts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'}).join('');
     var vh=$('sheet-vh'), st=STORIES.filter(function(c){return c.id===k})[0];
     vh.className='vh'+(st?' img':'');
-    if(st)vh.innerHTML='<img src="/'+k+'-800.jpg" alt="" style="object-position:'+st.pos+'"><div class="tone"></div><div class="vg"></div>';
+    if(st)vh.innerHTML='<img src="'+k+'-800.jpg" alt="" style="object-position:'+st.pos+'"><div class="tone"></div><div class="vg"></div>';
     else if(k==='tried')vh.innerHTML='<div class="dots"><div class="g">'+Array.apply(null,Array(100)).map(function(_,i){return '<i style="background:'+(i<95?'rgba(241,113,77,.9)':'#55C7C7')+'"></i>'}).join('')+'</div><div style="text-align:left"><b>95</b><span>op 100 pogingen<br>mislukken zonder hulp</span></div></div>';
     else if(k==='pay'||k==='life')vh.innerHTML='<div class="mid"><div class="big" style="color:'+(k==='life'?'#F1714D':'#55C7C7')+'">'+esc($('v-'+k).textContent)+'</div><div class="lbl">'+esc(INFO[k].l)+'</div></div>';
     else vh.innerHTML='<div class="bar"><div class="top"><b>94 u</b><span>verloren per persoon die rookt, elk jaar</span></div><div class="bars"><i style="flex:55;background:#F1714D"></i><i style="flex:22;background:#F0C82F"></i><i style="flex:17;background:#55C7C7"></i></div><div class="keys"><div style="flex:55">55 u pauzes</div><div style="flex:22">22 u ziekte</div><div style="flex:17">17 u focus</div></div></div>';
@@ -761,10 +763,10 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     ph.innerHTML=B.map(function(b,k){
       var pic='<picture><source type="image/webp" srcset="/'+b.img+'-960.webp 960w, /'+b.img+'.webp 1920w" sizes="100vw"><img src="/'+b.img+'.jpg" srcset="/'+b.img+'-960.jpg 960w, /'+b.img+'.jpg 1920w" sizes="100vw" alt="'+esc(b.alt)+'" loading="'+(k?'lazy':'eager')+'" decoding="async" style="object-position:'+b.pos+'"></picture>';
       if(b.vid)pic='<video muted loop playsinline preload="none" poster="/'+b.img+'.jpg" aria-label="'+esc(b.alt)+'" style="object-position:'+b.pos+'"><source src="/'+b.vid+'" type="video/mp4"></video>';
-      return '<div class="ph2" data-k="/'+k+'">'+pic+'</div>';
+      return '<div class="ph2" data-k="'+k+'">'+pic+'</div>';
     }).join('');
     ln.innerHTML=B.map(function(b,k){
-      return '<h2 class="line" data-k="/'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+(b.late?'<span class="late" style="color:'+b.lc+'">'+esc(b.late)+'</span>':'')+'</h2>';
+      return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+(b.late?'<span class="late" style="color:'+b.lc+'">'+esc(b.late)+'</span>':'')+'</h2>';
     }).join('');
     var phs=[].slice.call(ph.children), lns=[].slice.call(ln.children);
     var playMode=function(){story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:[6500,6500,5500,8000,7000],
@@ -821,8 +823,8 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       var x='<h2 aria-label="'+esc(b.h)+'"><span aria-hidden="true">'+h+'</span></h2>';
       if(b.s)x+='<p>'+esc(b.s)+'</p>';
       if(b.slogan)x+='<p class="slogan">'+esc(b.slogan[0])+'<br><span>'+esc(b.slogan[1])+'</span></p>';
-      if(b.chips)x+='<div class="chips">'+b.chips.map(function(c,i){return '<span data-b="/'+k+'" data-l="'+(1200+i*200)+'">'+esc(c)+'</span>'}).join('')+'</div>';
-      return '<div class="bt'+(b.wide?' wide':'')+'" data-k="/'+k+'" aria-hidden="true">'+x+'</div>';
+      if(b.chips)x+='<div class="chips">'+b.chips.map(function(c,i){return '<span data-b="'+k+'" data-l="'+(1200+i*200)+'">'+esc(c)+'</span>'}).join('')+'</div>';
+      return '<div class="bt'+(b.wide?' wide':'')+'" data-k="'+k+'" aria-hidden="true">'+x+'</div>';
     }).join('');
     $('br-tl-in').innerHTML='<div class="tl-past"></div><div class="tl-fut"></div>'+T.map(function(t,i){
       return '<div class="tl-st'+(t.f?' fut':'')+(t.y?'':' noy')+'" style="top:calc('+(160+i*190)+' * var(--u))"><i style="background:'+t.c+'"></i>'+(t.y?'<div class="y" style="color:'+t.c+'">'+esc(t.y)+'</div>':'')+'<div class="h">'+(t.raw?t.h:esc(t.h))+'</div>'+(t.s?'<div class="s">'+esc(t.s)+'</div>':'')+'</div>';

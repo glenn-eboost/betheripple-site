@@ -47,7 +47,7 @@ a{color:inherit}
 
 /* navigation */
 /* where you are on the page: from cool to warm, like the timeline (blue, turquoise, lime, yellow, orange, rose, magenta), filling as you scroll */
-.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#3D5D72,#55C7C7 15%,#B9DD37 35%,#F0C82F 52%,#F1714D 68%,#D2596A 84%,#AE3F74);clip-path:inset(0 100% 0 0);pointer-events:none}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#3D5D72,#55C7C7);clip-path:inset(0 100% 0 0);pointer-events:none}
 .topnav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:32px;padding:0 clamp(20px,4.4vw,64px);background:rgba(27,35,46,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(245,245,247,.08)}
 /* the logo: the original lockup, as high as the button; on phones only the icon, in white */
 .topnav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
@@ -385,7 +385,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     <a href="#behind" data-s="behind">Behind the ripple</a>
   </div>
   <a class="lang" href="/" hreflang="nl-BE" lang="nl-BE">NL</a>
-  <a class="cta" href="#calc">Run your Nicotine Impact Report</a>
+  <a class="cta" href="#calc">Calculate your impact</a>
 </nav>
 
 <main>
@@ -721,7 +721,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     $('sheet-ul').innerHTML=parts.map(function(p){return '<div>'+(p.h?'<h4>'+esc(p.h)+'</h4>':'')+'<ul>'+p.d.pts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'}).join('');
     var vh=$('sheet-vh'), st=STORIES.filter(function(c){return c.id===k})[0];
     vh.className='vh'+(st?' img':'');
-    if(st)vh.innerHTML='<img src="'+k+'-800.jpg" alt="" style="object-position:'+st.pos+'"><div class="tone"></div><div class="vg"></div>';
+    if(st)vh.innerHTML='<img src="/'+k+'-800.jpg" alt="" style="object-position:'+st.pos+'"><div class="tone"></div><div class="vg"></div>';
     else if(k==='tried')vh.innerHTML='<div class="dots"><div class="g">'+Array.apply(null,Array(100)).map(function(_,i){return '<i style="background:'+(i<95?'rgba(241,113,77,.9)':'#55C7C7')+'"></i>'}).join('')+'</div><div style="text-align:left"><b>95</b><span>in 100 attempts<br>fail without help</span></div></div>';
     else if(k==='pay'||k==='life')vh.innerHTML='<div class="mid"><div class="big" style="color:'+(k==='life'?'#F1714D':'#55C7C7')+'">'+esc($('v-'+k).textContent)+'</div><div class="lbl">'+esc(INFO[k].l)+'</div></div>';
     else vh.innerHTML='<div class="bar"><div class="top"><b>94 h</b><span>lost per person who smokes, every year</span></div><div class="bars"><i style="flex:55;background:#F1714D"></i><i style="flex:22;background:#F0C82F"></i><i style="flex:17;background:#55C7C7"></i></div><div class="keys"><div style="flex:55">55 h breaks</div><div style="flex:22">22 h sick leave</div><div style="flex:17">17 h focus</div></div></div>';

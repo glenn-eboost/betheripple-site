@@ -2163,7 +2163,7 @@ button svg,button i,button img{pointer-events:none}
     var sec=$(o.id), pp=$(o.pp), sg=$(o.segs); if(!sec)return null;
     var PLAY='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.2-7.2a1 1 0 0 0 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8z" fill="#F5F5F7"/></svg>';
     var PAUSE='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#F5F5F7"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#F5F5F7"/></svg>';
-    var N=o.durs.length, L=N-1, st={beat:0,t0:0,playing:false,el:0,seen:false,vis:false}, calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var N=o.durs.length, L=N-1, st={beat:0,t0:0,playing:false,el:0,seen:false,vis:false,held:false}, calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var G=o.glabels?[0].concat(o.groups,[N]):null;
     sg.classList.toggle('gs',!!G);
     sg.innerHTML=G?o.glabels.map(function(l,g){var h='';for(var k=G[g];k<G[g+1];k++)h+='<button type="button" role="tab" aria-label="'+l+' '+(k-G[g]+1)+'/'+(G[g+1]-G[g])+'"></button>';return '<div class="grp" data-g="'+g+'"><button type="button" class="gl" data-s="'+G[g]+'">'+l+'</button><span class="gd">'+h+'</span></div>'}).join('')
@@ -2177,9 +2177,9 @@ button svg,button i,button img{pointer-events:none}
       var run=st.playing&&st.beat<L; pp.innerHTML=run?PAUSE:PLAY; pp.setAttribute('aria-label',run?'Pauze':'Afspelen');
       o.paint(st.beat,st.playing&&!calm?st.el:1e9);
     }
-    function go(k){st.beat=k;st.t0=performance.now();st.el=0;st.playing=true;o.enter&&o.enter(k);paint()}
+    function go(k){st.beat=k;st.t0=performance.now();st.el=0;st.playing=!st.held;o.enter&&o.enter(k);paint()}
     sg.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.classList.contains('gl')){go(+b.dataset.s);return}go(bs.indexOf(b))};
-    pp.onclick=function(){if(st.beat===L&&(!st.playing||st.el>=o.durs[L])){go(0);return}if(st.playing){st.playing=false}else{st.playing=true;st.t0=performance.now()-st.el}paint()};
+    pp.onclick=function(){if(st.beat===L&&!st.held&&(!st.playing||st.el>=o.durs[L])){go(0);return}if(st.playing){st.playing=false;st.held=true}else{st.held=false;st.playing=true;st.t0=performance.now()-st.el}paint()};
     setInterval(function(){
       if(!st.playing||!st.vis)return;
       st.el=performance.now()-st.t0;
@@ -2532,7 +2532,7 @@ button svg,button i,button img{pointer-events:none}
       ov:[['39','want to quit','Daily smokers in Belgium who want to quit in the coming year.','Sciensano, Health Interview Survey 2023-2024'],['12','take part','Participation in free workplace quit programmes, over two years. Varies a lot per company.','American Journal of Public Health'],['7','finish the series','58% attend most sessions of an 8-session group programme. An info session beforehand, after which often half drop out, is not counted.','Group programme at worksites and hospitals, US (2012)'],['6','quit after the series','About half of those who started have quit at the end. Whoever drops out counts as a smoker.','Spanish Journal of Psychology 2013 (52%) · Addiction 2005 (53%)'],['2','still quit after a year','15% of those who started. In studies 8 to 24%. We use the middle.','Addiction 2005 (15%) · Cochrane 2017 (about 9%) · IJERPH 2016 (8%) · Spanish Journal of Psychology 2013 (24%)']],
       ovf:'<b>Sources:</b> hurdles and drop-out · 2 in 10 smokers are ready to quit now (Prochaska &amp; Velicer 1997) · 1 in 3 do not open an internal email (PoliteMail 2025) · night shifts and peak hours hold back taking part (Poole et al. 2023) · of those who quit, 54 to 75% relapse within a year, most in the first 3 months (Spanish Journal of Psychology 2013, Addiction 2005). Numbers differ per organisation. We show cautious averages from several studies, per 100 smokers.'
     };
-    var DURS=[5500,11000,9500,9500,8500,12000,9500];
+    var DURS=[7000,17000,16000,16000,13000,18000,11000];
     var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="#55c7c7"/></svg>';
     var MAN='<svg viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="7" r="6" fill="currentColor"/><path d="M1 31c0-8 5-13 11-13s11 5 11 13z" fill="currentColor"/></svg>';
     var LOGO='<svg viewBox="0 0 900 830" aria-hidden="true"><defs><linearGradient id="ozlg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="890" y2="0"><stop offset="0" stop-color="#E8907A"/><stop offset=".35" stop-color="#DD6A62"/><stop offset=".6" stop-color="#CF4F5E"/><stop offset=".8" stop-color="#C2476B"/><stop offset="1" stop-color="#B13F7E"/></linearGradient></defs><g transform="translate(-10,-10)"><path d="M 55 526 L 105 526 A 55 55 0 0 0 160 471 L 160 462 A 59 59 0 0 1 278 462 L 278 612 A 60 60 0 0 0 398 612 L 398 285 A 59.5 59.5 0 0 1 517 285 L 517 718 A 60 60 0 0 0 637 718 L 637 352 A 60 60 0 0 1 757 352 L 757 520 A 60 60 0 0 0 817 580 L 870 580" fill="none" stroke="url(#ozlg)" stroke-width="55" stroke-linecap="round" stroke-linejoin="round"/><circle cx="219" cy="270" r="64" fill="url(#ozlg)"/><circle cx="457" cy="95" r="64" fill="url(#ozlg)"/><circle cx="697" cy="165" r="64" fill="url(#ozlg)"/></g></svg>';

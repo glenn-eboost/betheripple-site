@@ -75,7 +75,16 @@ a{color:inherit}
 .hero h1{font-weight:700;font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.02em}
 .hero h1 span{color:var(--tq)}
 .usp{margin:8px 0 0;font:500 clamp(19px,1.95vw,28px)/1.35 Outfit,sans-serif;color:var(--mute)}
-.usp .roi{color:var(--ink);white-space:nowrap}
+.usp .roi{font:inherit;color:var(--ink);white-space:nowrap;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:inherit}
+.usp .roi i{font-style:normal;width:22px;height:22px;margin-left:8px;border-radius:50%;background:rgba(244,242,237,.16);display:inline-flex;align-items:center;justify-content:center;font:500 16px/1 Outfit,sans-serif;transition:transform .25s,background-color .2s}
+.usp .roi:hover i{transform:rotate(90deg);background:rgba(244,242,237,.26)}
+.sheet .src[hidden],.sheet .lead[hidden]{display:none}
+.sheet .lead{margin:14px 0 0;font:500 19px/1.5 Manrope,sans-serif;color:#424245;max-width:46em}
+.sheet .grid li b{color:#1D1D1F}
+.sheet .vh .roiv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.sheet .vh .roiv .big{display:flex;align-items:center;gap:.18em;color:#55C7C7}.sheet .vh .roiv .big svg{width:.5em;height:.5em}
+.sheet .vh .roiv .f{font:500 clamp(14px,1.2vw,17px) Manrope,sans-serif;color:#A9B1BC}
+
 .usp svg{width:1em;height:1em;vertical-align:-.14em;margin-right:.3em}
 
 /* slides: every message gets the whole screen */
@@ -385,7 +394,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   <div class="txt">
     <div class="eyebrow">Onze missie 2027</div>
     <h1 id="mission">1.000 mensen bevrijden van nicotine. <span>Samen.</span></h1>
-    <p class="usp">Eén live dag. Drie jaar begeleiding. <span class="roi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ROI gegarandeerd.</span></p>
+    <p class="usp">Eén live dag. Drie jaar begeleiding. <button type="button" class="roi infobtn" data-k="roi" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ROI gegarandeerd.<i aria-hidden="true">+</i></button></p>
   </div>
 </section>
 
@@ -533,10 +542,11 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   <div class="vh" id="sheet-vh" aria-hidden="true"></div>
   <div class="kick" id="sheet-k"></div>
   <h3 id="sheet-t"></h3>
+  <p class="lead" id="sheet-lead" hidden></p>
   <div class="grid" id="sheet-ul"></div>
-  <div class="src"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex:none;margin-top:-1px"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="#1B232E"/></svg><p id="sheet-src"></p></div>
+  <div class="src" id="sheet-srcbox"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex:none;margin-top:-1px"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="#1B232E"/></svg><p id="sheet-src"></p></div>
   <div class="foot">
-    <div>Dit zijn gemiddelden.<br><span>Je organisatie heeft haar eigen cijfers.</span></div>
+    <div id="sheet-foot">Dit zijn gemiddelden.<br><span>Je organisatie heeft haar eigen cijfers.</span></div>
     <a class="cta" href="mailto:glenn@joneshumaninnovation.be?subject=Ons%20Nicotine%20Impact%20Rapport">Maak je Nicotine Impact Rapport</a>
   </div>
 </div>
@@ -557,6 +567,16 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     tried:{k:'De meesten probeerden het al',tl:'De meesten probeerden het al',pts:['39% van de dagelijkse rokers in België wil het komende jaar stoppen.','36% probeerde het al en het lukte niet.','Zonder hulp houdt maar 3 à 5 op 100 stoppogingen een jaar stand: 95 of meer mislukken.'],src:'Bronnen: Sciensano, Gezondheidsenquête 2023-24 · Hughes et al., Addiction 2004 · West, BMJ 2004'}
   };
   var ICON={org:'<path fill="currentColor" fill-rule="evenodd" d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21h.5a1 1 0 1 1 0 2h-17a1 1 0 1 1 0-2H4zM7 7h2v2H7zM11 7h2v2h-2zM7 11h2v2H7zM11 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM16.5 12h2v2h-2zM16.5 16h2v2h-2zM8.5 19h2v2h-2z"/>',person:'<circle cx="12" cy="7.5" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/>'};
+  var ROI={k:'ROI gegarandeerd',tl:'Wij dragen het risico',lead:'We geloven in onze aanpak en in onze resultaten: medewerkers blijvend helpen stoppen. Daarom zetten we het op papier.',
+    foot:'Benieuwd wat het voor jouw organisatie betekent?<br><span>Maak je rapport en zie het zelf.</span>',
+    parts:[
+      {h:'1 · Eerst jullie basis',pts:['Vooraf berekenen we samen wat nicotine jullie kost per medewerker die rookt of vapet: loon, pauzes, ziekteverzuim, focus.','Dat cijfer, specifiek voor jullie bedrijf, is de basis voor alles wat volgt.']},
+      {h:'2 · Zo berekenen we de ROI',pts:['<b>ROI</b> = productiviteitswinst ÷ jullie investering.','<b>Productiviteitswinst</b> = medewerkers die blijvend stoppen × jullie verlies per persoon per jaar × 3 jaar.']},
+      {h:'3 · Minstens 1,5×, in het contract',pts:['We leggen een minimale ROI vast in het contract: minstens 1,5 keer jullie investering.']},
+      {h:'4 · Drie jaar opvolging',pts:['We volgen jullie mensen drie jaar op. Wie niet meteen stopt, krijgt een nieuwe kans.','Zo meten we of de ROI er is, en geven we iedereen de grootste kans om blijvend te stoppen.']},
+      {h:'5 · Niet gehaald? Wij betalen terug.',pts:['Na drie jaar rekenen we af. Ligt de ROI onder wat we afspraken, dan krijgen jullie de investering in verhouding terug.']},
+      {h:'Wat het voor jou betekent',pts:['<b>CEO</b> · een investering in je mensen, zonder risico.','<b>CFO</b> · een minimale ROI in het contract, gemeten en terugbetaalbaar.','<b>COO</b> · één live dag; de opvolging loopt via een app en korte check-ins.','<b>HR</b> · blijvende resultaten en een nieuwe kans voor elke deelnemer.']}
+    ]};
   var GROUPS=[{t:'Kost voor je organisatie',col:'#F1714D',ic:'org',k:['prod','fte']},{t:'Kost voor je medewerker',col:'#55C7C7',ic:'person',k:['pay','life']}];
   var STORIES=[
     {id:'out',pos:'30% 50%',alt:'Een groep collega’s rookt en vapet buiten in het rookhok, op een koude, natte ochtend',t:'Nicotine roept hen naar buiten. Elke dag.'},
@@ -677,7 +697,23 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   var sheet=$('sheet'),shade=$('shade'),opener=null,locked=null,bs=document.body.style;
   function lock(){if(locked!==null)return;locked=window.scrollY;bs.position='fixed';bs.top=-locked+'px';bs.left='0';bs.right='0';bs.width='100%'}
   function unlock(){if(locked===null)return;var y=locked;locked=null;bs.position=bs.top=bs.left=bs.right=bs.width='';window.scrollTo(0,y)}
+  var FOOT=$('sheet-foot').innerHTML;
+  function openRoi(btn){
+    sheet.classList.add('wide');
+    $('sheet-k').textContent=ROI.k; $('sheet-t').textContent=ROI.tl+'.';
+    $('sheet-lead').textContent=ROI.lead; $('sheet-lead').hidden=false;
+    $('sheet-ul').innerHTML=ROI.parts.map(function(p){return '<div><h4>'+esc(p.h)+'</h4><ul>'+p.pts.map(function(t){return '<li><span>'+t+'</span></li>'}).join('')+'</ul></div>'}).join('');
+    var vh=$('sheet-vh'); vh.className='vh';
+    vh.innerHTML='<div class="roiv"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="currentColor"/></svg>1,5×</div><div class="lbl">'+ROI_LBL+'</div><div class="f">'+ROI_F+'</div></div>';
+    $('sheet-srcbox').hidden=true; $('sheet-foot').innerHTML=ROI.foot;
+    opener=btn||null; sheet.hidden=false; shade.hidden=false; sheet.style.transform=''; sheet.scrollTop=0; lock();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){shade.classList.add('show');sheet.classList.add('show')})});
+    sheet.focus({preventScroll:true});
+  }
+  var ROI_LBL='minimale ROI op je investering, in het contract', ROI_F='productiviteitswinst ÷ investering';
   function open(k,btn){
+    if(k==='roi')return openRoi(btn);
+    $('sheet-lead').hidden=true; $('sheet-srcbox').hidden=false; $('sheet-foot').innerHTML=FOOT;
     var CALC=['prod','fte','pay','life'], d=k==='calc'?{k:'De impact',tl:'Zo berekenen we deze cijfers'}:INFO[k]; if(!d)return;
     var parts=k==='calc'?CALC.map(function(c){return {h:INFO[c].tl,d:INFO[c]}}):[{h:'',d:d}];
     sheet.classList.toggle('wide',k==='calc');
@@ -702,7 +738,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     if(opener)opener.focus({preventScroll:true}); opener=null;
   }
   document.addEventListener('click',function(e){
-    var b=e.target.closest('.more,.go,.howcalc'); if(b){e.preventDefault();e.stopPropagation();open(b.dataset.k,b);return}
+    var b=e.target.closest('.more,.go,.howcalc,.infobtn'); if(b){e.preventDefault();e.stopPropagation();open(b.dataset.k,b);return}
     var c=e.target.closest('.card'); if(c){open(c.dataset.k,c.querySelector('.go'));return}
     if(e.target.closest('#sheet-x')||e.target===shade){close();return}
     if(e.target.closest('.sheet .cta')){close();return}

@@ -633,6 +633,29 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 .chat .card b{display:block;font:800 17px Outfit,sans-serif}
 .chat .demo{display:inline-block;margin-left:6px;font:700 10.5px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#AE3F74}
 section[hidden]{display:none!important}
+
+/* Apple-style cards (9 dec): larger, ratio like apple.com, same colour as the background with a soft sheen */
+@media (min-width:761px){
+.hl-card{flex-basis:min(calc((100vw - 2 * var(--pad)) / .85 - 90px),calc((100svh - var(--nav) - 290px) / .85 * 2.06));aspect-ratio:2040/990;border-radius:32px;background:linear-gradient(160deg,rgba(245,245,247,.045) 0%,rgba(245,245,247,.012) 45%,rgba(245,245,247,0) 100%),var(--navy);border:1px solid rgba(245,245,247,.16);box-shadow:none}
+.hl-card.br{background:radial-gradient(55% 65% at 25% 35%,rgba(62,79,100,.35) 0%,rgba(62,79,100,0) 70%),radial-gradient(50% 55% at 80% 72%,rgba(54,69,88,.3) 0%,rgba(54,69,88,0) 70%),var(--navy)}
+.hl-card.off{opacity:.55;transform:none}
+.hl-card.br .br-svg{top:calc(52 * var(--u))}
+.hl-card.br .tl{top:calc(40 * var(--u));height:calc(620 * var(--u))}
+.hl-card.br .stds{top:calc(64 * var(--u))}
+.hl-card.br .std{margin-bottom:calc(34 * var(--u))}
+.hl-card.br .std b{font-size:calc(76 * var(--u))}
+.hl-card.br .words{top:calc(200 * var(--u))}
+}
+
+/* Report panel folds smoothly into the pill: the panel's outline shrinks into the pill shape (rounded all the way), no squashing */
+.chat{--pr:0px;--pb:0px;clip-path:inset(0 round 28px);transition:clip-path .55s cubic-bezier(.32,.72,0,1),transform .5s cubic-bezier(.4,0,.2,1),opacity .2s ease}
+.chat.min{transform:none!important;height:min(640px,calc(100vh - 100px));opacity:0;pointer-events:none;clip-path:inset(calc(100% - 46px - var(--pb)) var(--pr) var(--pb) calc(100% - var(--pw,200px) - var(--pr)) round 23px);transition:clip-path .55s cubic-bezier(.32,.72,0,1),opacity .15s ease .45s}
+.chat .cb,.chat .cf{transition:opacity .3s ease .2s}
+.chat.min .cb,.chat.min .cf{display:flex!important;opacity:0;transition:opacity .2s ease}
+.cpill.on{transition:transform .35s cubic-bezier(.2,.8,.2,1) .36s,opacity .2s ease .36s}
+@media (max-width:600px){.chat{--pr:20px;--pb:20px;clip-path:inset(0 round 24px 24px 0 0)}.chat.min{height:78vh}}
+@media (min-width:1100px){.chat{--pr:20px;--pb:20px;border-radius:16px 0 0 16px;clip-path:inset(0 round 16px 0 0 16px)}.chat.min{height:auto}}
+@media (prefers-reduced-motion:reduce){.chat,.chat.min{transition:opacity .2s}}
 </style>
 </head>
 <body>
@@ -742,9 +765,9 @@ section[hidden]{display:none!important}
       </defs>
       <g class="dk" data-b="1" data-r="0" style="--off:none;transition-delay:0s">
         <circle cx="320" cy="108" r="50" fill="rgba(241,113,77,.14)" stroke="#F1714D" stroke-width="1.8"></circle>
-        <text x="320" y="104" text-anchor="middle" style="font:600 15.5px Outfit,sans-serif" fill="#F4F2ED"><tspan x="320">Immersieve</tspan><tspan x="320" dy="17">ervaringen</tspan></text>
-        <text x="320" y="22" text-anchor="middle" style="font:700 12.5px Manrope,sans-serif" fill="rgba(244,242,237,.85)">Jones Events</text>
-        <text x="320" y="40" text-anchor="middle" style="font:400 12px Manrope,sans-serif" fill="rgba(244,242,237,.6)">Events &amp; entertainment</text>
+        <text x="320" y="103" text-anchor="middle" style="font:600 17px Outfit,sans-serif" fill="#F4F2ED"><tspan x="320">Immersieve</tspan><tspan x="320" dy="19">ervaringen</tspan></text>
+        <text x="320" y="18" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">Jones Events</text>
+        <text x="320" y="39" text-anchor="middle" style="font:500 15px Manrope,sans-serif" fill="rgba(244,242,237,.8)">Events &amp; entertainment</text>
       </g>
       <g class="dk" data-b="1" data-r="0.51" style="--off:translate(0px,-20px);transition-delay:0s">
         <line x1="320" y1="158" x2="320" y2="236" stroke="#F1714D" stroke-width="1.4" opacity=".18"></line>
@@ -768,15 +791,15 @@ section[hidden]{display:none!important}
       <g class="dk" data-b="1" data-r="0.34" style="--off:none;transition-delay:0s"><path d="M450.7 445.5 Q320 503 189.3 445.5" fill="none" stroke="rgba(244,242,237,.4)" stroke-width="1.4" stroke-dasharray="1 7" stroke-linecap="round" marker-end="url(#dPijl)"></path></g>
       <g class="dk" data-b="1" data-r="0.17" style="--off:none;transition-delay:0.18s">
         <circle cx="501.9" cy="423" r="50" fill="rgba(85,199,199,.14)" stroke="#55C7C7" stroke-width="1.8"></circle>
-        <text x="501.9" y="419" text-anchor="middle" style="font:600 15.5px Outfit,sans-serif" fill="#F4F2ED"><tspan x="501.9">Klant-</tspan><tspan x="501.9" dy="17">reizen</tspan></text>
-        <text x="501.9" y="497" text-anchor="middle" style="font:700 12.5px Manrope,sans-serif" fill="rgba(244,242,237,.85)">E-boost</text>
-        <text x="501.9" y="515" text-anchor="middle" style="font:400 12px Manrope,sans-serif" fill="rgba(244,242,237,.6)">Digitale marketing &amp; ontwikkeling</text>
+        <text x="501.9" y="418" text-anchor="middle" style="font:600 17px Outfit,sans-serif" fill="#F4F2ED"><tspan x="501.9">Klant-</tspan><tspan x="501.9" dy="19">reizen</tspan></text>
+        <text x="501.9" y="499" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">E-boost</text>
+        <text x="501.9" y="521" text-anchor="middle" style="font:500 15px Manrope,sans-serif" fill="rgba(244,242,237,.8)">Digitale marketing &amp; ontwikkeling</text>
       </g>
       <g class="dk" data-b="1" data-r="0.34" style="--off:none;transition-delay:0.18s">
         <circle cx="138.1" cy="423" r="50" fill="rgba(174,63,116,.16)" stroke="#AE3F74" stroke-width="1.8"></circle>
-        <text x="138.1" y="419" text-anchor="middle" style="font:600 15.5px Outfit,sans-serif" fill="#F4F2ED"><tspan x="138.1">Mentale</tspan><tspan x="138.1" dy="17">vrijheid</tspan></text>
-        <text x="138.1" y="497" text-anchor="middle" style="font:700 12.5px Manrope,sans-serif" fill="rgba(244,242,237,.85)">Praktijk Glenn Jones</text>
-        <text x="138.1" y="515" text-anchor="middle" style="font:400 12px Manrope,sans-serif" fill="rgba(244,242,237,.6)">Psychologie</text>
+        <text x="138.1" y="418" text-anchor="middle" style="font:600 17px Outfit,sans-serif" fill="#F4F2ED"><tspan x="138.1">Mentale</tspan><tspan x="138.1" dy="19">vrijheid</tspan></text>
+        <text x="138.1" y="499" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">Praktijk Glenn Jones</text>
+        <text x="138.1" y="521" text-anchor="middle" style="font:500 15px Manrope,sans-serif" fill="rgba(244,242,237,.8)">Psychologie</text>
       </g>
       <g class="dk" data-b="1" data-r="0.51" style="--off:scale(.92);transition-delay:0.45s;transform-origin:320px 318px">
         <circle cx="320" cy="318" r="152" fill="url(#dHalo)"></circle>
@@ -1026,6 +1049,9 @@ section[hidden]{display:none!important}
      '</div><div class="rk-band rk-band2"><span>'+T.per2+'</span><b id="rk-v"></b></div></div>';
     [].forEach.call($('rk').querySelectorAll('.rk-i'),fitIn); rkUpd();
   }
+  // Apple-style carousel: the active card sits in the middle, neighbours peek in at both sides
+  function hlShift(track,card,first){var vp=track.parentNode,off=card.offsetLeft-first.offsetLeft,pad=parseFloat(getComputedStyle(track).paddingLeft)||0;
+    return Math.round((vp.clientWidth-card.offsetWidth)/2-pad-off)}
   function aiQ(back){var uk=RK.uk,nb=RK.nb,mn=RK.mn,fo=RK.fo,sd=RK.sd,pz=Math.round(nb*mn),
     eP=nb*mn/60*220*uk,eZ=sd*7.6*uk,eF=fo/100*1672*uk,tot=eP+eZ+eF,N=Math.max(1,Math.round(+(($('n')||{}).value)||1)),
     E=function(v){return '€ '+nf(Math.round(v))},D=function(v){return nf(v,v%1?1:0)},r=[];
@@ -1151,7 +1177,7 @@ section[hidden]{display:none!important}
   function put(html,cls){queue=queue.then(function(){var d=document.createElement('div');d.className=cls;d.innerHTML=html;cb.appendChild(d);scrollC();return d});return queue}
   function ops(list){return put(list.map(function(o,i){return '<button type="button" class="'+(i?'':'p')+'" data-o="'+o[0]+'">'+o[1]+'</button>'}).join(''),'ops')}
   function showChat(){document.body.classList.add('chat-on');chat.classList.add('on');chat.classList.remove('min');chat.setAttribute('aria-hidden','false');$('cpill').classList.remove('on')}
-  function foldChat(){chat.classList.add('min');document.body.classList.remove('chat-on');$('cpill').classList.add('on')}
+  function foldChat(){chat.style.setProperty('--pw',$('cpill').offsetWidth+'px');chat.classList.add('min');document.body.classList.remove('chat-on');$('cpill').classList.add('on')}
   $('cpill').addEventListener('click',showChat); $('cpill-t').textContent=NL?'Je impactrapport':'Your impact report';
   function rangeWidget(){
     var f=function(k,l,u){return '<div class="pdf"><label for="r-'+k+'">'+l+'</label><div class="w"><input id="r-'+k+'" data-k="'+k+'" inputmode="decimal" value="'+nf(RK[k],k.charAt(0)==='k'&&RK[k]%1?1:0)+'" style="width:'+(String(RK[k]).length+.8)+'ch"><small>'+u+'</small></div></div>'};
@@ -1394,6 +1420,13 @@ section[hidden]{display:none!important}
     return {go:go,pause:function(){if(st.playing){st.playing=false;paint()}}};
   }
 
+
+  // scroll sideways with a trackpad or mouse (shift + wheel) to move between cards
+  [].forEach.call(document.querySelectorAll('.hl-vp'),function(vp){var acc=0,lock=0,t0=0;
+    vp.addEventListener('wheel',function(e){var dx=e.deltaX||(e.shiftKey?e.deltaY:0);if(Math.abs(dx)<=Math.abs(e.shiftKey?0:e.deltaY))return;
+      e.preventDefault();var now=Date.now();if(now<lock)return;if(now-t0>250)acc=0;t0=now;acc+=dx;if(Math.abs(acc)<40)return;
+      var cs=[].slice.call(vp.querySelectorAll('.hl-card')),i=cs.findIndex(function(c){return !c.classList.contains('off')}),j=i+(acc>0?1:-1);acc=0;
+      if(i<0||j<0||j>=cs.length)return;lock=now+900;cs[j].click()},{passive:false})});
   // 4 · The challenge, Flanders
   (function(){
     var B=[
@@ -1420,7 +1453,7 @@ section[hidden]{display:none!important}
     var obs=[].slice.call(ost.querySelectorAll('.ob')), dts=[].slice.call(ost.querySelectorAll('.dots i'));
     var cards=[].slice.call(document.querySelectorAll('#fl-track .hl-card')), track=$('fl-track'), NF=B.length, cur=-1;
     function sizeCards(){[].forEach.call(document.querySelectorAll('.hl-card'),function(c){c.style.setProperty('--cw',c.offsetWidth+'px')});showCard(cur<0?0:cur,true)}
-    function showCard(c,now){if(c===cur&&!now)return;cur=c;cards.forEach(function(x,i){x.classList.toggle('off',i!==c)});var off=cards[c].offsetLeft-cards[0].offsetLeft;track.style.transform='translateX('+(-off)+'px)'}
+    function showCard(c,now){if(c===cur&&!now)return;cur=c;cards.forEach(function(x,i){x.classList.toggle('off',i!==c)});track.style.transform='translateX('+hlShift(track,cards[c],cards[0])+'px)'}
     window.addEventListener('resize',sizeCards); setTimeout(sizeCards,0);
     // words in, one after the other; each part lasts as long as reading it takes (≈ 4 words a second + a beat)
     lns.forEach(function(l){var i=0;[].forEach.call(l.querySelectorAll(':scope > span'),function(sp){var late=sp.classList.contains('late'),j=0;
@@ -1499,7 +1532,7 @@ section[hidden]{display:none!important}
       if(i)[].forEach.call(c.querySelectorAll('#br-kick,#br-words'),function(x){x.removeAttribute('id')});
       bc.push(c)}
     btrack.innerHTML=''; bc.forEach(function(c,i){c.dataset.c=i;btrack.appendChild(c)});
-    function bshow(c,now){if(c===bcur&&!now)return;bcur=c;bc.forEach(function(x,i){x.classList.toggle('off',i!==c)});var off=bc[c].offsetLeft-bc[0].offsetLeft,mx=Math.max(0,btrack.scrollWidth-btrack.parentNode.clientWidth);btrack.style.transform='translateX('+(-Math.min(off,mx))+'px)'}
+    function bshow(c,now){if(c===bcur&&!now)return;bcur=c;bc.forEach(function(x,i){x.classList.toggle('off',i!==c)});btrack.style.transform='translateX('+hlShift(btrack,bc[c],bc[0])+'px)'}
     window.addEventListener('resize',function(){setTimeout(function(){bshow(bcur<0?0:bcur,true)},50)});
     var paintBR=function(k,el){bc.forEach(function(c,i){var a=i===k,e=a?el:1e9,rp=Math.max(0,(e-LP)/(DURS[i]-LP));
         [].forEach.call(c.querySelectorAll('.bt'),function(b){b.classList.add('cur');b.setAttribute('aria-hidden',!a)});
@@ -1543,8 +1576,15 @@ section[hidden]{display:none!important}
       e.preventDefault();
       var jump=function(){var y=el.id==='top'?0:el.getBoundingClientRect().top+window.scrollY-(el.classList.contains('slide')?0:56);window.scrollTo(0,y);history.replaceState(null,'','#'+el.id)};
       if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){jump();return}
-      document.body.classList.add('jump');
-      setTimeout(function(){jump();requestAnimationFrame(function(){document.body.classList.remove('jump')})},150);
+      // smooth glide (the progress line under the menu follows along); snapping is paused during the glide
+      var y0=window.scrollY,y1=el.id==='top'?0:el.getBoundingClientRect().top+y0-(el.classList.contains('slide')?0:56),dist=y1-y0;
+      if(Math.abs(dist)<2){jump();return}
+      var de=document.documentElement,snap=de.style.scrollSnapType,dur=Math.min(1300,Math.max(650,Math.abs(dist)*.35)),t0=null;
+      de.style.scrollSnapType='none';if(window.__glide)cancelAnimationFrame(window.__glide);
+      var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+      var step=function(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/dur);window.scrollTo(0,Math.round(y0+dist*ease(k)));
+        if(k<1)window.__glide=requestAnimationFrame(step);else{window.__glide=0;de.style.scrollSnapType=snap;history.replaceState(null,'','#'+el.id)}};
+      window.__glide=requestAnimationFrame(step);
     });
   });
 

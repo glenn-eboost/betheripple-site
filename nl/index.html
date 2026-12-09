@@ -86,7 +86,7 @@ a{color:inherit}
 .ask .stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav) + 20px) var(--pad) 40px;overflow:hidden;background:radial-gradient(820px 420px at 50% 55%,rgba(41,52,67,.95) 0%,rgba(41,52,67,0) 72%),var(--navy)}
 .ask canvas.avg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ask .stick>h2,.ask .stick>p,.ask .stick>a{position:relative;z-index:1}
-.ask h2 em{font-style:normal;display:block}
+.ask h2 em{font-style:normal;display:block}.ask h2 .yo{font-weight:inherit;color:var(--tq)}
 .ask .l2,.ask .sub,.ask .cta{transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s ease}
 .ask.go .l2{opacity:0;transform:translateY(22px);filter:blur(8px)}.ask.go.s2 .l2{opacity:1;transform:none;filter:none}
 .ask.go .sub,.ask.go .cta{opacity:0;transform:translateY(16px)}.ask.go.s3 .sub,.ask.go.s3 .cta{opacity:1;transform:none}.ask.go.s3 .cta{transition-delay:.15s}
@@ -400,7 +400,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 <section class="slide ask pin snap" id="calc" aria-labelledby="calc-t">
  <div class="stick">
   <canvas class="avg" aria-hidden="true"></canvas>
-  <h2 id="calc-t"><span>Dit zijn gemiddelden.</span><br><em class="l2">Ontdek wat nicotine je organisatie kost.</em></h2>
+  <h2 id="calc-t"><span>Dit zijn gemiddelden.</span><br><em class="l2">Ontdek wat nicotine <b class="yo">jouw organisatie</b> kost.</em></h2>
   <p class="sub">Het duurt maar een paar minuten.</p>
   <a class="cta" href="mailto:glenn@joneshumaninnovation.be?subject=Ons%20Nicotine%20Impact%20Rapport">Vraag je Nicotine Impact Rapport aan</a>
  </div>

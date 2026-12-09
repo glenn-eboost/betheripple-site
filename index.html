@@ -656,6 +656,28 @@ section[hidden]{display:none!important}
 @media (max-width:600px){.chat{--pr:20px;--pb:20px;clip-path:inset(0 round 24px 24px 0 0)}.chat.min{height:78vh}}
 @media (min-width:1100px){.chat{--pr:20px;--pb:20px;border-radius:16px 0 0 16px;clip-path:inset(0 round 16px 0 0 16px)}.chat.min{height:auto}}
 @media (prefers-reduced-motion:reduce){.chat,.chat.min{transition:opacity .2s}}
+
+/* counter fits the sentence (9 dec, 18u12): number a bit smaller than the words, snug frame, centred on the letters */
+.q .stepper{height:.86em;padding:0 .02em;border-radius:.22em;transform:translateY(.03em)}
+.q .qty{font-size:.8em;height:1.25em;margin:-.2em 0;letter-spacing:-.02em}
+.q .step{height:calc(var(--h) * .66);width:max(30px,calc(var(--h) * .44))}
+
+/* CTA pair (9 dec 18u12): one clear orange action that answers the sentence above it; the explanation is a quiet text link */
+.hc-row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;margin-top:clamp(16px,2.6vh,28px)}
+.hc-q{margin:0;font:700 clamp(19px,min(1.9vw,2.9vh),26px)/1.25 Outfit,sans-serif;letter-spacing:-.01em;color:#F5F5F7;text-align:center;flex-basis:100%;transition:opacity .4s}
+.hc-q span{color:rgba(245,245,247,.55)}
+.impact.calc-on .hc-q{display:none}
+.hc-cta{gap:12px;padding:7px 26px 7px 7px;min-height:58px;font-size:17px}
+.hc-cta .cic{width:44px;height:44px;border-radius:50%;background:#1B232E;color:#F5F5F7;display:flex;align-items:center;justify-content:center;flex:none;--ck:#F1714D}
+.hc-cta .cic .ci{width:22px;height:22px}
+.topnav .cta .ci{--ck:var(--coral)}
+.impact:not(.calc-on) .hc2{background:none;box-shadow:none;min-height:0;padding:6px 4px;gap:8px;color:rgba(245,245,247,.72);font:600 15px Manrope,sans-serif}
+.impact:not(.calc-on) .hc2:hover{color:#F5F5F7;transform:none}
+.impact:not(.calc-on) .hc2 i{width:auto;height:auto;background:none;color:inherit}
+.impact:not(.calc-on) .hc2 i svg{width:16px;height:16px}
+.impact:not(.calc-on) .hc2 .hl1{text-decoration:underline;text-decoration-color:rgba(245,245,247,.3);text-underline-offset:4px}
+.impact.calc-on .hc-row{flex-direction:row;flex-wrap:wrap;justify-content:center}
+@media (max-width:760px){.hc-q{font-size:19px;padding:0 20px}.hc-cta{font-size:15px;min-height:50px;padding:5px 18px 5px 5px}.hc-cta .cic{width:38px;height:38px}.impact:not(.calc-on) .hc2{font-size:14px;padding:4px}}
 </style>
 </head>
 <body>
@@ -672,7 +694,7 @@ section[hidden]{display:none!important}
     <a href="#behind" data-s="behind">Over the ripple</a>
   </div>
   <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
-  <a class="cta" href="#impact"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg>Je jaarlijkse nicotinekost</a>
+  <a class="cta" href="#impact"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg>Je jaarlijkse nicotinekost</a>
 </nav>
 
 <main>
@@ -702,7 +724,7 @@ section[hidden]{display:none!important}
  </div>
  <div class="im-b" id="im-b" aria-hidden="true"><div class="rk rk-card" id="reken" role="region" aria-labelledby="rk-h2" tabindex="-1"><div class="rk-in" id="rk"></div></div></div>
  </div>
- <div class="hc-row"><button type="button" class="hc2" id="hc2" aria-expanded="false" aria-controls="im-b"><span class="hl1">Hoe komen we tot deze cijfers?</span><span class="hl2">De impact van nicotine</span><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><a class="cta hc-cta" href="#impact"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg><span>Voor jouw organisatie</span></a></div>
+ <div class="hc-row"><p class="hc-q"><span>Dit zijn gemiddelden.</span> Wat kost nicotine jouw organisatie?</p><a class="cta hc-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span>Bereken het voor jouw organisatie</span></a><button type="button" class="hc2" id="hc2" aria-expanded="false" aria-controls="im-b"><span class="hl1">Hoe komen we tot deze cijfers?</span><span class="hl2">De impact van nicotine</span><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
 
 </section>
 

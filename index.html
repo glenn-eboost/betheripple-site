@@ -590,7 +590,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 
   // the four numbers, each with its own explanation
   $('groups').innerHTML=GROUPS.map(function(g){
-    return '<div class="group"><svg class="gi" aria-hidden="true" viewBox="0 0 24 24" style="color:'+g.col+'">'+ICON[g.ic]+'</svg><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
+    return '<div class="group"><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
       return '<div class="it"><div class="v" id="v-'+k+'"></div><div class="lab"><span>'+INFO[k].l+'</span></div></div>';
     }).join('')+'</div></div>';
   }).join('');

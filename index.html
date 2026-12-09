@@ -116,6 +116,13 @@ a{color:inherit}
 .when{margin-top:clamp(56px,8vh,76px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 16px;font:600 clamp(22px,min(2.5vw,4vh),36px)/1.2 Outfit,sans-serif;color:var(--mute)}
 .when .who{color:var(--ink)}
 @media (max-width:600px){.when{gap:14px 12px;font-size:24px}.when .who{flex-basis:100%;max-width:15em;margin:0 auto}}
+/* the title is one sentence, with the number to play with in the middle of it */
+.q{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.14em .26em;max-width:13em;margin:0 auto;text-wrap:balance}
+.q .stepper{font-size:16px;letter-spacing:0}
+.q .step{width:clamp(44px,4.2vw,60px);height:clamp(44px,4.2vw,60px);font-size:clamp(22px,2vw,30px)}
+.q .qty{height:clamp(52px,5vw,72px);font-size:clamp(34px,3.6vw,56px)}
+.impact .seg{margin-top:clamp(40px,6vh,64px)}
+@media (max-width:600px){.q{margin-top:48px}}
 .stepper{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(244,242,237,.06);border-radius:99px;padding:5px}
 .play{position:absolute;right:14px;bottom:calc(100% + 22px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:#DCEE9B;white-space:nowrap;pointer-events:none}
 .play span{font:400 20px/1.6 "Homemade Apple",cursive}
@@ -375,17 +382,14 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 </section>
 
 <section class="slide impact snap" id="impact" aria-labelledby="impact-t">
-  <h2 class="big2" id="impact-t">What nicotine takes.</h2>
-  <div class="when">
-    <span>When</span>
+  <h2 class="big2 q" id="impact-t"><span class="w1">What</span>
     <span class="stepper">
       <span class="play" aria-hidden="true"><span>play with it</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <button type="button" class="step" id="minus" aria-label="Ten employees less">−</button>
       <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Number of employees hooked on nicotine" style="width:80px">
       <button type="button" class="step" id="plus" aria-label="Ten employees more">+</button>
     </span>
-    <span class="who" id="who" aria-live="polite">employee is kept hooked on nicotine.</span>
-  </div>
+    <span class="who" id="who" aria-live="polite">employee hooked on nicotine costs you.</span></h2>
   <div class="seg" id="seg" role="group" aria-label="Time period"></div>
   <div class="groups" id="groups"></div>
   <button type="button" class="howcalc" data-k="calc" aria-haspopup="dialog">How we calculate these numbers<i><span class="plus" aria-hidden="true">+</span></i></button>
@@ -637,7 +641,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     var V={prod:eur(3900*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 yrs'};
     for(var k in V){var el=$('v-'+k);var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];var h=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';if(el.innerHTML!==h)el.innerHTML=h}
     fitAll();
-    $('who').textContent=n===1?'employee is kept hooked on nicotine.':'employees are kept hooked on nicotine.';
+    $('who').textContent=n===1?'employee hooked on nicotine costs you.':'employees hooked on nicotine cost you.';
     [].forEach.call($('seg').children,function(b,k){b.setAttribute('aria-pressed',k===S.i)});
   }
   function setN(v){

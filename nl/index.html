@@ -75,9 +75,8 @@ a{color:inherit}
 .hero h1{font-weight:700;font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.02em}
 .hero h1 span{color:var(--tq)}
 .usp{margin:8px 0 0;font:500 clamp(19px,1.95vw,28px)/1.35 Outfit,sans-serif;color:var(--mute)}
-.usp .roi{font:inherit;color:var(--ink);white-space:nowrap;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:inherit}
-.usp .roi i{font-style:normal;width:22px;height:22px;margin-left:8px;border-radius:50%;background:rgba(244,242,237,.16);display:inline-flex;align-items:center;justify-content:center;font:500 16px/1 Outfit,sans-serif;transition:transform .25s,background-color .2s}
-.usp .roi:hover i{transform:rotate(90deg);background:rgba(244,242,237,.26)}
+.usp .roi{font:inherit;color:var(--ink);white-space:nowrap;background:none;border:0;padding:0;margin:0;cursor:pointer;display:inline;vertical-align:baseline;transition:color .2s}
+.usp .roi:hover,.usp .roi:focus-visible{color:var(--tq)}
 .sheet .src[hidden],.sheet .lead[hidden]{display:none}
 .sheet .lead{margin:14px 0 0;font:500 19px/1.5 Manrope,sans-serif;color:#424245;max-width:46em}
 .sheet .grid li b{color:#1D1D1F}
@@ -394,7 +393,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   <div class="txt">
     <div class="eyebrow">Onze missie 2027</div>
     <h1 id="mission">1.000 mensen bevrijden van nicotine. <span>Samen.</span></h1>
-    <p class="usp">Eén live dag. Drie jaar begeleiding. <button type="button" class="roi infobtn" data-k="roi" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ROI gegarandeerd.<i aria-hidden="true">+</i></button></p>
+    <p class="usp">Eén live dag. Drie jaar begeleiding. <button type="button" class="roi infobtn" data-k="roi" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ROI gegarandeerd.</button></p>
   </div>
 </section>
 

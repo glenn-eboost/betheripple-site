@@ -879,6 +879,21 @@ section[hidden]{display:none!important}
 @media (min-width:761px){.hl-card.fl h2.line[data-k="0"]{top:auto!important;bottom:calc(72 * var(--u));left:calc(72 * var(--u))!important;font-size:calc(62 * var(--u))!important;width:calc(470 * var(--u))!important}
   .fl .ph2[data-k="0"]::after{background:linear-gradient(0deg,rgba(8,12,18,.62) 0%,rgba(8,12,18,.22) 38%,rgba(8,12,18,0) 62%)}}
 .rip-bg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* 21u05 About the ripple: pause button; first photo runs to the card edges and melts into the card; name with chips */
+#behind .hl-ppw{display:flex!important;position:relative;width:44px;height:44px}
+#behind .hl-ppw .ring{display:none}
+#behind .hl-ppw .pp{width:44px;height:44px}
+@media (min-width:761px){
+  .hl-card.br .card2{top:0;right:0;bottom:0;left:calc(600 * var(--u));border-radius:0;box-shadow:none;background:transparent;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 14%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 14%,#000 30%)}
+}
+.br .bt b{font-weight:800}
+
+.org-how{gap:9px}
+.org-how .chev{width:7px;height:12px;flex:none;margin-left:2px;transition:transform .25s ease}
+.org-how:hover .chev{transform:translateX(3px)}
+@media (max-width:760px){.hl-card.br .br-svg{top:auto!important;bottom:6px}.hl-card.br .bt[data-k="1"] p{font-size:14px;line-height:1.35;margin-top:10px}}
 </style>
 </head>
 <body>
@@ -932,7 +947,7 @@ section[hidden]{display:none!important}
    <button type="button" class="org-t infobtn" data-k="sick" aria-haspopup="dialog"><b><em id="o-sick"></em> <small>days</small></b><span>extra sick leave</span></button>
    <button type="button" class="org-t infobtn" data-k="out" aria-haspopup="dialog"><b><em id="o-hrs"></em> <small>h</small></b><span>extra breaks</span></button>
   </div>
-  <div class="org-cta"><p class="org-q">What does nicotine cost your organisation?</p><button type="button" class="org-how" id="o-how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg><span>Scientifically backed</span> <i aria-hidden="true">→</i></button></div>
+  <div class="org-cta"><button type="button" class="org-how" id="o-how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg><span>Scientifically backed</span><svg class="chev" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  </div>
  <div class="org-r">
   <div class="org-chart" id="o-chart"><div class="org-bars" id="o-bars" aria-hidden="true"></div><div class="org-hd" id="o-hd" aria-hidden="true"><i id="o-hd-t"></i></div><input class="org-in" id="o-in" type="range" min="1" max="60" step="1" value="12" aria-label="Period in months"></div>
@@ -1009,7 +1024,7 @@ section[hidden]{display:none!important}
       <g class="dk" data-b="1" data-r="0" style="--off:none;transition-delay:0s">
         <circle cx="320" cy="108" r="50" fill="rgba(241,113,77,.14)" stroke="#F1714D" stroke-width="1.8"></circle>
         <text x="320" y="103" text-anchor="middle" style="font:600 17px Outfit,sans-serif" fill="#F4F2ED"><tspan x="320">Immersive</tspan><tspan x="320" dy="19">experiences</tspan></text>
-        <text x="320" y="18" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">Jones Events</text>
+        <text x="320" y="18" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">1 · Jones Events</text>
         <text x="320" y="39" text-anchor="middle" style="font:500 15px Manrope,sans-serif" fill="rgba(244,242,237,.8)">Events &amp; entertainment</text>
       </g>
       <g class="dk" data-b="1" data-r="0.51" style="--off:translate(0px,-20px);transition-delay:0s">
@@ -1035,13 +1050,13 @@ section[hidden]{display:none!important}
       <g class="dk" data-b="1" data-r="0.17" style="--off:none;transition-delay:0.18s">
         <circle cx="501.9" cy="423" r="50" fill="rgba(85,199,199,.14)" stroke="#55C7C7" stroke-width="1.8"></circle>
         <text x="501.9" y="418" text-anchor="middle" style="font:600 17px Outfit,sans-serif" fill="#F4F2ED"><tspan x="501.9">Customer</tspan><tspan x="501.9" dy="19">journeys</tspan></text>
-        <text x="501.9" y="499" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">E-boost</text>
+        <text x="501.9" y="499" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">2 · e-boost</text>
         <text x="501.9" y="521" text-anchor="middle" style="font:500 15px Manrope,sans-serif" fill="rgba(244,242,237,.8)">Digital marketing &amp; development</text>
       </g>
       <g class="dk" data-b="1" data-r="0.34" style="--off:none;transition-delay:0.18s">
         <circle cx="138.1" cy="423" r="50" fill="rgba(174,63,116,.16)" stroke="#AE3F74" stroke-width="1.8"></circle>
         <text x="138.1" y="418" text-anchor="middle" style="font:600 17px Outfit,sans-serif" fill="#F4F2ED"><tspan x="138.1">Mental</tspan><tspan x="138.1" dy="19">freedom</tspan></text>
-        <text x="138.1" y="499" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">Glenn Jones practice</text>
+        <text x="138.1" y="499" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#F4F2ED">3 · Glenn Jones practice</text>
         <text x="138.1" y="521" text-anchor="middle" style="font:500 15px Manrope,sans-serif" fill="rgba(244,242,237,.8)">Psychology</text>
       </g>
       <g class="dk" data-b="1" data-r="0.51" style="--off:scale(.92);transition-delay:0.45s;transform-origin:320px 318px">
@@ -1782,8 +1797,8 @@ section[hidden]{display:none!important}
   // 7 · Behind the ripple: one thing moves at a time, first the words on the left, then the right side
   (function(){
     var B=[
-      {h:'Every ripple starts with one person.',s:'Glenn Jones. Psychotherapist, entrepreneur for 25 years and founder of Be the ripple.',chips:['Founder','Psychotherapist','Ex-smoker','Public speaker']},
-      {h:'Glenn’s journey towards mental freedom.',slogan:['Three worlds, one mission:','helping people overcome what once seemed impossible.']},
+      {h:'Every ripple starts with one person.',s:'Glenn Jones',chips:['Founder of <b>be</b> the ripple','Psychotherapist','Entrepreneur for 25 years','Ex-smoker','Public speaker']},
+      {h:'Three companies. One thread.',s:'Jones Events, e-boost and his practice as a psychotherapist. be the ripple, his new start-up, brings those talents together.'},
       {h:'Research first. Then proof of results. Now time to scale.',wide:true},
       {h:'Our standards.',s:'In everything we do:'}
     ];
@@ -1803,7 +1818,7 @@ section[hidden]{display:none!important}
       var x='<h2 aria-label="'+esc(b.h)+'"><span aria-hidden="true">'+h+'</span></h2>';
       if(b.s)x+='<p>'+esc(b.s)+'</p>';
       if(b.slogan)x+='<p class="slogan">'+esc(b.slogan[0])+'<br><span>'+esc(b.slogan[1])+'</span></p>';
-      if(b.chips)x+='<div class="chips">'+b.chips.map(function(c,i){return '<span data-b="'+k+'" data-l="'+(1200+i*200)+'">'+esc(c)+'</span>'}).join('')+'</div>';
+      if(b.chips)x+='<div class="chips">'+b.chips.map(function(c,i){return '<span data-b="'+k+'" data-l="'+(1200+i*200)+'">'+esc(c).replace(/&lt;(\/?)b&gt;/g,'<$1b>')+'</span>'}).join('')+'</div>';
       return '<div class="bt'+(b.wide?' wide':'')+'" data-k="'+k+'" aria-hidden="true">'+x+'</div>';
     }).join('');
     $('br-tl-in').innerHTML='<div class="tl-past"></div><div class="tl-fut"></div>'+T.map(function(t,i){

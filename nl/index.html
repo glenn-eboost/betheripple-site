@@ -427,7 +427,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
  <div class="stick">
   <h2 class="big2 rv" id="people-t">Je mensen.</h2>
   <div class="swap rv">
-    <p class="lead la">Wie vastzit aan nicotine, kost je <span>€3.900 per jaar.</span><br><b>Hier gaat het naartoe.</b></p>
+    <p class="lead la">Wie vastzit aan nicotine, kost je <span>€3.700 per jaar.</span><br><b>Hier gaat het naartoe.</b></p>
     <p class="lead lb">Een deel van je team <span>luistert naar nicotine.</span><br><b>Meer dan je denkt.</b></p>
   </div>
   <div class="rail">
@@ -557,7 +557,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   var YR=[1/12,1,3,5], LABELS=['1 maand','1 jaar','3 jaar','5 jaar'];
   var SRC_ORG='Bronnen: Berman et al., Tobacco Control 2014 · Weng et al., Addiction 2013 · Statbel, loonkost 2024';
   var INFO={
-    prod:{l:'productiviteits­verlies',k:'Kost voor je organisatie',tl:'Verloren productiviteit',pts:['Per medewerker die rookt, gaan elk jaar zo’n 94 werkuren verloren:','55 u extra rookpauzes (15 min per dag), 22 u extra ziekteverzuim (2,9 dagen), 17 u verloren focus (1%).','Aan €38 per uur voor arbeiders en €54 voor bedienden, in een bedrijf met 250+ medewerkers en 60% arbeiders: ≈ €3.900 per jaar.','Dat krijg je allemaal terug zodra ze vrij zijn.'],src:SRC_ORG},
+    prod:{l:'productiviteits­verlies',k:'Kost voor je organisatie',tl:'Verloren productiviteit',pts:['Per medewerker die rookt, gaan elk jaar zo’n 94 werkuren verloren:','55 u extra rookpauzes (15 min per dag), 22 u extra ziekteverzuim (2,9 dagen), 17 u verloren focus (1%).','Aan €38 per uur voor arbeiders en €45 voor bedienden, in een bedrijf met 250+ medewerkers en 60% arbeiders: ≈ €3.700 per jaar.','Dat krijg je allemaal terug zodra ze vrij zijn.'],src:SRC_ORG},
     fte:{l:'extra aanwervingen nodig',k:'Kost voor je organisatie',tl:'Extra aanwervingen nodig',pts:['94 uur per jaar per medewerker die rookt.','Een voltijdse job telt zo’n 1.672 uur per jaar (220 dagen × 7,6 u).','Elke 18 medewerkers die roken, kosten dus samen ongeveer één voltijdse job aan tijd.'],src:SRC_ORG},
     pay:{l:'brutoloon die opgaat aan nicotine',k:'Kost voor je medewerker',tl:'Een loonsverhoging, opgegaan aan nicotine',pts:['Wie rookt, geeft zo’n €235 netto per maand uit (13,9 sigaretten per dag).','Om €235 netto over te houden, heeft een gemiddelde Belgische werknemer ≈ €520 bruto nodig.','Alsof je elke maand een brutoverhoging van €520 misloopt. Aan de prijzen van vandaag.'],src:'Bronnen: Sciensano 2023-24 · Belgische pakjesprijzen'},
     life:{l:'van hun leven op het spel',k:'Kost voor je medewerker',tl:'Levensjaren op het spel',pts:['Ongeveer de helft van alle rokers sterft er vroegtijdig aan.','Gemiddeld verliezen ze 14 levensjaren.','Stoppen geeft jaren terug: hoe vroeger, hoe meer.'],src:'Bron: Europese Commissie, Volksgezondheid · Tabak'},
@@ -673,7 +673,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   window.addEventListener('resize',function(){fitQ()});
   function render(){
     var n=S.n,yrs=YR[S.i],fte=94*n/1672,fteTxt=fte>=10?Math.round(fte)+'':fte.toFixed(1).replace('.',',');
-    var V={prod:eur(3900*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 jaar'};
+    var V={prod:eur(3700*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 jaar'};
     for(var k in V){var el=$('v-'+k);var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];var h=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';if(el.innerHTML!==h)el.innerHTML=h}
     fitAll(); fitQ();
     $('who').textContent=n===1?'medewerker.':'medewerkers.';

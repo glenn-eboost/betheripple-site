@@ -137,6 +137,7 @@ a{color:inherit}
 .q .play{bottom:auto;right:auto;top:calc(100% + 14px);left:58%;flex-direction:row-reverse;align-items:flex-start;transform:rotate(-3deg)}
 .q .play svg{transform:rotate(180deg);margin:-10px 2px 0 0}
 @media (max-width:600px){.q .play{left:50%;transform:translateX(-42%) rotate(-3deg)}}
+.slide.impact{background:radial-gradient(900px 420px at 50% 14%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy)}
 .impact .seg{margin-top:clamp(72px,10vh,104px)}
 
 .stepper{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(244,242,237,.06);border-radius:99px;padding:5px}
@@ -155,7 +156,7 @@ a{color:inherit}
 @media (max-width:520px){.seg{margin-top:44px}.seg button{padding:10px 13px;font-size:15px}}
 .groups{margin-top:clamp(20px,3.5vh,32px);width:100%;max-width:1080px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left}
 @media (max-width:900px){.groups{grid-template-columns:1fr;gap:16px}}
-.group{background:rgba(244,242,237,.06);border-radius:28px;padding:clamp(22px,min(2.5vw,3.6vh),34px) clamp(22px,2.6vw,38px);display:flex;flex-direction:column;gap:clamp(16px,2.6vh,24px)}
+.group{background:#282E37;border-radius:28px;padding:clamp(22px,min(2.5vw,3.6vh),34px) clamp(22px,2.6vw,38px);display:flex;flex-direction:column;gap:clamp(16px,2.6vh,24px)}
 .group{position:relative}
 /* a quiet icon top right: the organisation, or one person */
 .group{overflow:hidden}.group>*{position:relative;z-index:1}
@@ -559,7 +560,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   var INFO={
     prod:{l:'productiviteits­verlies',k:'Kost voor je organisatie',tl:'Verloren productiviteit',pts:['Per medewerker die rookt, gaan elk jaar zo’n 94 werkuren verloren:','55 u extra rookpauzes (15 min per dag), 22 u extra ziekteverzuim (2,9 dagen), 17 u verloren focus (1%).','Aan €38 per uur voor arbeiders en €45 voor bedienden, in een bedrijf met 250+ medewerkers en 60% arbeiders: ≈ €3.700 per jaar.','Dat krijg je allemaal terug zodra ze vrij zijn.'],src:SRC_ORG},
     fte:{l:'extra aanwervingen nodig',k:'Kost voor je organisatie',tl:'Extra aanwervingen nodig',pts:['94 uur per jaar per medewerker die rookt.','Een voltijdse job telt zo’n 1.672 uur per jaar (220 dagen × 7,6 u).','Elke 18 medewerkers die roken, kosten dus samen ongeveer één voltijdse job aan tijd.'],src:SRC_ORG},
-    pay:{l:'brutoloon die opgaat aan nicotine',k:'Kost voor je medewerker',tl:'Een loonsverhoging, opgegaan aan nicotine',pts:['Wie rookt, geeft zo’n €235 netto per maand uit (13,9 sigaretten per dag).','Om €235 netto over te houden, heeft een gemiddelde Belgische werknemer ≈ €520 bruto nodig.','Alsof je elke maand een brutoverhoging van €520 misloopt. Aan de prijzen van vandaag.'],src:'Bronnen: Sciensano 2023-24 · Belgische pakjesprijzen'},
+    pay:{l:'brutoloon naar nicotine',k:'Kost voor je medewerker',tl:'Een loonsverhoging, opgegaan aan nicotine',pts:['Wie rookt, geeft zo’n €235 netto per maand uit (13,9 sigaretten per dag).','Om €235 netto over te houden, heeft een gemiddelde Belgische werknemer ≈ €520 bruto nodig.','Alsof je elke maand een brutoverhoging van €520 misloopt. Aan de prijzen van vandaag.'],src:'Bronnen: Sciensano 2023-24 · Belgische pakjesprijzen'},
     life:{l:'van hun leven op het spel',k:'Kost voor je medewerker',tl:'Levensjaren op het spel',pts:['Ongeveer de helft van alle rokers sterft er vroegtijdig aan.','Gemiddeld verliezen ze 14 levensjaren.','Stoppen geeft jaren terug: hoe vroeger, hoe meer.'],src:'Bron: Europese Commissie, Volksgezondheid · Tabak'},
     out:{k:'Pauzes',tl:'Rookpauzes',pts:['Gemiddeld 15 minuten extra per dag, bovenop de gewone pauzes.','Op een jaar is dat zo’n 55 werkuren.','Studies vinden 8 tot 30 minuten per dag; 15 ligt in het midden.'],src:'Bron: Berman et al., Tobacco Control 2014'},
     sick:{k:'Ziektedagen',tl:'Extra ziekteverzuim',pts:['Gemiddeld 2,9 ziektedagen per jaar meer dan collega’s die niet roken.','Dat is zo’n 22 werkuren per jaar.'],src:'Bronnen: Weng et al., Addiction 2013 · Rookvrije Generatie (NL)'},

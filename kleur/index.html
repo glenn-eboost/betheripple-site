@@ -679,6 +679,23 @@ section[hidden]{display:none!important}
 .impact:not(.calc-on) .hc2 .hl1{text-decoration:underline;text-decoration-color:rgba(245,245,247,.3);text-underline-offset:4px}
 .impact.calc-on .hc-row{flex-direction:row;flex-wrap:wrap;justify-content:center}
 @media (max-width:760px){.hc-q{font-size:19px;padding:0 20px}.hc-cta{font-size:15px;min-height:50px;padding:5px 18px 5px 5px}.hc-cta .cic{width:38px;height:38px}.impact:not(.calc-on) .hc2{font-size:14px;padding:4px}}
+
+/* The challenge as an online ad (9 dec, 18u14): big type, word by word, slow Ken Burns on every photo, text always readable */
+@media (prefers-reduced-motion:no-preference){
+.hl-card .ph2 img,.hl-card .ph2 video{transition:none;transform:none;animation:kbA var(--kb,7s) linear both;animation-play-state:paused}
+.hl-card .ph2[data-k="1"] img,.hl-card .ph2[data-k="1"] video,.hl-card .ph2[data-k="3"] img{animation-name:kbB}
+.hl-card .ph2.cur img,.hl-card .ph2.cur video{animation-play-state:running}
+@keyframes kbA{from{transform:scale(1.16) translate(-1.6%,1%)}to{transform:scale(1.03) translate(1%,-.6%)}}
+@keyframes kbB{from{transform:scale(1.03) translate(1.4%,.4%)}to{transform:scale(1.16) translate(-1.4%,-1%)}}
+.hl-card h2.line .wd{transform:translateY(.38em) scale(.94);transition:opacity .28s ease,transform .5s cubic-bezier(.2,.9,.3,1.25)}
+.hl-card h2.line.cur .wd{transition-delay:calc(var(--i) * 120ms)}
+.hl-card h2.line .late.on .wd{transition-delay:calc(var(--j) * 120ms)}
+}
+.fl .ph2{transition:opacity .6s ease}
+.fl .ph2::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,18,.55) 0%,rgba(8,12,18,.18) 45%,rgba(8,12,18,0) 70%),linear-gradient(90deg,rgba(8,12,18,.62) 0%,rgba(8,12,18,.3) 38%,rgba(8,12,18,0) 66%)}
+.hl-card.fl h2.line{text-shadow:0 2px 20px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35);line-height:1.02;letter-spacing:-.025em}
+@media (min-width:761px){.hl-card.fl h2.line{font-size:calc(90 * var(--u))!important;width:calc(860 * var(--u))!important;top:calc(70 * var(--u))!important}}
+@media (max-width:760px){.hl-card.fl h2.line{font-size:clamp(26px,7.4vw,36px)!important;top:34px!important}.fl .ph2{height:48%}.org .ob{top:34px}.org .dots{grid-template-columns:repeat(10,calc(22 * var(--u)));gap:calc(10 * var(--u));bottom:24px}.org .dots i{width:calc(22 * var(--u));height:calc(22 * var(--u))}.fl .ph2::after{background:linear-gradient(180deg,rgba(8,12,18,.35) 0%,rgba(8,12,18,0) 40%)}}
 </style>
 </head>
 <body>
@@ -1485,7 +1502,7 @@ section[hidden]{display:none!important}
     var LATE=lns.map(function(l){var a=l.querySelector(':scope > span:not(.late)');return a?Math.round(500+wc(a.textContent)*240):1500});
     var DUR=lns.map(function(l){return rd(wc(l.textContent))}).concat(OB.map(function(o){return rd(wc((o[0]==='€__'?'€3.000':o[0])+' '+o[1]))+600}));
     var playMode=function(){var S=story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:DUR,groups:[NF],glabels:NLc?['Vlaanderen','Jouw organisatie']:['Flanders','Your organisation'],
-      enter:function(k){showCard(k<NF?0:1);phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
+      enter:function(k){showCard(k<NF?0:1);var im=phs[k]&&phs[k].querySelector('img,video');if(im){im.style.setProperty('--kb',(DUR[k]+1600)+'ms');im.style.animation='none';void im.offsetWidth;im.style.animation=''}phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
       paint:function(k,el){phs.forEach(function(p,i){p.classList.toggle('cur',i===k||(k>=NF&&i===NF-1))});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=LATE[i])});
         var o=k-NF; obs.forEach(function(b,i){b.classList.toggle('cur',i===o)}); if(o===1&&window.RKfmt)obs[1].querySelector('b').textContent=RKfmt();
         if(o>=0){var n=OB[o][2],t=OB[o][3];dts.forEach(function(d,i){d.className=i<n?t:'';d.style.setProperty('--d',(i*0.008).toFixed(3)+'s')})}}});

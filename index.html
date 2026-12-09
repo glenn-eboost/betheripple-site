@@ -798,6 +798,49 @@ section[hidden]{display:none!important}
 .rk-top .rk-cta .cic{width:40px;height:40px}
 @media (max-width:760px){.rk-top{flex-wrap:nowrap}.rk-top .rk-cta{min-height:42px;padding:3px 12px 3px 3px;gap:8px}.rk-top .rk-cta .cic{width:34px;height:34px}.rk-top .rk-cta span{font-size:12.5px;white-space:nowrap}.rk-back span{display:none}.rk-cta .l{display:none}.rk-cta .s{display:inline!important}.rk-back{padding:0 11px;flex:none}}
 .rk-cta .s{display:none}
+
+/* 20u35 round: organisation slide in blocks; calculation card compact; challenge with ambient light and a play/pause button */
+.org .q{margin-top:14px}
+.org-big{margin-top:clamp(56px,9vh,96px)}
+.org-tiles{margin-top:28px}
+.org-cta{margin-top:clamp(56px,9vh,96px);row-gap:16px}
+.org-q{font-size:clamp(24px,2.2vw,32px);margin:0}
+.org-how svg{width:18px;height:18px;flex:none}
+.org-how i{font-style:normal}
+/* opening by scroll */
+.impact.pre .org{opacity:0}
+.impact.pre .org-intro{visibility:visible}
+.impact.swap .org-intro{transition:opacity .5s ease,transform .5s ease;opacity:0!important;transform:translateY(-20px)!important}
+.impact.swap .org-l{animation:oiC .9s cubic-bezier(.2,.8,.2,1) .25s both}.impact.swap .org-r{animation:oiC .9s cubic-bezier(.2,.8,.2,1) .45s both}
+.impact.swap .org{opacity:1}
+@keyframes oiC{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.org-intro{flex-direction:column;gap:.18em;font-size:clamp(36px,min(4.6vw,8vh),72px)}
+.org-intro span+span{color:#8A95A3;font-size:.62em;letter-spacing:-.015em}
+.org-intro b{color:#F1714D;font-weight:700}
+@media (max-width:760px){.impact.swap .org>*{animation:none}.org-cta{margin-top:40px}}
+/* calculation card */
+.rk-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font-size:15px}
+.rk-sci{display:inline-flex;align-items:center;gap:7px;color:#1B232E}.rk-sci svg{width:18px;height:18px;color:#2F8F8F}
+.rk-hint{display:inline-flex;align-items:flex-end;gap:6px;margin-left:12px;color:#2F8F8F;font:600 21px/1 Caveat,cursive;white-space:nowrap;transform:rotate(-2deg) translateY(-6px)}
+.rk-hint svg{width:38px;height:24px;flex:none}
+.rk.rk-card h2{font-size:clamp(26px,min(2.6vw,4.6vh),36px)}
+.rk-row{padding:9px 0}
+.rk-sec{margin-top:clamp(12px,2vh,20px)}
+.rk-band{padding:11px 20px;margin-top:8px}
+.rk-end{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px}
+.rk-end p{margin:0;font:700 18px/1.3 Outfit,sans-serif;color:#1B232E}.rk-end p span{color:#7A828D}
+.rk-end .rk-cta2{box-shadow:none;min-height:48px;padding:4px 20px 4px 4px;gap:10px;font-size:15px}
+.rk-end .rk-cta2 .cic{width:40px;height:40px}
+.rk-top{margin-bottom:10px}
+@media (max-width:760px){.rk-hint{display:flex;margin:8px 0 0;font-size:19px}.rk-end p{font-size:16px}}
+/* challenge: ambient light behind the cards, following the photo */
+#challenge{position:relative}
+.hl-amb{position:absolute;left:18%;right:18%;top:24%;bottom:14%;border-radius:50%;background-color:#3f8e9e;filter:blur(140px);opacity:.38;pointer-events:none;transition:background-color 1.4s ease;z-index:0}
+#challenge>*:not(.hl-amb){position:relative;z-index:1}
+#challenge .hl-ppw{display:flex!important;position:relative;width:44px;height:44px}
+#challenge .hl-ppw .ring{display:none}
+#challenge .hl-ppw .pp{width:44px;height:44px}
+@media (prefers-reduced-motion:reduce){.hl-amb{transition:none}}
 </style>
 </head>
 <body>
@@ -830,7 +873,7 @@ section[hidden]{display:none!important}
 <section class="slide impact snap" id="impact" aria-labelledby="impact-t">
  <div class="imx" id="imx">
  <div class="im-a" id="im-a">
- <div class="org-intro" aria-hidden="true"><span>De grip van nicotine</span> <span>op jouw organisatie.</span></div>
+ <div class="org-intro" aria-hidden="true"><span><b>De tabaksindustrie</b> zit mee in jouw bedrijf.</span> <span>Ongezien. En jij betaalt de rekening.</span></div>
  <div class="org">
  <div class="org-l">
   <div class="org-k">Voor je organisatie</div>
@@ -850,7 +893,7 @@ section[hidden]{display:none!important}
    <button type="button" class="org-t infobtn" data-k="sick" aria-haspopup="dialog"><b><em id="o-sick"></em> <small>dagen</small></b><span>extra ziekteverzuim</span></button>
    <button type="button" class="org-t infobtn" data-k="out" aria-haspopup="dialog"><b><em id="o-hrs"></em> <small>u</small></b><span>extra pauzes</span></button>
   </div>
-  <div class="org-cta"><p class="org-q"><span>Dit zijn gemiddelden.</span> Wat kost nicotine jouw organisatie?</p><a class="cta hc-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span>Bereken het met jullie cijfers</span></a><button type="button" class="org-how" id="o-how">Hoe we rekenen <span aria-hidden="true">→</span></button></div>
+  <div class="org-cta"><p class="org-q">Wat kost nicotine jouw organisatie?</p><button type="button" class="org-how" id="o-how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg><span>Wetenschappelijk onderbouwd</span> <i aria-hidden="true">→</i></button></div>
  </div>
  <div class="org-r">
   <div class="org-chart" id="o-chart"><div class="org-bars" id="o-bars" aria-hidden="true"></div><div class="org-hd" id="o-hd" aria-hidden="true"><i id="o-hd-t"></i></div><input class="org-in" id="o-in" type="range" min="1" max="60" step="1" value="12" aria-label="Periode in maanden"></div>
@@ -861,7 +904,7 @@ section[hidden]{display:none!important}
   <div class="seg" id="seg" role="group" aria-label="Periode" hidden></div>
   <div class="groups" id="groups" hidden></div>
  </div>
- <div class="im-b" id="im-b" aria-hidden="true"><div class="rk rk-card" id="reken" role="region" aria-labelledby="rk-h2" tabindex="-1"><div class="rk-top"><button type="button" class="rk-back" id="rk-back"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Terug naar de impact</span></button><a class="cta hc-cta rk-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span class="l">Bereken het voor jouw organisatie</span><span class="s">Voor jouw organisatie</span></a></div><div class="rk-in" id="rk"></div></div></div>
+ <div class="im-b" id="im-b" aria-hidden="true"><div class="rk rk-card" id="reken" role="region" aria-labelledby="rk-h2" tabindex="-1"><div class="rk-top"><button type="button" class="rk-back" id="rk-back"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Terug naar de impact</span></button></div><div class="rk-in" id="rk"></div></div></div>
  </div>
  <div class="hc-row"><p class="hc-q"><span>Dit zijn gemiddelden.</span> Wat kost nicotine jouw organisatie?</p><a class="cta hc-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span>Bereken het voor jouw organisatie</span></a><button type="button" class="hc2" id="hc2" aria-expanded="false" aria-controls="im-b"><span class="hl1">Hoe komen we tot deze cijfers?</span><span class="hl2">De impact van nicotine</span><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
 
@@ -893,13 +936,13 @@ section[hidden]{display:none!important}
  </div>
 </section>
 
-<section class="slide end pin snap" id="why" aria-label="Waarom">
+<section class="slide end pin snap" id="why" aria-label="Waarom" hidden>
  <div class="stick">
   <p class="closing"><span class="l1"><small>Niet omdat ze zwak zijn.</small> <b>Maar omdat een product hen</b></span><span class="kp">doelbewust vasthoudt.</span></p>
  </div>
 </section>
 
-<section class="hl" id="challenge" aria-labelledby="fl-kick">
+<section class="hl" id="challenge" aria-labelledby="fl-kick"><div class="hl-amb" id="fl-amb" aria-hidden="true"></div>
   <h2 class="hl-h" id="fl-kick">De uitdaging.</h2>
   <div class="hl-vp"><div class="hl-track" id="fl-track">
     <div class="hl-card fl" data-c="0"><div id="fl-ph"></div><div class="stage"><div class="s-kick">Vlaanderen</div><div id="fl-lines" aria-live="polite"></div></div></div>
@@ -1128,7 +1171,7 @@ section[hidden]{display:none!important}
   function eu(v){return '€'+nf(Math.round(v))}
   var HATI='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
   var T=NL?{
-    k:'',h:'<span class="g">Dit zijn gemiddelden.</span> Bereken wat nicotine jullie jaarlijks kost.',
+    k:'',h:'Zo berekenen we dit.',
     br:'Rookpauzes',sk:'Ziekteverzuim',fo:'Focus',yr:'Per jaar',ct:'Loonkost',
     brf:function(a,b){return a+' × '+b+' per dag × 220 werkdagen'},skf:'2,9 extra ziektedagen × 7,6 uur',fof:function(p){return p+'% van 1.672 werkuren'},
     hr:' u',wk:'arbeider',st:'bediende',min:' min',
@@ -1158,7 +1201,7 @@ section[hidden]{display:none!important}
     co1:'Voor welk bedrijf maken we het rapport?',coph:'Naam van je bedrijf',cogo:'Verder',copick:'Kies je bedrijf:',cook:'Klopt',coq:function(n,a,b){return '<b>'+n+'</b>'+a+'<br>'+b},cono:'Dan vul ik het zelf aan in het rapport.',
     gq:function(r){return 'Beoordeel kort en onafhankelijk deze berekening van productiviteitsverlies door roken of vapen per medewerker per jaar, voor een Belgisch bedrijf: '+r+'. Is de rekenmethode redelijk onderbouwd volgens wetenschappelijk onderzoek? Antwoord in het Nederlands, kort.'}
   }:{
-    k:'',h:'<span class="g">These are averages.</span> Calculate what nicotine costs you each year.',
+    k:'',h:'This is how we calculate it.',
     br:'Smoke breaks',sk:'Sick leave',fo:'Focus',yr:'Per year',ct:'Wage cost',
     brf:function(a,b){return a+' × '+b+' a day × 220 working days'},skf:'2.9 extra sick days × 7.6 hours',fof:function(p){return p+'% of 1,672 working hours'},
     hr:' h',wk:'worker',st:'staff',min:' min',
@@ -1199,15 +1242,17 @@ section[hidden]{display:none!important}
   function rkRow(n,title,det,hid,info){return '<div class="rk-row"><div class="rk-tx"><b>'+title+'</b><span>'+det+'</span></div><div class="rk-h" id="'+hid+'"></div><button type="button" class="rk-more" aria-expanded="false" aria-controls="rk-i'+n+'" aria-label="'+esc(T.more)+'">i</button></div>'+
     '<div class="rk-info" id="rk-i'+n+'" hidden>'+info[0]+'<small>'+HATI+'<span><b>'+(NL?'Bronnen':'Sources')+'</b> '+info[1].replace(/^Sources?:\s*/,'')+'</span></small></div>'}
   function rkDraw(){
-    $('rk').innerHTML='<h2 id="rk-h2">'+T.h+'</h2><p class="rk-sub">'+T.sub+' <em>'+T.tip2+'</em></p>'+
+    var HAT='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>',ARW='<svg viewBox="0 0 46 30" aria-hidden="true" fill="none"><path d="M44 22C30 26 16 22 7 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 15 6 6l9 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    $('rk').innerHTML='<h2 id="rk-h2">'+T.h+'</h2><p class="rk-sub"><span class="rk-sci">'+HAT+'<b>'+(NL?'Wetenschappelijk onderbouwd':'Scientifically backed')+'</b></span> '+T.sub+'</p>'+
      '<div class="rk-sec"><h3>'+T.s1+'</h3><div class="rk-box"><div class="rk-bl">'+T.s1b+'</div>'+
-       rkRow(1,T.r1,T.r1d(rkIn('nb'),rkIn('mn')),'rk-h1',T.i1)+
+       rkRow(1,T.r1,T.r1d(rkIn('nb'),rkIn('mn'))+'<span class="rk-hint">'+ARW+(NL?'doe deze vereenvoudigde oefening zelf':'try this simplified exercise yourself')+'</span>','rk-h1',T.i1)+
        rkRow(2,T.r2,T.r2d,'rk-h2b',T.i2)+
        rkRow(3,T.r3,'<span id="rk-fo">'+T.r3d(RK.fo)+'</span>','rk-h3',T.i3)+
      '</div><div class="rk-band"><span>'+T.t1+'</span><b id="rk-ht"></b></div></div>'+
      '<div class="rk-sec"><h3>'+T.s2+'</h3><div class="rk-box">'+
        rkRow(4,T.r4,'<span id="rk-r4"></span>','rk-h4',T.i4)+
-     '</div><div class="rk-band rk-band2"><span>'+T.per2+'</span><b id="rk-v"></b></div></div>';
+     '</div><div class="rk-band rk-band2"><span>'+T.per2+'</span><b id="rk-v"></b></div></div>'+
+     '<div class="rk-end"><p><span>'+(NL?'Dit zijn gemiddelden.':'These are averages.')+'</span> '+(NL?'Jouw organisatie heeft haar eigen cijfers.':'Your organisation has its own numbers.')+'</p><a class="cta hc-cta rk-cta2" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span>'+(NL?'Bereken het voor jouw organisatie':'Calculate it for your organisation')+'</span></a></div>';
     [].forEach.call($('rk').querySelectorAll('.rk-i'),fitIn); rkUpd();
   }
   // Apple-style carousel: the active card sits in the middle, neighbours peek in at both sides
@@ -1609,20 +1654,27 @@ section[hidden]{display:none!important}
       var cs=[].slice.call(vp.querySelectorAll('.hl-card')),i=cs.findIndex(function(c){return !c.classList.contains('off')}),j=i+(acc>0?1:-1);acc=0;
       if(i<0||j<0||j>=cs.length)return;lock=now+900;cs[j].click()},{passive:false})});
 
-  // the organisation slide opens once with one line ("Nicotine's grip on your organisation."), then the content comes in
-  (function(){var sec=document.getElementById('impact');if(!sec||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches||/rapport=/.test(location.hash))return;
-    var done=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(done||!e.isIntersecting||e.intersectionRatio<.55)return;done=true;io.disconnect();
-      if(sec.classList.contains('calc-on'))return;sec.classList.add('intro');setTimeout(function(){sec.classList.remove('intro')},3300)})},{threshold:[.55]});
-    io.observe(sec)})();
+  // the organisation slide: while you scroll in, one line appears on the same background; once the slide sits, the line makes way for the slide (only on the way down, once)
+  (function(){var sec=document.getElementById('impact'),it=sec&&sec.querySelector('.org-intro');if(!it||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var done=false,q=0;
+    function fin(anim){done=true;window.removeEventListener('scroll',on);if(anim){sec.classList.add('swap');setTimeout(function(){sec.classList.remove('pre','swap');it.style.cssText=''},1400)}else{sec.classList.remove('pre');it.style.cssText=''}}
+    function f(){q=0;if(done)return;var r=sec.getBoundingClientRect(),h=innerHeight,p=1-r.top/h;
+      if(r.top<-10||sec.classList.contains('calc-on')||/rapport=/.test(location.hash)){fin(false);return}
+      if(p<=.02){sec.classList.remove('pre');return}
+      sec.classList.add('pre');var o=Math.max(0,Math.min(1,(p-.2)/.45));it.style.opacity=o;it.style.transform='translateY('+((1-o)*28).toFixed(1)+'px)';
+      if(p>=.97)fin(true)}
+    function on(){if(!q)q=requestAnimationFrame(f)}
+    var r0=sec.getBoundingClientRect();if(r0.top<innerHeight*.5){done=true;return}
+    window.addEventListener('scroll',on,{passive:true})})();
   if($('rk-back'))$('rk-back').addEventListener('click',function(){if(window.closeCalc)closeCalc()});
   // 4 · The challenge, Flanders
   (function(){
     var B=[
-      {h:'Het begon met een vriend, een feestje, een moment van vrijheid of erbij horen.',img:'ch-friends',pos:'88% 50%',box:[112,96,640],fs:54,alt:'Vrienden delen ’s avonds een sigaret op straat in Vlaanderen'},
+      {h:'Het begon met een vriend. Een feestje. Erbij horen.',img:'ch-friends',pos:'88% 50%',box:[112,640,640],fs:54,alt:'Vrienden delen ’s avonds een sigaret op straat in Vlaanderen'},
       {h:'Vandaag roken 910.000 Vlamingen.',img:'ch-square',vid:'ch-square.mp4',pos:'50% 30%',box:[112,96,820],alt:'Een druk plein in Vlaanderen, mensen rondom je'},
       {h:'Tot de helft sterft eraan. 14 jaar te vroeg.',img:'ch-hospital',pos:'50% 0%',box:[112,76,640],fs:68,alt:'Een gezin samen aan een ziekenhuisbed'},
-      {h:'En maar 210 tabakologen om hen te helpen.',late:'Een strijd die ze alleen niet winnen.',lc:'#F1714D',img:'ch-specialist',pos:'50% 50%',box:[112,80,900],fs:52,alt:'Een tabakoloog staat sterk voor een menigte'},
-      {h:'Er is een oplossing op schaal nodig.',late:'En we hebben ze gebouwd.',lc:'#55C7C7',img:'ch-hero-fl',pos:'50% 50%',box:[112,110,1100],alt:'Een volle zaal, mensen staan samen recht'}
+      {h:'En maar 210 tabakologen om hen te helpen.',late:'Een strijd die ze onmogelijk alleen kunnen winnen.',lc:'#F1714D',img:'ch-specialist',pos:'50% 50%',box:[112,80,900],fs:52,alt:'Een tabakoloog staat sterk voor een menigte'},
+      {h:'We hebben een oplossing nodig die schaalbaar is.',late:'Wij hebben ze ontwikkeld.',lc:'#55C7C7',img:'ch-hero-fl',pos:'50% 50%',box:[112,110,1100],alt:'Een volle zaal, mensen staan samen recht'}
     ];
     var ph=$('fl-ph'), ln=$('fl-lines'); if(!ph)return;
     ph.innerHTML=B.map(function(b,k){
@@ -1651,7 +1703,7 @@ section[hidden]{display:none!important}
     var DUR=lns.map(function(l){return rd(wc(l.textContent))}).concat(OB.map(function(o){return rd(wc((o[0]==='€__'?'€3.000':o[0])+' '+o[1]))+600}));
     var playMode=function(){var S=story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:DUR,groups:[NF],glabels:NLc?['Vlaanderen','Jouw organisatie']:['Flanders','Your organisation'],
       enter:function(k){showCard(k<NF?0:1);var im=phs[k]&&phs[k].querySelector('img,video');if(im){im.style.setProperty('--kb',(DUR[k]+1600)+'ms');im.style.animation='none';void im.offsetWidth;im.style.animation=''}phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
-      paint:function(k,el){phs.forEach(function(p,i){p.classList.toggle('cur',i===k||(k>=NF&&i===NF-1))});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=LATE[i])});
+      paint:function(k,el){var AMB=['#c9874a','#c9a25a','#b9805f','#3f9e9e','#7d9e3f','#3f8e9e','#3f8e9e','#3f8e9e','#3f8e9e','#3f8e9e'],am=document.getElementById('fl-amb');if(am)am.style.backgroundColor=AMB[Math.min(k,AMB.length-1)];phs.forEach(function(p,i){p.classList.toggle('cur',i===k||(k>=NF&&i===NF-1))});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=LATE[i])});
         var o=k-NF; obs.forEach(function(b,i){b.classList.toggle('cur',i===o)}); if(o===1&&window.RKfmt)obs[1].querySelector('b').textContent=RKfmt();
         if(o>=0){var n=OB[o][2],t=OB[o][3];dts.forEach(function(d,i){d.className=i<n?t:'';d.style.setProperty('--d',(i*0.008).toFixed(3)+'s')})}}});
       cards.forEach(function(c,i){c.addEventListener('click',function(){if(c.classList.contains('off')&&S)S.go(i?NF:0)})});};

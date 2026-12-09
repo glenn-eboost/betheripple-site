@@ -117,7 +117,7 @@ a{color:inherit}
 .when .who{color:var(--ink)}
 @media (max-width:600px){.when{gap:14px 12px;font-size:24px}.when .who{flex-basis:100%;max-width:15em;margin:0 auto}}
 /* the title is one sentence in two lines; the number sits in the sentence as a word, with two quiet round buttons */
-.q{--h:clamp(30px,min(6vw,8.5vh),84px);font-size:var(--h);line-height:1.08;text-align:center;margin:0 auto}
+.q{--h:clamp(30px,min(6vw,8.5vh),84px);font-size:var(--h);line-height:1.08;text-align:center;margin:0 auto;max-width:100%}
 .q .r1,.q .r2{display:block;white-space:nowrap}
 .q .r2{display:flex;justify-content:center;align-items:center;gap:.26em;margin-top:.1em}
 .q .stepper{font-size:var(--h);letter-spacing:-.03em;height:auto;padding:0;gap:.12em;background:none;border-radius:0}
@@ -127,10 +127,11 @@ a{color:inherit}
 .q .qty:focus{outline:none;box-shadow:inset 0 -.08em 0 var(--tq)}
 .q .play{bottom:auto;right:auto;top:calc(100% + 14px);left:58%;flex-direction:row-reverse;align-items:flex-start;transform:rotate(-3deg)}
 .q .play svg{transform:rotate(180deg);margin:-10px 2px 0 0}
+@media (max-width:600px){.q .play{left:50%;transform:translateX(-42%) rotate(-3deg)}}
 .impact .seg{margin-top:clamp(72px,10vh,104px)}
 
 .stepper{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(244,242,237,.06);border-radius:99px;padding:5px}
-.play{position:absolute;right:14px;bottom:calc(100% + 22px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:#9ADFDF;white-space:nowrap;pointer-events:none}
+.play{position:absolute;right:14px;bottom:calc(100% + 22px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:var(--tq);white-space:nowrap;pointer-events:none}
 .play span{font:600 26px/1.1 Caveat,cursive;letter-spacing:.01em}
 .play svg{margin-bottom:-26px}
 @media (max-width:480px){.play span{font-size:21px}.play svg{width:38px;height:33px;margin-bottom:-22px}}
@@ -392,7 +393,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   <h2 class="big2 q" id="impact-t"><span class="r1">De impact van nicotine</span>
     <span class="r2"><span class="w1">bij</span>
     <span class="stepper">
-      <span class="play" aria-hidden="true"><span>simuleer het zelf</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="play" aria-hidden="true"><span>tel wie rookt of vapet</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <button type="button" class="step" id="minus" aria-label="Tien medewerkers minder">−</button>
       <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Aantal medewerkers in de greep van nicotine" style="width:.7em">
       <button type="button" class="step" id="plus" aria-label="Tien medewerkers meer">+</button>
@@ -644,11 +645,17 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   function eur(v){return v>=1e6?'€'+(v/1e6).toFixed(v>=1e7?0:1).replace('.',',')+'M':v>=1e4?'€'+Math.round(v/1e3)+'K':'€'+Math.round(v).toLocaleString('nl-BE')}
   // all four numbers share one size: the largest that lets every one of them fit
   function fitAll(){var M=Math.round(Math.min(72,Math.max(44,window.innerHeight*0.075))),els=[].slice.call(document.querySelectorAll('.v')),f=M;els.forEach(function(el){el.style.fontSize=M+'px';var w=el.parentNode.clientWidth||200;if(el.scrollWidth>w)f=Math.min(f,Math.floor(M*w/el.scrollWidth))});els.forEach(function(el){el.style.fontSize=f+'px'})}
+  // the two title lines always fit: shrink the title a little when a long number would push it past the edge
+  function fitQ(){var q=document.querySelector('.q');if(!q)return;q.style.removeProperty('--h');
+    var wid=function(r){var c=r.children;if(!c.length){var g=document.createRange();g.selectNodeContents(r);return g.getBoundingClientRect().width}var a=c[0].getBoundingClientRect().left,b=c[c.length-1].getBoundingClientRect().right;return b-a},
+        r1=q.querySelector('.r1'),r2=q.querySelector('.r2'),ps=getComputedStyle(q.parentNode),w=Math.min(q.parentNode.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight),document.documentElement.clientWidth-32)-4,m=Math.max(wid(r1),wid(r2));
+    for(var t=0;t<6&&m>w;t++){var f=parseFloat(getComputedStyle(q).fontSize);q.style.setProperty('--h',Math.floor(f*Math.max(.8,w/m))+'px');m=Math.max(wid(r1),wid(r2))}}
+  window.addEventListener('resize',function(){fitQ()});
   function render(){
     var n=S.n,yrs=YR[S.i],fte=94*n/1672,fteTxt=fte>=10?Math.round(fte)+'':fte.toFixed(1).replace('.',',');
     var V={prod:eur(3900*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 jaar'};
     for(var k in V){var el=$('v-'+k);var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];var h=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';if(el.innerHTML!==h)el.innerHTML=h}
-    fitAll();
+    fitAll(); fitQ();
     $('who').textContent=n===1?'medewerker.':'medewerkers.';
     [].forEach.call($('seg').children,function(b,k){b.setAttribute('aria-pressed',k===S.i)});
   }

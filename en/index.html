@@ -842,16 +842,11 @@ section[hidden]{display:none!important}
 #challenge .hl-ppw .pp{width:44px;height:44px}
 @media (prefers-reduced-motion:reduce){.hl-amb{transition:none}}
 
-/* 20u55: the tobacco-industry line gets its own slide; it stands still in the middle, blurry to sharp; then the organisation slide builds in two steps */
-.grip{position:relative;height:100vh;height:100svh;background:radial-gradient(900px 420px at 50% 14%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy)}
-.grip-t{position:fixed;inset:0;margin:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.22em;padding:0 32px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;font:700 clamp(36px,min(4.8vw,8vh),74px)/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:#F5F5F7;will-change:opacity,filter,transform}
-.grip-t b{color:#F1714D;font-weight:700}
-.grip-t span+span{color:#8A95A3;font-size:.6em;letter-spacing:-.015em}
 .impact .org-l>*,.impact .org-r{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-.impact.build .org-l>*,.impact.build .org-r{opacity:1;transform:none}
-.impact.build .org-l>:nth-child(1){transition-delay:.05s}.impact.build .org-l>:nth-child(2){transition-delay:.2s}.impact.build .org-l>:nth-child(3){transition-delay:.6s}
-.impact.build .org-l>:nth-child(4){transition-delay:.7s}.impact.build .org-l>:nth-child(5){transition-delay:1s}.impact.build .org-l>:nth-child(n+6){transition-delay:1.3s}
-.impact.build .org-r{transition-delay:2s}
+.impact.build .org-l>*,.impact.build2 .org-r{opacity:1;transform:none}
+.impact.build .org-l>:nth-child(1){transition-delay:.05s}.impact.build .org-l>:nth-child(2){transition-delay:.45s}.impact.build .org-l>:nth-child(3){transition-delay:.55s}
+.impact.build .org-l>:nth-child(4){transition-delay:.85s}.impact.build .org-l>:nth-child(n+5){transition-delay:1.15s}
+.impact.build2 .org-r{transition-delay:.1s}
 .impact.built .org-l>*,.impact.built .org-r{transition:none}
 
 /* 21u: chat feels like a chat (messages rise from below one by one) and on wide screens runs to the very top; logo wordmark like the brand */
@@ -894,6 +889,22 @@ section[hidden]{display:none!important}
 .org-how .chev{width:7px;height:12px;flex:none;margin-left:2px;transition:transform .25s ease}
 .org-how:hover .chev{transform:translateX(3px)}
 @media (max-width:760px){.hl-card.br .br-svg{top:auto!important;bottom:6px}.hl-card.br .bt[data-k="1"] p{font-size:14px;line-height:1.35;margin-top:10px}}
+
+/* 21u15 impact scene: sticky slide, the line sits in the middle of the slide itself */
+.iscene{position:relative}
+.iscene>.impact{position:sticky;top:0}
+.impact .grip-t{position:absolute;inset:0;margin:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.24em;padding:0 40px;text-align:center;pointer-events:none;opacity:0;font:700 clamp(34px,min(4.4vw,7.6vh),68px)/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:#F5F5F7;will-change:opacity,filter,transform}
+.impact .grip-t b{color:#F1714D;font-weight:700}
+.impact .grip-t span{max-width:16em}
+.impact .grip-t span+span{color:#8A95A3;font-size:.58em;letter-spacing:-.015em}
+.impact.gone .grip-t{display:none}
+/* About the ripple, first card: one dark whole, no blue behind the photo */
+@media (min-width:761px){.hl-card.br[data-c="0"]{background:#070809}
+  .hl-card.br[data-c="0"] .card2{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%)}}
+
+.impact .org-r>*{opacity:0;transition:opacity .8s cubic-bezier(.2,.8,.2,1) .15s}
+.impact.build2 .org-r>*{opacity:1}
+.impact.built .org-r>*{transition:none}
 </style>
 </head>
 <body>
@@ -923,14 +934,14 @@ section[hidden]{display:none!important}
   </div>
 </section>
 
-<section class="grip snap" id="grip" aria-label="The tobacco industry"><p class="grip-t"><span><b>The tobacco industry</b> is already in your company.</span><span>Unseen. And you pay the bill.</span></p></section>
-<section class="slide impact snap" id="impact" aria-labelledby="impact-t">
+<div class="iscene" id="iscene">
+<section class="slide impact snap" id="impact" aria-labelledby="impact-t"><p class="grip-t" aria-hidden="true"><span><b>Nicotine</b> has a firmer grip on your company than you think.</span><span>Invisible. But you pay the bill.</span></p>
  <div class="imx" id="imx">
  <div class="im-a" id="im-a">
  
  <div class="org">
  <div class="org-l">
-  <div class="org-k">For your organisation</div>
+  
   <h2 class="big2 q" id="impact-t"><span class="r1">What nicotine costs you,</span>
     <span class="r2"><span class="w1">with</span>
     <span class="stepper">
@@ -963,6 +974,7 @@ section[hidden]{display:none!important}
  <div class="hc-row"><p class="hc-q"><span>These are averages.</span> What does nicotine cost your organisation?</p><a class="cta hc-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span>Calculate it for your organisation</span></a><button type="button" class="hc2" id="hc2" aria-expanded="false" aria-controls="im-b"><span class="hl1">How do we get to these numbers?</span><span class="hl2">The impact of nicotine</span><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
 
 </section>
+</div>
 
 <section class="slide ask pin snap" id="calc" aria-labelledby="calc-t" hidden>
  <div class="stick">
@@ -1699,7 +1711,7 @@ section[hidden]{display:none!important}
         st.vis=en.isIntersecting;
         if(st.vis&&!st.seen){st.seen=true;go(0)}
         else if(st.vis&&st.playing){st.t0=performance.now()-st.el}
-      })},{threshold:.45}).observe(sec);
+      })},{threshold:.7}).observe(sec.querySelector('.hl-vp')||sec);
     }else{st.vis=true;go(0)}
     paint();
     return {go:go,pause:function(){if(st.playing){st.playing=false;paint()}}};
@@ -1713,19 +1725,23 @@ section[hidden]{display:none!important}
       var cs=[].slice.call(vp.querySelectorAll('.hl-card')),i=cs.findIndex(function(c){return !c.classList.contains('off')}),j=i+(acc>0?1:-1);acc=0;
       if(i<0||j<0||j>=cs.length)return;lock=now+900;cs[j].click()},{passive:false})});
 
-  // the line about the tobacco industry stands still in the middle: it sharpens as its slide scrolls in and fades as you scroll on; then the organisation slide builds up step by step (once)
-  (function(){var g=document.getElementById('grip'),t=g&&g.querySelector('.grip-t'),im=document.getElementById('impact');if(!t)return;
-    var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,q=0,built=false;
+  // the impact scene: the slide arrives with one line in its middle (blurry to sharp); the background then stays put while the line makes way and the organisation content builds in two steps; then the page scrolls on (only on the way down, once)
+  (function(){var sc=document.getElementById('iscene'),im=document.getElementById('impact'),t=im&&im.querySelector('.grip-t');if(!sc||!t)return;
+    var q=0,done=false,s2=t.children[1];
     function cl(x){return x<0?0:x>1?1:x}
-    function f(){q=0;var h=innerHeight,r=g.getBoundingClientRect(),o,bl=0;
-      if(r.top>=h||r.bottom<=0){t.style.opacity=0;t.style.visibility='hidden'}
-      else{var pin=1-r.top/h,pout=-r.top/h;
-        if(r.top>0){o=cl((pin-.1)/.6);bl=rm?0:(1-cl((pin-.1)/.75))*16}else{o=1-cl(pout/.55)}
-        t.style.visibility='visible';t.style.opacity=o.toFixed(3);t.style.filter=bl>.2?'blur('+bl.toFixed(1)+'px)':'none';t.style.transform=r.top>0?'scale('+(1.04-.04*cl(pin)).toFixed(4)+')':'scale('+(1-.03*cl(pout)).toFixed(4)+')'}
-      if(!built&&im){var ri=im.getBoundingClientRect();if(ri.top<h*.45){built=true;im.classList.add('build')}}}
+    function size(){sc.style.height=(im.offsetHeight+innerHeight*1.3)+'px'}
+    function finish(){if(done)return;done=true;im.classList.add('build','build2','gone');window.removeEventListener('scroll',on)}
+    function f(){q=0;if(done)return;var vh=innerHeight,r=sc.getBoundingClientRect(),run=sc.offsetHeight-im.offsetHeight;
+      if(im.classList.contains('calc-on')){finish();return}
+      if(r.top>=vh){t.style.opacity=0;return}
+      if(r.top>0){var p=1-r.top/vh,o=cl((p-.15)/.6),bl=(1-cl((p-.15)/.7))*16;t.style.opacity=o.toFixed(3);t.style.filter=bl>.3?'blur('+bl.toFixed(1)+'px)':'none';s2.style.opacity=cl((p-.5)/.4).toFixed(3);return}
+      var k=-r.top/run;t.style.filter='none';s2.style.opacity=1;t.style.opacity=(1-cl(k/.22)).toFixed(3);t.style.transform='scale('+(1-.04*cl(k/.22)).toFixed(4)+')';
+      if(k>=.24)im.classList.add('build');if(k>=.5){im.classList.add('build2');setTimeout(finish,1600)}}
     function on(){if(!q)q=requestAnimationFrame(f)}
-    if(rm||/rapport=/.test(location.hash)){im&&im.classList.add('build','built')}
-    window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);f()})();
+    size();window.addEventListener('resize',function(){size();on()});
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||/rapport=/.test(location.hash)||sc.getBoundingClientRect().top<-20){im.classList.add('built');finish();return}
+    document.addEventListener('click',function(e){if(e.target.closest('a[href="#impact"],#o-how,.topnav .cta'))finish()},true);
+    window.addEventListener('scroll',on,{passive:true});f()})();
   if($('rk-back'))$('rk-back').addEventListener('click',function(){if(window.closeCalc)closeCalc()});
   // 4 · The challenge, Flanders
   (function(){

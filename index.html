@@ -116,13 +116,17 @@ a{color:inherit}
 .when{margin-top:clamp(56px,8vh,76px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 16px;font:600 clamp(22px,min(2.5vw,4vh),36px)/1.2 Outfit,sans-serif;color:var(--mute)}
 .when .who{color:var(--ink)}
 @media (max-width:600px){.when{gap:14px 12px;font-size:24px}.when .who{flex-basis:100%;max-width:15em;margin:0 auto}}
-/* the title is one sentence, with the number to play with in the middle of it */
-.q{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.14em .26em;max-width:13em;margin:0 auto;text-wrap:balance}
-.q .stepper{font-size:16px;letter-spacing:0}
-.q .step{width:clamp(44px,4.2vw,60px);height:clamp(44px,4.2vw,60px);font-size:clamp(22px,2vw,30px)}
-.q .qty{height:clamp(52px,5vw,72px);font-size:clamp(34px,3.6vw,56px)}
+/* the title is one sentence in two lines, with the number to play with in the middle of it */
+.q{--h:clamp(30px,min(6vw,8.5vh),84px);font-size:var(--h);text-align:center;margin:0 auto}
+.q .r1,.q .r2{display:block;white-space:nowrap}
+.q .r2{display:flex;justify-content:center;align-items:center;gap:.22em;margin-top:.06em}
+.q .stepper{font-size:16px;letter-spacing:0;height:max(40px,calc(var(--h) * .74));padding:4px;gap:4px;border-radius:999px;box-sizing:border-box}
+.q .step{width:auto;aspect-ratio:1;height:100%;font-size:calc(max(40px,calc(var(--h) * .74)) * .42);line-height:1;padding:0}
+.q .qty{height:100%;border:0;border-radius:999px;background:rgba(245,245,247,.06);font-size:calc(max(40px,calc(var(--h) * .74)) * .66);padding:0 .3em;box-sizing:border-box;width:calc(max(40px,calc(var(--h) * .74)) * 1.25)!important}
+.q .play{bottom:auto;right:auto;top:calc(100% + 10px);left:62%;flex-direction:row-reverse;align-items:flex-start;transform:rotate(-3deg)}
+.q .play svg{transform:rotate(180deg);margin:-10px 2px 0 0}
 .impact .seg{margin-top:clamp(40px,6vh,64px)}
-@media (max-width:600px){.q{margin-top:48px}}
+
 .stepper{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(244,242,237,.06);border-radius:99px;padding:5px}
 .play{position:absolute;right:14px;bottom:calc(100% + 22px);display:flex;align-items:flex-end;gap:6px;transform:rotate(-4deg);color:#DCEE9B;white-space:nowrap;pointer-events:none}
 .play span{font:400 20px/1.6 "Homemade Apple",cursive}
@@ -383,14 +387,15 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 </section>
 
 <section class="slide impact snap" id="impact" aria-labelledby="impact-t">
-  <h2 class="big2 q" id="impact-t"><span class="w1">What</span>
+  <h2 class="big2 q" id="impact-t"><span class="r1">The impact of nicotine</span>
+    <span class="r2"><span class="w1">on</span>
     <span class="stepper">
       <span class="play" aria-hidden="true"><span>play with it</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <button type="button" class="step" id="minus" aria-label="Ten employees less">−</button>
       <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Number of employees hooked on nicotine" style="width:80px">
       <button type="button" class="step" id="plus" aria-label="Ten employees more">+</button>
     </span>
-    <span class="who" id="who" aria-live="polite">employee hooked on nicotine costs you.</span></h2>
+    <span class="who" id="who" aria-live="polite">employee.</span></span></h2>
   <div class="seg" id="seg" role="group" aria-label="Time period"></div>
   <div class="groups" id="groups"></div>
   <button type="button" class="howcalc" data-k="calc" aria-haspopup="dialog">How we calculate these numbers<i><span class="plus" aria-hidden="true">+</span></i></button>
@@ -541,15 +546,15 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   var INFO={
     prod:{l:'productivity lost',k:'Cost for your organisation',tl:'Productivity lost',pts:['Per smoking employee, about 94 working hours are lost each year:','55 h of extra smoke breaks (15 min a day), 22 h of extra sick leave (2.9 days), 17 h of lost focus (1%).','At €38 an hour for workers and €54 for staff, in a 250+ company with 60% workers: ≈ €3,900 a year.','All of it comes back when they break free.'],src:SRC_ORG},
     fte:{l:'extra hires needed',k:'Cost for your organisation',tl:'Extra hires needed',pts:['94 hours a year per smoking employee.','One full-time job is about 1,672 hours a year (220 days × 7.6 h).','So every 18 employees who smoke take about one full-time job of time.'],src:SRC_ORG},
-    pay:{l:'pay rise lost to nicotine',k:'Cost for each person',tl:'A pay rise, lost to nicotine',pts:['A smoker spends about €235 net a month (13.9 cigarettes a day).','To have €235 net, an average Belgian employee needs ≈ €520 gross.','That is like losing a €520 gross raise every month. Today’s prices.'],src:'Sources: Sciensano 2023-24 · Belgian pack prices'},
-    life:{l:'of life at stake',k:'Cost for each person',tl:'Years of life at stake',pts:['About half of all smokers die early because of it.','On average they lose 14 years of life.','Quitting gives years back: the sooner, the more.'],src:'Source: European Commission, Public Health · Tobacco overview'},
+    pay:{l:'pay rise lost to nicotine',k:'Cost for your employee',tl:'A pay rise, lost to nicotine',pts:['A smoker spends about €235 net a month (13.9 cigarettes a day).','To have €235 net, an average Belgian employee needs ≈ €520 gross.','That is like losing a €520 gross raise every month. Today’s prices.'],src:'Sources: Sciensano 2023-24 · Belgian pack prices'},
+    life:{l:'of life at stake',k:'Cost for your employee',tl:'Years of life at stake',pts:['About half of all smokers die early because of it.','On average they lose 14 years of life.','Quitting gives years back: the sooner, the more.'],src:'Source: European Commission, Public Health · Tobacco overview'},
     out:{k:'Breaks',tl:'Smoke breaks',pts:['On average 15 extra minutes a day, on top of normal breaks.','Over a year that is about 55 working hours.','Studies find 8 to 30 minutes a day; 15 is a mid-range average.'],src:'Source: Berman et al., Tobacco Control 2014'},
     sick:{k:'Sick days',tl:'Extra sick leave',pts:['On average 2.9 more sick days a year than colleagues who don’t smoke.','That is about 22 working hours a year.'],src:'Sources: Weng et al., Addiction 2013 · Rookvrije Generatie (NL)'},
     mind:{k:'Focus',tl:'Lost focus',pts:['When nicotine levels drop, cravings kick in and concentration slips. One smoke after the other.','On average 1% of working time: about 17 hours a year.','Breaks, sick days and focus together: on average about 94 hours a year per person.'],src:'Source: Berman et al., Tobacco Control 2014 (presenteeism)'},
     tried:{k:'Most have tried before',tl:'Most have tried before',pts:['39% of daily smokers in Belgium plan to quit in the next year.','36% already tried and didn’t make it.','Without help, only about 3 to 5 in 100 quit attempts last a year: 95 or more fail.'],src:'Sources: Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004 · West, BMJ 2004'}
   };
   var ICON={org:'<path fill="currentColor" fill-rule="evenodd" d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21h.5a1 1 0 1 1 0 2h-17a1 1 0 1 1 0-2H4zM7 7h2v2H7zM11 7h2v2h-2zM7 11h2v2H7zM11 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM16.5 12h2v2h-2zM16.5 16h2v2h-2zM8.5 19h2v2h-2z"/>',person:'<circle cx="12" cy="7.5" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/>'};
-  var GROUPS=[{t:'Cost for your organisation',col:'#F1714D',ic:'org',k:['prod','fte']},{t:'Cost for each person',col:'#55C7C7',ic:'person',k:['pay','life']}];
+  var GROUPS=[{t:'Cost for your organisation',col:'#F1714D',ic:'org',k:['prod','fte']},{t:'Cost for your employee',col:'#55C7C7',ic:'person',k:['pay','life']}];
   var STORIES=[
     {id:'out',pos:'30% 50%',alt:'A group of colleagues smoking and vaping in the smoking shelter outside, on a cold wet morning',t:'Nicotine calls them outside. Every day.'},
     {id:'sick',pos:'78% 50%',alt:'An empty workstation, someone is missing today',t:'Nicotine costs them 3 extra sick days.'},
@@ -642,7 +647,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     var V={prod:eur(3900*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 yrs'};
     for(var k in V){var el=$('v-'+k);var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];var h=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';if(el.innerHTML!==h)el.innerHTML=h}
     fitAll();
-    $('who').textContent=n===1?'employee hooked on nicotine costs you.':'employees hooked on nicotine cost you.';
+    $('who').textContent=n===1?'employee.':'employees.';
     [].forEach.call($('seg').children,function(b,k){b.setAttribute('aria-pressed',k===S.i)});
   }
   function setN(v){

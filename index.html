@@ -142,8 +142,9 @@ a{color:inherit}
 .group{background:rgba(244,242,237,.06);border-radius:28px;padding:clamp(22px,min(2.5vw,3.6vh),34px) clamp(22px,2.6vw,38px);display:flex;flex-direction:column;gap:clamp(16px,2.6vh,24px)}
 .group{position:relative}
 /* a quiet icon top right: the organisation, or one person */
-.group .gi{position:absolute;top:26px;right:30px;width:64px;height:64px;opacity:.12}
-@media (max-width:600px){.group .gi{top:18px;right:20px;width:44px;height:44px}}
+.group{overflow:hidden}.group>*{position:relative;z-index:1}
+.group .gi{position:absolute;z-index:0;right:-34px;bottom:-44px;width:220px;height:220px;opacity:.08;pointer-events:none}
+@media (max-width:600px){.group .gi{right:-26px;bottom:-34px;width:160px;height:160px}}
 .group .ttl{font:600 clamp(20px,1.7vw,24px)/1.2 Outfit,sans-serif;letter-spacing:-.01em}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .it{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -547,7 +548,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     mind:{k:'Focus',tl:'Lost focus',pts:['When nicotine levels drop, cravings kick in and concentration slips. One smoke after the other.','On average 1% of working time: about 17 hours a year.','Breaks, sick days and focus together: on average about 94 hours a year per person.'],src:'Source: Berman et al., Tobacco Control 2014 (presenteeism)'},
     tried:{k:'Most have tried before',tl:'Most have tried before',pts:['39% of daily smokers in Belgium plan to quit in the next year.','36% already tried and didn’t make it.','Without help, only about 3 to 5 in 100 quit attempts last a year: 95 or more fail.'],src:'Sources: Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004 · West, BMJ 2004'}
   };
-  var ICON={org:'<path fill="#F5F5F7" fill-rule="evenodd" d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21h.5a1 1 0 1 1 0 2h-17a1 1 0 1 1 0-2H4zM7 7h2v2H7zM11 7h2v2h-2zM7 11h2v2H7zM11 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM16.5 12h2v2h-2zM16.5 16h2v2h-2zM8.5 19h2v2h-2z"/>',person:'<circle cx="12" cy="7.5" r="4" fill="#F5F5F7"/><path fill="#F5F5F7" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/>'};
+  var ICON={org:'<path fill="currentColor" fill-rule="evenodd" d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21h.5a1 1 0 1 1 0 2h-17a1 1 0 1 1 0-2H4zM7 7h2v2H7zM11 7h2v2h-2zM7 11h2v2H7zM11 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM16.5 12h2v2h-2zM16.5 16h2v2h-2zM8.5 19h2v2h-2z"/>',person:'<circle cx="12" cy="7.5" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/>'};
   var GROUPS=[{t:'Cost for your organisation',col:'#F1714D',ic:'org',k:['prod','fte']},{t:'Cost for each person',col:'#55C7C7',ic:'person',k:['pay','life']}];
   var STORIES=[
     {id:'out',pos:'30% 50%',alt:'A group of colleagues smoking and vaping in the smoking shelter outside, on a cold wet morning',t:'Nicotine calls them outside. Every day.'},
@@ -560,7 +561,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 
   // the four numbers, each with its own explanation
   $('groups').innerHTML=GROUPS.map(function(g){
-    return '<div class="group"><svg class="gi" aria-hidden="true" viewBox="0 0 24 24">'+ICON[g.ic]+'</svg><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
+    return '<div class="group"><svg class="gi" aria-hidden="true" viewBox="0 0 24 24" style="color:'+g.col+'">'+ICON[g.ic]+'</svg><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
       return '<div class="it"><div class="v" id="v-'+k+'"></div><div class="lab"><span>'+INFO[k].l+'</span></div></div>';
     }).join('')+'</div></div>';
   }).join('');

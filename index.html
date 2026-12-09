@@ -841,6 +841,44 @@ section[hidden]{display:none!important}
 #challenge .hl-ppw .ring{display:none}
 #challenge .hl-ppw .pp{width:44px;height:44px}
 @media (prefers-reduced-motion:reduce){.hl-amb{transition:none}}
+
+/* 20u55: the tobacco-industry line gets its own slide; it stands still in the middle, blurry to sharp; then the organisation slide builds in two steps */
+.grip{position:relative;height:100vh;height:100svh;background:radial-gradient(900px 420px at 50% 14%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy)}
+.grip-t{position:fixed;inset:0;margin:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.22em;padding:0 32px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;font:700 clamp(36px,min(4.8vw,8vh),74px)/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:#F5F5F7;will-change:opacity,filter,transform}
+.grip-t b{color:#F1714D;font-weight:700}
+.grip-t span+span{color:#8A95A3;font-size:.6em;letter-spacing:-.015em}
+.impact .org-l>*,.impact .org-r{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.impact.build .org-l>*,.impact.build .org-r{opacity:1;transform:none}
+.impact.build .org-l>:nth-child(1){transition-delay:.05s}.impact.build .org-l>:nth-child(2){transition-delay:.2s}.impact.build .org-l>:nth-child(3){transition-delay:.6s}
+.impact.build .org-l>:nth-child(4){transition-delay:.7s}.impact.build .org-l>:nth-child(5){transition-delay:1s}.impact.build .org-l>:nth-child(n+6){transition-delay:1.3s}
+.impact.build .org-r{transition-delay:2s}
+.impact.built .org-l>*,.impact.built .org-r{transition:none}
+
+/* 21u: chat feels like a chat (messages rise from below one by one) and on wide screens runs to the very top; logo wordmark like the brand */
+.chat .cb>:first-child{margin-top:auto}
+.chat .rise{animation:riseIn .45s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 100%}
+.chat .m.u.rise{transform-origin:100% 100%}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@media (min-width:1100px){
+  .chat{top:0;z-index:30}
+  .topnav{transition:padding-right .5s cubic-bezier(.4,0,.2,1)}
+  body.chat-on .topnav{padding-right:calc(400px + 32px)}
+  body.chat-on .topnav .lang,body.chat-on .topnav>.cta{display:none}
+}
+.logo.full.lw{display:flex;align-items:center;gap:10px;height:38px;width:auto;color:#F4F2ED;font:400 21px/1 Outfit,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.logo.full.lw img{height:31px;width:auto;display:block}
+.logo.full.lw b{font-weight:700}
+@media (max-width:760px){.logo.full.lw{display:none}}
+/* ambient light: soft mask instead of blur (no bands, no hard edge at the top or bottom of the slide), a fine grain against banding */
+.hl-amb{left:6%;right:6%;top:6%;bottom:2%;border-radius:0;filter:none;opacity:.34;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 55%,#000 0%,rgba(0,0,0,.82) 18%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.28) 60%,rgba(0,0,0,.1) 80%,transparent 100%);
+  mask-image:radial-gradient(closest-side at 50% 55%,#000 0%,rgba(0,0,0,.82) 18%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.28) 60%,rgba(0,0,0,.1) 80%,transparent 100%)}
+#challenge::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* first beat of the challenge: text bottom left, so the faces stay free */
+@media (min-width:761px){.hl-card.fl h2.line[data-k="0"]{top:auto!important;bottom:calc(72 * var(--u));left:calc(72 * var(--u))!important;font-size:calc(62 * var(--u))!important;width:calc(470 * var(--u))!important}
+  .fl .ph2[data-k="0"]::after{background:linear-gradient(0deg,rgba(8,12,18,.62) 0%,rgba(8,12,18,.22) 38%,rgba(8,12,18,0) 62%)}}
+.rip-bg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -848,7 +886,7 @@ section[hidden]{display:none!important}
 
 <nav class="topnav" aria-label="Pagina">
   <div class="prog" aria-hidden="true"></div>
-  <a class="brand" href="#top" aria-label="Be the Ripple, terug naar boven"><img class="logo full" src="/logo.svg" alt="" width="137" height="38"><img class="logo icon" src="/logo-icon-white.svg" alt="" width="41" height="38"></a>
+  <a class="brand" href="#top" aria-label="Be the Ripple, terug naar boven"><span class="logo full lw"><img src="/logo-icon.svg" alt="" width="34" height="31"><span><b>be</b> the ripple</span></span><img class="logo icon" src="/logo-icon-white.svg" alt="" width="41" height="38"></a>
   <div class="links">
     <a href="#top" data-s="top">Missie</a>
     <a href="#impact" data-s="impact">De impact</a>
@@ -870,10 +908,11 @@ section[hidden]{display:none!important}
   </div>
 </section>
 
+<section class="grip snap" id="grip" aria-label="De tabaksindustrie"><p class="grip-t"><span><b>De tabaksindustrie</b> zit mee in jouw bedrijf.</span><span>Ongezien. En jij betaalt de rekening.</span></p></section>
 <section class="slide impact snap" id="impact" aria-labelledby="impact-t">
  <div class="imx" id="imx">
  <div class="im-a" id="im-a">
- <div class="org-intro" aria-hidden="true"><span><b>De tabaksindustrie</b> zit mee in jouw bedrijf.</span> <span>Ongezien. En jij betaalt de rekening.</span></div>
+ 
  <div class="org">
  <div class="org-l">
   <div class="org-k">Voor je organisatie</div>
@@ -1375,12 +1414,16 @@ section[hidden]{display:none!important}
   // ---- assistant ----
   var cb=$('cb'),chat=$('chat'),started=false,queue=Promise.resolve();
   $('ch-s').textContent=T.as; $('cfi').placeholder=T.ph;
-  function scrollC(){cb.scrollTop=cb.scrollHeight}
+  function scrollC(){var t0=performance.now();(function k(){cb.scrollTop=cb.scrollHeight;if(performance.now()-t0<520)requestAnimationFrame(k)})()}
+  function grow(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=el.offsetHeight;el.style.height='0px';el.style.overflow='hidden';el.classList.add('rise');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){el.style.transition='height .42s cubic-bezier(.2,.8,.2,1)';el.style.height=h+'px'})});
+    setTimeout(function(){el.style.height='';el.style.overflow='';el.style.transition=''},520)}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
   function say(html,cls){queue=queue.then(function(){return new Promise(function(res){
-    var t=document.createElement('div');t.className='m ty';t.innerHTML='<i></i><i></i><i></i>';cb.appendChild(t);scrollC();
-    setTimeout(function(){t.remove();var m=document.createElement('div');m.className='m'+(cls?' '+cls:'');m.innerHTML=html;cb.appendChild(m);scrollC();res(m)},Math.min(1300,450+html.length*4))})});return queue}
-  function me(txt){var m=document.createElement('div');m.className='m u';m.textContent=txt;cb.appendChild(m);scrollC()}
-  function put(html,cls){queue=queue.then(function(){var d=document.createElement('div');d.className=cls;d.innerHTML=html;cb.appendChild(d);scrollC();return d});return queue}
+    var t=document.createElement('div');t.className='m ty';t.innerHTML='<i></i><i></i><i></i>';cb.appendChild(t);grow(t);scrollC();
+    setTimeout(function(){var m=document.createElement('div');m.className='m'+(cls?' '+cls:'');m.innerHTML=html;cb.replaceChild(m,t);grow(m);scrollC();setTimeout(function(){res(m)},650)},Math.min(1500,650+html.length*5))})});return queue}
+  function me(txt){var m=document.createElement('div');m.className='m u';m.textContent=txt;cb.appendChild(m);grow(m);scrollC()}
+  function put(html,cls){queue=queue.then(function(){return wait(250)}).then(function(){var d=document.createElement('div');d.className=cls;d.innerHTML=html;cb.appendChild(d);grow(d);scrollC();return wait(450).then(function(){return d})});return queue}
   function ops(list){return put(list.map(function(o,i){return '<button type="button" class="'+(i?'':'p')+'" data-o="'+o[0]+'">'+o[1]+'</button>'}).join(''),'ops')}
   function showChat(){document.body.classList.add('chat-on');chat.classList.add('on');chat.classList.remove('min');chat.setAttribute('aria-hidden','false');$('cpill').classList.remove('on')}
   function foldChat(){chat.style.setProperty('--pw',$('cpill').offsetWidth+'px');chat.classList.add('min');document.body.classList.remove('chat-on');$('cpill').classList.add('on')}
@@ -1401,6 +1444,7 @@ section[hidden]{display:none!important}
   function chatStart(){
     showChat();
     if(started){return}
+    queue=queue.then(function(){return wait(550)});
     say(T.c1(eu(RK.per())));
     started=true; rangeWidget();
     say(T.c2); ops([['yes',T.yes],['later',T.later]]);
@@ -1654,18 +1698,19 @@ section[hidden]{display:none!important}
       var cs=[].slice.call(vp.querySelectorAll('.hl-card')),i=cs.findIndex(function(c){return !c.classList.contains('off')}),j=i+(acc>0?1:-1);acc=0;
       if(i<0||j<0||j>=cs.length)return;lock=now+900;cs[j].click()},{passive:false})});
 
-  // the organisation slide: while you scroll in, one line appears on the same background; once the slide sits, the line makes way for the slide (only on the way down, once)
-  (function(){var sec=document.getElementById('impact'),it=sec&&sec.querySelector('.org-intro');if(!it||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var done=false,q=0;
-    function fin(anim){done=true;window.removeEventListener('scroll',on);if(anim){sec.classList.add('swap');setTimeout(function(){sec.classList.remove('pre','swap');it.style.cssText=''},1400)}else{sec.classList.remove('pre');it.style.cssText=''}}
-    function f(){q=0;if(done)return;var r=sec.getBoundingClientRect(),h=innerHeight,p=1-r.top/h;
-      if(r.top<-10||sec.classList.contains('calc-on')||/rapport=/.test(location.hash)){fin(false);return}
-      if(p<=.02){sec.classList.remove('pre');return}
-      sec.classList.add('pre');var o=Math.max(0,Math.min(1,(p-.2)/.45));it.style.opacity=o;it.style.transform='translateY('+((1-o)*28).toFixed(1)+'px)';
-      if(p>=.97)fin(true)}
+  // the line about the tobacco industry stands still in the middle: it sharpens as its slide scrolls in and fades as you scroll on; then the organisation slide builds up step by step (once)
+  (function(){var g=document.getElementById('grip'),t=g&&g.querySelector('.grip-t'),im=document.getElementById('impact');if(!t)return;
+    var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,q=0,built=false;
+    function cl(x){return x<0?0:x>1?1:x}
+    function f(){q=0;var h=innerHeight,r=g.getBoundingClientRect(),o,bl=0;
+      if(r.top>=h||r.bottom<=0){t.style.opacity=0;t.style.visibility='hidden'}
+      else{var pin=1-r.top/h,pout=-r.top/h;
+        if(r.top>0){o=cl((pin-.1)/.6);bl=rm?0:(1-cl((pin-.1)/.75))*16}else{o=1-cl(pout/.55)}
+        t.style.visibility='visible';t.style.opacity=o.toFixed(3);t.style.filter=bl>.2?'blur('+bl.toFixed(1)+'px)':'none';t.style.transform=r.top>0?'scale('+(1.04-.04*cl(pin)).toFixed(4)+')':'scale('+(1-.03*cl(pout)).toFixed(4)+')'}
+      if(!built&&im){var ri=im.getBoundingClientRect();if(ri.top<h*.45){built=true;im.classList.add('build')}}}
     function on(){if(!q)q=requestAnimationFrame(f)}
-    var r0=sec.getBoundingClientRect();if(r0.top<innerHeight*.5){done=true;return}
-    window.addEventListener('scroll',on,{passive:true})})();
+    if(rm||/rapport=/.test(location.hash)){im&&im.classList.add('build','built')}
+    window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);f()})();
   if($('rk-back'))$('rk-back').addEventListener('click',function(){if(window.closeCalc)closeCalc()});
   // 4 · The challenge, Flanders
   (function(){

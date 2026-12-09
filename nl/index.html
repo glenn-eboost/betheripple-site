@@ -142,8 +142,9 @@ a{color:inherit}
 .group{background:rgba(244,242,237,.06);border-radius:28px;padding:clamp(22px,min(2.5vw,3.6vh),34px) clamp(22px,2.6vw,38px);display:flex;flex-direction:column;gap:clamp(16px,2.6vh,24px)}
 .group{position:relative}
 /* a quiet icon top right: the organisation, or one person */
-.group .gi{position:absolute;top:26px;right:30px;width:64px;height:64px;opacity:.12}
-@media (max-width:600px){.group .gi{top:18px;right:20px;width:44px;height:44px}}
+.group{overflow:hidden}.group>*{position:relative;z-index:1}
+.group .gi{position:absolute;z-index:0;right:-34px;bottom:-44px;width:220px;height:220px;opacity:.08;pointer-events:none}
+@media (max-width:600px){.group .gi{right:-26px;bottom:-34px;width:160px;height:160px}}
 .group .ttl{font:600 clamp(20px,1.7vw,24px)/1.2 Outfit,sans-serif;letter-spacing:-.01em}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .it{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -538,16 +539,16 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   var YR=[1/12,1,3,5], LABELS=['1 maand','1 jaar','3 jaar','5 jaar'];
   var SRC_ORG='Bronnen: Berman et al., Tobacco Control 2014 · Weng et al., Addiction 2013 · Statbel, loonkost 2024';
   var INFO={
-    prod:{l:'productiviteit verloren',k:'Kost voor je organisatie',tl:'Verloren productiviteit',pts:['Per medewerker die rookt, gaan elk jaar zo’n 94 werkuren verloren:','55 u extra rookpauzes (15 min per dag), 22 u extra ziekteverzuim (2,9 dagen), 17 u verloren focus (1%).','Aan €38 per uur voor arbeiders en €54 voor bedienden, in een bedrijf met 250+ medewerkers en 60% arbeiders: ≈ €3.900 per jaar.','Dat krijg je allemaal terug zodra ze vrij zijn.'],src:SRC_ORG},
+    prod:{l:'productiviteits­verlies',k:'Kost voor je organisatie',tl:'Verloren productiviteit',pts:['Per medewerker die rookt, gaan elk jaar zo’n 94 werkuren verloren:','55 u extra rookpauzes (15 min per dag), 22 u extra ziekteverzuim (2,9 dagen), 17 u verloren focus (1%).','Aan €38 per uur voor arbeiders en €54 voor bedienden, in een bedrijf met 250+ medewerkers en 60% arbeiders: ≈ €3.900 per jaar.','Dat krijg je allemaal terug zodra ze vrij zijn.'],src:SRC_ORG},
     fte:{l:'extra aanwervingen nodig',k:'Kost voor je organisatie',tl:'Extra aanwervingen nodig',pts:['94 uur per jaar per medewerker die rookt.','Een voltijdse job telt zo’n 1.672 uur per jaar (220 dagen × 7,6 u).','Elke 18 medewerkers die roken, kosten dus samen ongeveer één voltijdse job aan tijd.'],src:SRC_ORG},
-    pay:{l:'loonsverhoging die opgaat aan nicotine',k:'Kost per persoon',tl:'Een loonsverhoging, opgegaan aan nicotine',pts:['Wie rookt, geeft zo’n €235 netto per maand uit (13,9 sigaretten per dag).','Om €235 netto over te houden, heeft een gemiddelde Belgische werknemer ≈ €520 bruto nodig.','Alsof je elke maand een brutoverhoging van €520 misloopt. Aan de prijzen van vandaag.'],src:'Bronnen: Sciensano 2023-24 · Belgische pakjesprijzen'},
+    pay:{l:'brutoloon die opgaat aan nicotine',k:'Kost per persoon',tl:'Een loonsverhoging, opgegaan aan nicotine',pts:['Wie rookt, geeft zo’n €235 netto per maand uit (13,9 sigaretten per dag).','Om €235 netto over te houden, heeft een gemiddelde Belgische werknemer ≈ €520 bruto nodig.','Alsof je elke maand een brutoverhoging van €520 misloopt. Aan de prijzen van vandaag.'],src:'Bronnen: Sciensano 2023-24 · Belgische pakjesprijzen'},
     life:{l:'van hun leven op het spel',k:'Kost per persoon',tl:'Levensjaren op het spel',pts:['Ongeveer de helft van alle rokers sterft er vroegtijdig aan.','Gemiddeld verliezen ze 14 levensjaren.','Stoppen geeft jaren terug: hoe vroeger, hoe meer.'],src:'Bron: Europese Commissie, Volksgezondheid · Tabak'},
     out:{k:'Pauzes',tl:'Rookpauzes',pts:['Gemiddeld 15 minuten extra per dag, bovenop de gewone pauzes.','Op een jaar is dat zo’n 55 werkuren.','Studies vinden 8 tot 30 minuten per dag; 15 ligt in het midden.'],src:'Bron: Berman et al., Tobacco Control 2014'},
     sick:{k:'Ziektedagen',tl:'Extra ziekteverzuim',pts:['Gemiddeld 2,9 ziektedagen per jaar meer dan collega’s die niet roken.','Dat is zo’n 22 werkuren per jaar.'],src:'Bronnen: Weng et al., Addiction 2013 · Rookvrije Generatie (NL)'},
     mind:{k:'Focus',tl:'Verloren focus',pts:['Zakt het nicotinepeil, dan komt de drang en glipt de concentratie weg. Sigaret na sigaret.','Gemiddeld 1% van de werktijd: zo’n 17 uur per jaar.','Pauzes, ziektedagen en focus samen: gemiddeld zo’n 94 uur per jaar per persoon.'],src:'Bron: Berman et al., Tobacco Control 2014 (presenteïsme)'},
     tried:{k:'De meesten probeerden het al',tl:'De meesten probeerden het al',pts:['39% van de dagelijkse rokers in België wil het komende jaar stoppen.','36% probeerde het al en het lukte niet.','Zonder hulp houdt maar 3 à 5 op 100 stoppogingen een jaar stand: 95 of meer mislukken.'],src:'Bronnen: Sciensano, Gezondheidsenquête 2023-24 · Hughes et al., Addiction 2004 · West, BMJ 2004'}
   };
-  var ICON={org:'<path fill="#F5F5F7" fill-rule="evenodd" d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21h.5a1 1 0 1 1 0 2h-17a1 1 0 1 1 0-2H4zM7 7h2v2H7zM11 7h2v2h-2zM7 11h2v2H7zM11 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM16.5 12h2v2h-2zM16.5 16h2v2h-2zM8.5 19h2v2h-2z"/>',person:'<circle cx="12" cy="7.5" r="4" fill="#F5F5F7"/><path fill="#F5F5F7" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/>'};
+  var ICON={org:'<path fill="currentColor" fill-rule="evenodd" d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21h.5a1 1 0 1 1 0 2h-17a1 1 0 1 1 0-2H4zM7 7h2v2H7zM11 7h2v2h-2zM7 11h2v2H7zM11 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM16.5 12h2v2h-2zM16.5 16h2v2h-2zM8.5 19h2v2h-2z"/>',person:'<circle cx="12" cy="7.5" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/>'};
   var GROUPS=[{t:'Kost voor je organisatie',col:'#F1714D',ic:'org',k:['prod','fte']},{t:'Kost per persoon',col:'#55C7C7',ic:'person',k:['pay','life']}];
   var STORIES=[
     {id:'out',pos:'30% 50%',alt:'Een groep collega’s rookt en vapet buiten in het rookhok, op een koude, natte ochtend',t:'Nicotine roept hen naar buiten. Elke dag.'},
@@ -560,7 +561,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 
   // the four numbers, each with its own explanation
   $('groups').innerHTML=GROUPS.map(function(g){
-    return '<div class="group"><svg class="gi" aria-hidden="true" viewBox="0 0 24 24">'+ICON[g.ic]+'</svg><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
+    return '<div class="group"><svg class="gi" aria-hidden="true" viewBox="0 0 24 24" style="color:'+g.col+'">'+ICON[g.ic]+'</svg><div class="ttl" style="color:'+g.col+'">'+g.t+'</div><div class="items">'+g.k.map(function(k){
       return '<div class="it"><div class="v" id="v-'+k+'"></div><div class="lab"><span>'+INFO[k].l+'</span></div></div>';
     }).join('')+'</div></div>';
   }).join('');

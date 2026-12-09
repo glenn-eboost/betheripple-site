@@ -60,6 +60,9 @@ a{color:inherit}
 .topnav .links a{color:var(--mute);text-decoration:none;transition:color .2s}
 .topnav .links a:hover,.topnav .links a.on{color:var(--ink)}
 .topnav .cta{font-size:14px;padding:8px 16px;min-height:36px}
+.rk-k:empty{display:none}
+@media (min-width:761px){.slide:not(.pin)>*,.stick>*,.hl>*,.rk>*{zoom:.8}}
+#rk-h2 .g{display:block;color:#8A95A3}
 .topnav .cta .ci{width:18px;height:18px;margin-right:7px;flex:none}
 .topnav .cta{padding-left:13px}
 /* phones: only the icon, as high as the button next to it */
@@ -373,6 +376,174 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 .sheet .cta{font-size:17px;padding:14px 28px;min-height:52px}
 @media (max-width:720px){.sheet{border-radius:24px 24px 0 0;padding:40px 22px calc(28px + env(safe-area-inset-bottom))}.sheet .vh{margin:-40px -22px 28px;height:200px}.sheet .vh.img{height:220px}.sheet .vh .bar{left:22px;right:22px}.sheet .vh .keys{font-size:12px}.sheet .vh .dots{gap:20px}.sheet .vh .dots .g{grid-template-columns:repeat(10,9px);gap:5px}.sheet .vh .dots .g i{width:9px;height:9px}.sheet .vh .dots b{font-size:56px}.sheet .vh .dots span{font-size:15px}.sheet.wide .grid{grid-template-columns:1fr}.sheet .x{top:14px;right:12px}.sheet .cta{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* calc: the sum behind the number, on soft white (story = navy, calc = paper) */
+.rk{background:#F4F3EE;color:#1B232E;padding:clamp(72px,12vh,128px) var(--pad);scroll-margin-top:var(--nav)}
+.rk-in{max-width:1080px;margin:0 auto}
+.rk-k{margin:0;font:600 19px Outfit,sans-serif;color:#2F8F8F}
+.rk h2{margin:8px 0 0;font:700 clamp(32px,min(4vw,6.5vh),54px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;max-width:18ch}
+.rk-eq{margin-top:clamp(40px,7vh,64px);display:grid;grid-template-columns:minmax(170px,auto) 1fr auto;column-gap:clamp(16px,3vw,48px);row-gap:22px;align-items:baseline;font:600 clamp(21px,1.9vw,27px)/1.35 Outfit,sans-serif;color:#1B232E}
+.rk-eq .l{font:600 clamp(17px,1.4vw,19px) Outfit,sans-serif;color:#7A828D}
+.rk-eq .h{font:700 clamp(21px,1.9vw,27px) Outfit,sans-serif;text-align:right;white-space:nowrap;color:#7A828D}
+.rk-eq .ln{grid-column:1/-1;height:1px;background:#DCDAD2}
+.rk-eq .sum .h,.rk-eq .sum{font-weight:800}
+.rk-n{font:inherit;font-family:Outfit,sans-serif;font-weight:800;color:#1B232E;background:none;border:0;padding:0 1px;cursor:pointer;border-bottom:2px dashed #9AA1AB;line-height:1.15;transition:color .2s,border-color .2s}
+.rk-n:hover,.rk-n:focus-visible{color:#2F8F8F;border-color:#2F8F8F;outline:0}
+.rk-tot{margin-top:clamp(28px,4vh,40px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.rk-tot b{font:800 clamp(48px,6vw,84px)/1 Outfit,sans-serif;letter-spacing:-.04em;transition:color .4s}
+.rk-tot b.fl{color:#2F8F8F}
+.rk-tot span{font:600 clamp(20px,1.7vw,24px) Outfit,sans-serif;color:#5E6672}
+.rk-tot small{flex-basis:100%;font:600 18px/1.4 Outfit,sans-serif;color:#2F8F8F}
+.rk-pn{overflow:hidden;max-height:0;opacity:0;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .35s,margin .5s}
+.rk-pn.open{max-height:420px;opacity:1;margin-top:28px}
+.pdbar{background:#ECEBE4;border-radius:24px;padding:24px clamp(20px,3vw,36px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px clamp(24px,4vw,56px)}
+.pdf label{display:block;font:700 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8E95A0;margin-bottom:8px}
+.pdf .w{display:flex;align-items:baseline;gap:6px;font:800 34px/1 Outfit,sans-serif;color:#1B232E}
+.pdf .w small{font:500 17px Outfit,sans-serif;color:#8E95A0}
+.pdf input{font:inherit;color:inherit;width:2.6ch;background:none;border:0;border-bottom:2px dashed #9AA1AB;padding:0;text-align:left;-moz-appearance:textfield}
+.pdf input::-webkit-inner-spin-button{-webkit-appearance:none}
+.pdf input:focus{outline:0;border-color:#2F8F8F}
+.pdbar .rk-go{margin-left:auto;border:0;cursor:pointer;background:#1B232E;color:#F5F5F7;font:700 17px Manrope,sans-serif;border-radius:99px;padding:15px 28px;min-height:52px}
+.pdbar .rk-go:hover{background:#2B3645}
+.rk-src{margin:36px 0 0;display:flex;gap:12px;align-items:flex-start;font:600 17px/1.5 Outfit,sans-serif;color:#7A828D}
+.rk-src svg{width:20px;height:20px;flex:none;margin-top:1px;color:#5E6672}
+.rk-src a{color:inherit;text-decoration:underline;text-decoration-color:#C9CBC7;text-underline-offset:3px}
+@media (max-width:760px){.rk-eq{grid-template-columns:1fr auto;row-gap:8px}.rk-eq .l{grid-column:1/-1;margin-top:10px}.pdbar .rk-go{margin-left:0;width:100%}.pdf .w{font-size:30px}}
+/* the assistant: appears once someone starts calculating */
+.chat{position:fixed;right:20px;bottom:20px;z-index:80;width:min(400px,calc(100vw - 40px));height:min(640px,calc(100vh - 100px));display:flex;flex-direction:column;background:#FBFAF7;color:#1B232E;border-radius:28px;box-shadow:0 24px 64px rgba(10,15,22,.35),0 2px 8px rgba(10,15,22,.2);transform:translateY(24px) scale(.98);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.chat.on{transform:none;opacity:1;pointer-events:auto}
+.chat.min{height:64px}
+.chat .ch{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-bottom:1px solid #E7E5DE;cursor:pointer}
+.chat .ch img{width:30px;height:30px}
+.chat .ch b{display:block;font:700 15px Outfit,sans-serif}
+.chat .ch small{display:block;font:500 12px Manrope,sans-serif;color:#8E95A0}
+.chat .ch button{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:#EFEDE6;color:#1B232E;cursor:pointer;font:500 20px/1 Outfit,sans-serif}
+.chat .cb{flex:1;overflow:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.chat.min .cb,.chat.min .cf{display:none}
+.chat .m{max-width:88%;padding:11px 15px;border-radius:20px 20px 20px 6px;background:#EFEDE6;font:500 15px/1.5 Manrope,sans-serif;animation:min .35s ease both}
+.chat .m.u{align-self:flex-end;background:#1B232E;color:#F5F5F7;border-radius:20px 20px 6px 20px}
+.chat .m b{font-weight:700}
+.chat .m a{color:#2F8F8F}
+@keyframes min{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chat .ty{display:flex;gap:4px;padding:14px 16px;width:58px}
+.chat .ty i{width:7px;height:7px;border-radius:50%;background:#9AA1AB;animation:tyb 1s infinite}.chat .ty i:nth-child(2){animation-delay:.15s}.chat .ty i:nth-child(3){animation-delay:.3s}
+@keyframes tyb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chat .ops{display:flex;flex-wrap:wrap;gap:8px;animation:min .35s ease both}
+.chat .ops button{border:1.5px solid #1B232E;background:none;color:#1B232E;border-radius:99px;padding:9px 16px;font:700 14px Manrope,sans-serif;cursor:pointer}
+.chat .ops button.p{background:#1B232E;color:#F5F5F7}
+.chat .wg{background:#fff;border:1px solid #E7E5DE;border-radius:20px;padding:16px;animation:min .35s ease both}
+.chat .wg .pdf{margin-bottom:14px}.chat .wg .pdf .w{font-size:26px}
+.chat .wg .row{display:flex;gap:22px;flex-wrap:wrap}
+.chat .seg2{display:inline-flex;background:#EFEDE6;border-radius:99px;padding:4px}
+.chat .seg2 button{border:0;background:none;border-radius:99px;padding:8px 14px;font:600 14px Manrope,sans-serif;color:#5E6672;cursor:pointer}
+.chat .seg2 button[aria-pressed="true"]{background:#1B232E;color:#F5F5F7}
+.chat .tip{margin:8px 0 0;font:500 13px/1.45 Manrope,sans-serif;color:#2F8F8F}
+.chat .bars{margin:6px 0 14px;display:grid;gap:7px}
+.chat .bar{display:grid;grid-template-columns:118px 1fr 34px;align-items:center;gap:8px;font:600 12.5px Manrope,sans-serif;color:#5E6672}
+.chat .bar i{display:block;height:10px;border-radius:5px;background:#D9D7CF;transition:width .6s cubic-bezier(.2,.8,.2,1),background-color .4s}
+.chat .bars.live .bar i{background:#55C7C7}.chat .bars.live .bar:nth-child(n+3) i{background:#AE3F74}
+.chat .bar span{text-align:right;color:#1B232E}
+.chat .bars:not(.live) .bar span{color:#B5BAC1}
+.chat .wg .cgo{width:100%;border:0;cursor:pointer;background:#1B232E;color:#F5F5F7;font:700 15px Manrope,sans-serif;border-radius:99px;padding:13px 20px}
+.chat .fi{display:block;width:100%;margin-bottom:10px;font:500 16px Manrope,sans-serif;color:#1B232E;background:#F4F3EE;border:1px solid #E1DFD8;border-radius:14px;padding:12px 14px}
+.chat .fi:focus{outline:2px solid #55C7C7;border-color:transparent}
+.chat .ok{display:flex;gap:8px;align-items:flex-start;margin:2px 0 12px;font:500 12.5px/1.45 Manrope,sans-serif;color:#5E6672}
+.chat .err{margin:-4px 0 10px;font:600 13px Manrope,sans-serif;color:#C2476B}
+.chat .cf{display:flex;gap:8px;padding:10px 12px 14px;border-top:1px solid #E7E5DE}
+.chat .cf input{flex:1;font:500 15px Manrope,sans-serif;border:1px solid #E1DFD8;background:#fff;border-radius:99px;padding:11px 16px;color:#1B232E}
+.chat .cf button{border:0;border-radius:50%;width:44px;height:44px;background:#1B232E;color:#F5F5F7;cursor:pointer;font:700 18px/1 Outfit,sans-serif}
+@media (max-width:600px){.chat{right:0;left:0;bottom:0;width:100%;height:78vh;border-radius:24px 24px 0 0}.chat.min{height:64px}}
+@media (prefers-reduced-motion:reduce){.chat,.chat .m,.chat .ops,.chat .wg,.rk-pn{transition:none!important;animation:none!important}}
+.topnav .links a[hidden]{display:none}
+
+/* framed stories (Apple "highlights"): the photo stories live in rounded frames, the controls sit below */
+.hl{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + clamp(28px,5vh,56px)) 0 clamp(36px,6vh,64px);background:var(--navy);overflow:hidden;text-align:left}
+.hl-h{margin:0 0 clamp(20px,3.5vh,36px);padding:0 var(--pad);font:700 clamp(34px,min(4.4vw,7vh),60px)/1.05 Outfit,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.hl-vp{position:relative}
+.hl-track{display:flex;gap:24px;padding:0 var(--pad);transition:transform .8s cubic-bezier(.25,.8,.25,1);will-change:transform}
+.hl-card{position:relative;flex:0 0 min(1180px,calc(100vw - 2 * var(--pad) - 80px),calc((100svh - var(--nav) - 300px) * 1.6));aspect-ratio:1440/900;border-radius:28px;overflow:hidden;background:#253041;border:1px solid rgba(245,245,247,.14);box-shadow:0 30px 80px rgba(5,8,12,.45);--u:calc(var(--cw,1180px) / 1440);transition:opacity .6s ease,transform .8s cubic-bezier(.25,.8,.25,1)}
+.hl-card.off{opacity:.45;cursor:pointer;transform:scale(.97)}
+.hl-card.off:hover{opacity:.6}
+.hl-card .stage{left:0;top:0;width:100%;height:100%;transform:none}
+.hl-card .s-kick{top:calc(48 * var(--u))!important}
+.hl-card.br{background:radial-gradient(60% 70% at 28% 38%,rgba(62,79,100,.95) 0%,rgba(62,79,100,0) 70%),radial-gradient(55% 60% at 78% 70%,rgba(54,69,88,.9) 0%,rgba(54,69,88,0) 70%),#243041}
+.hl-card.br .s-kick{display:none}
+.hl-ctrl{margin-top:clamp(18px,3vh,28px);display:flex;justify-content:center;align-items:center;gap:14px}
+.hl-ctrl .s-segs{display:flex;align-items:center;gap:12px;background:rgba(245,245,247,.12);border-radius:99px;padding:0 22px;height:52px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hl-ctrl .s-segs button{width:8px;height:8px;border-radius:99px;background:rgba(245,245,247,.42);overflow:hidden;transition:width .45s cubic-bezier(.25,.8,.25,1),background-color .3s}
+.hl-ctrl .s-segs button.done{background:rgba(245,245,247,.42)}
+.hl-ctrl .s-segs button[aria-selected="true"]{width:44px;background:rgba(245,245,247,.28)}
+.hl-ctrl .s-segs button[aria-selected="true"]:after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0) * 100%);background:#F5F5F7;border-radius:99px}
+.hl-ctrl .s-segs button.g{margin-left:14px}
+.hl-card .s-kick{display:none}
+.hl-card .ph2 img,.hl-card .ph2 video{transform:scale(1.06);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
+.hl-card:not(.off) .ph2 img,.hl-card:not(.off) .ph2 video{transform:scale(1)}
+.hl-ctrl .s-segs.gs{background:none;padding:0;height:auto;gap:10px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hl-ctrl .grp{display:flex;align-items:center;gap:12px;height:52px;padding:0 22px 0 6px;border-radius:99px;background:rgba(245,245,247,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background-color .3s}
+.hl-ctrl .grp.on{background:rgba(245,245,247,.16)}
+.hl-ctrl .s-segs .grp .gl{width:auto;height:44px;padding:0 4px 0 16px;background:transparent;overflow:visible;color:rgba(245,245,247,.6);font:600 17px Manrope,sans-serif;white-space:nowrap;transition:color .3s}
+.hl-ctrl .s-segs .grp .gl:hover,.hl-ctrl .grp.on .gl{color:#F5F5F7}
+.hl-ctrl .grp .gd{display:flex;align-items:center;gap:12px}
+.hl-ctrl .grp:not(.on) .gd button{background:rgba(245,245,247,.24)}
+@media (max-width:760px){.hl-ctrl .grp{height:40px;padding:0 12px 0 0;gap:6px}.hl-ctrl .grp:not(.on){padding-right:4px}.hl-ctrl .s-segs .grp .gl{height:40px;font-size:14px;padding:0 4px 0 12px}.hl-ctrl .grp .gd{gap:6px}.hl-ctrl .grp .gd button{width:6px;height:6px}.hl-ctrl .grp .gd button[aria-selected="true"]{width:22px}.hl-ctrl .grp:not(.on) .gd{display:none}.hl-ctrl .s-segs.gs{gap:6px}.hl-ctrl{gap:8px}.hl-ctrl .gs+.hl-ppw,.hl-ctrl .gs+.hl-ppw .pp{width:40px;height:40px}}
+.hl-ppw{position:relative;width:52px;height:52px}
+.hl-ppw .pp{width:52px;height:52px;border:0;border-radius:50%;background:rgba(245,245,247,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .2s}
+.hl-ppw .pp:hover{background:rgba(245,245,247,.22)}
+.hl-ppw .ring{position:absolute;inset:0;pointer-events:none;transform:rotate(-90deg)}
+.hl-ppw .ring circle{fill:none;stroke:#F5F5F7;stroke-width:2;stroke-linecap:round;stroke-dasharray:157;stroke-dashoffset:157;opacity:.7}
+/* your organisation: big numbers and a field of 100 people */
+.org .ob{position:absolute;left:calc(112 * var(--u));top:calc(250 * var(--u));width:calc(640 * var(--u));opacity:0;transform:translateY(calc(18 * var(--u)));transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.org .ob.cur{opacity:1;transform:none}
+.org .ob b{display:block;font:800 calc(150 * var(--u))/1 Outfit,sans-serif;letter-spacing:-.04em;color:#F5F5F7}
+.org .ob span{display:block;margin-top:calc(22 * var(--u));font:600 calc(40 * var(--u))/1.2 Outfit,sans-serif;color:#C9CFD6;max-width:14em}
+.org .ob.last b{font-size:calc(76 * var(--u));line-height:1.08;color:#55C7C7}
+.org .dots{position:absolute;right:calc(112 * var(--u));top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(10,calc(34 * var(--u)));gap:calc(16 * var(--u))}
+.org .dots i{width:calc(34 * var(--u));height:calc(34 * var(--u));border-radius:50%;background:rgba(245,245,247,.14);transition:background-color .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.org .dots i.c{background:#F1714D}.org .dots i.t{background:#55C7C7;transform:scale(1.08)}
+@media (max-width:760px){
+  .hl-card{flex-basis:calc(100vw - 2 * var(--pad) - 28px);aspect-ratio:600/820;--u:calc(var(--cw,340px) / 600);--nav:0px;--pad:22px}
+  .hl-track{gap:14px}
+  .hl-card .s-kick{top:20px!important;font-size:15px!important}
+  .hl-card.fl h2.line{top:52px!important;font-size:clamp(24px,7vw,34px)!important}
+  .hl-card.br .words{top:22px}
+  .hl-card.br .bt h2{font-size:clamp(24px,7vw,34px)}
+  .hl-card.br .card2{left:22px;right:22px;bottom:22px;height:34%}
+  .hl-card.br .chips span{font-size:12px;padding:5px 10px}
+  .org .ob{left:22px;right:22px;width:auto;top:56px}
+  .org .ob b{font-size:clamp(56px,17vw,84px)}.org .ob span{font-size:clamp(18px,5vw,24px)}.org .ob.last b{font-size:clamp(28px,8vw,40px)}
+  .org .dots{right:auto;left:50%;top:auto;bottom:26px;transform:translateX(-50%);grid-template-columns:repeat(10,calc(30 * var(--u)));gap:calc(14 * var(--u))}
+  .org .dots i{width:calc(30 * var(--u));height:calc(30 * var(--u))}
+  .hl-ctrl .s-segs{gap:9px;padding:0 16px;height:44px}.hl-ctrl .s-segs button[aria-selected="true"]{width:30px}.hl-ctrl .s-segs button.g{margin-left:8px}
+  .hl-ppw,.hl-ppw .pp{width:44px;height:44px}
+}
+
+@media (min-width:1100px){
+  .chat{top:var(--nav);right:0;bottom:0;height:auto!important;width:400px;border-radius:0;box-shadow:-1px 0 0 rgba(10,15,22,.12),-24px 0 48px rgba(10,15,22,.18);transform:translateX(100%);opacity:1}
+  .chat.on{transform:none}
+  main,footer{transition:padding-right .45s cubic-bezier(.2,.8,.2,1)}
+  body.chat-on main,body.chat-on footer{padding-right:400px}
+}
+.chat.min{transform:translateY(24px) scale(.98);opacity:0;pointer-events:none}
+@media (min-width:1100px){.chat.min{transform:translateX(100%);opacity:1}}
+.cpill{position:fixed;right:20px;bottom:20px;z-index:79;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:#FBFAF7;color:#1B232E;border-radius:99px;padding:10px 18px 10px 12px;font:700 15px Manrope,sans-serif;box-shadow:0 12px 32px rgba(10,15,22,.35);transform:translateY(20px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.cpill.on{transform:none;opacity:1;pointer-events:auto}
+.cpill img{width:26px;height:26px}
+.cpill i{width:8px;height:8px;border-radius:50%;background:#F1714D}
+.chat .rng{margin:4px 0 16px}
+.chat .rng .bar{position:relative;display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#55C7C7,#F0C82F,#F1714D);margin:38px 0 8px}
+.chat .rng .mk{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#1B232E;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.chat .rng .mk b{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font:800 15px Outfit,sans-serif;white-space:nowrap}
+.chat .rng .ends{display:flex;justify-content:space-between;font:600 12.5px Manrope,sans-serif;color:#5E6672}
+.chat .rng .ends b{display:block;font:800 15px Outfit,sans-serif;color:#1B232E}
+.chat .wg .row2{display:flex;flex-wrap:wrap;gap:14px 20px;margin-bottom:12px}
+.chat .wg .row2 .pdf{margin:0}.chat .wg .row2 .pdf .w{font-size:22px}.chat .wg .pdf label{font-size:10.5px}
+.chat .gai{display:block;width:100%;margin-top:10px;border:1.5px solid #1B232E;background:none;color:#1B232E;border-radius:99px;padding:11px 16px;font:700 14px Manrope,sans-serif;cursor:pointer}
+.chat .co{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.chat .co button{text-align:left;border:1px solid #E1DFD8;background:#F8F7F3;border-radius:14px;padding:10px 12px;cursor:pointer;font:600 14px Manrope,sans-serif;color:#1B232E}
+.chat .co button small{display:block;font-weight:500;color:#7A828D;margin-top:2px}
+.chat .card{border:1px solid #E1DFD8;border-radius:16px;padding:14px;background:#F8F7F3;font:500 14px/1.5 Manrope,sans-serif;margin-bottom:12px}
+.chat .card b{display:block;font:800 17px Outfit,sans-serif}
+.chat .demo{display:inline-block;margin-left:6px;font:700 10.5px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#AE3F74}
 </style>
 </head>
 <body>
@@ -384,12 +555,12 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   <div class="links">
     <a href="#top" data-s="top">Missie</a>
     <a href="#impact" data-s="impact">De impact</a>
-    <a href="#people" data-s="people">Je mensen</a>
+    <a href="#people" data-s="people" hidden>Je mensen</a>
     <a href="#challenge" data-s="challenge">De uitdaging</a>
     <a href="#behind" data-s="behind">Over the ripple</a>
   </div>
   <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
-  <a class="cta" href="#calc"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg>Je jaarlijkse nicotinekost</a>
+  <a class="cta" href="#reken"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></svg>Je jaarlijkse nicotinekost</a>
 </nav>
 
 <main>
@@ -414,11 +585,12 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     <span class="who" id="who" aria-live="polite">medewerker.</span></span></h2>
   <div class="seg" id="seg" role="group" aria-label="Periode"></div>
   <div class="groups" id="groups"></div>
-  <button type="button" class="howcalc" data-k="calc" aria-haspopup="dialog">Zo berekenen we deze cijfers<i><span class="plus" aria-hidden="true">+</span></i></button>
+  <a class="howcalc" href="#reken">Hoe komen we tot deze cijfers?<i><span class="plus" aria-hidden="true">↓</span></i></a>
 
 </section>
 
-<section class="slide ask pin snap" id="calc" aria-labelledby="calc-t">
+<section class="rk" id="reken" aria-labelledby="rk-h2"><div class="rk-in" id="rk"></div></section>
+<section class="slide ask pin snap" id="calc" aria-labelledby="calc-t" hidden>
  <div class="stick">
   <canvas class="avg" aria-hidden="true"></canvas>
   <h2 id="calc-t"><span>Dit zijn gemiddelden.</span><br><em class="l2">Ontdek wat nicotine <b class="yo">jouw organisatie</b> kost.</em></h2>
@@ -427,7 +599,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
  </div>
 </section>
 
-<section class="slide people pin snap" id="people" aria-labelledby="people-t">
+<section class="slide people pin snap" id="people" aria-labelledby="people-t" hidden>
  <div class="stick">
   <h2 class="big2 rv" id="people-t">Je mensen.</h2>
   <div class="swap rv">
@@ -450,16 +622,18 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
  </div>
 </section>
 
-<section class="slide story2 fl snap" id="challenge" aria-labelledby="fl-kick">
-  <div id="fl-ph"></div>
-  <div class="stage">
-    <div class="s-kick" id="fl-kick">De uitdaging · Vlaanderen</div>
-    <div id="fl-lines" aria-live="polite"></div>
-  </div>
-  <div class="s-ctrl"><button type="button" class="pp" id="fl-pp" aria-label="Pauze"></button><div class="s-segs" id="fl-segs" role="tablist" aria-label="Verhaal"></div></div>
+<section class="hl" id="challenge" aria-labelledby="fl-kick">
+  <h2 class="hl-h" id="fl-kick">De uitdaging.</h2>
+  <div class="hl-vp"><div class="hl-track" id="fl-track">
+    <div class="hl-card fl" data-c="0"><div id="fl-ph"></div><div class="stage"><div class="s-kick">Vlaanderen</div><div id="fl-lines" aria-live="polite"></div></div></div>
+    <div class="hl-card org off" data-c="1"><div class="stage" id="org-st"><div class="s-kick">Jouw organisatie</div></div></div>
+  </div></div>
+  <div class="hl-ctrl"><div class="s-segs" id="fl-segs" role="tablist" aria-label="Verhaal"></div><div class="hl-ppw"><button type="button" class="pp" id="fl-pp" aria-label="Pauze"></button><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/></svg></div></div>
 </section>
 
-<section class="slide story2 br snap" id="behind" aria-labelledby="br-kick">
+<section class="hl" id="behind" aria-labelledby="br-h">
+  <h2 class="hl-h" id="br-h">Over the ripple.</h2>
+  <div class="hl-vp"><div class="hl-track"><div class="hl-card br">
   <div class="stage">
     <div class="vis" data-b="0"><div class="card2"><img id="br-img" data-b="0" data-r="0" src="/ch-glenn.jpg" srcset="/ch-glenn-960.jpg 960w, /ch-glenn.jpg 1100w" sizes="(max-width:760px) 90vw, 55vw" alt="Glenn Jones in gesprek" loading="lazy" decoding="async" style="opacity:1;transition-property:transform"></div></div>
     <div class="vis" data-b="1"><svg class="br-svg" viewBox="0 0 640 540" aria-hidden="true">
@@ -531,7 +705,8 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     <div class="s-kick" id="br-kick">Over the ripple</div>
     <div class="words" id="br-words"></div>
   </div>
-  <div class="s-ctrl"><button type="button" class="pp" id="br-pp" aria-label="Pauze"></button><div class="s-segs" id="br-segs" role="tablist" aria-label="Verhaal"></div></div>
+  </div></div></div>
+  <div class="hl-ctrl"><div class="s-segs" id="br-segs" role="tablist" aria-label="Verhaal"></div><div class="hl-ppw"><button type="button" class="pp" id="br-pp" aria-label="Pauze"></button><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/></svg></div></div>
 </section>
 </main>
 <footer>
@@ -539,6 +714,12 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   <span><a href="/en/" hreflang="en" lang="en">English</a> · <a href="mailto:glenn@joneshumaninnovation.be">glenn@joneshumaninnovation.be</a></span>
 </footer>
 
+<aside class="chat" id="chat" aria-label="Assistent" aria-hidden="true">
+  <div class="ch" id="ch"><img src="/logo-icon.svg" alt=""><div><b>Be the Ripple</b><small id="ch-s">Assistent</small></div><button type="button" id="ch-min" aria-label="Verkleinen">–</button></div>
+  <div class="cb" id="cb" aria-live="polite"></div>
+  <form class="cf" id="cf"><input id="cfi" autocomplete="off" aria-label="Jouw vraag"><button aria-label="Verstuur">↑</button></form>
+</aside>
+<button type="button" class="cpill" id="cpill" aria-label="Open je rapport"><img src="/logo-icon.svg" alt=""><span id="cpill-t">Your impact report</span><i></i></button>
 <div class="shade" id="shade" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t" tabindex="-1" hidden>
   <div class="grab" aria-hidden="true"></div>
@@ -608,7 +789,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   [].forEach.call($('row').children,function(c,i){c.style.setProperty('--i',i)});
   // your people: comes in when you reach it, holds, then the line changes as you keep scrolling
   (function(){
-    var sec=$('people'); if(!sec||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var sec=$('people'); if(!sec||sec.hidden||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     sec.classList.add('wait'); var q=0;
     if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){sec.classList.remove('wait');o.disconnect()}},{threshold:.2}).observe(sec);
     else sec.classList.remove('wait');
@@ -657,11 +838,200 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     sec.classList.add('go');
     var q=0;
     function f(){q=0;var r=sec.getBoundingClientRect(),vh=window.innerHeight,len=sec.offsetHeight-vh,p=len>0?-r.top/len:0;
-      ws.forEach(function(w,i){var at=.02+i*(.4/ws.length);w.style.opacity=Math.max(.14,Math.min(1,(p-at)/.06+.14))});
+      ws.forEach(function(w,i){var at=.02+i*(.4/ws.length);w.style.opacity=Math.max(.4,Math.min(1,(p-at)/.06+.4))});
       if(p>.5)sec.classList.add('k');else if(p<.4)sec.classList.remove('k');
     }
     window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(f)},{passive:true});f();
   })();
+
+  // ---- the sum behind the number + the assistant (prototype, scripted) ----
+  var NL=/^nl/.test(document.documentElement.lang), LOC=NL?'nl-BE':'en-GB';
+  function nf(v,d){return v.toLocaleString(LOC,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+  function eu(v){return '€'+nf(Math.round(v))}
+  var HATI='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
+  var T=NL?{
+    k:'',h:'<span class="g">Dit zijn gemiddelden.</span> Bereken wat nicotine jullie jaarlijks kost.',
+    br:'Rookpauzes',sk:'Ziekteverzuim',fo:'Focus',yr:'Per jaar',ct:'Loonkost',
+    brf:function(a,b){return a+' × '+b+' per dag × 220 werkdagen'},skf:'2,9 extra ziektedagen × 7,6 uur',fof:function(p){return p+'% van 1.672 werkuren'},
+    hr:' u',wk:'arbeider',st:'bediende',min:' min',
+    per:'per persoon per jaar',mix:'Klik op een onderstreept getal om het aan te passen.',
+    src:'Wetenschappelijk onderbouwd: Ohio State University (Berman 2014) · University of Nottingham (Weng 2013) · Troelstra 2020 · Halpern 2001 · Trimbos-instituut',
+    prl:'Profiel',pb1:'bedienden',pa1:'arbeiders',gback:'Bron:',ka:'Kost arbeiders',kb:'Kost bedienden',nb:'Extra pauzes / dag',mn:'Minuten per pauze',uur:'/ uur',go:'Bereken',
+    as:'Assistent',
+    c1:function(v){return 'Klaar: met jullie loonkost en pauzes kost één persoon die rookt of vapet ongeveer <b>'+v+' per jaar</b>. Bovenaan rekent alles mee.'},
+    c2:'Dat is stuk 1: wat één persoon kost. Stuk 2 is hoeveel mensen het bij jullie zijn. Wil je een beter beeld van jullie eigen organisatie?',
+    yes:'Ja, graag',later:'Later',
+    md:'Medewerkers',pa:'Aandeel arbeiders',fl:'Focusverlies',f0:'geen',f1:'matig',f2:'hoog',
+    tip0:'Geen extra pauzes? Kies dan liever <b>hoog</b>: de drang komt dan tijdens het werk.',
+    bl:['Dagelijks roken','Af en toe roken','Dagelijks vapen','Af en toe vapen'],go2:'Bereken voor ons bedrijf',
+    est:'Schatting op basis van Sciensano (Gezondheidsenquête 2023-24) per statuut. Je kan de cijfers straks verfijnen.',
+    c3:function(u,d,t){return 'Bij jullie schatten we ongeveer <b>'+u+' mensen</b> die roken of vapen, van wie '+d+' dagelijks roken. Samen is dat zo’n <b>'+t+' productiviteit per jaar</b>.'},
+    c4:'Glenn zet dit samen in jullie <b>Nicotine Impact Rapport</b>, met de berekening en de bronnen. Naar wie mag hij het sturen?',
+    fn:'Voornaam',em:'E-mail',okt:'Ik ontvang mijn rapport per mail. Be the Ripple mag me daarover contacteren. Geen spam, uitschrijven kan altijd.',snd:'Stuur mijn rapport',
+    e1:'Vul je voornaam en een geldig e-mailadres in.',e2:'Vink het vakje aan.',
+    c5:function(n,e){return 'Dank je, '+n+'. Je mailprogramma opent met je berekening. Verstuur die mail, dan krijg je het rapport op <b>'+e+'</b>.'},
+    c6:'Nu het belangrijkste: hoe win je dat terug? Onze aanpak is anders. Een activatiecampagne bereikt ook wie twijfelt, op één live dag beslissen mensen zelf te stoppen, en daarna volgen we hen drie jaar op via onze app.',
+    c7:'Daarom durven we het resultaat in het contract te zetten: minstens <a href="#" data-roi>1,5 keer je investering</a>. Halen we dat niet, dan betalen we terug.',
+    c8:'Voor HR telt vooral dit: we helpen mensen duurzaam stoppen, zonder hen te stigmatiseren. Wie hervalt, krijgt drie jaar lang gratis een nieuwe kans.',
+    c9:'Zullen we jullie cijfers eens samen bekijken? Twintig minuten volstaan.',meet:'Plan een gesprek',ask:'Ik heb een vraag',
+    q1:'Stel je vraag hieronder.',qa:'In de echte versie beantwoordt de assistent je vraag hier, en helpt hij je naar een gesprek met Glenn.',ph:'Stel een vraag…',
+    later2:'Geen probleem. Ik blijf hier als je verder wil.',
+    rg:'Waar jullie zitten, tussen voorzichtig en hoog:',lo:'Voorzichtig',hi:'Hoog',you:'jullie',fl2:'Focus',gai:'Laat een onafhankelijke AI narekenen ↗',
+    co1:'Voor welk bedrijf maken we het rapport?',coph:'Naam van je bedrijf',cogo:'Verder',copick:'Kies je bedrijf:',cook:'Klopt',coq:function(n,a,b){return '<b>'+n+'</b>'+a+'<br>'+b},cono:'Dan vul ik het zelf aan in het rapport.',
+    gq:function(r){return 'Beoordeel kort en onafhankelijk deze berekening van productiviteitsverlies door roken of vapen per medewerker per jaar, voor een Belgisch bedrijf: '+r+'. Is de rekenmethode redelijk onderbouwd volgens wetenschappelijk onderzoek? Antwoord in het Nederlands, kort.'}
+  }:{
+    k:'',h:'<span class="g">These are averages.</span> Calculate what nicotine costs you each year.',
+    br:'Smoke breaks',sk:'Sick leave',fo:'Focus',yr:'Per year',ct:'Wage cost',
+    brf:function(a,b){return a+' × '+b+' a day × 220 working days'},skf:'2.9 extra sick days × 7.6 hours',fof:function(p){return p+'% of 1,672 working hours'},
+    hr:' h',wk:'worker',st:'staff',min:' min',
+    per:'per person per year',mix:'Click an underlined number to change it.',
+    src:'Scientifically backed: Ohio State University (Berman 2014) · University of Nottingham (Weng 2013) · Troelstra 2020 · Halpern 2001 · Trimbos Institute',
+    prl:'Profile',pb1:'staff',pa1:'workers',gback:'Source:',ka:'Cost workers',kb:'Cost staff',nb:'Extra breaks / day',mn:'Minutes per break',uur:'/ hour',go:'Calculate',
+    as:'Assistant',
+    c1:function(v){return 'Done: with your wage cost and breaks, one person who smokes or vapes costs about <b>'+v+' a year</b>. Everything above follows.'},
+    c2:'That is part one: what one person costs. Part two is how many people it is for you. Want a clearer picture of your own organisation?',
+    yes:'Yes, please',later:'Later',
+    md:'Employees',pa:'Share of workers',fl:'Lost focus',f0:'none',f1:'moderate',f2:'high',
+    tip0:'No extra breaks? Then choose <b>high</b>: the craving comes during work.',
+    bl:['Daily smoking','Occasional smoking','Daily vaping','Occasional vaping'],go2:'Calculate for our company',
+    est:'Estimate based on Sciensano (Health Interview Survey 2023-24) by job status. You can refine it later.',
+    c3:function(u,d,t){return 'For you we estimate about <b>'+u+' people</b> who smoke or vape, '+d+' of them daily smokers. Together that is around <b>'+t+' in productivity a year</b>.'},
+    c4:'Glenn puts this together in your <b>Nicotine Impact Report</b>, with the calculation and the sources. Who should he send it to?',
+    fn:'First name',em:'Email',okt:'I receive my report by email. Be the Ripple may contact me about it. No spam, unsubscribe any time.',snd:'Send my report',
+    e1:'Enter your first name and a valid email address.',e2:'Tick the box.',
+    c5:function(n,e){return 'Thank you, '+n+'. Your mail app opens with your calculation. Send that email and the report comes to <b>'+e+'</b>.'},
+    c6:'Now the key part: how do you win it back? Our approach is different. An activation campaign reaches the doubters too, on one live day people decide to quit themselves, and afterwards we follow them for three years through our app.',
+    c7:'That is why we put the result in the contract: at least <a href="#" data-roi>1.5 times your investment</a>. If we miss it, we pay you back.',
+    c8:'For HR, this matters most: we help people quit for good, without stigma. Anyone who relapses gets free new chances for three years.',
+    c9:'Shall we look at your numbers together? Twenty minutes is enough.',meet:'Book a call',ask:'I have a question',
+    q1:'Ask your question below.',qa:'In the real version, the assistant answers your question here and helps you book a call with Glenn.',ph:'Ask a question…',
+    later2:'No problem. I’m here when you want to continue.',
+    rg:'Where you are, between cautious and high:',lo:'Cautious',hi:'High',you:'you',fl2:'Focus',gai:'Ask an independent AI to check ↗',
+    co1:'Which company is the report for?',coph:'Your company name',cogo:'Next',copick:'Choose your company:',cook:'That’s right',coq:function(n,a,b){return '<b>'+n+'</b>'+a+'<br>'+b},cono:'Then I’ll complete it myself in the report.',
+    gq:function(r){return 'Briefly and independently assess this calculation of productivity lost to smoking or vaping per employee per year, for a Belgian company: '+r+'. Is the method reasonably supported by scientific research? Answer briefly.'}
+  };
+  var RK={nb:2,mn:6,ka:38,kb:45,fo:1,sd:2.9,pr:'b',
+    hours:function(o){o=o||this;return o.nb*o.mn/60*220+o.sd*7.6+o.fo/100*1672},
+    rate:function(){return this.pr==='a'?this.ka:this.kb},
+    cost:function(o){return this.hours(o)*this.rate()},
+    per:function(){return this.hours()*this.rate()}};
+  function u(k,txt){return '<button type="button" class="rk-n" data-f="'+k+'">'+txt+'</button>'}
+  function rkDraw(){
+    var h1=RK.nb*RK.mn/60*220,h2=RK.sd*7.6,h3=RK.fo/100*1672;
+    $('rk').innerHTML='<p class="rk-k">'+T.k+'</p><h2 id="rk-h2">'+T.h+'</h2>'+
+     '<div class="rk-eq"><span class="l">'+T.br+'</span><span>'+T.brf(u('nb',RK.nb),u('mn',RK.mn+T.min))+'</span><span class="h">'+nf(h1)+T.hr+'</span>'+
+     '<span class="l">'+T.sk+'</span><span>'+T.skf+'</span><span class="h">'+nf(h2)+T.hr+'</span>'+
+     '<span class="l">'+T.fo+'</span><span>'+T.fof(RK.fo)+'</span><span class="h">'+nf(h3)+T.hr+'</span>'+
+     '<span class="ln"></span><span class="l">'+T.yr+'</span><span class="sum">'+nf(h1+h2+h3)+T.hr+'</span><span class="h"></span>'+
+     '<span class="l">'+T.ct+'</span><span>'+u(RK.pr==='a'?'ka':'kb','€'+nf(RK.rate()))+' '+T.uur+' · '+u('pr',RK.pr==='a'?T.pa1:T.pb1)+'</span><span class="h"></span></div>'+
+     '<div class="rk-tot"><b id="rk-v">≈ '+eu(RK.per())+'</b><span>'+T.per+'</span><small>'+T.mix+'</small></div>'+
+     '<div class="rk-pn" id="rk-pn"><form class="pdbar" id="rk-f">'+'<div class="pdf"><label>'+T.prl+'</label><div class="seg2" id="f-pr">'+[['b',T.pb1],['a',T.pa1]].map(function(b){return '<button type="button" data-v="'+b[0]+'" aria-pressed="'+(RK.pr===b[0])+'">'+b[1]+'</button>'}).join('')+'</div></div>'+
+       [['ka',T.ka,'€',T.uur],['kb',T.kb,'€',T.uur],['nb',T.nb,'','×'],['mn',T.mn,'','min']].map(function(f){return '<div class="pdf"><label for="f-'+f[0]+'">'+f[1]+'</label><div class="w">'+(f[2]?f[2]+' ':'')+'<input id="f-'+f[0]+'" inputmode="decimal" value="'+nf(RK[f[0]],f[0].charAt(0)==='k'&&RK[f[0]]%1?1:0)+'"><small>'+f[3]+'</small></div></div>'}).join('')+
+       '<button class="rk-go">'+T.go+'</button></form></div>'+
+     '<p class="rk-src">'+HATI+'<span>'+T.src+'</span></p>';
+  }
+  rkDraw();
+  window.RKfmt=function(){return eu(Math.round(RK.per()/10)*10)};
+  function num(v){v=parseFloat(String(v).replace(',','.'));return isNaN(v)?null:v}
+  function openPn(f){var pn=$('rk-pn');pn.classList.add('open');var i=$('f-'+f);if(i){i.focus({preventScroll:true});i.select()}}
+  document.addEventListener('click',function(e){var b=e.target.closest('.rk-n');if(b){e.preventDefault();openPn(b.dataset.f)}
+    var pb=e.target.closest('#f-pr button');if(pb){RK.pr=pb.dataset.v;[].forEach.call(document.querySelectorAll('#f-pr button'),function(x){x.setAttribute('aria-pressed',x.dataset.v===RK.pr)})}});
+  document.addEventListener('submit',function(e){
+    if(e.target.id==='rk-f'){e.preventDefault();
+      ['ka','kb','nb','mn'].forEach(function(k){var v=num($('f-'+k).value);if(v!==null&&v>=0)RK[k]=Math.min(k.charAt(0)==='k'?300:k==='nb'?20:60,v)});
+      rkDraw(); render(); saveState(); var v=$('rk-v'); v.classList.add('fl'); setTimeout(function(){v.classList.remove('fl')},900);
+      chatStart();
+    }
+  });
+  // ---- assistant ----
+  var cb=$('cb'),chat=$('chat'),started=false,queue=Promise.resolve();
+  $('ch-s').textContent=T.as; $('cfi').placeholder=T.ph;
+  function scrollC(){cb.scrollTop=cb.scrollHeight}
+  function say(html,cls){queue=queue.then(function(){return new Promise(function(res){
+    var t=document.createElement('div');t.className='m ty';t.innerHTML='<i></i><i></i><i></i>';cb.appendChild(t);scrollC();
+    setTimeout(function(){t.remove();var m=document.createElement('div');m.className='m'+(cls?' '+cls:'');m.innerHTML=html;cb.appendChild(m);scrollC();res(m)},Math.min(1300,450+html.length*4))})});return queue}
+  function me(txt){var m=document.createElement('div');m.className='m u';m.textContent=txt;cb.appendChild(m);scrollC()}
+  function put(html,cls){queue=queue.then(function(){var d=document.createElement('div');d.className=cls;d.innerHTML=html;cb.appendChild(d);scrollC();return d});return queue}
+  function ops(list){return put(list.map(function(o,i){return '<button type="button" class="'+(i?'':'p')+'" data-o="'+o[0]+'">'+o[1]+'</button>'}).join(''),'ops')}
+  function showChat(){document.body.classList.add('chat-on');chat.classList.add('on');chat.classList.remove('min');chat.setAttribute('aria-hidden','false');$('cpill').classList.remove('on')}
+  function foldChat(){chat.classList.add('min');document.body.classList.remove('chat-on');$('cpill').classList.add('on')}
+  $('cpill').addEventListener('click',showChat); $('cpill-t').textContent=NL?'Je impactrapport':'Your impact report';
+  function rangeWidget(){
+    var f=function(k,l,u){return '<div class="pdf"><label for="r-'+k+'">'+l+'</label><div class="w"><input id="r-'+k+'" data-k="'+k+'" inputmode="decimal" value="'+nf(RK[k],k.charAt(0)==='k'&&RK[k]%1?1:0)+'" style="width:'+(String(RK[k]).length+.8)+'ch"><small>'+u+'</small></div></div>'};
+    return put('<div class="pdf" style="margin:0"><label>'+T.rg+'</label></div><div class="rng"><span class="bar"><span class="mk" id="r-mk"><b id="r-v"></b></span></span><div class="ends"><span>'+T.lo+'<b id="r-lo"></b></span><span style="text-align:right">'+T.hi+'<b id="r-hi"></b></span></div></div>'+
+      '<div class="row2">'+f('nb',T.nb,'×')+f('mn',T.mn,'min')+'</div>'+'<div class="pdf"><label>'+T.prl+'</label><div class="seg2" id="r-pr">'+[['b',T.pb1],['a',T.pa1]].map(function(b){return '<button type="button" data-v="'+b[0]+'" aria-pressed="'+(RK.pr===b[0])+'">'+b[1]+'</button>'}).join('')+'</div></div>'+'<div class="row2">'+f('ka',T.ka,T.uur)+f('kb',T.kb,T.uur)+'</div>'+
+      '<div class="pdf" style="margin-bottom:4px"><label>'+T.fl2+'</label><div class="seg2" id="r-fo">'+[T.f0,T.f1,T.f2].map(function(t,i){return '<button type="button" data-v="'+i+'" aria-pressed="'+(i===RK.fo)+'">'+t+'</button>'}).join('')+'</div><p class="tip" id="r-tip"'+(RK.nb*RK.mn?' hidden':'')+'>'+T.tip0+'</p></div>'+
+      '<button type="button" class="gai" data-o="gai">'+T.gai+'</button>','wg').then(function(d){rangeDraw();return d})}
+  function rangeDraw(){var lo=RK.cost({nb:2,mn:6,sd:2.7,fo:0}),hi=RK.cost({nb:4,mn:9.5,sd:2.9,fo:2}),v=RK.per(),mk=$('r-mk');if(!mk)return;
+    var x=Math.max(0,Math.min(1,(v-lo)/(hi-lo)));mk.style.left=(x*100)+'%';$('r-v').textContent=eu(Math.round(v/10)*10);$('r-lo').textContent=eu(Math.round(lo/10)*10);$('r-hi').textContent=eu(Math.round(hi/10)*10);var t=$('r-tip');if(t)t.hidden=!!(RK.nb*RK.mn)}
+  function stateStr(){return [RK.nb,RK.mn,RK.ka,RK.kb,RK.fo,RK.pr].join('-')}
+  function saveState(){try{history.replaceState(null,'','#rapport='+stateStr())}catch(e){}try{localStorage.setItem('btr-rk',JSON.stringify({s:stateStr(),chat:cb.innerHTML,on:document.body.classList.contains('chat-on'),y:Math.round(window.scrollY)}))}catch(e){}}
+  function syncInputs(){[].forEach.call(document.querySelectorAll('#cb input[data-k]'),function(i){i.value=nf(RK[i.dataset.k],i.dataset.k.charAt(0)==='k'&&RK[i.dataset.k]%1?1:0)});
+    [].forEach.call(document.querySelectorAll('#r-fo button,#o-fo button'),function(x){x.setAttribute('aria-pressed',+x.dataset.v===RK.fo)});[].forEach.call(document.querySelectorAll('#r-pr button,#f-pr button'),function(x){x.setAttribute('aria-pressed',x.dataset.v===RK.pr)})}
+  function syncAll(){rkDraw();render();rangeDraw();if($('o-bars'))barsDraw($('o-bars').classList.contains('live'));saveState()}
+  cb.addEventListener('input',function(e){var i=e.target.closest('input[data-k]');if(!i)return;var v=num(i.value);if(v===null||v<0)return;var k=i.dataset.k;RK[k]=Math.min(k.charAt(0)==='k'?300:k==='nb'?20:60,v);syncAll()});
+  function chatStart(){
+    showChat();
+    say(T.c1(eu(RK.per())));
+    if(started){return}
+    started=true; rangeWidget();
+    say(T.c2); ops([['yes',T.yes],['later',T.later]]);
+  }
+  var DEMO=function(q){q=q.trim()||'Voorbeeld';var c=q.charAt(0).toUpperCase()+q.slice(1);return [[c+' NV','Industrieweg 12, 8800 Roeselare','BE 0412.345.678'],[c+' Group BV','Kortrijksesteenweg 230, 9830 Sint-Martens-Latem','BE 0789.012.345']]};
+  function companyWidget(){return put('<input class="fi" id="c-q" placeholder="'+T.coph+'" autocomplete="organization"><button type="button" class="cgo" data-o="csearch">'+T.cogo+'</button><div class="co" id="c-res"></div>','wg')}
+  var PREV={w:[16.3,5.3,2.2,5.1],b:[7.2,4.3,2.0,2.9]},ORG={n:250,pa:60};
+  function org(){var a=ORG.n*ORG.pa/100,b=ORG.n-a,g=[0,1,2,3].map(function(i){return a*PREV.w[i]/100+b*PREV.b[i]/100});
+    var S=g[0]+g[1],V=g[2]+g[3],uniq=S+V-Math.min(V*.588,S),h=RK.hours(),hv=h-RK.sd*7.6;
+    var wS=a*(PREV.w[0]+PREV.w[1]*.5)/100,bS=b*(PREV.b[0]+PREV.b[1]*.5)/100,wV=a*(PREV.w[2]+PREV.w[3]*.5)/100*.412,bV=b*(PREV.b[2]+PREV.b[3]*.5)/100*.412;
+    return {g:g,uniq:uniq,tot:wS*h*RK.ka+bS*h*RK.kb+wV*hv*RK.ka+bV*hv*RK.kb}}
+  function orgWidget(){
+    var fs=[['md',T.md,ORG.n,''],['pa',T.pa,ORG.pa,'%']];
+    return put('<div class="row">'+fs.map(function(f){return '<div class="pdf"><label for="o-'+f[0]+'">'+f[1]+'</label><div class="w"><input id="o-'+f[0]+'" inputmode="numeric" value="'+f[2]+'" style="width:'+(String(f[2]).length+.6)+'ch"><small>'+f[3]+'</small></div></div>'}).join('')+'</div>'+
+      '<div class="pdf"><label>'+T.fl+'</label><div class="seg2" id="o-fo">'+[T.f0,T.f1,T.f2].map(function(t,i){return '<button type="button" data-v="'+(i)+'" aria-pressed="'+(i===RK.fo)+'">'+t+'</button>'}).join('')+'</div>'+(RK.nb*RK.mn===0?'<p class="tip">'+T.tip0+'</p>':'')+'</div>'+
+      '<div class="bars" id="o-bars">'+T.bl.map(function(l){return '<div class="bar">'+l+'<i style="width:0"></i><span>–</span></div>'}).join('')+'</div>'+
+      '<p class="tip" style="color:#8E95A0;margin:0 0 12px">'+T.est+'</p><button type="button" class="cgo" data-o="calcorg">'+T.go2+'</button>','wg').then(function(d){barsDraw(false);return d})}
+  function barsDraw(live){var o=org(),mx=Math.max.apply(null,o.g)||1,bars=$('o-bars');if(!bars)return o;bars.classList.toggle('live',live);
+    [].forEach.call(bars.children,function(r,i){r.querySelector('i').style.width=(o.g[i]/mx*100)+'%';r.querySelector('span').textContent=live?nf(o.g[i]):'–'});return o}
+  function mailWidget(){return put('<input class="fi" id="m-fn" placeholder="'+T.fn+'" autocomplete="given-name"><input class="fi" id="m-em" type="email" placeholder="'+T.em+'" autocomplete="email"><label class="ok"><input type="checkbox" id="m-ok"> '+T.okt+'</label><div class="err" id="m-err" hidden></div><button type="button" class="cgo" data-o="send">'+T.snd+'</button>','wg')}
+  cb.addEventListener('click',function(e){
+    var r=e.target.closest('[data-roi]'); if(r){e.preventDefault(); if(window.openRoiPublic)openRoiPublic(r); return}
+    var pr=e.target.closest('#r-pr button'); if(pr){RK.pr=pr.dataset.v;[].forEach.call(document.querySelectorAll('#r-pr button'),function(x){x.setAttribute('aria-pressed',x.dataset.v===RK.pr)});syncAll();return}
+    var s=e.target.closest('#o-fo button,#r-fo button'); if(s){RK.fo=+s.dataset.v;[].forEach.call(document.querySelectorAll('#o-fo button,#r-fo button'),function(x){x.setAttribute('aria-pressed',+x.dataset.v===RK.fo)});syncAll();return}
+    var b=e.target.closest('[data-o]'); if(!b)return; var o=b.dataset.o;
+    if(o==='yes'||o==='later'){var row=b.parentNode; me(b.textContent); row.remove();
+      if(o==='later'){say(T.later2);return} orgWidget(); return}
+    if(o==='calcorg'){var n=num($('o-md').value),pa=num($('o-pa').value); if(n&&n>0)ORG.n=Math.round(n); if(pa!==null&&pa>=0&&pa<=100)ORG.pa=pa;
+      var res=barsDraw(true); b.remove(); say(T.c3(nf(Math.round(res.uniq)),nf(Math.round(res.g[0])),eu(Math.round(res.tot/1000)*1000))); say(T.co1); companyWidget(); return}
+    if(o==='csearch'){var q=$('c-q').value.trim();if(!q)return;window.BTRCO=q;b.closest('.wg').remove();me(q);say(T.c4);mailWidget();return}
+    if(o==='cpick'){var w=b.closest('.wg');w.innerHTML='<div class="card">'+T.coq(b.dataset.n,b.dataset.a,b.dataset.b)+'</div><div class="ops"><button type="button" class="p" data-o="cok">'+T.cook+'</button></div>';w.dataset.n=b.dataset.n;scrollC();return}
+    if(o==='cok'){var w2=b.closest('.wg');me(w2.dataset.n);w2.remove();say(T.c4);mailWidget();return}
+    if(o==='gai'){var r2=(NL?'extra pauzes '+RK.nb+' × '+RK.mn+' min per dag over 220 werkdagen, '+nf(RK.sd,1)+' extra ziektedagen van 7,6 uur, '+RK.fo+'% focusverlies op 1.672 werkuren, loonkost €'+RK.ka+' per uur (arbeider) en €'+RK.kb+' (bediende); resultaat ≈ ':'extra breaks '+RK.nb+' × '+RK.mn+' min a day over 220 working days, '+nf(RK.sd,1)+' extra sick days of 7.6 hours, '+RK.fo+'% lost focus on 1,672 working hours, wage cost €'+RK.ka+' per hour (worker) and €'+RK.kb+' (staff); result ≈ ')+eu(RK.per())+(NL?' per persoon per jaar':' per person per year');
+      saveState(); var back='https://www.betheripple.be'+location.pathname+'#rapport='+stateStr();
+      window.open('https://www.google.com/search?udm=50&q='+encodeURIComponent(T.gq(r2)+' '+T.gback+' '+back),'_blank','noopener');return}
+    if(o==='send'){var fn=$('m-fn').value.trim(),em=$('m-em').value.trim(),ok=$('m-ok').checked,er=$('m-err');
+      if(!fn||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent=T.e1;er.hidden=false;return}
+      if(!ok){er.textContent=T.e2;er.hidden=false;return}
+      var oo=org(),body=(NL?['Voornaam: '+fn,'E-mail: '+em,'Bedrijf: '+(window.BTRCO||'-'),'Kost per persoon die rookt of vapet: '+eu(RK.per())+' per jaar ('+RK.nb+' × '+RK.mn+' min pauze, '+nf(RK.sd,1)+' ziektedagen, '+RK.fo+'% focus, '+(RK.pr==='a'?'arbeiders':'bedienden')+' €'+RK.rate()+'/u)','Medewerkers: '+ORG.n+', aandeel arbeiders '+ORG.pa+'%','Geschatte kost voor de organisatie: '+eu(Math.round(oo.tot/1000)*1000)+' per jaar']
+        :['First name: '+fn,'Email: '+em,'Company: '+(window.BTRCO||'-'),'Cost per person who smokes or vapes: '+eu(RK.per())+' a year ('+RK.nb+' × '+RK.mn+' min breaks, '+nf(RK.sd,1)+' sick days, '+RK.fo+'% focus, '+(RK.pr==='a'?'workers':'staff')+' €'+RK.rate()+'/h)','Employees: '+ORG.n+', share of workers '+ORG.pa+'%','Estimated cost for the organisation: '+eu(Math.round(oo.tot/1000)*1000)+' a year']).join('\n');
+      location.href='mailto:glenn@joneshumaninnovation.be?subject='+encodeURIComponent(NL?'Ons Nicotine Impact Rapport':'Our Nicotine Impact Report')+'&body='+encodeURIComponent(body);
+      b.closest('.wg').remove(); me(fn+' · '+em); say(T.c5(esc(fn),esc(em))); say(T.c6); say(T.c7); say(T.c8); say(T.c9); ops([['meet',T.meet],['ask',T.ask]]); return}
+    if(o==='meet'){location.href='mailto:glenn@joneshumaninnovation.be?subject='+encodeURIComponent(NL?'Gesprek over ons Nicotine Impact Rapport':'Call about our Nicotine Impact Report');return}
+    if(o==='ask'){me(b.textContent);b.parentNode.remove();say(T.q1);$('cfi').focus();return}
+  });
+  cb.addEventListener('input',function(e){if(e.target.closest('.wg')&&$('m-err'))$('m-err').hidden=true});
+  $('cf').addEventListener('submit',function(e){e.preventDefault();var v=$('cfi').value.trim();if(!v)return;$('cfi').value='';me(v);say(T.qa)});
+  $('ch-min').addEventListener('click',function(e){e.stopPropagation();foldChat();saveState()});
+  cb.addEventListener('click',function(){setTimeout(saveState,1600)});
+  // back from the AI check (or any return): same values, same place, same conversation
+  (function(){var m=location.hash.match(/^#rapport=([\d.]+)-([\d.]+)-([\d.]+)-([\d.]+)-([012])-([ab])$/);if(!m)return;
+    RK.nb=+m[1];RK.mn=+m[2];RK.ka=+m[3];RK.kb=+m[4];RK.fo=+m[5];RK.pr=m[6];rkDraw();render();
+    var sv=null;try{sv=JSON.parse(localStorage.getItem('btr-rk'))}catch(e){}
+    var same=sv&&sv.s===m.slice(1).join('-')&&sv.chat;
+    setTimeout(function(){if(same&&sv.y)window.scrollTo(0,sv.y);else $('reken').scrollIntoView();
+      if(same){cb.innerHTML=sv.chat;started=true;syncInputs();rangeDraw();if(sv.on===false){chat.classList.add('on','min');$('cpill').classList.add('on')}else showChat();scrollC()}else chatStart()},350)})();
+  // the report buttons start the sum
+  document.addEventListener('click',function(e){var a=e.target.closest('a.cta');if(!a||!/Impact|nicotin/i.test(a.textContent)||a.closest('.chat'))return;e.preventDefault();
+    $('reken').scrollIntoView({behavior:'smooth'});setTimeout(function(){openPn('ka')},700)});
   function step(){var c=$('row').firstElementChild;return c?c.getBoundingClientRect().width+24:404}
   $('prev').onclick=function(){$('row').scrollBy({left:-step(),behavior:'smooth'})};
   $('next').onclick=function(){$('row').scrollBy({left:step(),behavior:'smooth'})};
@@ -676,8 +1046,8 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     for(var t=0;t<6&&m>w;t++){var f=parseFloat(getComputedStyle(q).fontSize);q.style.setProperty('--h',Math.floor(f*Math.max(.8,w/m))+'px');m=Math.max(wid(r1),wid(r2))}}
   window.addEventListener('resize',function(){fitQ()});
   function render(){
-    var n=S.n,yrs=YR[S.i],fte=94*n/1672,fteTxt=fte>=10?Math.round(fte)+'':fte.toFixed(1).replace('.',',');
-    var V={prod:eur(3700*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 jaar'};
+    var n=S.n,yrs=YR[S.i],fte=RK.hours()*n/1672,fteTxt=fte>=10?Math.round(fte)+'':nf(fte,fte<.1?2:1);
+    var V={prod:eur(RK.per()*n*yrs),fte:fteTxt+' FTE',pay:eur(520*12*yrs),life:'14 jaar'};
     for(var k in V){var el=$('v-'+k);var pv=/^(€?)([\d.,]+)(.*)$/.exec(V[k])||['','',V[k],''];var h=pv[1]+pv[2]+'<span class="u">'+pv[3]+'</span>';if(el.innerHTML!==h)el.innerHTML=h}
     fitAll(); fitQ();
     $('who').textContent=n===1?'medewerker.':'medewerkers.';
@@ -702,6 +1072,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   function lock(){if(locked!==null)return;locked=window.scrollY;bs.position='fixed';bs.top=-locked+'px';bs.left='0';bs.right='0';bs.width='100%'}
   function unlock(){if(locked===null)return;var y=locked;locked=null;bs.position=bs.top=bs.left=bs.right=bs.width='';window.scrollTo(0,y)}
   var FOOT=$('sheet-foot').innerHTML;
+  window.openRoiPublic=function(b){openRoi(b)};
   function openRoi(btn){
     sheet.classList.add('wide');
     $('sheet-k').textContent=ROI.k; $('sheet-t').textContent=ROI.tl+'.';
@@ -742,7 +1113,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     if(opener)opener.focus({preventScroll:true}); opener=null;
   }
   document.addEventListener('click',function(e){
-    var b=e.target.closest('.more,.go,.howcalc,.infobtn'); if(b){e.preventDefault();e.stopPropagation();open(b.dataset.k,b);return}
+    var b=e.target.closest('.more,.go[data-k],button.howcalc,.infobtn'); if(b){e.preventDefault();e.stopPropagation();open(b.dataset.k,b);return}
     var c=e.target.closest('.card'); if(c){open(c.dataset.k,c.querySelector('.go'));return}
     if(e.target.closest('#sheet-x')||e.target===shade){close();return}
     if(e.target.closest('.sheet .cta')){close();return}
@@ -758,7 +1129,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   // navigation: the link of the part you are reading lights up
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'people'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
     ['top','impact','calc','people','why','challenge','behind'].forEach(function(id){io.observe($(id))});
   }
 
@@ -770,19 +1141,27 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     var PLAY='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.2-7.2a1 1 0 0 0 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8z" fill="#F5F5F7"/></svg>';
     var PAUSE='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="#F5F5F7"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="#F5F5F7"/></svg>';
     var N=o.durs.length, L=N-1, st={beat:0,t0:0,playing:false,el:0,seen:false,vis:false}, calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    sg.innerHTML=o.durs.map(function(d,k){return '<button type="button" role="tab" aria-label="Deel '+(k+1)+' van '+N+'"></button>'}).join('');
+    var G=o.glabels?[0].concat(o.groups,[N]):null;
+    sg.classList.toggle('gs',!!G);
+    sg.innerHTML=G?o.glabels.map(function(l,g){var h='';for(var k=G[g];k<G[g+1];k++)h+='<button type="button" role="tab" aria-label="'+l+' '+(k-G[g]+1)+'/'+(G[g+1]-G[g])+'"></button>';return '<div class="grp" data-g="'+g+'"><button type="button" class="gl" data-s="'+G[g]+'">'+l+'</button><span class="gd">'+h+'</span></div>'}).join('')
+      :o.durs.map(function(d,k){return '<button type="button" role="tab" aria-label="Deel '+(k+1)+' van '+N+'"></button>'}).join('');
+    var bs=[].slice.call(sg.querySelectorAll('button[role=tab]'));
+    var ring=pp.parentNode.querySelector('.ring circle');
+    function prog(){var f=Math.max(0,Math.min(1,st.el/o.durs[st.beat]));var b=bs[st.beat];if(b)b.style.setProperty('--p',f);if(ring)ring.style.strokeDashoffset=157*(1-f)}
     function paint(){
-      [].forEach.call(sg.children,function(b,k){b.classList.toggle('done',k<=st.beat);b.setAttribute('aria-selected',k===st.beat)});
+      bs.forEach(function(b,k){b.classList.toggle('done',k<=st.beat);b.setAttribute('aria-selected',k===st.beat);if(k!==st.beat)b.style.setProperty('--p',0)});
+      if(G)[].forEach.call(sg.querySelectorAll('.grp'),function(g,gi){g.classList.toggle('on',st.beat>=G[gi]&&st.beat<G[gi+1])});prog();
       var run=st.playing&&st.beat<L; pp.innerHTML=run?PAUSE:PLAY; pp.setAttribute('aria-label',run?'Pauze':'Afspelen');
       o.paint(st.beat,st.playing&&!calm?st.el:1e9);
     }
     function go(k){st.beat=k;st.t0=performance.now();st.el=0;st.playing=true;o.enter&&o.enter(k);paint()}
-    sg.onclick=function(e){var b=e.target.closest('button');if(b)go([].indexOf.call(sg.children,b))};
+    sg.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.classList.contains('gl')){go(+b.dataset.s);return}go(bs.indexOf(b))};
     pp.onclick=function(){if(st.beat===L&&(!st.playing||st.el>=o.durs[L])){go(0);return}if(st.playing){st.playing=false}else{st.playing=true;st.t0=performance.now()-st.el}paint()};
     setInterval(function(){
       if(!st.playing||!st.vis)return;
       st.el=performance.now()-st.t0;
       if(st.beat<L&&st.el>o.durs[st.beat]&&!calm){go(st.beat+1);return}
+      prog();
       if(st.el>o.durs[st.beat]+400)return;
       o.paint(st.beat,calm?1e9:st.el);
     },100);
@@ -794,7 +1173,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       })},{threshold:.45}).observe(sec);
     }else{st.vis=true;go(0)}
     paint();
-    return {pause:function(){if(st.playing){st.playing=false;paint()}}};
+    return {go:go,pause:function(){if(st.playing){st.playing=false;paint()}}};
   }
 
   // 4 · The challenge, Flanders
@@ -816,13 +1195,25 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+(b.late?'<span class="late" style="color:'+b.lc+'">'+esc(b.late)+'</span>':'')+'</h2>';
     }).join('');
     var phs=[].slice.call(ph.children), lns=[].slice.call(ln.children);
-    var playMode=function(){story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:[6500,6500,5500,8000,7000],
-      enter:function(k){phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
-      paint:function(k,el){phs.forEach(function(p,i){p.classList.toggle('cur',i===k)});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=2200)})}});};
+    var NLc=/^nl/.test(document.documentElement.lang);
+    var OB=NLc?[['1 op 5','medewerkers rookt of vapet, in een bedrijf met veel arbeiders.',20,'c'],['€__','productiviteit per persoon die rookt of vapet, elk jaar.',20,'c'],['4 op 10','rokers wil binnen het jaar stoppen.',8,'t'],['3 à 5 op 100','houdt het zonder hulp een jaar vol.',4,'c'],['Daarom helpen wij hen duurzaam stoppen.','Met een ROI van minstens 1,5× in het contract.',100,'t']]
+              :[['1 in 5','employees smoke or vape, in a company with many workers.',20,'c'],['€__','in productivity per person who smokes or vapes, every year.',20,'c'],['4 in 10','smokers plan to quit within a year.',8,'t'],['3 to 5 in 100','stay quit for a year without help.',4,'c'],['That is why we help them quit for good.','With an ROI of at least 1.5× in the contract.',100,'t']];
+    var ost=$('org-st'); ost.insertAdjacentHTML('beforeend',OB.map(function(o,k){return '<div class="ob'+(k===OB.length-1?' last':'')+'" data-k="'+k+'"><b>'+o[0]+'</b><span>'+o[1]+'</span></div>'}).join('')+'<div class="dots">'+Array(101).join('<i></i>')+'</div>');
+    var obs=[].slice.call(ost.querySelectorAll('.ob')), dts=[].slice.call(ost.querySelectorAll('.dots i'));
+    var cards=[].slice.call(document.querySelectorAll('#fl-track .hl-card')), track=$('fl-track'), NF=B.length, cur=-1;
+    function sizeCards(){[].forEach.call(document.querySelectorAll('.hl-card'),function(c){c.style.setProperty('--cw',c.offsetWidth+'px')});showCard(cur<0?0:cur,true)}
+    function showCard(c,now){if(c===cur&&!now)return;cur=c;cards.forEach(function(x,i){x.classList.toggle('off',i!==c)});var off=cards[c].offsetLeft-cards[0].offsetLeft;track.style.transform='translateX('+(-off)+'px)'}
+    window.addEventListener('resize',sizeCards); setTimeout(sizeCards,0);
+    var playMode=function(){var S=story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:[5500,5500,5000,6500,6000,4500,5000,4500,4500,6500],groups:[NF],glabels:NLc?['Vlaanderen','Jouw organisatie']:['Flanders','Your organisation'],
+      enter:function(k){showCard(k<NF?0:1);phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
+      paint:function(k,el){phs.forEach(function(p,i){p.classList.toggle('cur',i===k||(k>=NF&&i===NF-1))});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=2200)});
+        var o=k-NF; obs.forEach(function(b,i){b.classList.toggle('cur',i===o)}); if(o===1&&window.RKfmt)obs[1].querySelector('b').textContent=RKfmt();
+        if(o>=0){var n=OB[o][2],t=OB[o][3];dts.forEach(function(d,i){d.className=i<n?t:'';d.style.setProperty('--d',(i*0.008).toFixed(3)+'s')})}}});
+      cards.forEach(function(c,i){c.addEventListener('click',function(){if(c.classList.contains('off')&&S)S.go(i?NF:0)})});};
     // Apple-style: the story follows your scroll. The first photo grows from a card to the whole screen,
     // each photo drifts in slowly, the words move with you. The self-playing version (playMode) stays for later.
     var sec=$('challenge'), N=B.length;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){playMode();return}
+    {playMode();return}
     sec.classList.add('sc'); sec.style.setProperty('--n',N);
     var stk=document.createElement('div'); stk.className='stk'; while(sec.firstChild)stk.appendChild(sec.firstChild); sec.appendChild(stk);
     var sg=$('fl-segs'); sg.innerHTML=B.map(function(b,k){return '<button type="button" aria-label="Deel '+(k+1)+' van '+N+'"></button>'}).join('');
@@ -877,19 +1268,26 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
       return '<div class="tl-st'+(t.f?' fut':'')+(t.y?'':' noy')+'" style="top:calc('+(160+i*190)+' * var(--u))"><i style="background:'+t.c+'"></i>'+(t.y?'<div class="y" style="color:'+t.c+'">'+esc(t.y)+'</div>':'')+'<div class="h">'+(t.raw?t.h:esc(t.h))+'</div>'+(t.s?'<div class="s">'+esc(t.s)+'</div>':'')+'</div>';
     }).join('');
     var DURS=[8000,9000,16000,8500], LP=2400;
-    var bts=[].slice.call(W.children), vis=[].slice.call(document.querySelectorAll('#behind .vis')), anim=[].slice.call(document.querySelectorAll('#behind [data-l],#behind [data-r]'));
-    var paintBR=function(k,el){
-        var rp=Math.max(0,(el-LP)/(DURS[k]-LP));
-        bts.forEach(function(b,i){b.classList.toggle('cur',i===k);b.setAttribute('aria-hidden',i!==k)});
-        vis.forEach(function(v){v.classList.toggle('cur',+v.dataset.b===k)});
-        anim.forEach(function(a){var on=+a.dataset.b===k&&(a.dataset.l!=null?el>=+a.dataset.l:(el>LP&&rp>=+a.dataset.r));a.classList.toggle('on',on)});
-      };
+    var btrack=document.querySelector('#behind .hl-track'), bsrc=btrack.querySelector('.hl-card.br'), bc=[], bcur=-1;
+    for(var i=0;i<DURS.length;i++){var c=bsrc.cloneNode(true);
+      [].forEach.call(c.querySelectorAll('.vis'),function(v){if(+v.dataset.b!==i)v.remove()});
+      [].forEach.call(c.querySelectorAll('.bt'),function(v){if(+v.dataset.k!==i)v.remove()});
+      if(i)[].forEach.call(c.querySelectorAll('#br-kick,#br-words'),function(x){x.removeAttribute('id')});
+      bc.push(c)}
+    btrack.innerHTML=''; bc.forEach(function(c,i){c.dataset.c=i;btrack.appendChild(c)});
+    function bshow(c,now){if(c===bcur&&!now)return;bcur=c;bc.forEach(function(x,i){x.classList.toggle('off',i!==c)});var off=bc[c].offsetLeft-bc[0].offsetLeft,mx=Math.max(0,btrack.scrollWidth-btrack.parentNode.clientWidth);btrack.style.transform='translateX('+(-Math.min(off,mx))+'px)'}
+    window.addEventListener('resize',function(){setTimeout(function(){bshow(bcur<0?0:bcur,true)},50)});
+    var paintBR=function(k,el){bc.forEach(function(c,i){var a=i===k,e=a?el:1e9,rp=Math.max(0,(e-LP)/(DURS[i]-LP));
+        [].forEach.call(c.querySelectorAll('.bt'),function(b){b.classList.add('cur');b.setAttribute('aria-hidden',!a)});
+        [].forEach.call(c.querySelectorAll('.vis'),function(v){v.classList.add('cur')});
+        [].forEach.call(c.querySelectorAll('[data-l],[data-r]'),function(x){x.classList.toggle('on',x.dataset.l!=null?e>=+x.dataset.l:(e>LP&&rp>=+x.dataset.r))})})};
     var playMode=function(){
-      var s=story({id:'behind',pp:'br-pp',segs:'br-segs',durs:DURS,enter:function(k){if(k===2)$('br-tl').scrollTop=0},paint:paintBR});
+      var s=story({id:'behind',pp:'br-pp',segs:'br-segs',durs:DURS,enter:function(k){bshow(k);if(k===2&&$('br-tl'))$('br-tl').scrollTop=0},paint:paintBR});
       var tl=$('br-tl'); if(tl&&s)tl.addEventListener('scroll',function(){if(tl.scrollTop>2)s.pause()},{passive:true});
+      bc.forEach(function(c,i){c.addEventListener('click',function(){if(c.classList.contains('off')&&s)s.go(i)})});
     };
     // Apple-style: the story follows your scroll; the timeline scrolls along with the page
-    var sec=$('behind'); if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){playMode();return}
+    var sec=$('behind'); {playMode();return}
     var WT=[1,1.1,1.9,1], SUM=WT.reduce(function(a,b){return a+b},0), N=DURS.length;
     sec.classList.add('sc'); sec.style.setProperty('--n',SUM);
     var stk=document.createElement('div'); stk.className='stk'; while(sec.firstChild)stk.appendChild(sec.firstChild); sec.appendChild(stk);

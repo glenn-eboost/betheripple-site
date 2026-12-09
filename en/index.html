@@ -1126,7 +1126,7 @@ button svg,button i,button img{pointer-events:none}
 .ap-lab.off{fill:#5d6876}
 .ap-m1{font:700 21px Outfit,sans-serif;fill:#f5f5f7}.ap-m2{font:600 15px Manrope,sans-serif;fill:#8a95a3}.ap-m3{font:800 25px Outfit,sans-serif;fill:#55c7c7}
 /* journey: sticky, the path zooms per phase */
-.ap-j{position:relative;height:640vh;margin-top:120px}
+.ap-j{position:relative;height:560vh;margin-top:120px}
 .ap-js{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr auto;column-gap:40px;padding:88px var(--pad,6vw) 28px;box-sizing:border-box;background:radial-gradient(60% 60% at 25% 70%,rgba(85,199,199,.06),transparent 70%)}
 .ap-jhead{grid-column:1/-1;margin-bottom:8px}
 .ap-jv{position:relative;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 88%,transparent 100%)}
@@ -1236,21 +1236,21 @@ button svg,button i,button img{pointer-events:none}
 @media (max-width:760px){.nx-in{padding:44px 24px;border-radius:28px}.nx-g{grid-template-columns:1fr}.qa-f input{height:64px;font-size:17px;padding-left:22px}.qa-f button{width:46px;height:46px}}
 
 /* 23u50: journey as 'classic vs be the ripple' animations that tick off the five challenges */
-.ap-js{grid-template-columns:1fr;grid-template-rows:auto 22vh 1fr auto;row-gap:8px}
-.ap-jhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.ap-trk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:640px}
-.ap-trk small{width:100%;font:700 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d8896;margin-bottom:2px}
-.ap-trk span{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 5px;border-radius:99px;border:1px solid rgba(245,245,247,.14);font:700 13px Manrope,sans-serif;color:#8a95a3;transition:all .5s ease}
-.ap-trk span i{width:22px;height:22px;border-radius:50%;background:rgba(245,245,247,.08);font:800 12px/22px Outfit,sans-serif;font-style:normal;text-align:center;color:#c9d0d8;transition:all .5s ease}
-.ap-trk span.done{border-color:var(--cc);color:#f5f5f7;background:color-mix(in srgb,var(--cc) 14%,transparent)}
-.ap-trk span.done i{background:var(--cc);color:#1b232e;font-size:0}
-.ap-trk span.done i::before{content:"✓";font-size:13px}
-.ap-trk span.pop{animation:apPop .6s ease}
+.us-j{position:relative;height:540vh;margin-top:110px}.us-js{position:sticky;top:0;height:100vh;overflow:hidden;box-sizing:border-box;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;row-gap:14px;padding:88px var(--pad,6vw) 26px;background:radial-gradient(60% 60% at 70% 60%,rgba(85,199,199,.06),transparent 70%)}.us-dots{display:flex;gap:8px;justify-content:center}.us-dots button{width:30px;height:6px;border-radius:9px;border:0;background:rgba(245,245,247,.2);transition:background .3s,width .3s}.us-dots button.on{background:#f5f5f7;width:46px}
+.us-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.us-trk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:640px}
+.us-trk small{width:100%;font:700 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7d8896;margin-bottom:2px}
+.us-trk span{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 5px;border-radius:99px;border:1px solid rgba(245,245,247,.14);font:700 13px Manrope,sans-serif;color:#8a95a3;transition:all .5s ease}
+.us-trk span i{width:22px;height:22px;border-radius:50%;background:rgba(245,245,247,.08);font:800 12px/22px Outfit,sans-serif;font-style:normal;text-align:center;color:#c9d0d8;transition:all .5s ease}
+.us-trk span.done{border-color:var(--cc);color:#f5f5f7;background:color-mix(in srgb,var(--cc) 14%,transparent)}
+.us-trk span.done i{background:var(--cc);color:#1b232e;font-size:0}
+.us-trk span.done i::before{content:"✓";font-size:13px}
+.us-trk span.pop{animation:apPop .6s ease}
 @keyframes apPop{50%{transform:scale(1.12)}}
-.ap-panels{position:relative;min-height:0}
-.ap-p{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:100%;gap:40px;align-items:stretch}.ap-tx{align-self:center}
-.ap-st{position:relative;height:100%;min-height:0}
-.ap-il{position:absolute;right:0;bottom:-18px;font:500 11px Manrope,sans-serif;color:#5d6876}
+.us-panels{position:relative;min-height:0}
+.us-p{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:100%;gap:48px;align-items:stretch}.us-p.on{opacity:1;visibility:visible;transition:opacity .7s ease .1s,visibility 0s}.us-tx{align-self:center}
+.us-st{position:relative;height:100%;min-height:0}
+.us-il{position:absolute;right:0;bottom:-18px;font:500 11px Manrope,sans-serif;color:#5d6876}
 .st{position:absolute;left:0;top:0;width:600px;height:300px;transform-origin:0 0;font-family:Manrope,sans-serif}
 .st>*{position:absolute}
 .sl{left:0;font:800 12px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7d8896;display:flex;align-items:center;gap:6px}
@@ -1266,92 +1266,92 @@ button svg,button i,button img{pointer-events:none}
 .scap.k{color:#8a95a3}
 .snum{font:800 13px Manrope,sans-serif;color:#F1714D;opacity:0}
 .snum.t{color:#55c7c7}
-.ap-p.on .snum{animation:apFi .5s ease var(--t) forwards}
+.us-p.on .snum{animation:apFi .5s ease var(--t) forwards}
 @keyframes apFi{to{opacity:1}}
 /* person glyph */
 .sp{width:14px;height:20px;--c:#c9d0d8;transition:none}
 .sp::before{content:"";position:absolute;left:3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--c)}
 .sp::after{content:"";position:absolute;left:0;top:9px;width:14px;height:11px;border-radius:7px 7px 3px 3px;background:var(--c)}
-.ap-p.on .sp.jn{animation:spJn .7s cubic-bezier(.2,.8,.2,1) var(--t) forwards}
+.us-p.on .sp.jn{animation:spJn .7s cubic-bezier(.2,.8,.2,1) var(--t) forwards}
 @keyframes spJn{to{--c:#55c7c7;transform:translate(var(--dx),var(--dy))}}
-.ap-p.on .sp.gy{animation:spGy .6s ease var(--t) forwards}
+.us-p.on .sp.gy{animation:spGy .6s ease var(--t) forwards}
 @keyframes spGy{to{--c:#46515e}}
-.ap-p.on .sp.mv{animation:spMv .9s cubic-bezier(.2,.8,.2,1) var(--t) forwards}
+.us-p.on .sp.mv{animation:spMv .9s cubic-bezier(.2,.8,.2,1) var(--t) forwards}
 @keyframes spMv{to{--c:#55c7c7;transform:translate(var(--dx),var(--dy))}}
 @property --c{syntax:'<color>';inherits:true;initial-value:#c9d0d8}
-.ap-p.on .sp.out{animation:spOut .8s ease var(--t) forwards}
+.us-p.on .sp.out{animation:spOut .8s ease var(--t) forwards}
 @keyframes spOut{to{--c:#46515e;transform:translateY(34px);opacity:.45}}
-.ap-p.on .sp.gr{animation:spGr .5s ease var(--t,0s) forwards}
+.us-p.on .sp.gr{animation:spGr .5s ease var(--t,0s) forwards}
 @keyframes spGr{to{--c:#A8C355}}
-.ap-p.on .sp.red{animation:spRed .5s ease var(--t) forwards}
+.us-p.on .sp.red{animation:spRed .5s ease var(--t) forwards}
 @keyframes spRed{to{--c:#F1714D}}
 .sp.gr:not([style*="--t"]){--c:#A8C355}
 .smk{width:12px;height:12px;border-radius:50%;background:#c9d0d8}
-.ap-p.on .smk.pulse{animation:apRing2 1.2s ease-out .4s 2}
+.us-p.on .smk.pulse{animation:apRing2 1.2s ease-out .4s 2}
 @keyframes apRing2{0%{box-shadow:0 0 0 0 rgba(245,245,247,.6)}100%{box-shadow:0 0 0 18px rgba(245,245,247,0)}}
 .spl{width:10px;height:10px;border-radius:50%;background:#55c7c7;opacity:.25}
-.ap-p.on .spl{animation:apBlink 1.4s ease var(--t) 2}
+.us-p.on .spl{animation:apBlink 1.4s ease var(--t) 2}
 @keyframes apBlink{30%{opacity:1;box-shadow:0 0 0 8px rgba(85,199,199,.18)}100%{opacity:.35}}
 .sev{width:12px;height:20px;border-left:2px solid #55c7c7}
 .sev::after{content:"";position:absolute;left:0;top:0;width:12px;height:8px;background:#55c7c7;border-radius:0 3px 3px 0}
 .sblk{width:34px;height:15px;border-radius:5px;background:rgba(245,245,247,.22)}
 .scur{width:10px;height:18px;border-radius:5px;background:#f5f5f7;opacity:.8}
-.ap-p.on .scur{animation:apCur 4s linear var(--t) forwards}
-.ap-p.on .scur.stop{animation:apCurS 1.4s linear var(--t) forwards}
+.us-p.on .scur{animation:apCur 4s linear var(--t) forwards}
+.us-p.on .scur.stop{animation:apCurS 1.4s linear var(--t) forwards}
 @keyframes apCur{to{transform:translateX(var(--w,490px))}}
 @keyframes apCurS{to{transform:translateX(230px)}}
 .sday{height:32px;padding:0 14px;border-radius:12px;display:flex;align-items:center;gap:8px;background:linear-gradient(115deg,#AE3F74,#F1714D);color:#fff;font:700 12.5px Manrope,sans-serif;white-space:nowrap;box-shadow:0 0 0 0 rgba(241,113,77,.5)}
 .sday b{font-size:15px}
-.ap-p.on .sday{animation:apGlow 1.2s ease 1.3s 2}
+.us-p.on .sday{animation:apGlow 1.2s ease 1.3s 2}
 @keyframes apGlow{50%{box-shadow:0 0 30px 6px rgba(241,113,77,.45)}}
 .scig{width:24px;height:6px;border-radius:2px;background:linear-gradient(90deg,#f5f5f7 75%,#F1714D 75%);opacity:0}
-.ap-p.on .scig{animation:apCig 1.2s ease var(--t) forwards}
+.us-p.on .scig{animation:apCig 1.2s ease var(--t) forwards}
 @keyframes apCig{0%{opacity:0}30%{opacity:1}100%{opacity:.12}}
 .sstop{font:800 18px Outfit,sans-serif;color:#f5f5f7;opacity:0;transform:scale(.8)}
-.ap-p.on .sstop{animation:apPopIn .5s cubic-bezier(.2,.8,.2,1.4) 3.4s forwards}
+.us-p.on .sstop{animation:apPopIn .5s cubic-bezier(.2,.8,.2,1.4) 3.4s forwards}
 @keyframes apPopIn{to{opacity:1;transform:none}}
-.ap-p.on .sp.day{animation:spIn .8s cubic-bezier(.2,.8,.2,1) .6s forwards,spOutR 1s cubic-bezier(.2,.8,.2,1) 4s forwards}
+.us-p.on .sp.day{animation:spIn .8s cubic-bezier(.2,.8,.2,1) .6s forwards,spOutR 1s cubic-bezier(.2,.8,.2,1) 4s forwards}
 @keyframes spIn{to{transform:translateX(calc(var(--x1) - 104px))}}
 @keyframes spOutR{from{transform:translateX(calc(var(--x1) - 104px))}to{transform:translate(calc(var(--x2) - 104px),var(--y2));--c:#A8C355}}
-.ap-p.on .sp.day.fu{animation:spIn .8s cubic-bezier(.2,.8,.2,1) .6s forwards,spOutF 1s cubic-bezier(.2,.8,.2,1) 4s forwards}
+.us-p.on .sp.day.fu{animation:spIn .8s cubic-bezier(.2,.8,.2,1) .6s forwards,spOutF 1s cubic-bezier(.2,.8,.2,1) 4s forwards}
 @keyframes spOutF{from{transform:translateX(calc(var(--x1) - 104px))}to{transform:translate(calc(var(--x2) - 104px),var(--y2));--c:#E8C547}}
-.stx.fu{opacity:0}.ap-p.on .stx.fu{animation:apFi .5s ease 4.8s forwards}
+.stx.fu{opacity:0}.us-p.on .stx.fu{animation:apFi .5s ease 4.8s forwards}
 .send{width:2px;height:30px;background:#f5f5f7;opacity:.6}
-.ap-p.on .sp.rel{animation:spRel 1s ease var(--t) forwards}
+.us-p.on .sp.rel{animation:spRel 1s ease var(--t) forwards}
 @keyframes spRel{to{--c:#F1714D;transform:translateX(var(--dx));opacity:.55}}
-.stx.r{color:#F1714D;opacity:0}.ap-p.on .stx.r{animation:apFi .5s ease var(--t) forwards}
+.stx.r{color:#F1714D;opacity:0}.us-p.on .stx.r{animation:apFi .5s ease var(--t) forwards}
 .syr{width:2px;height:14px;background:rgba(85,199,199,.6)}
-.ap-p.on .sp.wob{animation:spWob .8s ease 1.4s,spAmb 1.2s ease 1.4s}
+.us-p.on .sp.wob{animation:spWob .8s ease 1.4s,spAmb 1.2s ease 1.4s}
 @keyframes spWob{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
 @keyframes spAmb{0%,70%{--c:#E8C547}100%{--c:#A8C355}}
 .ssos{padding:2px 7px;border-radius:99px;background:#F1714D;color:#fff;font:800 10px Manrope,sans-serif;opacity:0}
-.ap-p.on .ssos{animation:apSos 1.4s ease 1.7s forwards}
+.us-p.on .ssos{animation:apSos 1.4s ease 1.7s forwards}
 @keyframes apSos{0%{opacity:0;transform:translateY(4px)}20%,70%{opacity:1;transform:none;box-shadow:0 0 0 8px rgba(241,113,77,.2)}100%{opacity:0}}
-.ap-p.on .sp.loop{animation:spLoop 2.4s ease 2.6s forwards}
+.us-p.on .sp.loop{animation:spLoop 2.4s ease 2.6s forwards}
 @keyframes spLoop{0%{--c:#A8C355}20%{--c:#F1714D;transform:none}60%{--c:#F1714D;transform:translate(10px,-24px)}100%{--c:#A8C355;transform:translate(22px,0)}}
 .sback{font:700 10.5px Manrope,sans-serif;color:#55c7c7;opacity:0}
-.ap-p.on .sback{animation:apFi .4s ease var(--t) forwards}
+.us-p.on .sback{animation:apFi .4s ease var(--t) forwards}
 .swave{width:160px;height:30px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .swave .a{stroke:#E8C547;opacity:1}.swave .b{stroke:#55c7c7;opacity:0}
-.ap-p.on .swave .a{animation:apOff 1s ease 3.6s forwards}.ap-p.on .swave .b{animation:apFi 1s ease 3.8s forwards}
+.us-p.on .swave .a{animation:apOff 1s ease 3.6s forwards}.us-p.on .swave .b{animation:apFi 1s ease 3.8s forwards}
 @keyframes apOff{to{opacity:0}}
 .stx.wl{color:#c9d0d8}
 .sapp{width:84px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
 .sanc{padding:7px 12px;border-radius:12px;background:rgba(245,245,247,.08);border:1px solid rgba(245,245,247,.12);font:700 12.5px Manrope,sans-serif;color:#e7ebef;opacity:0;transform:translateX(-24px)}
-.ap-p.on .sanc{animation:apIn .6s ease var(--t) forwards}
+.us-p.on .sanc{animation:apIn .6s ease var(--t) forwards}
 .sarr{width:28px;height:2px;background:#55c7c7;opacity:0}
 .sarr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:#55c7c7}
-.ap-p.on .sarr{animation:apFi .4s ease var(--t) forwards}
+.us-p.on .sarr{animation:apFi .4s ease var(--t) forwards}
 .splan{width:230px;padding:16px 18px;border-radius:18px;background:#232d39;border:1px solid rgba(85,199,199,.3);display:flex;flex-direction:column;gap:8px;opacity:0}
-.ap-p.on .splan{animation:apFi .5s ease var(--t) forwards}
+.us-p.on .splan{animation:apFi .5s ease var(--t) forwards}
 .splan b{font:700 15px Outfit,sans-serif;color:#f5f5f7}
 .splan span{position:relative;padding-left:22px;font:600 12.5px Manrope,sans-serif;color:#c9d0d8;opacity:0}
 .splan span::before{content:"✓";position:absolute;left:0;top:-1px;width:16px;height:16px;border-radius:50%;background:#55c7c7;color:#1b232e;font:800 10px/16px Manrope,sans-serif;text-align:center}
-.ap-p.on .splan span{animation:apFi .4s ease var(--t) forwards}
+.us-p.on .splan span{animation:apFi .4s ease var(--t) forwards}
 .splan em{font:600 11px Manrope,sans-serif;font-style:normal;color:#8a95a3;margin-top:4px}
 .splan u{display:block;height:6px;border-radius:6px;background:rgba(245,245,247,.1);overflow:hidden}
 .splan u i{display:block;height:100%;width:0;background:linear-gradient(90deg,#55c7c7,#A8C355)}
-.ap-p.on .splan u i{animation:apBar 1.4s ease 3.8s forwards}
+.us-p.on .splan u i{animation:apBar 1.4s ease 3.8s forwards}
 @keyframes apBar{to{width:100%}}
 .sgauge{width:72px;height:72px;border-radius:50%;border:5px solid rgba(245,245,247,.14);display:flex;align-items:center;justify-content:center}
 .sgauge b{font:800 22px Outfit,sans-serif;color:#5d6876}
@@ -1359,26 +1359,28 @@ button svg,button i,button img{pointer-events:none}
 .sgauge.w b{color:#55c7c7;font-size:20px}
 .srip{width:0;height:0}
 .srip i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;border:2px solid #A8C355;opacity:0}
-.ap-p.on .srip i{animation:apRing 2.6s ease-out infinite}
-.ap-p.on .srip i:nth-child(2){animation-delay:.9s}.ap-p.on .srip i:nth-child(3){animation-delay:1.8s}
+.us-p.on .srip i{animation:apRing 2.6s ease-out infinite}
+.us-p.on .srip i:nth-child(2){animation-delay:.9s}.us-p.on .srip i:nth-child(3){animation-delay:1.8s}
 .sp.rp{--c:#46515e}
-.ap-p.on .sp.rp{animation:spRp .5s ease var(--t) forwards}
+.us-p.on .sp.rp{animation:spRp .5s ease var(--t) forwards}
 @keyframes spRp{to{--c:#55c7c7}}
 .shr{padding:5px 10px;border-radius:99px;border:1px solid rgba(245,245,247,.25);font:700 11.5px Manrope,sans-serif;color:#e7ebef;opacity:0}
-.ap-p.on .shr{animation:apFi .5s ease var(--t) forwards}
-.ap-tx{min-width:0}
+.us-p.on .shr{animation:apFi .5s ease var(--t) forwards}
+.us-tx{min-width:0}
 @media (max-width:900px){
-  .ap-js{grid-template-rows:auto 14vh 1fr auto;padding:70px 18px 14px}
-  .ap-trk{gap:4px}.ap-trk small{display:none}.ap-trk span{height:24px;font-size:0;padding:0 2px}.ap-trk span i{width:20px;height:20px;line-height:20px}
-  .ap-jhead .ap-h2{font-size:22px}
-  .ap-p{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px;align-items:start}
-  .ap-tx{order:-1}.ap-st{height:42vh;max-height:none}
-  .ap-chips,.ap-px{display:none!important}.ap-ps{font-size:14.5px;margin-top:6px}.ap-pn{font-size:24px}.ap-pn span{width:30px;height:30px;line-height:30px;font-size:15px}
-  .ap-solves{margin-top:6px}
+  .us-js{grid-template-rows:auto 1fr auto;padding:70px 18px 14px}
+  .us-trk{gap:4px}.us-trk small{display:none}.us-trk span{height:24px;font-size:0;padding:0 2px}.us-trk span i{width:20px;height:20px;line-height:20px}
+  .us-head .ap-h2{font-size:22px}
+  .us-p{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px;align-items:start}
+  .us-tx{order:-1}.us-st{height:42vh;max-height:none}
+  .us-p .ap-chips,.us-p .ap-px{display:none!important}.us-p .ap-ps{font-size:14.5px;margin-top:6px}.us-p .ap-pn{font-size:24px}.us-p .ap-pn span{width:30px;height:30px;line-height:30px;font-size:15px}
+  .us-p .ap-solves{margin-top:6px}
 }
-@media (prefers-reduced-motion:reduce){.ap-p.on .st *{animation-duration:.01s!important;animation-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.us-p.on .st *{animation-duration:.01s!important;animation-delay:0s!important}}
 
 @media (max-width:900px){.st .scap{font-size:16px;line-height:1.3}.st .stx{font-size:14px}.st .sl{font-size:15px}.st .snum{font-size:16px}.st .stx2{font-size:16px}.st .sanc{font-size:15px}.splan span{font-size:15px}.splan b{font-size:18px}.ap-il{display:none}}
+#approach{padding-top:0}#approach .ap-j{margin-top:40px}
+.us-p .ap-chips{margin-top:16px}.us-p.on .ap-chips li{animation:apIn .5s ease forwards;animation-delay:calc(.35s + var(--d))}.us-p .ap-solves{margin-top:16px}
 </style>
 </head>
 <body>
@@ -1392,6 +1394,7 @@ button svg,button i,button img{pointer-events:none}
     <a href="#impact" data-s="impact">The impact</a>
     <a href="#human" data-s="human">Your people</a>
     <a href="#challenge" data-s="challenge">The challenge</a>
+    <a href="#research" data-s="research">Research</a>
     <a href="#approach" data-s="approach">Our approach</a>
     <a href="#behind" data-s="behind">About the ripple</a>
   </div>
@@ -1494,6 +1497,7 @@ button svg,button i,button img{pointer-events:none}
   <div class="hl-ctrl"><div class="s-segs" id="fl-segs" role="tablist" aria-label="Story"></div><div class="hl-ppw"><button type="button" class="pp" id="fl-pp" aria-label="Pause"></button><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/></svg></div></div>
 </section>
 
+<section class="ap" id="research" aria-label="Research"></section>
 <section class="ap" id="approach" aria-label="Our approach"></section>
 <section class="nx" id="nextstep" aria-label="Next step"></section>
 <section class="qa" id="qa" aria-label="Questions"></section>
@@ -2152,7 +2156,7 @@ button svg,button i,button img{pointer-events:none}
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',nextstep:'approach',qa:'approach'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-    ['top','impact','calc','people','why','human','challenge','approach','nextstep','qa','behind'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
+    ['top','impact','calc','people','why','human','challenge','research','approach','nextstep','qa','behind'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
   }
 
 
@@ -2295,7 +2299,7 @@ button svg,button i,button img{pointer-events:none}
     var C=['#55C7C7','#8AD26B','#B9DD37','#E8C62E','#F3A23C','#F1714D','#DC4C63','#AE3F74','#7E5B93','#3D5D72'];
     var CH=['#55C7C7','#7fd0c3','#A8C355','#E8C547','#F1714D'];
     var T=NL?{
-      kick:'Onze aanpak',h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',
+      kick:'Onderzoek',h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',
       r:[{k:'Onderzoek 1',h:'Wie stopt er op eigen kracht?',p:'Slechts 3 à 5 op 100 lukt het alleen. Bij hen gaat er een bewust of onbewust proces van maanden of jaren aan vooraf. Wilskracht alleen houdt zelden stand: je onderdrukt een deel van jezelf, en de gewoonte wint meestal. Wij brengen dat proces samen in één dag, met voorbereiding in onze app en opvolging erna.',chip:['10% nicotine','90% psychologie']},
          {k:'Onderzoek 2',h:'Wat werkt echt?',p:'We bestudeerden de meest doeltreffende, wetenschappelijk onderbouwde stopmethoden en zochten de patronen achter duurzaam stoppen. Dat leverde tien bouwstenen op.',chip:['Patronen','10 bouwstenen']}],
       b:{k:'De 10 bouwstenen',h:'Duurzaam stoppen is groeien op <span>tien bouwstenen.</span>',mid:['Duurzaam stoppen','= groeien op','10 bouwstenen'],
@@ -2303,7 +2307,7 @@ button svg,button i,button img{pointer-events:none}
         modes:['Aanpak A','Aanpak B','be the ripple'],
         md:['Een gangbare, medisch-gedragsmatige aanpak. Sterk op verslaving en gewoontes.','Een gangbare aanpak rond overtuigingen. Sterk op het wegnemen van schijnvoordelen.','Alle tien, in één traject. Daarom houden mensen het vol.'],
         note:'Illustratief. We noemen geen aanbieders: elke aanpak heeft zijn waarde.'},
-      j:{k:'Het traject voor medewerkers',h:'Een persoonlijke reis naar <span>mentale vrijheid.</span>',solves:'Lost op',
+      j:{k:'Onze aanpak · het traject voor medewerkers',h:'Een persoonlijke reis naar <span>mentale vrijheid.</span>',solves:'Lost op',
         ph:[
           {n:'Activatie',s:'Een persoonlijke campagne, een jaar lang. Zonder spam.',steps:['Nieuwsgierigheid','Angst overwinnen','Geloof in succes','Engagement'],
             chips:['Start via jullie interne communicatie','Persoonlijke e-mails, op het juiste moment','Meerdere instapmomenten per jaar','Altijd plaats: grote events'],ch:[1]},
@@ -2320,7 +2324,7 @@ button svg,button i,button img{pointer-events:none}
       res:{k:'Het resultaat',h:'Je investeert in <span>resultaat.</span>',items:[['Gemeten','Data en ROI per medewerker, drie jaar lang.'],['Gegarandeerd','Een minimale ROI in het contract. Niet gehaald? We betalen terug.'],['Ontzorgd','HR communiceert enkel. Wij doen de rest.'],['Buiten de werkuren','Geen verloren werktijd, ook niet bij ploegwerk.']]},
       proof:['Bewijs','Resultaten van onze eerste edities','Binnenkort hier: cijfers en verhalen van deelnemers.']
     }:{
-      kick:'Our approach',h:'Three years of research.<br><span>One innovative approach.</span>',
+      kick:'Research',h:'Three years of research.<br><span>One innovative approach.</span>',
       r:[{k:'Research 1',h:'Who quits on their own?',p:'Only 3 to 5 in 100 manage it alone. For them, a conscious or unconscious process of months or years comes first. Willpower alone rarely holds: you suppress part of yourself, and habit usually wins. We bring that process together in one day, with preparation in our app and follow-up after.',chip:['10% nicotine','90% psychology']},
          {k:'Research 2',h:'What really works?',p:'We studied the most effective, scientifically backed quit methods and looked for the patterns behind quitting for good. That gave us ten building blocks.',chip:['Patterns','10 building blocks']}],
       b:{k:'The 10 building blocks',h:'Quitting for good means growing on <span>ten building blocks.</span>',mid:['Quitting for good','= growing on','10 building blocks'],
@@ -2328,7 +2332,7 @@ button svg,button i,button img{pointer-events:none}
         modes:['Approach A','Approach B','be the ripple'],
         md:['A common medical and behavioural approach. Strong on addiction and habits.','A common approach built on beliefs. Strong on removing false benefits.','All ten, in one journey. That is why people stay quit.'],
         note:'Illustrative. We name no providers: every approach has its value.'},
-      j:{k:'The journey for employees',h:'A personal journey to <span>mental freedom.</span>',solves:'Solves',
+      j:{k:'Our approach · the journey for employees',h:'A personal journey to <span>mental freedom.</span>',solves:'Solves',
         ph:[
           {n:'Activation',s:'A personal campaign, for a whole year. Without spam.',steps:['Curiosity','Overcoming fear','Belief in success','Commitment'],
             chips:['Starts through your internal communication','Personal emails, at the right moment','Several moments a year to take part','Always room: large events'],ch:[1]},
@@ -2363,13 +2367,13 @@ button svg,button i,button img{pointer-events:none}
     /* journey */
     /* journey: per phase an animation 'classic vs be the ripple' that ticks off the challenges */
     var TICK=[[1],[],[2],[3,4],[5]];
-    var S=NL?{k:'Klassiek',w:'be the ripple',note:'Illustratief',trk:'De vijf uitdagingen',prep:'Bereidt voor op',
+    var S=NL?{k:'Klassiek',w:'be the ripple',note:'Illustratief',trk:'De vijf uitdagingen',prep:'Bereidt voor op',uk:'Wat we anders doen',uh:'Vijf uitdagingen. <span>Eén aanpak.</span>',ut:['Deelnemen','Voorbereiden','Stoppen','Gestopt én vrij blijven','Impact'],us:['Wie klaar is, stapt in. Op het moment dat het voor hen klopt.','Klaar voor de stopdag, nog vóór die begint.','Eén dag die alles verandert. Samen.','Niet één kans, maar drie jaar naast hen.','Elke stopper inspireert. Wij meten het.'],
       p0:{inv:'1 uitnodiging',ev:'instapmoment',y2:'jaar 2 →',ck:'Eén uitnodiging, één datum. Wie dan niet klaar is, valt uit de boot.',nk:'± 1 op 10 neemt deel',cw:'Een jaar lang persoonlijk geactiveerd, zonder spam. Wie klaar is, stapt in op het volgende moment.',nw:'iedereen kan instappen wanneer die klaar is'},
       p1:{k:'Eerste sessie: kennismaken, op een vaste dag.',app:'Vooraf, in onze app, op eigen tempo',a:['Leegte','Spanning','Verdriet','Verveling'],plan:'Persoonlijk plan',it:['Ankers','Mijlpalen','Omgeving klaar'],bar:'Klaar voor de veranderingsdag'},
       p2:{ses:'8 sessies · 14 weken',alone:'ertussen alleen',drop:'4 op 10 haken af',day:'1 dag · buiten de werkuren',stop:'Ik stop.',fu:'nog niet? we volgen op',ck:'Een reeks over maanden. Wie een sessie mist, haakt makkelijk af.',cw:'Eén immersieve dag, samen. Wie nog rookt, volgen we verder op.'},
       p3:{endm:'einde meting',unseen:'herval: niemand ziet het',yrs:['1 j','2 j','3 j'],sos:'SOS',back:'opnieuw',st:'stress',calm:'emotieregulatie',ck:'De opvolging stopt. Het meeste herval komt net daarna.',cw:'Drie jaar: SOS-knop, gerichte interventies, altijd opnieuw deelnemen. En een nieuwe manier om met stress om te gaan.'},
       p4:{rk:'Rendement?',rk2:'Niemand meet het.',rw2:'minimale ROI, in het contract',hr:'HR communiceert enkel',ck:'Na de reeks stopt het verhaal.',cw:'Elke stopper inspireert collega’s en partners. Wij meten de impact.'}}
-     :{k:'Classic',w:'be the ripple',note:'Illustrative',trk:'The five challenges',prep:'Prepares for',
+     :{k:'Classic',w:'be the ripple',note:'Illustrative',trk:'The five challenges',prep:'Prepares for',uk:'What we do differently',uh:'Five challenges. <span>One approach.</span>',ut:['Taking part','Preparing','Quitting','Staying quit and free','Impact'],us:['Whoever is ready joins. At the moment that is right for them.','Ready for the quit day, before it even starts.','One day that changes everything. Together.','Not one chance, but three years by their side.','Every quitter inspires. We measure it.'],
       p0:{inv:'1 invitation',ev:'moment to join',y2:'year 2 →',ck:'One invitation, one date. Whoever is not ready then misses the boat.',nk:'about 1 in 10 take part',cw:'A whole year of personal activation, without spam. Whoever is ready joins at the next moment.',nw:'everyone can join when they are ready'},
       p1:{k:'First session: getting to know each other, on a fixed day.',app:'Beforehand, in our app, at their own pace',a:['Emptiness','Tension','Sadness','Boredom'],plan:'Personal plan',it:['Anchors','Milestones','Environment ready'],bar:'Ready for the change day'},
       p2:{ses:'8 sessions · 14 weeks',alone:'alone in between',drop:'4 in 10 drop out',day:'1 day · outside working hours',stop:'I quit.',fu:'not yet? we follow up',ck:'A series over months. Miss one session and it is easy to drop out.',cw:'One immersive day, together. Whoever still smokes, we keep following up.'},
@@ -2420,19 +2424,26 @@ button svg,button i,button img{pointer-events:none}
         for(var k=0;k<8;k++){var a=k*Math.PI/4;h+=P(170+Math.cos(a)*58-7,215+Math.sin(a)*46-9,'rp','--t:'+(1+k*.18).toFixed(2)+'s')}h+=P(163,206,'gr c','');
         h+=D('sgauge w','left:330px;top:160px','<b class="ap-roi">1,5×</b>')+D('stx2','left:420px;top:176px',s.rw2)+D('shr','left:420px;top:206px;--t:3s',s.hr)+D('scap','left:330px;top:262px;width:260px',s.cw)}
       return '<div class="st">'+h+'</div>'}
-    var jn='<div class="ap-j" id="ap-j"><div class="ap-js"><div class="ap-jhead"><div><div class="ap-k">'+T.j.k+'</div><h2 class="ap-h2">'+T.j.h+'</h2></div><div class="ap-trk" aria-label="'+S.trk+'"><small>'+S.trk+'</small>'+T.j.chn.map(function(c,k){return '<span data-c="'+(k+1)+'" style="--cc:'+CH[k]+'"><i>'+(k+1)+'</i>'+c+'</span>'}).join('')+'</div></div><div class="ap-jv"><svg class="ap-path" id="ap-path" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet"><g id="ap-pg"></g></svg></div><div class="ap-panels">';
+    var jn='<div class="ap-j" id="ap-j"><div class="ap-js"><div class="ap-jhead"><div class="ap-k">'+T.j.k+'</div><h2 class="ap-h2">'+T.j.h+'</h2></div><div class="ap-jv"><svg class="ap-path" id="ap-path" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet"><g id="ap-pg"></g></svg></div><div class="ap-panels">';
     T.j.ph.forEach(function(p,i){
-      jn+='<article class="ap-p" data-p="'+i+'" style="--c:'+C[[0,2,3,5,7][i]]+'"><div class="ap-st">'+stage(i)+'<small class="ap-il">'+S.note+'</small></div><div class="ap-tx"><div class="ap-pn"><span>'+(i+1)+'</span>'+p.n+'</div><p class="ap-ps">'+p.s+'</p>'+(p.extra?'<p class="ap-px">'+p.extra+'</p>':'')+'<ul class="ap-chips">'+p.chips.slice(0,3).map(function(c,k){return '<li style="--d:'+(.25+k*.12).toFixed(2)+'s">'+c+'</li>'}).join('')+'</ul><div class="ap-solves">'+(TICK[i].length?T.j.solves+' '+TICK[i].map(function(c){return '<span style="--cc:'+CH[c-1]+'">✓ '+c+' · '+T.j.chn[c-1]+'</span>'}).join(''):S.prep+' <span style="--cc:'+CH[1]+'">2 · '+T.j.chn[1]+'</span>')+'</div></div></article>'});
+      var vis=p.ripple?'<div class="ap-rip" aria-hidden="true"><i></i><i></i><i></i><b></b>'+[0,1,2,3,4,5,6,7].map(function(k){return '<em style="--a:'+(k*45)+'deg;--d:'+(1+k*.15).toFixed(2)+'s"></em>'}).join('')+'</div>':(p.img?'<img class="ap-pic'+(p.wide?' w':'')+'" src="'+p.img+'" alt="" loading="lazy">':'');
+      jn+='<article class="ap-p" data-p="'+i+'" style="--c:'+C[[0,2,3,5,7][i]]+'"><div class="ap-pn"><span>'+(i+1)+'</span>'+p.n+'</div><p class="ap-ps">'+p.s+'</p>'+(p.extra?'<p class="ap-px">'+p.extra+'</p>':'')+'<div class="ap-pb">'+vis+'<ul class="ap-chips">'+p.chips.map(function(c,k){return '<li style="--d:'+(.25+k*.12).toFixed(2)+'s">'+c+'</li>'}).join('')+'</ul></div></article>'});
     jn+='</div><div class="ap-dots">'+T.j.ph.map(function(p,i){return '<button type="button" data-g="'+i+'" aria-label="'+p.n+'"></button>'}).join('')+'</div></div></div>';
-    h+=jn;
+    /* what we do differently: its own slide, one comparison per step, the five challenges tick off */
+    var us='<div class="us" id="usp"><div class="us-j" id="us-j"><div class="us-js"><div class="us-head"><div><div class="ap-k">'+S.uk+'</div><h2 class="ap-h2">'+S.uh+'</h2></div><div class="us-trk" aria-label="'+S.trk+'"><small>'+S.trk+'</small>'+T.j.chn.map(function(c,k){return '<span data-c="'+(k+1)+'" style="--cc:'+CH[k]+'"><i>'+(k+1)+'</i>'+c+'</span>'}).join('')+'</div></div><div class="us-panels">';
+    T.j.ph.forEach(function(p,i){
+      us+='<article class="us-p" data-p="'+i+'" style="--c:'+C[[0,2,3,5,7][i]]+'"><div class="us-st">'+stage(i)+'<small class="us-il">'+S.note+'</small></div><div class="us-tx"><div class="ap-pn"><span>'+(i+1)+'</span>'+S.ut[i]+'</div><p class="ap-ps">'+S.us[i]+'</p><ul class="ap-chips">'+p.chips.slice(0,3).map(function(c,k){return '<li style="--d:'+(.25+k*.12).toFixed(2)+'s">'+c+'</li>'}).join('')+'</ul><div class="ap-solves">'+(TICK[i].length?T.j.solves+' '+TICK[i].map(function(c){return '<span style="--cc:'+CH[c-1]+'">✓ '+c+' · '+T.j.chn[c-1]+'</span>'}).join(''):S.prep+' <span style="--cc:'+CH[1]+'">2 · '+T.j.chn[1]+'</span>')+'</div></div></article>'});
+    us+='</div><div class="us-dots">'+T.j.ph.map(function(p,i){return '<button type="button" aria-label="'+S.ut[i]+'"></button>'}).join('')+'</div></div></div></div>';
+    var rs=document.getElementById('research');if(rs){rs.innerHTML=h;h=''}
+    h+=jn+us;
     /* result + proof */
     h+='<div class="ap-in"><div class="ap-res ap-rv"><div class="ap-k">'+T.res.k+'</div><h2 class="ap-h2">'+T.res.h+'</h2><div class="ap-rg">'+T.res.items.map(function(it,i){return '<div class="ap-ri" style="--d:'+(i*.1)+'s"><b>'+it[0]+'</b><span>'+it[1]+'</span></div>'}).join('')+'</div></div>';
     h+='<div class="ap-proof ap-rv"><div class="ap-k">'+T.proof[0]+'</div><h3>'+T.proof[1]+'</h3><p>'+T.proof[2]+'</p></div></div>';
     root.innerHTML=h;
 
     /* pie modes */
-    var SETS=[[1,3,4,7],[0,1,5,9],[0,1,2,3,4,5,6,7,8,9]],mode=-1,auto=null,pieEl=root.querySelector('.ap-pie'),md=document.getElementById('ap-md'),mb=root.querySelectorAll('.ap-modes button');
-    function setMode(m){mode=m;[].forEach.call(root.querySelectorAll('.ap-seg,.ap-lab,.ap-lab2'),function(e){e.classList.toggle('off',SETS[m].indexOf(+e.dataset.i)<0)});[].forEach.call(mb,function(b,i){b.classList.toggle('on',i===m);b.setAttribute('aria-selected',i===m)});md.textContent=T.b.md[m];pieEl.classList.toggle('all',m===2)}
+    var SETS=[[1,3,4,7],[0,1,5,9],[0,1,2,3,4,5,6,7,8,9]],mode=-1,auto=null,pieEl=document.querySelector('.ap-pie'),md=document.getElementById('ap-md'),mb=document.querySelectorAll('.ap-modes button');
+    function setMode(m){mode=m;[].forEach.call(document.querySelectorAll('.ap-seg,.ap-lab,.ap-lab2'),function(e){e.classList.toggle('off',SETS[m].indexOf(+e.dataset.i)<0)});[].forEach.call(mb,function(b,i){b.classList.toggle('on',i===m);b.setAttribute('aria-selected',i===m)});md.textContent=T.b.md[m];pieEl.classList.toggle('all',m===2)}
     [].forEach.call(mb,function(b){b.addEventListener('click',function(){clearInterval(auto);auto=null;setMode(+b.dataset.m)})});
     function startAuto(){if(auto)return;var seq=[0,1,2],k=0;setMode(0);auto=setInterval(function(){k++;if(k>=seq.length){clearInterval(auto);auto=null;return}setMode(seq[k])},3200)}
 
@@ -2451,19 +2462,24 @@ button svg,button i,button img{pointer-events:none}
     var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p'),dots=root.querySelectorAll('.ap-dots button'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
     function zoomTo(i){var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4;
       pg.style.transform='translate('+(600-mx*s).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
-    var tk=null,trk=root.querySelectorAll('.ap-trk span');
-    function fitSt(){[].forEach.call(root.querySelectorAll('.ap-st'),function(b){var st=b.querySelector('.st'),w=b.clientWidth,h=b.clientHeight||300,sc=Math.min(w/600,h/300);st.style.transform='scale('+sc.toFixed(3)+')';st.style.left=((w-600*sc)/2).toFixed(0)+'px';st.style.top=Math.max(0,(h-300*sc)/2).toFixed(0)+'px'})}
+    var tk=null,trk=root.querySelectorAll('.us-trk span');
+    function fitSt(){[].forEach.call(root.querySelectorAll('.us-st'),function(b){var st=b.querySelector('.st'),w=b.clientWidth,h=b.clientHeight||300,sc=Math.min(w/600,h/300);st.style.transform='scale('+sc.toFixed(3)+')';st.style.left=((w-600*sc)/2).toFixed(0)+'px';st.style.top=Math.max(0,(h-300*sc)/2).toFixed(0)+'px'})}
     function ticks(i){clearTimeout(tk);var done=[];TICK.forEach(function(t,k){if(k<i)done=done.concat(t)});[].forEach.call(trk,function(sp){sp.classList.toggle('done',done.indexOf(+sp.dataset.c)>-1)});
       tk=setTimeout(function(){TICK[i].forEach(function(c){var sp=trk[c-1];if(sp&&!sp.classList.contains('done')){sp.classList.add('done','pop');setTimeout(function(){sp.classList.remove('pop')},700)}})},4400);
       if(i===4){var el=root.querySelector('.ap-roi'),t0=null;if(el){(function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0-1200)/1600);el.textContent=(Math.max(0,p)*1.5).toFixed(1).replace('.',NL?',':'.')+'×';if(p<1)requestAnimationFrame(f)})(performance.now())}}}
-    function show(i){if(i===cur)return;cur=i;fitSt();ticks(i);[].forEach.call(panels,function(p,k){p.classList.toggle('on',k===i)});[].forEach.call(dots,function(d,k){d.classList.toggle('on',k===i)});
+    function show(i){if(i===cur)return;cur=i;[].forEach.call(panels,function(p,k){p.classList.toggle('on',k===i)});[].forEach.call(dots,function(d,k){d.classList.toggle('on',k===i)});
       [].forEach.call(gs,function(g,k){g.classList.toggle('on',k===i);g.classList.toggle('past',k<i)});zoomTo(i)}
     function onS(){var r=J.getBoundingClientRect(),run=J.offsetHeight-innerHeight;var p=Math.min(.999,Math.max(0,-r.top/run));show(Math.floor(p*5))}
     [].forEach.call(dots,function(d,k){d.addEventListener('click',function(){var run=J.offsetHeight-innerHeight;scrollTo({top:J.getBoundingClientRect().top+scrollY+run*(k+.5)/5,behavior:'smooth'})})});
-    addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});addEventListener('resize',function(){var c=cur;cur=-1;show(Math.max(0,c))});show(0);setTimeout(fitSt,300);
+    addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});addEventListener('resize',function(){var c=cur;cur=-1;show(Math.max(0,c))});show(0);
+    var UJ=document.getElementById('us-j'),upan=root.querySelectorAll('.us-p'),udots=root.querySelectorAll('.us-dots button'),ucur=-1;
+    function ushow(i){if(i===ucur)return;ucur=i;fitSt();ticks(i);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i)});[].forEach.call(udots,function(d,k){d.classList.toggle('on',k===i)})}
+    function onU(){var r=UJ.getBoundingClientRect(),run=UJ.offsetHeight-innerHeight;ushow(Math.floor(Math.min(.999,Math.max(0,-r.top/run))*5))}
+    [].forEach.call(udots,function(d,k){d.addEventListener('click',function(){var run=UJ.offsetHeight-innerHeight;scrollTo({top:UJ.getBoundingClientRect().top+scrollY+run*(k+.5)/5,behavior:'smooth'})})});
+    addEventListener('scroll',function(){requestAnimationFrame(onU)},{passive:true});addEventListener('resize',function(){fitSt()});ushow(0);setTimeout(fitSt,300);
     /* reveal */
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');if(e.target.classList.contains('ap-b'))startAuto();io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(root.querySelectorAll('.ap-rv'),function(el){io.observe(el)})}
-    else{[].forEach.call(root.querySelectorAll('.ap-rv'),function(el){el.classList.add('on')});setMode(2)}
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');if(e.target.classList.contains('ap-b'))startAuto();io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(document.querySelectorAll('#research .ap-rv,#approach .ap-rv'),function(el){io.observe(el)})}
+    else{[].forEach.call(document.querySelectorAll('#research .ap-rv,#approach .ap-rv'),function(el){el.classList.add('on')});setMode(2)}
   })();
   // 7 · Next step (orange-pink) and questions (one big chat field)
   (function(){var nx=document.getElementById('nextstep'),qa=document.getElementById('qa');if(!nx||!qa)return;

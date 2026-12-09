@@ -696,6 +696,71 @@ section[hidden]{display:none!important}
 @media (min-width:761px){.hl-card.fl h2.line{font-size:calc(90 * var(--u))!important;width:calc(860 * var(--u))!important;top:calc(70 * var(--u))!important}}
 @media (max-width:760px){.hl-card.fl h2.line{font-size:clamp(26px,7.4vw,36px)!important;top:34px!important}.fl .ph2{height:48%}.org .ob{top:34px}.org .dots{grid-template-columns:repeat(10,calc(22 * var(--u)));gap:calc(10 * var(--u));bottom:24px}.org .dots i{width:calc(22 * var(--u));height:calc(22 * var(--u))}.fl .ph2::after{background:linear-gradient(180deg,rgba(8,12,18,.35) 0%,rgba(8,12,18,0) 40%)}}
 .q .play{top:calc(100% + 8px)}
+
+/* For your organisation (9 dec 19u30): left the question and the figures, right the chart you drag through time */
+.im-a [hidden]{display:none!important}
+.impact:not(.calc-on) .hc-row{display:none}
+.org{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(40px,5.5vw,88px);align-items:center;width:100%;max-width:1240px;margin:0 auto;text-align:left}
+.org-k{font:700 13px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#F1714D}
+.org .q{--h:clamp(34px,min(3.6vw,6vh),54px);text-align:left;margin:16px 0 0;max-width:none}
+.org .q .r2{justify-content:flex-start}
+.org-big{font:800 clamp(60px,min(7.2vw,12vh),112px)/1 Outfit,sans-serif;letter-spacing:-.045em;color:#F5F5F7;margin-top:clamp(44px,7vh,72px);font-variant-numeric:tabular-nums}
+.org-per{font:600 clamp(17px,1.5vw,20px)/1.3 Outfit,sans-serif;color:#8A95A3;margin-top:10px}
+.org-per b{color:#F5F5F7;font-weight:600}
+.org-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.org-t{text-align:left;border:0;cursor:pointer;background:rgba(244,242,237,.06);border-radius:16px;padding:14px 14px 12px;color:#F5F5F7;font:inherit;transition:background-color .2s}
+.org-t:hover{background:rgba(244,242,237,.11)}
+.org-t b{display:block;font:700 26px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.org-t span{display:block;margin-top:6px;font:500 13px/1.35 Manrope,sans-serif;color:#A9B1BC}
+.org-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+.org-cta .hc-cta{box-shadow:none}
+.org-how{border:0;background:none;padding:6px 2px;cursor:pointer;color:rgba(245,245,247,.72);font:600 15px Manrope,sans-serif;text-decoration:underline;text-decoration-color:rgba(245,245,247,.3);text-underline-offset:4px}
+.org-how:hover{color:#F5F5F7}
+.org-chart{position:relative;height:clamp(220px,40vh,400px);margin-top:26px}
+.org-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:3px}
+.org-bars i{flex:1;border-radius:4px 4px 1px 1px;background:rgba(245,245,247,.14);transition:background-color .2s}
+.org-bars i.on{background:#F1714D}
+.org-hd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#F5F5F7;pointer-events:none;transition:left .12s ease-out}
+.org-hd::after{content:"";position:absolute;bottom:-10px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#F5F5F7;box-shadow:0 0 0 6px rgba(245,245,247,.16)}
+.org-hd i{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#F5F5F7;color:#1B232E;border-radius:99px;padding:5px 12px;font:700 13px/1.2 Manrope,sans-serif;font-style:normal;white-space:nowrap}
+.org-in{position:absolute;left:0;top:-16px;width:100%;height:calc(100% + 40px);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.org-in:focus-visible+*,.org-chart:focus-within .org-hd::after{box-shadow:0 0 0 6px rgba(85,199,199,.5)}
+.org-ticks{position:relative;height:28px;margin-top:18px}
+.org-ticks button{position:absolute;top:0;transform:translateX(-50%);border:0;background:none;padding:4px 6px;cursor:pointer;color:#8A95A3;font:600 14px Manrope,sans-serif;white-space:nowrap}
+.org-ticks button[data-m="1"]{left:0;transform:none}.org-ticks button[data-m="12"]{left:19.2%}.org-ticks button[data-m="36"]{left:59.2%}.org-ticks button[data-m="60"]{right:0;left:auto;transform:none}
+.org-ticks button[aria-pressed="true"],.org-ticks button:hover{color:#F5F5F7}
+.org-hint{display:flex;align-items:center;gap:8px;margin-top:8px;color:#55C7C7;font:600 25px/1 Caveat,cursive;transform:rotate(-2deg);transform-origin:left}
+.org-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.org-c{border:0;cursor:pointer;border-radius:99px;padding:9px 16px;font:600 14px Manrope,sans-serif;background:rgba(244,242,237,.06);color:#8A95A3;transition:background-color .35s,color .35s}
+.org-c.on{background:#F5F5F7;color:#1B232E}
+@media (max-width:760px){
+.org{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 4px}
+.org-l,.org-r{display:contents}
+.org-k{order:1}.org .q{order:2}.org-big{order:3;margin-top:46px}.org-per{order:4}.org-chart{order:5;height:170px;margin-top:40px}.org-ticks{order:6}.org-hint{order:7}.org-tiles{order:8}.org-chips{order:9}.org-cta{order:10;margin-top:22px}
+.org .q{--h:clamp(28px,8vw,36px)}
+.org-t b{font-size:20px}.org-t span{font-size:11.5px}
+.org-bars{gap:2px}
+}
+
+/* 19u27: no chips; stats the Apple way (big number + small unit, short label, no boxes); 1, 3 and 5 years marked in the chart and the handle snaps to them */
+.org-chips{display:none}
+.org-tiles{gap:0;margin-top:30px}
+.org-t{background:none;border-radius:0;padding:2px 18px 2px 0;margin-right:18px;border-right:1px solid rgba(245,245,247,.14)}
+.org-t:last-child{border-right:0;margin-right:0}
+.org-t:hover{background:none}.org-t:hover span{color:#F5F5F7}
+.org-t b{font:700 clamp(32px,3vw,42px)/1 Outfit,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.org-t b em{font-style:normal}
+.org-t b small{font-size:.5em;font-weight:600;letter-spacing:0;color:#8A95A3}
+.org-t span{font-size:14px;margin-top:8px}
+.org-bars i.mk{background:rgba(245,245,247,.34)}
+.org-bars i.mk.on{background:#F7A184}
+@media (max-width:760px){.org-t b{font-size:26px}.org-t span{font-size:12px}.org-t{padding-right:10px;margin-right:10px}}
+
+.org-q{flex-basis:100%;margin:0 0 4px;font:700 clamp(19px,1.7vw,24px)/1.25 Outfit,sans-serif;letter-spacing:-.01em;color:#F5F5F7}
+.org-q span{color:#8A95A3}
+.org-cta{margin-top:clamp(28px,5vh,48px);gap:14px 22px}
+.org-cta .hc-cta{margin:0}
+@media (max-width:760px){.org-ticks button[data-m="1"]{display:none}.org-ticks button[data-m="12"]{left:19.2%}.org-q{font-size:20px}}
 </style>
 </head>
 <body>
@@ -728,17 +793,35 @@ section[hidden]{display:none!important}
 <section class="slide impact snap" id="impact" aria-labelledby="impact-t">
  <div class="imx" id="imx">
  <div class="im-a" id="im-a">
-  <h2 class="big2 q" id="impact-t"><span class="r1">The impact of nicotine</span>
-    <span class="r2"><span class="w1">on</span>
+ <div class="org">
+ <div class="org-l">
+  <div class="org-k">For your organisation</div>
+  <h2 class="big2 q" id="impact-t"><span class="r1">What nicotine costs you,</span>
+    <span class="r2"><span class="w1">with</span>
     <span class="stepper">
-      <span class="play" aria-hidden="true"><span>count who smokes or vapes</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="play" aria-hidden="true"><span>1. count who smokes or vapes</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <button type="button" class="step" id="minus" aria-label="Ten employees less"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Number of employees hooked on nicotine" style="width:.7em">
       <button type="button" class="step" id="plus" aria-label="Ten employees more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </span>
     <span class="who" id="who" aria-live="polite">employee.</span></span></h2>
-  <div class="seg" id="seg" role="group" aria-label="Time period"></div>
-  <div class="groups" id="groups"></div>
+  <div class="org-big" id="o-cost" aria-live="polite"></div>
+  <div class="org-per"><span>lost productivity after</span> <b id="o-per"></b></div>
+  <div class="org-tiles">
+   <button type="button" class="org-t infobtn" data-k="fte" aria-haspopup="dialog"><b><em id="o-fte"></em> <small>FTE</small></b><span>extra hires needed</span></button>
+   <button type="button" class="org-t infobtn" data-k="sick" aria-haspopup="dialog"><b><em id="o-sick"></em> <small>days</small></b><span>extra sick leave</span></button>
+   <button type="button" class="org-t infobtn" data-k="out" aria-haspopup="dialog"><b><em id="o-hrs"></em> <small>h</small></b><span>extra breaks</span></button>
+  </div>
+  <div class="org-cta"><p class="org-q"><span>These are averages.</span> What does nicotine cost your organisation?</p><a class="cta hc-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span>Calculate it with your numbers</span></a><button type="button" class="org-how" id="o-how">How we calculate <span aria-hidden="true">→</span></button></div>
+ </div>
+ <div class="org-r">
+  <div class="org-chart" id="o-chart"><div class="org-bars" id="o-bars" aria-hidden="true"></div><div class="org-hd" id="o-hd" aria-hidden="true"><i id="o-hd-t"></i></div><input class="org-in" id="o-in" type="range" min="1" max="60" step="1" value="12" aria-label="Period in months"></div>
+  <div class="org-ticks" id="o-ticks"><button type="button" data-m="1">1 month</button><button type="button" data-m="12">1 year</button><button type="button" data-m="36">3 years</button><button type="button" data-m="60">5 years</button></div>
+  <div class="org-hint" aria-hidden="true"><svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M3 11h34M9 5 3 11l6 6M31 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2. drag through time</span></div>
+ </div>
+ </div>
+  <div class="seg" id="seg" role="group" aria-label="Time period" hidden></div>
+  <div class="groups" id="groups" hidden></div>
  </div>
  <div class="im-b" id="im-b" aria-hidden="true"><div class="rk rk-card" id="reken" role="region" aria-labelledby="rk-h2" tabindex="-1"><div class="rk-in" id="rk"></div></div></div>
  </div>
@@ -1326,7 +1409,7 @@ section[hidden]{display:none!important}
   // the two title lines always fit: shrink the title a little when a long number would push it past the edge
   function fitQ(){var q=document.querySelector('.q');if(!q)return;q.style.removeProperty('--h');
     var wid=function(r){var c=r.children;if(!c.length){var g=document.createRange();g.selectNodeContents(r);return g.getBoundingClientRect().width}var a=c[0].getBoundingClientRect().left,b=c[c.length-1].getBoundingClientRect().right;return b-a},
-        r1=q.querySelector('.r1'),r2=q.querySelector('.r2'),ps=getComputedStyle(q.parentNode),w=Math.min(q.parentNode.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight),document.documentElement.clientWidth-32)-4,m=Math.max(wid(r1),wid(r2));
+        r1=q.querySelector('.r1'),r2=q.querySelector('.r2'),qp=q.parentNode;if(getComputedStyle(qp).display==='contents')qp=qp.parentNode;var ps=getComputedStyle(qp),w=Math.min(qp.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight),document.documentElement.clientWidth-32)-4,m=Math.max(wid(r1),wid(r2));
     for(var t=0;t<6&&m>w;t++){var f=parseFloat(getComputedStyle(q).fontSize);q.style.setProperty('--h',Math.floor(f*Math.max(.8,w/m))+'px');m=Math.max(wid(r1),wid(r2))}}
   window.addEventListener('resize',function(){fitQ()});
   function render(){
@@ -1336,7 +1419,27 @@ section[hidden]{display:none!important}
     fitAll(); fitQ();
     $('who').textContent=n===1?'employee.':'employees.';
     [].forEach.call($('seg').children,function(b,k){b.setAttribute('aria-pressed',k===S.i)});
+    orgDraw();
   }
+  // For your organisation: drag through time (1 month to 5 years); the cost, the tiles and the consequences follow
+  var NLo=/^nl/.test(document.documentElement.lang);
+  INFO.tension=NLo?{k:'Kost voor je organisatie',tl:'Wrevel rond rookpauzes',pts:['Meer dan de helft van de werknemers (53%) vindt dat rook- of vapepauzes tussen het werk door wrevel geven bij collega’s die niet roken.','Niet-rokers voelen zich vaak verplicht hun pauzes te verantwoorden, rokers lijken vanzelf vrij te krijgen.','Wie stopt, neemt die spanning mee weg.'],src:'Bron: Willis Towers Watson, enquête bij werknemers (VK)'}
+    :{k:'Cost for your organisation',tl:'Resentment about smoke breaks',pts:['More than half of employees (53%) say smoking or vaping breaks between tasks cause resentment among colleagues who don’t smoke.','Non-smokers often feel they must justify their breaks, while smokers seem to be excused automatically.','When people quit, that tension goes too.'],src:'Source: Willis Towers Watson, employee survey (UK)'};
+  S.m=S.m||12;
+  (function(){var b=$('o-bars');if(!b)return;var h='';for(var i=1;i<=60;i++)h+='<i'+(i===12||i===36||i===60?' class="mk"':'')+' style="height:'+(8+92*i/60).toFixed(1)+'%"></i>';b.innerHTML=h})();
+  function perTxt(m){if(NLo)return m<12?m+(m===1?' maand':' maanden'):(m%12?Math.floor(m/12)+' jaar en '+(m%12)+' mnd':(m/12)+' jaar');
+    return m<12?m+(m===1?' month':' months'):(m%12?Math.floor(m/12)+(m<24?' year ':' years ')+(m%12)+' mo':(m/12)+(m===12?' year':' years'))}
+  function orgDraw(){var c=$('o-cost');if(!c)return;var n=S.n,m=S.m,fte=RK.hours()*n/1672;
+    c.textContent=eur(RK.per()*n*m/12);$('o-per').textContent=perTxt(m);
+    $('o-fte').textContent=fte>=10?Math.round(fte)+'':nf(Math.round(fte*10)/10,1);
+    $('o-sick').textContent=nf(Math.round(RK.sd*n*m/12));$('o-hrs').textContent=nf(Math.round(RK.nb*RK.mn/60*220*n*m/12));
+    [].forEach.call($('o-bars').children,function(x,i){x.classList.toggle('on',i<m)});
+    var p=((m-.5)/60*100).toFixed(2)+'%';$('o-hd').style.left=p;$('o-hd-t').textContent=perTxt(m);
+    var inp=$('o-in');if(+inp.value!==m)inp.value=m;inp.setAttribute('aria-valuetext',perTxt(m));
+        [].forEach.call($('o-ticks').children,function(x){x.setAttribute('aria-pressed',+x.dataset.m===m)})}
+  if($('o-in')){$('o-in').addEventListener('input',function(e){var v=+e.target.value;[1,12,36,60].forEach(function(t){if(Math.abs(v-t)<=1)v=t});S.m=v;orgDraw()});
+    $('o-ticks').addEventListener('click',function(e){var b=e.target.closest('button');if(b){S.m=+b.dataset.m;orgDraw()}});
+    $('o-how').addEventListener('click',function(){if(window.openCalc)openCalc()})}
   function setN(v){
     S.n=Math.max(1,Math.min(10000,Math.round(v)||1));
     var inp=$('n'); if(document.activeElement!==inp||+inp.value!==S.n)inp.value=S.n;

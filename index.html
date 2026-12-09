@@ -761,6 +761,13 @@ section[hidden]{display:none!important}
 .org-cta{margin-top:clamp(28px,5vh,48px);gap:14px 22px}
 .org-cta .hc-cta{margin:0}
 @media (max-width:760px){.org-ticks button[data-m="1"]{display:none}.org-ticks button[data-m="12"]{left:19.2%}.org-q{font-size:20px}}
+
+/* 19u30: "How we calculate" is a button of its own: transparent with a thin white edge, no underline (Apple style secondary) */
+.org-how{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border:1.5px solid rgba(245,245,247,.55);border-radius:99px;color:#F5F5F7;font:700 16px Manrope,sans-serif;text-decoration:none;transition:border-color .2s,background-color .2s}
+.org-how:hover{border-color:#F5F5F7;background:rgba(245,245,247,.08)}
+@media (max-width:760px){.org-how{min-height:46px;font-size:15px;padding:0 18px}}
+.org{grid-template-columns:minmax(0,560px) minmax(0,1fr)}
+.org-cta{column-gap:12px}
 </style>
 </head>
 <body>

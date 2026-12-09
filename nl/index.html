@@ -80,6 +80,7 @@ a{color:inherit}
 .sheet .src[hidden],.sheet .lead[hidden]{display:none}
 .sheet .lead{margin:14px 0 0;font:500 19px/1.5 Manrope,sans-serif;color:#424245;max-width:46em}
 .sheet .grid li b{color:#1D1D1F}
+.sheet .vh .rib{position:absolute;top:30px;left:-48px;width:200px;transform:rotate(-45deg);background:#B9DD37;color:#1B232E;text-align:center;font:800 14px/1 Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:9px 0;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:1}
 .sheet .vh .roiv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
 .sheet .vh .roiv .big{display:flex;align-items:center;gap:.18em;color:#55C7C7}.sheet .vh .roiv .big svg{width:.5em;height:.5em}
 .sheet .vh .roiv .f{font:500 clamp(14px,1.2vw,17px) Manrope,sans-serif;color:#A9B1BC}
@@ -566,15 +567,15 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     tried:{k:'De meesten probeerden het al',tl:'De meesten probeerden het al',pts:['39% van de dagelijkse rokers in België wil het komende jaar stoppen.','36% probeerde het al en het lukte niet.','Zonder hulp houdt maar 3 à 5 op 100 stoppogingen een jaar stand: 95 of meer mislukken.'],src:'Bronnen: Sciensano, Gezondheidsenquête 2023-24 · Hughes et al., Addiction 2004 · West, BMJ 2004'}
   };
   var ICON={org:'<path fill="currentColor" fill-rule="evenodd" d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V9h3.5A1.5 1.5 0 0 1 20 10.5V21h.5a1 1 0 1 1 0 2h-17a1 1 0 1 1 0-2H4zM7 7h2v2H7zM11 7h2v2h-2zM7 11h2v2H7zM11 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM16.5 12h2v2h-2zM16.5 16h2v2h-2zM8.5 19h2v2h-2z"/>',person:'<circle cx="12" cy="7.5" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/>'};
-  var ROI={k:'ROI gegarandeerd',tl:'Wij dragen het risico',lead:'We geloven in onze aanpak en in onze resultaten: medewerkers blijvend helpen stoppen. Daarom zetten we het op papier.',
+  var ROI={k:'ROI gegarandeerd',tl:'Wij dragen het risico',lead:'We geloven in onze aanpak en in onze resultaten: medewerkers duurzaam helpen stoppen. Daarom zetten we het op papier.',
     foot:'Benieuwd wat het voor jouw organisatie betekent?<br><span>Maak je rapport en zie het zelf.</span>',
     parts:[
-      {h:'1 · Eerst jullie basis',pts:['Vooraf berekenen we samen wat nicotine jullie kost per medewerker die rookt of vapet: loon, pauzes, ziekteverzuim, focus.','Dat cijfer, specifiek voor jullie bedrijf, is de basis voor alles wat volgt.']},
-      {h:'2 · Zo berekenen we de ROI',pts:['<b>ROI</b> = productiviteitswinst ÷ jullie investering.','<b>Productiviteitswinst</b> = medewerkers die blijvend stoppen × jullie verlies per persoon per jaar × 3 jaar.']},
-      {h:'3 · Minstens 1,5×, in het contract',pts:['We leggen een minimale ROI vast in het contract: minstens 1,5 keer jullie investering.']},
-      {h:'4 · Drie jaar opvolging',pts:['We volgen jullie mensen drie jaar op. Wie niet meteen stopt, krijgt een nieuwe kans.','Zo meten we of de ROI er is, en geven we iedereen de grootste kans om blijvend te stoppen.']},
-      {h:'5 · Niet gehaald? Wij betalen terug.',pts:['Na drie jaar rekenen we af. Ligt de ROI onder wat we afspraken, dan krijgen jullie de investering in verhouding terug.']},
-      {h:'Wat het voor jou betekent',pts:['<b>CEO</b> · een investering in je mensen, zonder risico.','<b>CFO</b> · een minimale ROI in het contract, gemeten en terugbetaalbaar.','<b>COO</b> · één live dag; de opvolging loopt via een app en korte check-ins.','<b>HR</b> · blijvende resultaten en een nieuwe kans voor elke deelnemer.']}
+      {h:'1 · Eerst de nulmeting',pts:['Vooraf doen we samen een nulmeting: wat kost nicotine jullie per medewerker die rookt of vapet? Loon, pauzes, ziekteverzuim, focus.','Dat cijfer, specifiek voor jullie bedrijf, is de basis voor alles wat volgt.']},
+      {h:'2 · Zo berekenen we de ROI',pts:['<b>ROI</b> = productiviteitswinst ÷ jullie investering.','<b>Productiviteitswinst</b> = medewerkers die duurzaam stoppen × jullie verlies per persoon per jaar × 3 jaar.']},
+      {h:'3 · Minstens 1,5×, in het contract',pts:['We leggen een minimale ROI vast in het contract: minstens 1,5 keer jullie investering.','Hoger kan, in onderling overleg.']},
+      {h:'4 · Drie jaar opvolging, per medewerker',pts:['De drie jaar starten per medewerker, op de dag dat die deelneemt. Wie pas in het derde jaar instapt, volgen we vanaf dan drie jaar op.','Via onze app volgen we proactief op: we heractiveren mensen en moedigen hen aan om opnieuw deel te nemen. Niet één kans, maar drie jaar lang nieuwe kansen, altijd gratis.','Zo meten we of de ROI er is, en geven we iedereen de grootste kans om duurzaam te stoppen.']},
+      {h:'5 · Niet gehaald? Wij betalen terug.',pts:['Na minstens drie jaar rekenen we af. Ligt de ROI onder wat we afspraken, dan krijgen jullie de investering in verhouding terug.']},
+      {h:'Wat het voor jou betekent',pts:['<b>CEO</b> · een investering in je mensen, zonder risico.','<b>CFO</b> · een minimale ROI in het contract, gemeten en terugbetaalbaar.','<b>COO</b> · één live dag; de opvolging loopt via een app en korte check-ins.','<b>HR</b> · duurzame resultaten en gratis nieuwe kansen voor elke deelnemer.']}
     ]};
   var GROUPS=[{t:'Kost voor je organisatie',col:'#F1714D',ic:'org',k:['prod','fte']},{t:'Kost voor je medewerker',col:'#55C7C7',ic:'person',k:['pay','life']}];
   var STORIES=[
@@ -703,7 +704,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     $('sheet-lead').textContent=ROI.lead; $('sheet-lead').hidden=false;
     $('sheet-ul').innerHTML=ROI.parts.map(function(p){return '<div><h4>'+esc(p.h)+'</h4><ul>'+p.pts.map(function(t){return '<li><span>'+t+'</span></li>'}).join('')+'</ul></div>'}).join('');
     var vh=$('sheet-vh'); vh.className='vh';
-    vh.innerHTML='<div class="roiv"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="currentColor"/></svg>1,5×</div><div class="lbl">'+ROI_LBL+'</div><div class="f">'+ROI_F+'</div></div>';
+    vh.innerHTML='<div class="rib">Nul risico</div><div class="roiv"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="currentColor"/></svg>1,5×</div><div class="lbl">'+ROI_LBL+'</div><div class="f">'+ROI_F+'</div></div>';
     $('sheet-srcbox').hidden=true; $('sheet-foot').innerHTML=ROI.foot;
     opener=btn||null; sheet.hidden=false; shade.hidden=false; sheet.style.transform=''; sheet.scrollTop=0; lock();
     requestAnimationFrame(function(){requestAnimationFrame(function(){shade.classList.add('show');sheet.classList.add('show')})});

@@ -1026,6 +1026,77 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
      '</div><div class="rk-band rk-band2"><span>'+T.per2+'</span><b id="rk-v"></b></div></div>';
     [].forEach.call($('rk').querySelectorAll('.rk-i'),fitIn); rkUpd();
   }
+  function aiQ(back){var uk=RK.uk,nb=RK.nb,mn=RK.mn,fo=RK.fo,sd=RK.sd,pz=Math.round(nb*mn),
+    eP=nb*mn/60*220*uk,eZ=sd*7.6*uk,eF=fo/100*1672*uk,tot=eP+eZ+eF,N=Math.max(1,Math.round(+(($('n')||{}).value)||1)),
+    E=function(v){return '€ '+nf(Math.round(v))},D=function(v){return nf(v,v%1?1:0)},r=[];
+    if(NL){
+    r.push('Je bent een onafhankelijke gezondheidseconoom. Een Belgische werkgever schat zelf hoeveel productiviteit een rokende medewerker hem per jaar extra kost. Controleer of die schatting onderbouwd is door onderzoek. Wees eerlijk.','');
+    r.push('De schatting: '+E(tot)+' per jaar, per dagelijkse roker of vaper, bovenop een niet-roker. Opbouw:');
+    r.push('- Extra ziekteverzuim: '+E(eZ)+' ('+D(sd)+' extra ziektedagen × 7,6 uur × € '+D(uk)+' loonkost per uur)');
+    r.push('- Focusverlies: '+E(eF)+' ('+D(fo)+'% van 220 werkdagen × 7,6 uur)');
+    r.push(pz>0?'- Extra rookpauzes: '+E(eP)+' ('+pz+' minuten per werkdag, netto bovenop de pauzes die iedereen neemt)':'- Extra rookpauzes: € 0 (de werkgever heeft dit zelf op 0 gezet)');
+    r.push(uk===40?'De loonkost per uur is een vereenvoudigd rekenbedrag van € 40, zonder onderscheid tussen arbeiders en bedienden; neem die als gegeven.':'De loonkost per uur is de werkelijke loonkost van het bedrijf; neem die als gegeven.');
+    r.push('Wat de rekenmethode is en wat de werkgever zelf invult:');
+    r.push('- De rekenmethode telt altijd alle drie de onderdelen: extra ziekteverzuim, focusverlies en extra rookpauzes, elk omgerekend met de loonkost per uur.');
+    r.push('- De werkgever vult zelf in: de loonkost per uur en het aantal extra rookpauzes en hun duur. Het extra ziekteverzuim ('+D(sd)+' dagen) en het focusverlies ('+D(fo)+'%) zijn vaste, voorzichtige aannames uit onderzoek. Staat een onderdeel op € 0, dan is dat een keuze van de werkgever, geen fout in de methode.');
+    r.push('Vapers rekent de werkgever aan hetzelfde bedrag als rokers.');
+    r.push('Medewerkers die roken of vapen bij het bedrijf, volgens de werkgever: '+N+'.','');
+    r.push('Bronnen die de werkgever gebruikt:');
+    r.push('- Troelstra SA e.a., Smoking and sickness absence: a systematic review and meta-analysis, Scand J Work Environ Health 2020;46(1):5–18, doi 10.5271/sjweh.3848 (rokers ± 2,89 extra ziektedagen per jaar, 95%-BI 2,08–3,70)');
+    r.push('- Weng SF e.a., Smoking and absence from work: systematic review and meta-analysis of occupational studies, Addiction 2013;108(2):307–319 (rokers 2,74 extra ziektedagen per jaar, 95%-BI 1,54–3,95)');
+    r.push('- Voor rookpauzes: Cebr voor de British Heart Foundation 2014 (gemiddeld 3,9 rookpauzes van 9,8 minuten per werkdag); NICE Quality Standard QS82 (gemiddeld 30 minuten rookpauze per werkdag); Trimbos-instituut 2020 (8 tot 30 minuten per dag)');
+    r.push('- Berman M e.a., Estimating the cost of a smoking employee, Tobacco Control 2014;23(5):428–433 (gemiddeld $5.816 per rokende werknemer per jaar, $2.885–$10.125; opgebouwd uit rookpauzes, extra ziekteverzuim, presenteïsme of focusverlies, zorgkosten en pensioen)');
+    r.push('- Voor focusverlies: Berman e.a. 2014 rekenen $462 per jaar voor presenteïsme; Shrestha SS e.a., Cost of cigarette smoking-attributable productivity losses, U.S., 2018, Am J Prev Med 2022, doi 10.1016/j.amepre.2022.04.032 (presenteïsme is daar de grootste werkpost); Bunn WB e.a., Effect of smoking status on productivity loss, J Occup Environ Med 2006;48(10):1099–1108 (rokers hebben het hoogste productiviteitsverlies door verzuim en presenteïsme); Halpern M e.a., Impact of smoking status on workplace absenteeism and productivity, Tobacco Control 2001;10(3):233–238, doi 10.1136/tc.10.3.233 (ex-rokers scoren 1 tot 4 jaar na het stoppen gemiddeld 4,5% hoger op objectieve productiviteitsmaten dan rokers).');
+    r.push('- Zoek zelf aanvullende Belgische of Europese cijfers.','');
+    r.push('Oordeel:');
+    r.push('Begin je antwoord met een kop "Oordeel" en daaronder precies deze twee vetgedrukte regels, telkens met één keuze:');
+    r.push('**Bronnen en rekenmethode:** sterk onderbouwd / redelijk onderbouwd / zwak onderbouwd. Beoordeel hier enkel de bronnen en de rekenmethode achter deze schatting: welke onderdelen meetellen en hoe ze berekend worden. De waarden die de werkgever zelf invult (loonkost, aantal rokers, pauzes) tellen hier niet mee; die beoordeel je op de tweede regel.');
+    r.push('**Ingevulde waarden van de werkgever:** zeer laag / laag / eerder laag maar aannemelijk / correct / eerder hoog maar aannemelijk / hoog / zeer hoog ingeschat, vergeleken met wat onderzoek toont');
+    r.push('Gebruik die schaal zo: "eerder laag (of hoog) maar aannemelijk" als de waarde aan de onder- of bovenkant valt van wat onderzoek vindt, maar er nog binnen blijft; "laag" of "hoog" pas als ze erbuiten valt; "zeer" als ze er ver buiten valt.');
+    r.push('Gebruik precies deze twee vetgedrukte namen, zodat de lezer ziet waarover elk oordeel gaat.');
+    r.push('Zet daaronder één korte zin die het oordeel samenvat voor de werkgever. Neem in dat oordeel alle drie de onderdelen mee: extra ziekteverzuim, focusverlies en extra rookpauzes.');
+    r.push('Beoordeel daarna elk onderdeel apart, in een kort lijstje met drie regels: het onderdeel, een oordeel op dezelfde schaal (van zeer laag tot zeer hoog, met "eerder laag maar aannemelijk" en "eerder hoog maar aannemelijk" ertussen), en één zin waarom. Zoek voor elk onderdeel zelf onderzoek op.');
+    if(!(pz>0))r.push('De extra rookpauzes staan bij de werkgever op € 0. Zeg op die regel wat ze volgens onderzoek in een gemiddeld bedrijf kosten, zodat de werkgever ziet wat hij buiten beschouwing laat.');
+    r.push('Zet de bronnen die je gebruikt als link in een kort lijstje, enkel met hun titel.','');
+    r.push('Grafiek:');
+    r.push('Toon daarna, onder een eigen titel, een grafiek die de werkgever vergelijkt met de markt: x-as jaar 1 tot 5, y-as het cumulatieve productiviteitsverlies voor het bedrijf. Twee reeksen naast elkaar: (1) de werkgever: ('+E(tot)+' × '+N+' medewerkers die roken of vapen) × jaren; (2) de markt: wat een gemiddeld bedrijf per dagelijkse roker verliest volgens onderzoek aan extra ziekteverzuim, focusverlies en extra rookpauzes samen, gerekend met dezelfde loonkost, voor dezelfde '+N+' medewerkers. Zet in de titel van de grafiek het aantal: '+N+' medewerkers die roken of vapen. Maak er een gewone staafgrafiek van, zonder schuifbalk of andere interactieve elementen, en niet als tabel. Controleer daarna of de grafiek echt zichtbaar is, met staven en waarden. Blijft ze leeg, maak ze dan opnieuw tot ze wel getoond wordt.');
+    r.push('Sluit af na de grafiek, zonder extra vragen of voorstellen. Graag in het Nederlands.');
+    r.push('Bron van deze berekening: '+back);
+    }else{
+    r.push('You are an independent health economist. A Belgian employer has estimated how much extra productivity an employee who smokes costs them each year. Check whether that estimate is supported by research. Be honest.','');
+    r.push('The estimate: '+E(tot)+' a year, per daily smoker or vaper, on top of a non-smoker. Breakdown:');
+    r.push('- Extra sick leave: '+E(eZ)+' ('+D(sd)+' extra sick days × 7.6 hours × € '+D(uk)+' wage cost per hour)');
+    r.push('- Lost focus: '+E(eF)+' ('+D(fo)+'% of 220 working days × 7.6 hours)');
+    r.push(pz>0?'- Extra smoke breaks: '+E(eP)+' ('+pz+' minutes per working day, net on top of the breaks everyone takes)':'- Extra smoke breaks: € 0 (the employer set this to 0 themselves)');
+    r.push(uk===40?'The wage cost per hour is a simplified figure of € 40, with no split between workers and staff; take it as given.':'The wage cost per hour is the company’s actual wage cost; take it as given.');
+    r.push('What the method is and what the employer fills in:');
+    r.push('- The method always counts all three parts: extra sick leave, lost focus and extra smoke breaks, each converted with the wage cost per hour.');
+    r.push('- The employer fills in: the wage cost per hour and the number and length of extra smoke breaks. Extra sick leave ('+D(sd)+' days) and lost focus ('+D(fo)+'%) are fixed, cautious assumptions from research. If a part is at € 0, that is the employer’s choice, not a flaw in the method.');
+    r.push('The employer counts vapers at the same amount as smokers.');
+    r.push('Employees who smoke or vape at the company, according to the employer: '+N+'.','');
+    r.push('Sources the employer uses:');
+    r.push('- Troelstra SA et al., Smoking and sickness absence: a systematic review and meta-analysis, Scand J Work Environ Health 2020;46(1):5–18, doi 10.5271/sjweh.3848 (smokers ± 2.89 extra sick days a year, 95% CI 2.08–3.70)');
+    r.push('- Weng SF et al., Smoking and absence from work: systematic review and meta-analysis of occupational studies, Addiction 2013;108(2):307–319 (smokers 2.74 extra sick days a year, 95% CI 1.54–3.95)');
+    r.push('- For smoke breaks: Cebr for the British Heart Foundation 2014 (on average 3.9 smoke breaks of 9.8 minutes per working day); NICE Quality Standard QS82 (on average 30 minutes of smoke breaks per working day); Trimbos Institute 2020 (8 to 30 minutes a day)');
+    r.push('- Berman M et al., Estimating the cost of a smoking employee, Tobacco Control 2014;23(5):428–433 (on average $5,816 per smoking employee per year, $2,885–$10,125; built from smoke breaks, extra sick leave, presenteeism or lost focus, healthcare costs and pensions)');
+    r.push('- For lost focus: Berman et al. 2014 count $462 a year for presenteeism; Shrestha SS et al., Cost of cigarette smoking-attributable productivity losses, U.S., 2018, Am J Prev Med 2022, doi 10.1016/j.amepre.2022.04.032 (presenteeism is the largest work item there); Bunn WB et al., Effect of smoking status on productivity loss, J Occup Environ Med 2006;48(10):1099–1108 (smokers have the highest productivity loss from absence and presenteeism); Halpern M et al., Impact of smoking status on workplace absenteeism and productivity, Tobacco Control 2001;10(3):233–238, doi 10.1136/tc.10.3.233 (ex-smokers score on average 4.5% higher on objective productivity measures than smokers, 1 to 4 years after quitting).');
+    r.push('- Look up additional Belgian or European figures yourself.','');
+    r.push('Verdict:');
+    r.push('Start your answer with a heading "Verdict" and below it exactly these two bold lines, each with one choice:');
+    r.push('**Sources and method:** strongly supported / reasonably supported / weakly supported. Judge only the sources and the method behind this estimate here: which parts count and how they are calculated. The values the employer fills in (wage cost, number of smokers, breaks) do not count here; you judge those on the second line.');
+    r.push('**Values filled in by the employer:** estimated very low / low / rather low but plausible / correct / rather high but plausible / high / very high, compared with what research shows');
+    r.push('Use the scale like this: "rather low (or high) but plausible" if the value is at the lower or upper end of what research finds but still within it; "low" or "high" only if it falls outside; "very" if it falls far outside.');
+    r.push('Use exactly these two bold names, so the reader sees what each verdict is about.');
+    r.push('Below that, add one short sentence that sums up the verdict for the employer. Include all three parts in that verdict: extra sick leave, lost focus and extra smoke breaks.');
+    r.push('Then judge each part separately, in a short list of three lines: the part, a verdict on the same scale (from very low to very high, with "rather low but plausible" and "rather high but plausible" in between), and one sentence why. Look up research for each part yourself.');
+    if(!(pz>0))r.push('The employer has extra smoke breaks at € 0. On that line, say what they cost an average company according to research, so the employer sees what they are leaving out.');
+    r.push('List the sources you use as links in a short list, with their title only.','');
+    r.push('Chart:');
+    r.push('Then show, under its own title, a chart comparing the employer with the market: x-axis year 1 to 5, y-axis the cumulative productivity loss for the company. Two series side by side: (1) the employer: ('+E(tot)+' × '+N+' employees who smoke or vape) × years; (2) the market: what an average company loses per daily smoker according to research on extra sick leave, lost focus and extra smoke breaks combined, calculated with the same wage cost, for the same '+N+' employees. Put the number in the chart title: '+N+' employees who smoke or vape. Make it a plain bar chart, without a slider or other interactive elements, and not a table. Then check that the chart is really visible, with bars and values. If it stays empty, make it again until it shows.');
+    r.push('Finish after the chart, without extra questions or suggestions. Please answer in English.');
+    r.push('Source of this calculation: '+back);
+    }
+    return r.join('\n')}
   function rkUpd(){var h1=RK.nb*RK.mn/60*220,h2=RK.sd*7.6,h3=RK.fo/100*1672,ht=h1+h2+h3,el=function(i){return document.getElementById(i)};
     if(!el('rk-h1'))return; el('rk-h1').textContent=nf(h1)+T.hr; el('rk-h2b').textContent=nf(h2)+T.hr; el('rk-h3').textContent=nf(h3)+T.hr; el('rk-ht').textContent=nf(ht)+T.hr;
     el('rk-fo').textContent=T.r3d(RK.fo);
@@ -1130,9 +1201,8 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     if(o==='csearch'){var q=$('c-q').value.trim();if(!q)return;window.BTRCO=q;b.closest('.wg').remove();me(q);say(T.c4);mailWidget();return}
     if(o==='cpick'){var w=b.closest('.wg');w.innerHTML='<div class="card">'+T.coq(b.dataset.n,b.dataset.a,b.dataset.b)+'</div><div class="ops"><button type="button" class="p" data-o="cok">'+T.cook+'</button></div>';w.dataset.n=b.dataset.n;scrollC();return}
     if(o==='cok'){var w2=b.closest('.wg');me(w2.dataset.n);w2.remove();say(T.c4);mailWidget();return}
-    if(o==='gai'){var r2=(NL?'extra pauzes '+RK.nb+' × '+RK.mn+' min per dag over 220 werkdagen, '+nf(RK.sd,1)+' extra ziektedagen van 7,6 uur, '+RK.fo+'% focusverlies op 1.672 werkuren, loonkost €'+RK.uk+' per uur; resultaat ≈ ':'extra breaks '+RK.nb+' × '+RK.mn+' min a day over 220 working days, '+nf(RK.sd,1)+' extra sick days of 7.6 hours, '+RK.fo+'% lost focus on 1,672 working hours, wage cost €'+RK.uk+' an hour; result ≈ ')+eu(RK.per())+(NL?' per persoon per jaar':' per person per year');
-      saveState(); var back='https://www.betheripple.be'+location.pathname+'#rapport='+stateStr();
-      window.open('https://www.google.com/search?udm=50&q='+encodeURIComponent(T.gq(r2)+' '+T.gback+' '+back),'_blank','noopener');return}
+    if(o==='gai'){saveState(); var back='https://www.betheripple.be'+location.pathname+'#rapport='+stateStr();
+      window.open('https://www.google.com/search?udm=50&q='+encodeURIComponent(aiQ(back)).replace(/%20/g,'+'),'_blank','noopener');return}
     if(o==='send'){var fn=$('m-fn').value.trim(),em=$('m-em').value.trim(),ok=$('m-ok').checked,er=$('m-err');
       if(!fn||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent=T.e1;er.hidden=false;return}
       if(!ok){er.textContent=T.e2;er.hidden=false;return}

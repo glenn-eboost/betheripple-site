@@ -787,6 +787,17 @@ section[hidden]{display:none!important}
 @keyframes oiC{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 }
 @media (max-width:760px){.impact.intro .org-k,.impact.intro .org .q,.impact.intro .org-big,.impact.intro .org-per,.impact.intro .org-chart,.impact.intro .org-ticks,.impact.intro .org-hint,.impact.intro .org-tiles,.impact.intro .org-cta{animation:oiC .9s cubic-bezier(.2,.8,.2,1) 2s both}}
+
+/* 19u40: when the calculation is open, its buttons sit at the top of the card itself (no row jumping to the bottom of the screen) */
+.impact .hc-row{display:none!important}
+.rk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 clamp(18px,3vh,28px)}
+.rk-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border:1.5px solid rgba(27,35,46,.25);border-radius:99px;background:none;color:#1B232E;font:700 15px Manrope,sans-serif;cursor:pointer;transition:border-color .2s,background-color .2s}
+.rk-back:hover{border-color:#1B232E;background:rgba(27,35,46,.05)}
+.rk-back svg{width:18px;height:18px}
+.rk-top .rk-cta{min-height:48px;font-size:15px;padding:4px 20px 4px 4px;gap:10px}
+.rk-top .rk-cta .cic{width:40px;height:40px}
+@media (max-width:760px){.rk-top{flex-wrap:nowrap}.rk-top .rk-cta{min-height:42px;padding:3px 12px 3px 3px;gap:8px}.rk-top .rk-cta .cic{width:34px;height:34px}.rk-top .rk-cta span{font-size:12.5px;white-space:nowrap}.rk-back span{display:none}.rk-cta .l{display:none}.rk-cta .s{display:inline!important}.rk-back{padding:0 11px;flex:none}}
+.rk-cta .s{display:none}
 </style>
 </head>
 <body>
@@ -850,7 +861,7 @@ section[hidden]{display:none!important}
   <div class="seg" id="seg" role="group" aria-label="Periode" hidden></div>
   <div class="groups" id="groups" hidden></div>
  </div>
- <div class="im-b" id="im-b" aria-hidden="true"><div class="rk rk-card" id="reken" role="region" aria-labelledby="rk-h2" tabindex="-1"><div class="rk-in" id="rk"></div></div></div>
+ <div class="im-b" id="im-b" aria-hidden="true"><div class="rk rk-card" id="reken" role="region" aria-labelledby="rk-h2" tabindex="-1"><div class="rk-top"><button type="button" class="rk-back" id="rk-back"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Terug naar de impact</span></button><a class="cta hc-cta rk-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span class="l">Bereken het voor jouw organisatie</span><span class="s">Voor jouw organisatie</span></a></div><div class="rk-in" id="rk"></div></div></div>
  </div>
  <div class="hc-row"><p class="hc-q"><span>Dit zijn gemiddelden.</span> Wat kost nicotine jouw organisatie?</p><a class="cta hc-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span>Bereken het voor jouw organisatie</span></a><button type="button" class="hc2" id="hc2" aria-expanded="false" aria-controls="im-b"><span class="hl1">Hoe komen we tot deze cijfers?</span><span class="hl2">De impact van nicotine</span><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
 
@@ -1603,6 +1614,7 @@ section[hidden]{display:none!important}
     var done=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(done||!e.isIntersecting||e.intersectionRatio<.55)return;done=true;io.disconnect();
       if(sec.classList.contains('calc-on'))return;sec.classList.add('intro');setTimeout(function(){sec.classList.remove('intro')},3300)})},{threshold:[.55]});
     io.observe(sec)})();
+  if($('rk-back'))$('rk-back').addEventListener('click',function(){if(window.closeCalc)closeCalc()});
   // 4 · The challenge, Flanders
   (function(){
     var B=[

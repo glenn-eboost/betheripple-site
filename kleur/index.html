@@ -105,7 +105,7 @@ a{color:inherit}
 .rk-more{width:28px;height:28px;border-radius:50%;border:1.5px solid #C9C4B8;background:none;color:#7A828D;font:700 13px Manrope,sans-serif;cursor:pointer;padding:0;transition:background-color .2s,color .2s,border-color .2s}
 .rk-more:hover{border-color:#1B232E;color:#1B232E}.rk-more[aria-expanded="true"]{background:#1B232E;color:#fff;border-color:#1B232E}
 .rk-info{margin:0 0 12px;padding:12px 14px;background:#F4F3EE;border-radius:12px;font:500 15px/1.5 Manrope,sans-serif;color:#3D4652}
-.rk-info small{display:block;margin-top:6px;color:#7A828D;font-size:13px}
+.rk-info small{display:flex;gap:8px;align-items:flex-start;margin-top:8px;color:#7A828D;font-size:13px;line-height:1.45}.rk-info small svg{width:16px;height:16px;flex:none;margin-top:1px;color:#5E6672}.rk-info small b{color:#3D4652;font-weight:700}
 .rk-band{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:10px;padding:14px 20px;border-radius:14px;background:#1B232E;color:#F5F5F7;font:600 16px Outfit,sans-serif}
 .rk-band b{font:800 22px Outfit,sans-serif}
 .rk-i{font:800 17px Outfit,sans-serif;color:#1B232E;background:rgba(85,199,199,.12);border:2px solid #2F8F8F;border-radius:10px;padding:1px 6px;text-align:center;margin:0 2px;line-height:1.4;cursor:text;transition:box-shadow .2s,background-color .2s}
@@ -215,9 +215,9 @@ a{color:inherit}
 .q .stepper{gap:0;height:.98em;padding:0 .04em;border:2px solid rgba(85,199,199,.5);border-radius:.26em;background:rgba(85,199,199,.08);vertical-align:.05em;transition:border-color .2s,background-color .2s}
 .q .stepper:hover,.q .stepper:focus-within{border-color:#55C7C7;background:rgba(85,199,199,.12)}
 .q .step{position:relative;width:max(30px,calc(var(--h) * .5));height:calc(var(--h) * .78);border-radius:calc(var(--h) * .18);background:transparent;color:rgba(245,245,247,.75);font:500 max(20px,calc(var(--h) * .36))/1 Outfit,sans-serif;transform:none}
-.q .step:before{content:"";position:absolute;inset:-10px -4px}
+.q .step:before{content:"";position:absolute;inset:-10px -4px}.q .step svg{width:max(16px,calc(var(--h) * .26));height:auto;display:block;margin:auto}@media (max-width:760px){.q .step{width:34px}.q .step:before{inset:-12px -6px}.q .stepper{border-width:1.5px}}
 .q .step:hover{background:rgba(245,245,247,.1);color:#F5F5F7}
-.q .qty{height:.98em;box-shadow:none}
+.q .qty{height:1.3em;margin:-.16em 0;line-height:normal;align-self:center;box-shadow:none}
 .q .qty:focus{box-shadow:none}
 .q .play{bottom:auto;right:auto;top:calc(100% + 14px);left:58%;flex-direction:row-reverse;align-items:flex-start;transform:rotate(-3deg)}
 .q .play svg{transform:rotate(180deg);margin:-10px 2px 0 0}
@@ -669,9 +669,9 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
     <span class="r2"><span class="w1">bij</span>
     <span class="stepper">
       <span class="play" aria-hidden="true"><span>tel wie rookt of vapet</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <button type="button" class="step" id="minus" aria-label="Tien medewerkers minder">−</button>
+      <button type="button" class="step" id="minus" aria-label="Tien medewerkers minder"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       <input class="qty" id="n" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Aantal medewerkers in de greep van nicotine" style="width:.7em">
-      <button type="button" class="step" id="plus" aria-label="Tien medewerkers meer">+</button>
+      <button type="button" class="step" id="plus" aria-label="Tien medewerkers meer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     </span>
     <span class="who" id="who" aria-live="polite">medewerker.</span></span></h2>
   <div class="seg" id="seg" role="group" aria-label="Periode"></div>
@@ -696,7 +696,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
  <div class="stick">
   <h2 class="big2 rv" id="people-t">Je mensen.</h2>
   <div class="swap rv">
-    <p class="lead la">Wie vastzit aan nicotine, kost je <span>€3.700 per jaar.</span><br><b>Hier gaat het naartoe.</b></p>
+    <p class="lead la">Wie vastzit aan nicotine, kost je <span>€3.300 per jaar.</span><br><b>Hier gaat het naartoe.</b></p>
     <p class="lead lb">Een deel van je team <span>luistert naar nicotine.</span><br><b>Meer dan je denkt.</b></p>
   </div>
   <div class="rail">
@@ -1013,7 +1013,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
   function rkIn(k){var v=RK[k];return '<input class="rk-i" data-k="'+k+'" inputmode="decimal" aria-label="'+esc(k==='nb'?T.nb:k==='mn'?T.mn:T.ukl)+'" value="'+nf(v,v%1?1:0)+'">'}
   function fitIn(i){i.style.width=(Math.max(1,String(i.value).length)+1.6)+'ch'}
   function rkRow(n,title,det,hid,info){return '<div class="rk-row"><div class="rk-tx"><b>'+title+'</b><span>'+det+'</span></div><div class="rk-h" id="'+hid+'"></div><button type="button" class="rk-more" aria-expanded="false" aria-controls="rk-i'+n+'" aria-label="'+esc(T.more)+'">i</button></div>'+
-    '<div class="rk-info" id="rk-i'+n+'" hidden>'+info[0]+'<small>'+(NL?'Bron: ':'Source: ')+info[1]+'</small></div>'}
+    '<div class="rk-info" id="rk-i'+n+'" hidden>'+info[0]+'<small>'+HATI+'<span><b>'+(NL?'Bronnen':'Sources')+'</b> '+info[1].replace(/^Sources?:\s*/,'')+'</span></small></div>'}
   function rkDraw(){
     $('rk').innerHTML='<h2 id="rk-h2">'+T.h+'</h2><p class="rk-sub">'+T.sub+' <em>'+T.tip2+'</em></p>'+
      '<div class="rk-sec"><h3>'+T.s1+'</h3><div class="rk-box"><div class="rk-bl">'+T.s1b+'</div>'+
@@ -1023,9 +1023,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
      '</div><div class="rk-band"><span>'+T.t1+'</span><b id="rk-ht"></b></div></div>'+
      '<div class="rk-sec"><h3>'+T.s2+'</h3><div class="rk-box">'+
        rkRow(4,T.r4,'<span id="rk-r4"></span>','rk-h4',T.i4)+
-     '</div><div class="rk-band rk-band2"><span>'+T.per2+'</span><b id="rk-v"></b></div></div>'+
-     
-     '<p class="rk-src">'+HATI+'<span>'+T.src+'</span></p>';
+     '</div><div class="rk-band rk-band2"><span>'+T.per2+'</span><b id="rk-v"></b></div></div>';
     [].forEach.call($('rk').querySelectorAll('.rk-i'),fitIn); rkUpd();
   }
   function rkUpd(){var h1=RK.nb*RK.mn/60*220,h2=RK.sd*7.6,h3=RK.fo/100*1672,ht=h1+h2+h3,el=function(i){return document.getElementById(i)};

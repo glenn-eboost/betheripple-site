@@ -1454,7 +1454,7 @@ section[hidden]{display:none!important}
     inp.style.width=(.6*Math.max(2,String(S.n).length)+.1).toFixed(2)+'em';
     render();if(window.saveBTR)saveBTR();
   }
-  $('minus').onclick=function(){var n=S.n;setN(n<=10?1:Math.ceil(n/10)*10-10)};
+  $('minus').onclick=function(){var n=S.n;setN(n<=10?n-1:Math.ceil(n/10)*10-10)};
   $('plus').onclick=function(){var n=S.n;setN(n<10?10:Math.floor(n/10)*10+10)};
   $('n').oninput=function(e){var v=parseInt(e.target.value,10);if(!isNaN(v))setN(v)};
   $('n').onblur=function(){$('n').value=S.n};

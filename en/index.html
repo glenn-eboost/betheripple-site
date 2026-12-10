@@ -1472,6 +1472,36 @@ button svg,button i,button img{pointer-events:none}
 .oz-grp{position:absolute;inset:0}
 @keyframes ozdim{to{opacity:.28}}
 @media (max-width:760px){:is(#org-st,#sam-st).m .oz-mt .oz-cap{font-size:15px}:is(#org-st,#sam-st).m .oz-mt .oz-eb{font-size:14px}:is(#org-st,#sam-st).m .oz-mt .oz-caps{margin-top:8px}}
+
+/* 11u55: sources sheet, Apple-style: pills on the left, one visual, one story at a time; the hat sits before 'Bron' */
+.ozs h3{margin-bottom:8px}
+.ozs2-sub{font:500 17px/1.45 Manrope,sans-serif;color:#aab3be;margin:0 0 30px;max-width:46em}
+.ozs2{display:grid;grid-template-columns:280px 300px 1fr;gap:36px;align-items:start}
+.ozs2-list{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ozs2-pill{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 12px;border:0;border-radius:99px;background:rgba(245,245,247,.07);color:#e6eaee;font:600 16px Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.ozs2-pill i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(245,245,247,.6);display:flex;align-items:center;justify-content:center;font:600 16px/1 Manrope,sans-serif;font-style:normal;transition:transform .3s ease}
+.ozs2-pill b{font:800 17px Outfit,sans-serif;color:#55c7c7}
+.ozs2-pill:hover{background:rgba(245,245,247,.12)}
+.ozs2-pill.on{background:#f5f5f7;color:#1b232e}.ozs2-pill.on i{border-color:#1b232e;transform:rotate(45deg)}.ozs2-pill.on b{color:#1b232e}
+.ozs2-v{position:sticky;top:0;height:300px;display:flex;align-items:center;justify-content:center}
+.ozs2-fun svg{width:300px;height:300px;display:block}
+.ozs2-lv{transition:fill .35s ease}
+.ozs2-big{font:800 72px/1 Outfit,sans-serif;letter-spacing:-.04em;color:#55c7c7;text-align:center}
+.ozs2-ppl{display:flex;gap:18px}.ozs2-ppl i{width:52px;height:70px;color:#A8C355;animation:ozmood 3.2s ease-in-out infinite}.ozs2-ppl svg{width:100%;height:100%}
+.ozs2-d.in{animation:ozin .45s ease both}
+.ozs2-n{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.ozs2-n b{font:800 64px/1 Outfit,sans-serif;letter-spacing:-.04em;color:#55c7c7}.ozs2-n span{font:700 26px/1.15 Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7}
+.ozs2-p{font:500 18px/1.5 Manrope,sans-serif;color:#c9d0d8;margin:14px 0 0}
+.ozs2-pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.ozs2-pts div{border-radius:16px;background:rgba(245,245,247,.06);padding:14px 16px}.ozs2-pts b{display:block;font:800 22px/1.1 Outfit,sans-serif;color:#f5f5f7}.ozs2-pts span{display:block;font:500 14px/1.35 Manrope,sans-serif;color:#aab3be;margin-top:4px}
+.ozs2-rng{position:relative;height:56px;margin:26px 8px 6px}
+.ozs2-rng .ax{position:absolute;left:0;right:0;top:22px;height:4px;border-radius:4px;background:rgba(245,245,247,.12)}
+.ozs2-rng .d{position:absolute;top:17px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:rgba(85,199,199,.55)}
+.ozs2-rng .m{position:absolute;top:10px;width:4px;height:28px;margin-left:-2px;border-radius:3px;background:#F1714D}.ozs2-rng .m em{position:absolute;left:50%;top:-24px;transform:translateX(-50%);font:800 18px Outfit,sans-serif;font-style:normal;color:#F1714D}
+.ozs2-rng .l0,.ozs2-rng .l1{position:absolute;top:36px;font:600 13px Manrope,sans-serif;color:#7d8896}.ozs2-rng .l0{left:0}.ozs2-rng .l1{right:0}
+.ozs2-src{display:flex;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(245,245,247,.1)}.ozs2-src svg{flex:none;width:20px;height:20px;margin-top:1px}
+.ozs2-src b{display:block;font:800 15px/1.4 Manrope,sans-serif;color:#f5f5f7}.ozs2-src span{display:block;font:500 15px/1.5 Manrope,sans-serif;color:#aab3be}
+@media (max-width:1060px){.ozs2{grid-template-columns:240px 1fr}.ozs2-v{display:none}}
+@media (max-width:760px){.ozs2{grid-template-columns:1fr;gap:20px}.ozs2-list{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none}.ozs2-pill{flex:none;height:42px;font-size:14px}.ozs2-n b{font-size:48px}.ozs2-n span{font-size:21px}.ozs2-p{font-size:16px}.ozs2-sub{font-size:15px;margin-bottom:20px}}
 </style>
 </head>
 <body>
@@ -2391,8 +2421,8 @@ button svg,button i,button img{pointer-events:none}
     var CH=['#55C7C7','#7fd0c3','#A8C355','#E8C547','#F1714D'];
     var T=NL?{
       kick:'Onderzoek',h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',
-      r:[{k:'Onderzoek 1',h:'Wie stopt er op eigen kracht?',p:'Slechts 3 à 5 op 100 lukt het alleen. Bij hen gaat er een bewust of onbewust proces van maanden of jaren aan vooraf. Wilskracht alleen houdt zelden stand: je onderdrukt een deel van jezelf, en de gewoonte wint meestal. Wij brengen dat proces samen in één dag, met voorbereiding in onze app en opvolging erna.',chip:['10% nicotine','90% psychologie']},
-         {k:'Onderzoek 2',h:'Wat werkt echt?',p:'We bestudeerden de meest doeltreffende, wetenschappelijk onderbouwde stopmethoden en zochten de patronen achter duurzaam stoppen. Dat leverde tien bouwstenen op.',chip:['Patronen','10 bouwstenen']}],
+      r:[{k:'Onderzoek 1 · mensen',h:'Wat deden wie duurzaam stopten anders?',p:'Niet meer wilskracht. Bij hen ging een proces van maanden of jaren vooraf. Dat proces brengen wij samen in één dag, met voorbereiding in onze app en opvolging erna.',chip:['10% nicotine','90% psychologisch proces']},
+         {k:'Onderzoek 2 · stopmethodes',h:'Welke patronen leiden tot succes?',p:'We vergeleken de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes. De patronen achter duurzaam stoppen werden tien bouwstenen.',chip:['Patronen','10 bouwstenen']}],
       b:{k:'De 10 bouwstenen',h:'Duurzaam stoppen is groeien op <span>tien bouwstenen.</span>',mid:['Duurzaam stoppen','= groeien op','10 bouwstenen'],
         list:['Overtuigingen','Motivatie','Emotieregulatie en innerlijk conflict','Gewoontes','Verslaving','Faalangst wegnemen','Identiteit','Ondersteunende omgeving','Persoonlijk leiderschap','Schijnvoordelen wegnemen'],
         modes:['Aanpak A','Aanpak B','be the ripple'],
@@ -2416,8 +2446,8 @@ button svg,button i,button img{pointer-events:none}
       proof:['Bewijs','Resultaten van onze eerste edities','Binnenkort hier: cijfers en verhalen van deelnemers.']
     }:{
       kick:'Research',h:'Three years of research.<br><span>One innovative approach.</span>',
-      r:[{k:'Research 1',h:'Who quits on their own?',p:'Only 3 to 5 in 100 manage it alone. For them, a conscious or unconscious process of months or years comes first. Willpower alone rarely holds: you suppress part of yourself, and habit usually wins. We bring that process together in one day, with preparation in our app and follow-up after.',chip:['10% nicotine','90% psychology']},
-         {k:'Research 2',h:'What really works?',p:'We studied the most effective, scientifically backed quit methods and looked for the patterns behind quitting for good. That gave us ten building blocks.',chip:['Patterns','10 building blocks']}],
+      r:[{k:'Research 1 · people',h:'What did lasting quitters do differently?',p:'Not more willpower. A process of months or years came first. We bring that process together in one day, with preparation in our app and follow-up after.',chip:['10% nicotine','90% psychological process']},
+         {k:'Research 2 · quit methods',h:'Which patterns lead to success?',p:'We compared the most effective, scientifically backed quit methods. The patterns behind quitting for good became ten building blocks.',chip:['Patterns','10 building blocks']}],
       b:{k:'The 10 building blocks',h:'Quitting for good means growing on <span>ten building blocks.</span>',mid:['Quitting for good','= growing on','10 building blocks'],
         list:['Beliefs','Motivation','Emotion regulation and inner conflict','Habits','Addiction','Removing fear of failure','Identity','Supportive environment','Personal leadership','Removing false benefits'],
         modes:['Approach A','Approach B','be the ripple'],
@@ -2658,14 +2688,22 @@ button svg,button i,button img{pointer-events:none}
         ['5 · Impact','De grootste kost zie je niet op de factuur.','Uren tijdens het werk wegen het zwaarst.']],
       c:[null,[[5.0,'Op 100 rokers <b>willen er 39 stoppen</b>.'],[9.2,'Maar <b>vier drempels</b> houden de meesten weg.'],[13.4,'Uiteindelijk <b>nemen er 12 deel</b>.']],
         [[.6,'<b>12 starten</b> een reeks van 8 sessies, over 14 weken.'],[1.8,'Onderweg <b>haken er 5 af</b>.'],[5.6,'Van de 7 die afronden, is <b>3 gestopt</b>.'],[9.0,'Wie afhaakt of nog rookt, <b>staat er alleen voor</b>.']],
-        [[1.0,'Aan het einde van de reeks is <b>45%</b> van wie afrondt gestopt.'],[3.3,'Daarna hervalt <b>meer dan de helft</b>, vooral in de eerste maanden.'],[6.2,'Na een jaar is nog <b>17%</b> van wie startte gestopt.'],[9.8,'En na een jaar <b>weet bijna niemand het</b>. Na één dag is er zelfs geen opvolging.']],
+        [[1.0,'Aan het einde van de reeks is <b>45%</b> van wie afrondt gestopt.'],[3.3,'Daarna hervalt <b>meer dan de helft</b>, vooral in de eerste maanden.'],[6.2,'Na een jaar is nog <b>17%</b> van wie startte gestopt.'],[9.8,'En na een jaar <b>weet bijna niemand het</b>. Een reeks volgt op zolang ze komen, na een eendaagse sessie is er geen opvolging.']],
         [[.6,'Stress, spanning en verveling <b>blijven</b>.'],[2.6,'De rookpauzes verdwijnen: <b>productiviteitswinst</b>.'],[6.2,'Maar zonder nieuwe uitlaatklep <b>hapert de focus</b>.']],
-        [[.6,'Begeleiding en HR: <b>dat zie je op de factuur</b>.'],[2.8,'Uren tijdens het werk <b>zie je niet</b>. Bij een reeks wegen ze het zwaarst.'],[8.4,'En het rendement? <b>Dat meet niemand.</b>'],[11.8,'Meet de ROI op <b>minstens 1 jaar</b>, liefst op 3.']]],
+        [[.6,'Rookstopbegeleiding loopt vaak op twee manieren: <b>één sessie van een dag</b> of <b>een reeks van 8 groepssessies</b>.'],[3.2,'Begeleiding en HR: <b>dat zie je op de factuur</b>.'],[5.6,'Uren tijdens het werk <b>zie je niet</b>. Bij een reeks wegen ze het zwaarst.'],[9.8,'En het rendement? <b>Dat meet niemand.</b>'],[13.4,'Meet de ROI op <b>minstens 1 jaar</b>, liefst op 3.']]],
+      sx:{h:'Zo komen we aan deze cijfers.',sub:'Per 100 rokers. Voorzichtige gemiddelden uit meerdere studies. Cijfers verschillen per organisatie.',
+        it:[{n:'39',t:'willen stoppen',l:1,p:'Van de dagelijkse rokers in België wil 39% het komende jaar stoppen.',src:['Sciensano, Gezondheidsenquête 2023-2024']},
+          {n:'12',t:'nemen deel',l:2,p:'Krijgen medewerkers een gratis rookstopprogramma op het werk, dan neemt over twee jaar ± 12% deel. Dat verschilt sterk per bedrijf. Vier drempels spelen mee.',pts:[['2 op 10','rokers is klaar om nu te stoppen'],['1 op 3','opent een interne mail niet'],['Ploegwerk','nachtshifts en piekuren remmen deelname']],src:['American Journal of Public Health','Prochaska &amp; Velicer 1997','PoliteMail 2025','Poole e.a. 2023']},
+          {n:'7',t:'maken de reeks af',l:3,p:'58% volgt de meeste sessies van een groepsprogramma van 8 sessies. Een infosessie vooraf, waarna vaak de helft afhaakt, tellen we niet mee.',src:['Groepsprogramma op het werk en in ziekenhuizen, VS (2012)']},
+          {n:'3',t:'gestopt na de reeks',l:4,p:'Van wie de begeleiding afrondt, is ± 45% gestopt aan het einde. Belgische cijfers.',pts:[['43%','einde groepsbegeleiding'],['48%','einde persoonlijke coaching']],src:['Tabakstop, integratierapport 2011','Tabakstop, coachingrapport']},
+          {n:'2',t:'nog gestopt na een jaar',l:5,p:'± 17% van wie startte. Meer dan de helft van wie stopt, hervalt binnen het jaar, de meesten in de eerste maanden.',rng:[[16,'Tabakstop'],[19,'CHU Liège'],[15,'Addiction'],[9,'Cochrane'],[24,'Spaanse studie']],src:['Tabakstop, integratierapport 2011 (16%)','CHU Liège, Revue Médicale de Liège 2024 (19%)','Addiction 2005 (15%)','Cochrane 2017 (± 9%)','Spanish Journal of Psychology 2013 (24%)']},
+          {n:'',t:'Stress en focus',l:-1,p:'Bij het stoppen zakt de nicotine. Prikkelbaarheid, onrust en concentratieproblemen horen bij de ontwenning. De rookpauzes verdwijnen, maar de focus hapert een tijd.',src:['Hughes, Nicotine &amp; Tobacco Research 2007']},
+          {n:'± 16 u',t:'Uren en rendement',l:-2,p:'± 16 uur per deelnemer tijdens het werk. Een reeks telt meestal 8 groepssessies van ± 2 uur, vaak tijdens de werkuren. Een eendaagse sessie vraagt één dag. Het rendement zie je pas na een jaar of langer: het meeste herval valt in het eerste jaar.',src:['Aanbod groepsbegeleiding in België, 2026','Tabakstop, integratierapport 2011']}]},
       r:['Nog niet klaar','Uitnodiging voorbij gewaaid','Voelt als therapie','Ploegwerk bemoeilijkt deelname'],
       ses:'8 sessies · 14 weken',alone:'ertussen: alleen',drop:'maakt de reeks niet af',still:'rookt nog na de laatste sessie',ok52:'van wie afrondt, is gestopt',done45:'van wie afrondt',start17:'van wie startte',
       see:'Wat je te zien krijgt',see2:'van wie startte, is gestopt',yr:'Na een jaar',yr2:'is nog gestopt (studies: 8 tot 24%). Dat meet niemand.',last:'laatste sessie',y1:'1 jaar',measure:'Hier stopt de meting',early3:'70% van het herval: eerste 3 maanden',x0:'start',x1:'einde reeks',x12:'+12 mnd',vis1:'Reeks van sessies, daarna opvolgsessies',fade:'zicht op wie nog komt',vis2:'Eén dag',nosee:'daarna geen zicht',yr2s:'nog gestopt na een jaar',range:'Belgische studies: 16 tot 19%. Internationaal 8 tot 24%. Na een jaar weet bijna niemand het.',quit3:'Gestopt, over 3 jaar',early:'De meeste hervallen gebeuren in de eerste drie maanden. Net na de laatste meting.',
       stress:'Stress · spanning · verveling',need:'“Ik heb iets nodig.”',pauses:'Rookpauzes',focus:'Focus',win:'↑ weg: productiviteitswinst',loss:'↓ blijft haperen: productiviteitsverlies',
-      f1:'Eén dag',f2:'Reeks van 14 weken',lg:['begeleiding','HR','uren tijdens het werk'],hidden:'onzichtbaar productiviteitsverlies ↘',quit:'Gestopt',endm:'einde reeks',yrs:['1 j','2 j','3 j'],roi1:'Het rendement meet niemand.',roi2:'ROI meet je op minstens 1 jaar, liefst op 3.',
+      f1:'Eendaagse sessie',f2:'Reeks van 8 sessies',lg:['begeleiding','HR','uren tijdens het werk'],hidden:'onzichtbaar productiviteitsverlies ↘',quit:'Gestopt',endm:'einde reeks',yrs:['1 j','2 j','3 j'],roi1:'Het rendement meet niemand.',roi2:'ROI meet je op minstens 1 jaar, liefst op 3.',
       end:['Samen','Samen halen we meer uit elke rookstop.','Tabakologen doen fantastisch werk. Met een vernieuwende aanpak helpen we mee om veel van deze uitdagingen op te lossen.','Ontdek hoe we het doen'],
       who:['Tabak&shy;ologen','HR &amp; preventie','Ex-rokers'],
       src:'Bronnen',sheet:'Zo komen we aan deze cijfers.',close:'Sluiten',
@@ -2683,14 +2721,22 @@ button svg,button i,button img{pointer-events:none}
         ['5 · Impact','The biggest cost is not on the invoice.','Hours during work weigh the most.']],
       c:[null,[[5.0,'Of 100 smokers, <b>39 want to quit</b>.'],[9.2,'But <b>four hurdles</b> keep most of them away.'],[13.4,'In the end, <b>12 take part</b>.']],
         [[.6,'<b>12 start</b> a series of 8 sessions, over 14 weeks.'],[1.8,'Along the way, <b>5 drop out</b>.'],[5.6,'Of the 7 who finish, <b>3 have quit</b>.'],[9.0,'Whoever drops out or still smokes <b>is on their own</b>.']],
-        [[1.0,'At the end of the series, <b>45%</b> of those who finish have quit.'],[3.3,'Then <b>more than half</b> relapse, mostly in the first months.'],[6.2,'After a year, <b>17%</b> of those who started are still quit.'],[9.8,'And after a year <b>hardly anyone knows</b>. After one day there is no follow-up at all.']],
+        [[1.0,'At the end of the series, <b>45%</b> of those who finish have quit.'],[3.3,'Then <b>more than half</b> relapse, mostly in the first months.'],[6.2,'After a year, <b>17%</b> of those who started are still quit.'],[9.8,'And after a year <b>hardly anyone knows</b>. A series follows up as long as people come, after a one-day session there is no follow-up.']],
         [[.6,'Stress, tension and boredom <b>stay</b>.'],[2.6,'The smoke breaks disappear: <b>productivity gained</b>.'],[6.2,'But without a new outlet, <b>focus keeps wandering</b>.']],
-        [[.6,'Support and HR: <b>you see that on the invoice</b>.'],[2.8,'Hours during work <b>you do not see</b>. With a series they weigh the most.'],[8.4,'And the return? <b>Nobody measures it.</b>'],[11.8,'Measure ROI over <b>at least 1 year</b>, better 3.']]],
+        [[.6,'Quit support often comes in two forms: <b>one session of a day</b> or <b>a series of 8 group sessions</b>.'],[3.2,'Support and HR: <b>you see that on the invoice</b>.'],[5.6,'Hours during work <b>you do not see</b>. With a series they weigh the most.'],[9.8,'And the return? <b>Nobody measures it.</b>'],[13.4,'Measure ROI over <b>at least 1 year</b>, better 3.']]],
+      sx:{h:'How we get to these numbers.',sub:'Per 100 smokers. Cautious averages from several studies. Numbers differ per organisation.',
+        it:[{n:'39',t:'want to quit',l:1,p:'Of daily smokers in Belgium, 39% want to quit in the coming year.',src:['Sciensano, Health Interview Survey 2023-2024']},
+          {n:'12',t:'take part',l:2,p:'When employees get a free quit programme at work, about 12% take part over two years. It varies a lot per company. Four hurdles play a role.',pts:[['2 in 10','smokers are ready to quit now'],['1 in 3','do not open an internal email'],['Shift work','night shifts and peak hours hold back taking part']],src:['American Journal of Public Health','Prochaska &amp; Velicer 1997','PoliteMail 2025','Poole et al. 2023']},
+          {n:'7',t:'finish the series',l:3,p:'58% attend most sessions of an 8-session group programme. An info session beforehand, after which often half drop out, is not counted.',src:['Group programme at worksites and hospitals, US (2012)']},
+          {n:'3',t:'quit after the series',l:4,p:'Of those who finish the guidance, about 45% have quit at the end. Belgian figures.',pts:[['43%','end of group support'],['48%','end of personal coaching']],src:['Tabakstop, integration report 2011','Tabakstop, coaching report']},
+          {n:'2',t:'still quit after a year',l:5,p:'About 17% of those who started. More than half of those who quit relapse within the year, most in the first months.',rng:[[16,'Tabakstop'],[19,'CHU Liège'],[15,'Addiction'],[9,'Cochrane'],[24,'Spanish study']],src:['Tabakstop, integration report 2011 (16%)','CHU Liège, Revue Médicale de Liège 2024 (19%)','Addiction 2005 (15%)','Cochrane 2017 (about 9%)','Spanish Journal of Psychology 2013 (24%)']},
+          {n:'',t:'Stress and focus',l:-1,p:'When you quit, nicotine drops. Irritability, restlessness and trouble concentrating are part of withdrawal. The smoke breaks disappear, but focus wanders for a while.',src:['Hughes, Nicotine &amp; Tobacco Research 2007']},
+          {n:'± 16 h',t:'Hours and return',l:-2,p:'About 16 hours per participant during work. A series usually has 8 group sessions of about 2 hours, often during working hours. A one-day session takes one day. You only see the return after a year or more: most relapse happens in the first year.',src:['Group support offered in Belgium, 2026','Tabakstop, integration report 2011']}]},
       r:['Not ready yet','Invitation blew past','Feels like therapy','Shift work gets in the way'],
       ses:'8 sessions · 14 weeks',alone:'in between: alone',drop:'does not finish the series',still:'still smokes after the last session',ok52:'of those who finish have quit',done45:'of those who finish',start17:'of those who started',
       see:'What you get to see',see2:'of those who started have quit',yr:'After a year',yr2:'are still quit (studies: 8 to 24%). Nobody measures it.',last:'last session',y1:'1 year',measure:'Measuring stops here',early3:'70% of relapse: first 3 months',x0:'start',x1:'end of series',x12:'+12 mo',vis1:'Series of sessions, then follow-up sessions',fade:'sight of whoever still comes',vis2:'One day',nosee:'after that, no sight',yr2s:'still quit after a year',range:'Belgian studies: 16 to 19%. International 8 to 24%. After a year, hardly anyone knows.',quit3:'Quit, over 3 years',early:'Most relapses happen in the first three months. Right after the last measurement.',
       stress:'Stress · tension · boredom',need:'“I need something.”',pauses:'Smoke breaks',focus:'Focus',win:'↑ gone: productivity gained',loss:'↓ keeps wandering: productivity lost',
-      f1:'One day',f2:'Series of 14 weeks',lg:['support','HR','hours during work'],hidden:'invisible lost productivity ↘',quit:'Quit',endm:'end of series',yrs:['1 y','2 y','3 y'],roi1:'Nobody measures the return.',roi2:'Measure ROI over at least 1 year, better 3.',
+      f1:'One-day session',f2:'Series of 8 sessions',lg:['support','HR','hours during work'],hidden:'invisible lost productivity ↘',quit:'Quit',endm:'end of series',yrs:['1 y','2 y','3 y'],roi1:'Nobody measures the return.',roi2:'Measure ROI over at least 1 year, better 3.',
       end:['Together','Together we get more out of every quit.','Tobacco specialists do great work. With an innovative approach we help solve many of these challenges.','Discover how we do it'],
       who:['Tobacco specialists','HR &amp; prevention','Former smokers'],
       src:'Sources',sheet:'How we get to these numbers.',close:'Close',
@@ -2774,22 +2820,41 @@ button svg,button i,button img{pointer-events:none}
           h+=E('left:'+bx0+'px;top:'+y+'px;'+WT+'font-size:'+fs(18)+';animation:ozfo .5s ease '+f(r[3])+' both',r[0])+E('left:'+bx0+'px;top:'+(y+34)+'px;width:'+bw+'px;height:16px;border-radius:9px;background:rgba(245,245,247,.08);animation:ozfo .5s ease '+f(r[3])+' both')+E('left:'+bx0+'px;top:'+(y+34)+'px;width:'+bw+'px;height:16px;border-radius:9px;background:linear-gradient(90deg,'+r[1]+','+r[1]+'aa);box-shadow:0 0 16px '+r[1]+'44;transform-origin:0 50%;animation:'+r[2])})}
       if(b===5){var base=RY+240,bw=MOB?58:84,gx=MOB?90:150,cols=['#F4A58C','#D8826A',CORAL],LG=[L.lg[0],L.lg[1],L.lg[2]];
         var A='';[[RX,L.f1,[40,12,60]],[RX+bw+gx,L.f2,[40,12,150]]].forEach(function(F,fi){var top=base;
-          F[2].forEach(function(hh,k){top-=hh;var t=k<2?.8+k*.25:2.8;A+=E('left:'+F[0]+'px;top:'+top+'px;width:'+bw+'px;height:'+hh+'px;border-radius:8px;background:'+cols[k]+';box-shadow:0 0 18px rgba(241,113,77,.18);transform-origin:50% 100%;animation:ozgy .7s cubic-bezier(.2,.8,.2,1) '+f(t+fi*.2)+' both');
+          F[2].forEach(function(hh,k){top-=hh;var t=k<2?3.2+k*.25:5.6;A+=E('left:'+F[0]+'px;top:'+top+'px;width:'+bw+'px;height:'+hh+'px;border-radius:8px;background:'+cols[k]+';box-shadow:0 0 18px rgba(241,113,77,.18);transform-origin:50% 100%;animation:ozgy .7s cubic-bezier(.2,.8,.2,1) '+f(t+fi*.2)+' both');
             if(fi===1)A+=E('left:'+(F[0]+bw+16)+'px;top:'+(top+hh/2-11)+'px;white-space:nowrap;'+WT+'color:'+cols[k]+';animation:ozfo .5s ease '+f(t+.4)+' both',LG[k])});
-          A+=E('left:'+(F[0]-30)+'px;top:'+(base+12)+'px;width:'+(bw+60)+'px;text-align:center;'+LB,F[1])});
-        h+='<div class="oz-grp" style="animation:ozout .5s ease 8s forwards">'+A+'</div>';
+          A+=E('left:'+(F[0]-40)+'px;top:'+(base+12)+'px;width:'+(bw+80)+'px;text-align:center;'+LB+'color:#e6eaee;animation:ozfo .5s ease .8s both',F[1])+E('left:'+F[0]+'px;top:'+(base-2)+'px;width:'+bw+'px;height:2px;background:rgba(245,245,247,.25);animation:ozfo .5s ease .8s both')});
+        h+='<div class="oz-grp" style="animation:ozout .5s ease 9.4s forwards">'+A+'</div>';
         var a0=RX,a1=RX+RW+(MOB?-40:150),yb=RY+200,yt=RY+40,Mx=function(m){return a0+(a1-a0)*m/36},Vy=function(v){return yb-(yb-yt)*v/60},c1='',pts=[[0,0],[1,32],[2,44],[3.5,45],[5,32],[6.5,25],[9.5,20],[15.5,17],[24,15],[36,14]];
         pts.forEach(function(p){c1+=(c1?' L ':'M ')+Mx(p[0]).toFixed(1)+' '+Vy(p[1]).toFixed(1)});
         var B=E('left:'+a0+'px;top:'+yb+'px;width:'+(a1-a0)+'px;height:2px;background:rgba(245,245,247,.2)');
-        B+='<svg class="oz-fun" width="1180" height="572" aria-hidden="true"><path d="'+c1+'" pathLength="1" fill="none" stroke="#55c7c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(85,199,199,.5));animation:ozdraw 1.8s ease-out 8.8s forwards"/></svg>';
-        [12,24,36].forEach(function(y,i){B+=E('left:'+(Mx(y)-24)+'px;top:'+(yb+10)+'px;width:48px;text-align:center;'+LB,L.yrs[i])+E('left:'+(Mx(y)-30)+'px;top:'+(yt-20)+'px;width:60px;height:60px;box-sizing:border-box;border-radius:50%;border:2px dashed rgba(245,245,247,.5);display:flex;align-items:center;justify-content:center;font:800 '+fs(17)+' Outfit,sans-serif;color:#f5f5f7;background:rgba(27,35,46,.75);animation:ozpop .5s cubic-bezier(.3,1.4,.5,1) '+f(10.6+i*.3)+' both,ozpls 2s ease-in-out '+f(11.6+i*.3)+' infinite','ROI?')});
-        h+='<div class="oz-grp" style="opacity:0;animation:ozfo .6s ease 8.4s forwards">'+B+'</div>'}
+        B+='<svg class="oz-fun" width="1180" height="572" aria-hidden="true"><path d="'+c1+'" pathLength="1" fill="none" stroke="#55c7c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(85,199,199,.5));animation:ozdraw 1.8s ease-out 10.2s forwards"/></svg>';
+        [12,24,36].forEach(function(y,i){B+=E('left:'+(Mx(y)-24)+'px;top:'+(yb+10)+'px;width:48px;text-align:center;'+LB,L.yrs[i])+E('left:'+(Mx(y)-30)+'px;top:'+(yt-20)+'px;width:60px;height:60px;box-sizing:border-box;border-radius:50%;border:2px dashed rgba(245,245,247,.5);display:flex;align-items:center;justify-content:center;font:800 '+fs(17)+' Outfit,sans-serif;color:#f5f5f7;background:rgba(27,35,46,.75);animation:ozpop .5s cubic-bezier(.3,1.4,.5,1) '+f(12.2+i*.3)+' both,ozpls 2s ease-in-out '+f(13.2+i*.3)+' infinite','ROI?')});
+        h+='<div class="oz-grp" style="opacity:0;animation:ozfo .6s ease 9.8s forwards">'+B+'</div>'}
       return h}
-    function sheet(){if(document.getElementById('ozs'))return;var d=document.createElement('div');d.id='ozs';d.className='ozs';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',L.sheet);
-      d.innerHTML='<div class="ozs-bg"></div><div class="ozs-in"><i class="ozs-grip"></i><button type="button" class="ozs-x" aria-label="'+L.close+'">×</button><h3>'+HAT+L.sheet+'</h3><div class="ozs-cols">'+L.ov.map(function(v,i){return '<div class="ozs-c" style="animation-delay:'+(.35+i*.1)+'s"><b>'+v[0]+'</b><em>'+v[1]+'</em><p>'+v[2]+'</p><small><b>'+(v[3].indexOf(' · ')>-1?(NL?'Bronnen:':'Sources:'):(NL?'Bron:':'Source:'))+'</b> '+v[3]+'</small></div>'}).join('')+'</div><p class="ozs-f">'+L.ovf+'</p></div>';
+    var SK=0;
+    function sviz(k){var it=L.sx.it[k],h='';
+      if(it.l>0){var sv='<svg viewBox="0 0 300 300" aria-hidden="true">',Y=[20,64,108,152,196,240],W=LV.map(function(v){return 230*Math.sqrt(v/100)});
+        for(var i=0;i<6;i++){var y0=Y[i],y1=i<5?Y[i+1]:272,w0=W[i],w1=i<5?W[i+1]:20,on=i===it.l,past=i<it.l;
+          sv+='<path class="ozs2-lv" data-k="'+(i?i-1:-1)+'" d="M'+(150-w0/2)+' '+y0+' L'+(150+w0/2)+' '+y0+' L'+(150+w1/2)+' '+y1+' L'+(150-w1/2)+' '+y1+' Z" fill="'+(on?'#55c7c7':past?'rgba(85,199,199,.22)':'rgba(245,245,247,.06)')+'" stroke="rgba(245,245,247,.14)"/>'}
+        sv+='</svg>';h='<div class="ozs2-fun">'+sv+'</div>'}
+      else if(it.l===-1){h='<div class="ozs2-ppl">';for(var i=0;i<4;i++)h+='<i style="animation-delay:'+(i*.35)+'s">'+MAN+'</i>';h+='</div>'}
+      else h='<div class="ozs2-big">'+it.n+'</div>';
+      return h}
+    function sdet(k){var it=L.sx.it[k],x='<div class="ozs2-n">'+(it.n&&it.l>0?'<b>'+it.n+'</b>':'')+'<span>'+it.t+'</span></div><p class="ozs2-p">'+it.p+'</p>';
+      if(it.pts)x+='<div class="ozs2-pts">'+it.pts.map(function(p){return '<div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'}).join('')+'</div>';
+      if(it.rng){x+='<div class="ozs2-rng"><i class="ax"></i>'+it.rng.map(function(r){return '<i class="d" style="left:'+(r[0]/30*100)+'%" title="'+r[1]+' '+r[0]+'%"></i>'}).join('')+'<i class="m" style="left:'+(17/30*100)+'%"><em>17%</em></i><span class="l0">0%</span><span class="l1">30%</span></div>'}
+      x+='<div class="ozs2-src">'+HAT+'<div><b>'+(it.src.length>1?(NL?'Bronnen:':'Sources:'):(NL?'Bron:':'Source:'))+'</b>'+it.src.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>';
+      return x}
+    function spick(k){SK=k;var d=document.getElementById('ozs');if(!d)return;
+      [].forEach.call(d.querySelectorAll('.ozs2-pill'),function(b,i){b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k)});
+      var v=d.querySelector('.ozs2-v'),t=d.querySelector('.ozs2-d');v.innerHTML=sviz(k);t.innerHTML=sdet(k);t.classList.remove('in');void t.offsetWidth;t.classList.add('in');
+      [].forEach.call(v.querySelectorAll('.ozs2-lv'),function(p){var j=+p.getAttribute('data-k');if(j>=0){p.style.cursor='pointer';p.addEventListener('click',function(){spick(j)})}})}
+    function sheet(){if(document.getElementById('ozs'))return;var d=document.createElement('div');d.id='ozs';d.className='ozs';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',L.sx.h);
+      d.innerHTML='<div class="ozs-bg"></div><div class="ozs-in"><i class="ozs-grip"></i><button type="button" class="ozs-x" aria-label="'+L.close+'">×</button><h3>'+L.sx.h+'</h3><p class="ozs2-sub">'+L.sx.sub+'</p><div class="ozs2"><div class="ozs2-list">'+L.sx.it.map(function(it,i){return '<button type="button" class="ozs2-pill" aria-pressed="false"><i>+</i>'+(it.n&&it.l>0?'<b>'+it.n+'</b> ':'')+it.t+'</button>'}).join('')+'</div><div class="ozs2-v"></div><div class="ozs2-d"></div></div></div>';
       document.body.appendChild(d);var cls=function(){d.classList.remove('on');document.documentElement.style.overflow=''};
+      [].forEach.call(d.querySelectorAll('.ozs2-pill'),function(b,i){b.onclick=function(){spick(i)}});
       d.querySelector('.ozs-x').onclick=cls;d.querySelector('.ozs-bg').onclick=cls;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))cls()})}
-    function openSheet(){sheet();var d=document.getElementById('ozs');void d.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});document.documentElement.style.overflow='hidden';try{d.querySelector('.ozs-x').focus({preventScroll:true})}catch(e){}}
+    function openSheet(){sheet();spick({1:1,2:2,3:4,4:5,5:6}[cur]||0);var d=document.getElementById('ozs');void d.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});document.documentElement.style.overflow='hidden';try{d.querySelector('.ozs-x').focus({preventScroll:true})}catch(e){}}
     function fitOne(r,cv,mt){if(!r)return;var card=r.closest('.hl-card'),w=card?card.offsetWidth:1180,mob=innerWidth<761;r.classList.toggle('m',mob);
       if(mob){var H=card?card.offsetHeight:600,th=(mt.offsetHeight||110)+30,RW=540,s=Math.max(.4,Math.min((w-12)/(RW+24),(H-th-12)/300));cv.style.transform='translate('+(-(56-12)*s+(w-(RW+24)*s)/2)+'px,'+(th-252*s)+'px) scale('+s+')';cv.style.top='0';cv.style.bottom='auto'}else{cv.style.transform='scale('+(w/1180)+')';cv.style.top='0';cv.style.bottom='auto'}}
     function fit(){fitOne(root,canvas,mtxt);fitOne(root2,canvas2,mtxt2)}

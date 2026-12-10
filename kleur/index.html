@@ -1794,7 +1794,7 @@ button svg,button i,button img{pointer-events:none}
  <div class="stick">
   <h2 class="big2 rv" id="people-t">Je mensen.</h2>
   <div class="swap rv">
-    <p class="lead la">Wie vastzit aan nicotine, kost je <span>€3.300 per jaar.</span><br><b>Hier gaat het naartoe.</b></p>
+    <p class="lead la">Nicotine kost je <span>± €3.300 per jaar</span> per medewerker die rookt of vapet.<br><b>Hier gaat het naartoe.</b></p>
     <p class="lead lb">Een deel van je team <span>luistert naar nicotine.</span><br><b>Meer dan je denkt.</b></p>
   </div>
   <div class="rail">
@@ -1895,7 +1895,7 @@ button svg,button i,button img{pointer-events:none}
     <div class="vis" data-b="2"><div class="tl" id="br-tl" tabindex="0" aria-label="Onze weg tot nu, en waar we naartoe gaan"><div class="tl-in" id="br-tl-in"></div></div></div>
     <div class="vis" data-b="3"><div class="stds">
       <div class="std" data-b="3" data-r="0"><b style="color:#55C7C7">Meetbaar.</b><span>We meten vooraf, op de dag zelf en een jaar later.</span></div>
-      <div class="std" data-b="3" data-r=".22"><b style="color:#F0C82F">Blijvend.</b><span>Een vol jaar begeleiding, niet één dag.</span></div>
+      <div class="std" data-b="3" data-r=".22"><b style="color:#F0C82F">Blijvend.</b><span>Drie jaar ondersteuning, niet één dag.</span></div>
       <div class="std" data-b="3" data-r=".44"><b style="color:#F1714D">Impact.</b><span>Voor je mensen, je organisatie en Vlaanderen.</span></div>
       <a class="cta" data-b="3" data-r=".75" href="mailto:glenn@joneshumaninnovation.be?subject=Ons%20Nicotine%20Impact%20Rapport">Maak je Nicotine Impact Rapport</a>
     </div></div>
@@ -2657,7 +2657,7 @@ button svg,button i,button img{pointer-events:none}
             chips:['Ankers en mijlpalen','Psychologie: leegte, spanning, verdriet, verveling','Mentaal en omgeving voorbereid'],ch:[1,2]},
           {n:'Veranderingsdag',s:'Samen met collega’s, onze community en de rokerscommunity overwinnen ze een levensgrote uitdaging.',img:'/hero-820.jpg',wide:1,steps:['Groepsenergie','10 bouwstenen','Eigen regie','Kiezen voor vrijheid'],
             extra:'Ze roken nog een paar keer, en hun relatie met de sigaret verandert. <b>Vergeet roken. Het gaat over mentale vrijheid en leiderschap.</b>',
-            chips:['Buiten de werkuren: geen verloren uren, geen probleem met ploegen','Een belevenis, geen vergaderzaal','In groep, en toch persoonlijk','Engagementsbijdrage van €55: de organisatie kiest. Ook te geven als korting aan een partner.'],ch:[1,2]},
+            chips:['Buiten de werkuren: geen verloren uren, geen probleem met ploegen','Een belevenis, geen vergaderzaal','In groep, en toch persoonlijk','Vrijwillig: niemand moet, iedereen mag'],ch:[1,2]},
           {n:'3 jaar ondersteuning',s:'Niet één kans. Drie jaar lang nieuwe kansen.',img:'/app-screen-280.png',steps:['Stopbuddies','SOS-hulp','Hervalpreventie','Reactivatie'],
             chips:['24/7 SOS-knop','Proactieve, gerichte interventies','Niet gestopt? We volgen je verder op','Altijd opnieuw deelnemen, gratis'],ch:[2,3,4]},
           {n:'Inspiratie',s:'Elke stopper inspireert collega’s, partners en vrienden. Niet als held, wel als levend bewijs.',ripple:1,steps:['Levend bewijs','Collega’s volgen','Rimpeleffect','Mentale vrijheid'],
@@ -2682,7 +2682,7 @@ button svg,button i,button img{pointer-events:none}
             chips:['Anchors and milestones','Psychology: emptiness, tension, sadness, boredom','Mind and environment prepared'],ch:[1,2]},
           {n:'Change day',s:'Together with colleagues, our community and the smokers’ community, they take on a life-size challenge.',img:'/hero-820.jpg',wide:1,steps:['Group energy','10 building blocks','Own direction','Choosing freedom'],
             extra:'They smoke a few more times, and their relationship with the cigarette changes. <b>Forget smoking. This is about mental freedom and leadership.</b>',
-            chips:['Outside working hours: no lost hours, no shift problem','An experience, not a meeting room','In a group, yet personal','€55 commitment fee: the organisation chooses. Also to give as a discount to a partner.'],ch:[1,2]},
+            chips:['Outside working hours: no lost hours, no shift problem','An experience, not a meeting room','In a group, yet personal','Voluntary: no one has to, everyone may'],ch:[1,2]},
           {n:'3 years of support',s:'Not one chance. Three years of new chances.',img:'/app-screen-280.png',steps:['Quit buddies','SOS help','Relapse prevention','Reactivation'],
             chips:['24/7 SOS button','Proactive, targeted interventions','Not quit yet? We keep following up','Take part again anytime, free'],ch:[2,3,4]},
           {n:'Inspiration',s:'Every quitter inspires colleagues, partners and friends. Not as a hero, but as living proof.',ripple:1,steps:['Living proof','Colleagues follow','Ripple effect','Mental freedom'],
@@ -3079,8 +3079,9 @@ button svg,button i,button img{pointer-events:none}
     var CAL='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     var MAIL='mailto:glenn@joneshumaninnovation.be?subject=';
     window.nxDraw=function(){var R=window.btrRep?btrRep():{done:false},h;
-      if(R.done){var body=encodeURIComponent((NL?'Mijn cijfers: ':'My numbers: ')+R.n+(R.n===1?(NL?' rokende medewerker, € ':' smoking employee, € '):(NL?' rokende medewerkers, € ':' smoking employees, € '))+R.fmt(R.total)+(NL?' per jaar, ':' a year, ')+R.fmt(R.hours)+(NL?' uur.':' hours.'));
-        h='<div class="nx-in"><div class="nx-k">'+T.k+'</div><h2 class="nx-h">'+T.h2+'</h2><div class="nx-g">'+
+      if(R.done){var body=encodeURIComponent((NL?'Mijn cijfers: ':'My numbers: ')+R.n+(R.n===1?(NL?' rokende medewerker, € ':' smoking employee, € '):(NL?' rokende medewerkers, € ':' smoking employees, € '))+R.fmt(R.total)+(NL?' per jaar, ':' a year, ')+R.fmt(R.hours)+(NL?' uur.':' hours.')+(function(){var v='';try{v=localStorage.getItem('btr-via')||''}catch(e){}return v?'\n\nVia: '+v:''})());
+        var CO=(window.BTRCO||'').replace(/[<>&"]/g,'');var H2=CO?(NL?'De cijfers van '+CO+' liggen klaar. Bespreek ze met ons.':'The numbers for '+CO+' are ready. Discuss them with us.'):T.h2;
+        h='<div class="nx-in"><div class="nx-k">'+T.k+'</div><h2 class="nx-h">'+H2+'</h2><div class="nx-g">'+
           '<a class="nx-c w" href="'+MAIL+encodeURIComponent(T.subj2)+'&body='+body+'"><i>'+CAL+'</i><b>'+T.c3[0]+'</b><span>'+T.c3[1]+'</span><em>'+T.c3[2]+' →</em></a>'+
           '<a class="nx-c nx-r" href="#impact" id="nx-calc"><span class="nx-rl">'+T.r[0]+'</span><b class="nx-big">€ '+R.fmt(R.total)+'</b><span>'+T.r[1]+' · '+R.fmt(R.hours)+' '+T.r[2]+'</span><em>'+T.r[3]+' →</em></a></div></div>'}
       else h='<div class="nx-in"><div class="nx-k">'+T.k+'</div><h2 class="nx-h">'+T.h+'</h2><div class="nx-g">'+
@@ -3370,14 +3371,14 @@ button svg,button i,button img{pointer-events:none}
     var B=[
       {h:'Elke ripple begint bij één persoon.',s:'Glenn Jones',chips:['Founder van <b>be</b> the ripple','Psychotherapeut','25 jaar ondernemer','Ex-roker','Spreker']},
       {h:'Drie bedrijven. Eén rode draad.',s:'Jones Events, e-boost en zijn praktijk als psychotherapeut. be the ripple, zijn nieuwe start-up, brengt die talenten samen.'},
-      {h:'Eerst onderzoek. Dan bewezen resultaat. Nu opschalen.',wide:true},
+      {h:'Eerst onderzoek. Dan een eerste resultaat. Nu opschalen.',wide:true},
       {h:'Onze standaard.',s:'In alles wat we doen:'}
     ];
     var T=[
       {y:'2023',h:'Opgericht',s:'Eén missie: mensen helpen loskomen van nicotine.',c:'#55C7C7'},
       {y:'2023 – 2026',h:'Drie jaar onderzoek',s:'Naar stopmethodes, psychologie en gedragsverandering.',c:'#55C7C7'},
-      {y:'Mei 2026',h:'Bewezen resultaat',s:'Onze lichtste versie, één dag: iets betere resultaten dan Tabakstop.',c:'#B9DD37'},
-      {y:'2027',h:'Het volledige programma',s:'Sterk verbeterd met alles wat we leerden, met een jaar opvolging.',c:'#55C7C7'},
+      {y:'Mei 2026',h:'Eerste resultaat',s:'Onze lichtste versie, één dag: iets betere resultaten dan Tabakstop.',c:'#B9DD37'},
+      {y:'2027',h:'Het volledige programma',s:'Sterk verbeterd met alles wat we leerden, met drie jaar ondersteuning.',c:'#55C7C7'},
       {y:'2028',h:'Grotere zalen',c:'#F0C82F',f:1},
       {h:'Internationaal',c:'#F1714D',f:1},
       {h:'Nieuwe programma’s richting mentale vrijheid',c:'#D2596A',f:1},

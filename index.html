@@ -702,7 +702,8 @@ section[hidden]{display:none!important}
 @media (min-width:761px){.hl-card.fl h2.line .late{width:calc(1080 * var(--u))}}
 @media (max-width:760px){.hl-card.fl h2.line .late{font-size:.72em;margin-top:.8em}}
 @media (max-width:760px){.hl-card.fl h2.line{font-size:clamp(26px,calc(7.4*var(--u)),36px)!important;top:34px!important}.fl .ph2{height:48%}.org .ob{top:34px}.org .dots{grid-template-columns:repeat(10,calc(22 * var(--u)));gap:calc(10 * var(--u));bottom:24px}.org .dots i{width:calc(22 * var(--u));height:calc(22 * var(--u))}.fl .ph2::after{background:linear-gradient(180deg,rgba(8,12,18,.35) 0%,rgba(8,12,18,0) 40%)}}
-.q .play{top:calc(100% + 8px)}
+.q .play{top:calc(100% + 26px);left:62%}
+.org-ever{font-style:normal;color:#F1714D;font-weight:700}
 
 /* For your organisation (9 dec 19u30): left the question and the figures, right the chart you drag through time */
 .im-a [hidden]{display:none!important}
@@ -1744,6 +1745,7 @@ button svg,button i,button img{pointer-events:none}
 .impact:not(.st-ready) .st-i{transition:none}
 .st-hint{position:absolute;display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#55C7C7;font:600 25px/1.1 Hand,cursive;transform:rotate(-2deg);text-align:right;opacity:0;transition:opacity .7s ease .35s;pointer-events:none}
 .st-hint svg{width:46px;height:40px;margin-right:24px}
+.st-hint.lo{flex-direction:column-reverse}.st-hint.lo svg{transform:scaleY(-1);margin:0 18px 2px 0}
 .impact.st-ready:not(.st-on):not(.calc-on) .st-hint{opacity:1}
 .st-title{position:absolute;margin:0;text-align:left;font:700 clamp(26px,calc(2.5*var(--u)),38px)/1.1 Outfit,sans-serif;letter-spacing:-.025em;color:#F5F5F7;max-width:7.5em;opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
 .st-title em{display:block;font-style:normal;font-size:.5em;font-weight:600;letter-spacing:-.005em;color:#9aa5b2;margin-bottom:.5em}
@@ -1819,14 +1821,14 @@ button svg,button i,button img{pointer-events:none}
 
 /* 10 dec 17u52 (Glenn): the numbers block as one calm whole: one rhythm, the facts on a fine line, a quiet link instead of a big outlined button */
 @media (min-width:761px){
-.org-big{margin-top:clamp(40px,7vh,80px)}
+.org-big{margin-top:clamp(64px,9vh,96px)}
 .org-per{margin-top:12px}
 .org-tiles{margin-top:clamp(26px,4vh,36px);padding-top:clamp(20px,3vh,28px);border-top:1px solid rgba(245,245,247,.1);max-width:560px}
 .org-t{padding-right:clamp(16px,2vw,28px);margin-right:clamp(16px,2vw,28px);border-right-color:rgba(245,245,247,.1)}
 .org-t b{font-size:clamp(28px,calc(2.6*var(--u)),38px)}
 .org-cta{margin-top:clamp(26px,4vh,40px)!important}
-.org-how{min-height:0;padding:0;border:0;border-radius:0;font:600 15px Manrope,sans-serif;color:#aab3be;gap:10px;background:none}
-.org-how:hover{background:none;color:#f5f5f7}
+.org-how{min-height:44px;padding:0 18px 0 16px;border:1px solid rgba(245,245,247,.22);border-radius:99px;font:600 15px Manrope,sans-serif;color:#e6eaee;gap:10px;background:transparent}
+.org-how:hover{background:rgba(245,245,247,.06);border-color:rgba(245,245,247,.4);color:#f5f5f7}
 .org-how>svg{width:18px;height:18px;color:#55c7c7}
 .org-how .chev{width:auto;height:auto;background:none;color:#55c7c7;margin:0 0 0 2px}.org-how .chev svg{width:7px;height:12px}.org-how svg{width:18px;height:18px}
 }
@@ -1878,7 +1880,7 @@ button svg,button i,button img{pointer-events:none}
     </span>
     <span class="who" id="who" aria-live="polite">medewerker.</span></span></h2>
   <div class="org-big" id="o-cost" aria-live="polite"></div>
-  <div class="org-per"><span>productiviteitsverlies na</span> <b id="o-per"></b></div>
+  <div class="org-per"><span>productiviteitsverlies na</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · elk jaar opnieuw</em></div>
   <div class="org-tiles">
    <button type="button" class="org-t infobtn" data-k="fte" aria-haspopup="dialog"><b><em id="o-fte"></em> <small>FTE</small></b><span>extra aanwerving</span></button>
    <button type="button" class="org-t infobtn" data-k="sick" aria-haspopup="dialog"><b><em id="o-sick"></em> <small>dagen</small></b><span>extra ziekteverzuim</span></button>
@@ -2540,7 +2542,7 @@ button svg,button i,button img{pointer-events:none}
   function perTxt(m){if(NLo)return m<12?m+(m===1?' maand':' maanden'):(m%12?Math.floor(m/12)+' jaar en '+(m%12)+' mnd':(m/12)+' jaar');
     return m<12?m+(m===1?' month':' months'):(m%12?Math.floor(m/12)+(m<24?' year ':' years ')+(m%12)+' mo':(m/12)+(m===12?' year':' years'))}
   function orgDraw(){var c=$('o-cost');if(!c)return;var n=S.n,m=S.m,fte=RK.hours()*n/1672;
-    c.textContent=eur(RK.per()*n*m/12);$('o-per').textContent=perTxt(m);
+    c.textContent=eur(RK.per()*n*m/12);$('o-per').textContent=perTxt(m);var oe=$('o-ever');if(oe)oe.hidden=m!==12;
     $('o-fte').textContent=fte>=10?Math.round(fte)+'':nf(Math.round(Math.round(fte*100)/10)/10,1);
     $('o-sick').textContent=nf(Math.round(RK.sd*n*m/12));$('o-hrs').textContent=nf(Math.round(RK.nb*RK.mn/60*220*n*m/12));
     [].forEach.call($('o-bars').children,function(x,i){x.classList.toggle('on',i<m)});
@@ -3200,7 +3202,9 @@ button svg,button i,button img{pointer-events:none}
         grad.setAttribute('y1',p0[1]);grad.setAttribute('y2',p1[1]);
         dts.forEach(function(c,k){var p=P(Math.PI+(k-cur)*ds);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',k===cur?5:3.5);c.classList.toggle('on',k===cur);dhs[k].setAttribute('cx',p[0].toFixed(1));dhs[k].setAttribute('cy',p[1].toFixed(1))});sc.style.display=''}
       else sc.style.display='none';
-      hint.style.right=(m?18:40)+'px';hint.style.top=(pcy-sz/2-(m?84:104))+'px';
+      hint.style.right=(m?18:40)+'px';hint.style.top=(pcy-sz/2-(m?84:104))+'px';hint.classList.remove('lo');
+      // 10 dec (Glenn): on desktop the hint sits low, on the line of '2. sleep door de tijd', so the eye goes from 2 to 3; the arrow points up to the photo
+      if(!m){var oh=im.querySelector('.org-hint'),ir=im.getBoundingClientRect(),hr=oh&&oh.getBoundingClientRect();var ty=hr&&hr.height?hr.top-ir.top-6:H-170;hint.classList.add('lo');hint.style.top=Math.max(pcy+sz/2*.2,ty+30)+'px'}
       if(m){ttl.style.top=(nv+14)+'px';tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px';sq.style.cssText='left:20px;right:20px;top:'+(pcy+sz/2+18)+'px'}
       else{var lx=Math.round(W*.06);ttl.style.left=lx+'px';ttl.style.top=(nv+Math.round((H-nv)*.12))+'px';ttl.style.maxWidth=Math.max(280,pcx-sz/2-lx-64)+'px';
         tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px';

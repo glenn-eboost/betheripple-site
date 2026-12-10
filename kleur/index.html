@@ -1871,6 +1871,14 @@ button svg,button i,button img{pointer-events:none}
 
 /* 10 dec: .org (impact grid) leaked into the challenge cards .hl-card.org -> cards were not equal. Reset so every slide card is identical */
 .hl-card.org{display:block;max-width:none;width:auto;margin:0;padding:0;gap:0;grid-template-columns:none;text-align:left}
+
+.ap-ph{font:700 26px Outfit,sans-serif;letter-spacing:-.01em;opacity:0;transition:opacity .6s ease}
+.ap-path.full .ap-ph{opacity:1;transition-delay:.5s}
+@media (max-width:760px){.ap-ph{font-size:25px}}
+
+/* 10 dec (Glenn): sources always via a round icon button */
+.st-q .st-real{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(245,245,247,.12);color:#55c7c7;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:0;text-decoration:none;transition:background-color .2s;margin-top:16px}.st-q .st-real i{width:auto;height:auto;background:none;color:#55c7c7}.st-q .st-real i svg{width:17px;height:17px}.st-q .st-real span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.st-q .st-real:hover{background:rgba(245,245,247,.22);text-decoration:none;color:#55c7c7}
+@media (max-width:760px){.hu-few .hu-src{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(245,245,247,.12);color:#55c7c7;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:0;text-decoration:none;transition:background-color .2s;margin-top:18px;padding:0;align-self:flex-start;flex:none}.hu-few .hu-src b,.hu-few .hu-src span{display:none!important}.hu-few .hu-src svg{width:17px;height:17px;margin:0}.hu-few .hu-src.open{width:auto;height:auto;border-radius:16px;padding:12px 14px;display:flex;gap:8px;color:#9aa5b2;font:500 12px/1.45 Manrope,sans-serif}.hu-few .hu-src.open span{display:inline!important}}
 </style>
 </head>
 <body>
@@ -3062,6 +3070,8 @@ button svg,button i,button img{pointer-events:none}
       if(ci<4){var nx=nodes[ns[3].i+1];d+=cp(ns[3].i)}
       out+='<g class="ap-g" data-p="'+ci+'">'+'<path class="ap-l" pathLength="1" d="'+d+'" stroke="'+C[PC[ci]]+'"/>';
       ns.forEach(function(n){var up=n.j%2===0;out+='<circle class="ap-o" cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="8" fill="'+C[PC[ci]]+'" style="--d:'+(n.j*.18).toFixed(2)+'s"/><text class="ap-t" x="'+n.x.toFixed(1)+'" y="'+(up?n.y-22:n.y+32).toFixed(1)+'" text-anchor="middle" style="--d:'+(n.j*.18).toFixed(2)+'s">'+n.s+'</text>'});
+      // 10 dec (Glenn): in the overview each phase carries its title, above its own stretch of the path
+      var mx=(ns[0].x+ns[3].x)/2,my=(ns[1].y+ns[2].y)/2;out+='<text class="ap-ph" x="'+mx.toFixed(1)+'" y="'+(ns[3].y-30).toFixed(1)+'" text-anchor="middle" fill="'+C[PC[ci]]+'">'+p.n+'</text>';
       out+='</g>'});
     // Inspiration (Glenn, 10 dec): zoom out to the whole path and close the loop, as in the deck: quitters bring in the next colleagues
     (function(){var a=nodes[nodes.length-1],f=nodes[0],ld='M '+a.x.toFixed(1)+' '+a.y.toFixed(1)+' C 1210 '+(a.y+40).toFixed(1)+', 1200 420, 1040 446 C 840 474, 330 474, '+(f.x+10).toFixed(1)+' '+(f.y+22).toFixed(1);
@@ -3263,7 +3273,7 @@ button svg,button i,button img{pointer-events:none}
         im.style.setProperty('--stx',(-Math.round(W*.9))+'px')}}
     function text(){var o=S[cur];
       tx.innerHTML='<div class="st-top"><span class="st-lab"><i style="background:'+o.col+'"></i>'+o.lab+'</span></div>';
-      sq.innerHTML='<p class="st-line">“'+o.line+'”</p><p class="st-who2">'+o.who+'</p><button type="button" class="st-real" id="st-real"><i>'+HATI+'</i><span>'+T.real+'</span></button>';
+      sq.innerHTML='<p class="st-line">“'+o.line+'”</p><p class="st-who2">'+o.who+'</p><button type="button" class="st-real" id="st-real" aria-label="'+T.real+'" title="'+T.real+'"><i>'+HATI+'</i><span>'+T.real+'</span></button>';
       tx.classList.remove('in');sq.classList.remove('in');void tx.offsetWidth;tx.classList.add('in');sq.classList.add('in');
       document.getElementById('st-real').addEventListener('click',function(e){e.stopPropagation();real(S[cur])})}
     function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open);
@@ -3768,7 +3778,7 @@ button svg,button i,button img{pointer-events:none}
 </script>
 
 
-<!--U2-->
+<!--U2--><!--U2-->
 <style>
 #usp.u2{position:relative;background:radial-gradient(60% 60% at 80% 30%,rgba(85,199,199,.08),transparent 70%),#1b232e;color:#f5f5f7}
 .u2-in{min-height:100svh;box-sizing:border-box;padding:clamp(72px,11vh,120px) var(--pad,6vw) clamp(48px,8vh,80px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,32px)}
@@ -3845,15 +3855,18 @@ button svg,button i,button img{pointer-events:none}
 .u2.go .sos.in{animation:u2sos 1.6s ease-out infinite}
 @keyframes u2sos{0%{box-shadow:0 0 0 0 rgba(241,113,77,.6)}100%{box-shadow:0 0 0 30px rgba(241,113,77,0)}}
 .u2 svg.wv{overflow:visible}.u2 svg.wv path{fill:none;stroke-width:3;stroke-linecap:round}
-.u2 .tick{width:22px;height:22px;border-radius:50%;background:rgba(245,245,247,.1);color:transparent;display:inline-flex;align-items:center;justify-content:center;font:800 12px Manrope,sans-serif;transition:background .4s,color .4s}
+.u2 .tick{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(245,245,247,.1);color:transparent;display:inline-flex;align-items:center;justify-content:center;font:800 12px Manrope,sans-serif;transition:background .4s,color .4s}
 .u2 .tick.in{background:#55c7c7;color:#14212a}
-.u2 .row{display:flex;align-items:center;gap:12px;white-space:nowrap;font:600 15px Manrope,sans-serif;color:#e6eaee}
+.u2 .row{display:flex;align-items:center;gap:12px;padding:0;overflow:visible;scroll-snap-type:none;white-space:nowrap;font:600 15px Manrope,sans-serif;color:#e6eaee}
 .u2 .row em{font-style:normal;color:#9aa5b2;font-weight:500}
 .u2 .badge{width:74px;height:74px;border-radius:50%;border:2px solid rgba(245,245,247,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px Manrope,sans-serif;color:#9aa5b2;text-align:center;transition:all .5s}
 .u2 .badge b{font:800 20px Outfit,sans-serif;color:#9aa5b2}
 .u2 .badge.in{border-color:#A8C355;background:rgba(168,195,85,.14);color:#e6eaee}.u2 .badge.in b{color:#A8C355}
 @media (max-width:860px){.u2-in{min-height:0;padding:76px 18px 28px;gap:16px}.u2-ctl .u2-pp{width:40px;height:40px}.u2-tile{grid-template-columns:1fr;height:auto;padding:22px 20px 26px;gap:16px;border-radius:22px}.u2-v{height:230px;order:-1}.u2-t{font-size:26px}.u2-s{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.u2 *{animation:none!important;transition:none!important}.u2-tx>*{opacity:1;transform:none}}
+
+/* 10 dec (Glenn): sources always via a round icon button */
+#usp .u2-src,#usp .u2-src.big{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(245,245,247,.12);color:#55c7c7;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:0;text-decoration:none;transition:background-color .2s;vertical-align:middle;font-size:0}#usp .u2-ey .u2-src{margin-left:10px;width:34px;height:34px}#usp .u2-src.big{margin-top:16px}#usp .u2-src svg{width:17px;height:17px}#usp .u2-src span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#usp .u2-src:hover{background:rgba(245,245,247,.22);text-decoration:none}
 </style>
 <script>
 (function(){
@@ -3967,7 +3980,7 @@ root.className='u2';root.innerHTML=html;
 var tx=root.querySelector('.u2-tx'),cv=root.querySelector('.u2-cv'),vb=root.querySelector('.u2-v'),chs=$$(root,'.u2-ctl .grp'),pp=root.querySelector('.u2-pp');
 var ci=0,si=0,el=0,last=0,playing=true,held=false,vis=false,DUR=9000,started=false;
 function fit(){var w=vb.clientWidth-16,h=(vb.clientHeight||360)-16,s=Math.min(1.15,w/520,h/360);cv.style.transform='scale('+s.toFixed(3)+')';cv.style.left=(8+(w-520*s)/2).toFixed(0)+'px';cv.style.top=(8+Math.max(0,(h-360*s)/2)).toFixed(0)+'px'}
-function srcBtn(k,big){return '<button type="button" class="u2-src us-src'+(big?' big':'')+'" data-k="'+k+'">'+HAT+'<span>'+T.src+'</span></button>'}
+function srcBtn(k,big){return '<button type="button" class="u2-src us-src'+(big?' big':'')+'" aria-label="'+T.src+'" title="'+T.src+'" data-k="'+k+'">'+HAT+'<span>'+T.src+'</span></button>'}
 function show(c,s){TM.forEach(clearTimeout);TM=[];ci=c;si=s;el=0;var C=CH[c],S=C.s[s];
  root.style.setProperty('--cc',C.c);
  tx.innerHTML='<p class="u2-ey"><b>'+T.ch+'</b> '+C.p+(C.ps!=null?srcBtn(C.ps):'')+'</p><h3 class="u2-t">'+S.t+'</h3><p class="u2-s">'+S.s+'</p>'+(S.k?'<p class="u2-k"><span>'+T.kl+':</span>'+S.k+'</p>':'')+(S.src!=null?srcBtn(S.src,1):'');
@@ -3985,6 +3998,8 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es){var wa
 requestAnimationFrame(tick);
 })();
 </script>
+<!--/U2-->
+<!--/U2-->
 <!--/U2-->
 
 

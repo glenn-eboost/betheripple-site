@@ -1030,6 +1030,10 @@ button svg,button i,button img{pointer-events:none}
 @keyframes ozcur{to{transform:translateX(var(--dx))}}
 @keyframes ozrot{to{transform:rotate(360deg)}}
 @keyframes ozrotr{to{transform:rotate(-360deg)}}
+@keyframes ozwv{0%{transform:scale(.6) rotate(0deg);opacity:0}15%{opacity:.55}100%{transform:scale(3.6) rotate(40deg);opacity:0}}
+.oz-wv{position:absolute;left:-230px;top:-230px;width:460px;height:460px;overflow:visible;pointer-events:none}
+.oz-wv path{fill:none;stroke-width:1.6;opacity:0;transform-origin:0 0;transform-box:view-box;animation:ozwv 7.5s cubic-bezier(.2,.6,.3,1) infinite;vector-effect:non-scaling-stroke}
+@media (prefers-reduced-motion:reduce){.oz-wv path{animation:none;opacity:.25}}
 @keyframes ozring{0%{transform:scale(.2);opacity:.7}100%{transform:scale(3.4);opacity:0}}
 @keyframes ozwave{0%,100%{background-color:rgba(245,245,247,.16)}35%{background-color:#55c7c7}}
 @media (prefers-reduced-motion:reduce){.oz *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
@@ -2741,8 +2745,8 @@ button svg,button i,button img{pointer-events:none}
     var CH=['#55C7C7','#7fd0c3','#A8C355','#E8C547','#F1714D'];
     var T=NL?{
       kick:'Onderzoek',h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',
-      r:[{k:'Onderzoek 1 · mensen',h:'Wat deden wie duurzaam stopten anders?',p:'Niet meer wilskracht. Bij hen ging een proces van maanden of jaren vooraf. Dat proces brengen wij samen in één dag, met voorbereiding in onze app en opvolging erna.',chip:['10% nicotine','90% psychologisch proces']},
-         {k:'Onderzoek 2 · stopmethodes',h:'Welke patronen leiden tot succes?',p:'We vergeleken de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes. De patronen achter duurzaam stoppen werden tien bouwstenen.',chip:['Patronen van succes','10 bouwstenen']}],
+      r:[{k:'Onderzoek 1 · mensen',h:'Wat deden wie duurzaam stopten anders?',p:'Niet op meer wilskracht. Bij hen ging een bewust en onbewust proces van maanden of jaren vooraf. Dat proces brengen wij samen in één dag, met voorbereiding in onze app en opvolging erna.',chip:['10% nicotine','90% psychologisch proces']},
+         {k:'Onderzoek 2 · stopmethodes',h:'Welke patronen leiden tot succes?',p:'We bestudeerden de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes. De patronen achter duurzaam stoppen werden tien bouwstenen.',chip:['Patronen van succes','10 bouwstenen']}],
       b:{k:'De 10 bouwstenen',h:'<em>Uit dat onderzoek ontwierpen we een programma.</em>Duurzaam stoppen is groeien op <span>tien bouwstenen.</span>',mid:['Duurzaam stoppen','= groeien op','10 bouwstenen'],
         list:['Overtuigingen','Motivatie','Emotieregulatie en innerlijk conflict','Gewoontes','Verslaving','Faalangst wegnemen','Identiteit','Ondersteunende omgeving','Persoonlijk leiderschap','Schijnvoordelen wegnemen'],
         modes:['Methode A','Methode B','be the ripple'],
@@ -2766,8 +2770,8 @@ button svg,button i,button img{pointer-events:none}
       proof:['Bewijs','Resultaten van onze eerste edities','Binnenkort hier: cijfers en verhalen van deelnemers.']
     }:{
       kick:'Research',h:'Three years of research.<br><span>One innovative approach.</span>',
-      r:[{k:'Research 1 · people',h:'What did lasting quitters do differently?',p:'Not more willpower. A process of months or years came first. We bring that process together in one day, with preparation in our app and follow-up after.',chip:['10% nicotine','90% psychological process']},
-         {k:'Research 2 · quit methods',h:'Which patterns lead to success?',p:'We compared the most effective, scientifically backed quit methods. The patterns behind quitting for good became ten building blocks.',chip:['Patterns of success','10 building blocks']}],
+      r:[{k:'Research 1 · people',h:'What did lasting quitters do differently?',p:'Not by more willpower. A conscious and unconscious process of months or years came first. We bring that process together in one day, with preparation in our app and follow-up after.',chip:['10% nicotine','90% psychological process']},
+         {k:'Research 2 · quit methods',h:'Which patterns lead to success?',p:'We studied the most effective, scientifically backed quit methods. The patterns behind quitting for good became ten building blocks.',chip:['Patterns of success','10 building blocks']}],
       b:{k:'The 10 building blocks',h:'<em>From that research we designed a programme.</em>Quitting for good means growing on <span>ten building blocks.</span>',mid:['Quitting for good','= growing on','10 building blocks'],
         list:['Beliefs','Motivation','Emotion regulation and inner conflict','Habits','Addiction','Removing fear of failure','Identity','Supportive environment','Personal leadership','Removing false benefits'],
         modes:['Method A','Method B','be the ripple'],
@@ -3352,10 +3356,12 @@ button svg,button i,button img{pointer-events:none}
     function beat(b){var h='';
       if(b===0){return '<div class="oz-photo"><picture><source type="image/webp" srcset="/org-step-960.webp 960w, /org-step.webp 1345w" sizes="(max-width:760px) 100vw, 1180px"><img src="/org-step.jpg" alt="" loading="lazy"></picture></div><div class="oz-open"><h3 style="animation:ozin .8s ease .2s both">'+L.open[0]+'</h3><h3 class="t" style="animation:ozin .8s ease 1.4s both">'+L.open[1]+'</h3>'+(L.open[2]?'<p style="animation:ozfo .8s ease 2.4s both">'+L.open[2]+'</p>':'')+'</div>'}
       if(b===6){h+='<div class="oz-end"><div class="oz-k" style="color:'+TUR+'">'+L.end[0]+'</div><h3 style="animation:ozin .7s ease .2s both">'+L.end[1]+'</h3><p style="animation:ozin .7s ease .6s both">'+L.end[2]+'</p><a class="oz-btn" href="#research" style="animation:ozin .7s ease 1s both">'+L.end[3]+' ↓</a></div>';
-        h+='<div class="oz-orb"><div class="oz-ring0"></div>'+['rgba(85,199,199,.5)','rgba(168,195,85,.45)','rgba(194,85,138,.4)'].map(function(c,i){return '<div class="oz-ring" style="border-color:'+c+';animation-delay:'+(1.6+i)+'s"></div>'}).join('')+'<div class="oz-rot">';
+        // 10 dec (Glenn): no liquid, no thin lines, no dot field; soft waves roll out from the middle, slowly
+        var wv=function(R,a,k,ph){var d='';for(var t=0;t<=120;t++){var th=t/120*Math.PI*2,r=R+a*Math.sin(k*th+ph);d+=(t?'L':'M')+(r*Math.cos(th)).toFixed(1)+' '+(r*Math.sin(th)).toFixed(1)}return d+'Z'};
+        h+='<div class="oz-orb"><svg class="oz-wv" viewBox="-230 -230 460 460" aria-hidden="true">'+['#55C7C7','#A8C355','#C2558A','#55C7C7','#A8C355'].map(function(c,i){return '<path d="'+wv(60,5,6,i*1.3)+'" style="stroke:'+c+';animation-delay:'+(1.2+i*1.5).toFixed(1)+'s"/>'}).join('')+'</svg><div class="oz-rot">';
         [[1,''],[0,L.who[0],TUR],[0,L.who[1],GREEN],[0,L.who[2],'#C2558A']].forEach(function(w,i){var a=i*Math.PI/2-Math.PI/2,x=Math.cos(a)*104,y=Math.sin(a)*104;
           h+='<div class="oz-sat" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"><div class="oz-satc'+(w[0]?' me':'')+'" style="border-color:'+(w[0]?'#f4f2ed':w[2])+(w[0]?'':';background:radial-gradient(circle,'+w[2]+'38 0%,'+w[2]+'14 70%) ,rgba(30,39,51,.95)')+'">'+(w[0]?LOGO:'<span>'+w[1]+'</span>')+'</div></div>'});
-        h+='</div></div>';for(var i=0;i<100;i++){var x=700+(i%20)*19,y=334+Math.floor(i/20)*19,dd=Math.hypot(x-810,y-176)/300;h+='<i class="oz-dot s" style="left:'+x+'px;top:'+y+'px;animation:ozwave 1.6s ease-in-out '+f(2+dd*1.2)+' infinite"></i>'}
+        h+='</div></div>';
         return h}
       var MOB=innerWidth<761,RW=MOB?540:790,RX=56,RY=262,K=MOB?1.28:1,fs=function(px){return (px*K).toFixed(1)+'px'};
       var LB='font:600 '+fs(14)+'/1.35 Manrope,sans-serif;color:#9aa5b2;',WT='font:700 '+fs(16)+'/1.3 Manrope,sans-serif;color:#eef1f4;';
@@ -3456,7 +3462,7 @@ button svg,button i,button img{pointer-events:none}
       if(b>=0&&cur<0){pend=b;pt=setTimeout(function(){pend=null;show2(b)},850);return}
       pend=null;show2(b)}
     function show2(b){if(!root||b===cur)return;cur=b;
-      if(b===6&&root2){canvas2.innerHTML=beat(6);var o2=canvas2.querySelector('.oz-end');mtxt2.innerHTML=o2?o2.outerHTML:'';fit();setTimeout(function(){if(cur===6&&window.btrLiquid){var ob=canvas2.querySelector('.oz-orb');if(ob)btrLiquid(ob)}},1500);return}
+      if(b===6&&root2){canvas2.innerHTML=beat(6);var o2=canvas2.querySelector('.oz-end');mtxt2.innerHTML=o2?o2.outerHTML:'';fit();return}
       if(root2){canvas2.innerHTML='';mtxt2.innerHTML=''}
       root.classList.toggle('photo',b===0);root.classList.toggle('hint',b===1);root.classList.toggle('steps',b>=1&&b<=5);root.classList.toggle('end',b===6);
       canvas.innerHTML=b<0?'':beat(b);var o=canvas.querySelector('.oz-open,.oz-end'),ph=canvas.querySelector('.oz-photo');mtxt.innerHTML=(b>=1&&b<=5)?text(b):((ph?ph.outerHTML:'')+(o?o.outerHTML:''));fit()}
@@ -3858,11 +3864,16 @@ requestAnimationFrame(tick);
 
 
 
+
 <!--CC-->
 <script>
-/* Microsoft Clarity without cookies (Glenn, 10 dec: no pop-up): anonymous scroll and click behaviour, typed text masked, no consent banner needed for cookies */
+/* Analytics without a pop-up (Glenn, 10 dec): no analytics or ad cookies are set. Clarity: anonymous scroll and click behaviour, typed text masked. GA4: consent mode with storage denied, so only cookieless pings. */
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zqyeq0plq1");
 window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
+(function(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-73QVY4W9CE';document.head.appendChild(s)})();
 </script>
 <!--/CC-->
 

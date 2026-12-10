@@ -1211,6 +1211,9 @@ button svg,button i,button img{pointer-events:none}
 .ap-g:not(.on) .ap-l{opacity:.35}
 /* 10 dec (Glenn): only the current phase on the path, nothing running in from the sides */
 .ap-g{transition:opacity .6s ease}.ap-g:not(.on){opacity:0}
+.ap-path.full .ap-g{opacity:1}.ap-path.full .ap-l{stroke-width:9!important}.ap-path.full .ap-o{r:10px;stroke:#14212A;stroke-width:4px}.ap-path.full .ap-g .ap-l{opacity:1;stroke-dashoffset:0}.ap-path.full .ap-o{opacity:1}.ap-path.full .ap-t{opacity:0!important}
+.ap-loop{opacity:0;transition:opacity .8s ease .9s}.ap-path.full .ap-loop{opacity:1}
+#ap-j .pn-b em,#ap-j .pn-pp{display:none}
 .ap-o{opacity:0;stroke:#1b232e;stroke-width:3;transition:opacity .4s}
 .ap-g.on .ap-o{opacity:1;transition-delay:calc(.5s + var(--d))}.ap-g.past .ap-o{opacity:.4}
 .ap-t{font:700 15px Manrope,sans-serif;fill:#e7ebef;opacity:0;transition:opacity .4s}
@@ -2979,9 +2982,14 @@ button svg,button i,button img{pointer-events:none}
       out+='<g class="ap-g" data-p="'+ci+'">'+'<path class="ap-l" pathLength="1" d="'+d+'" stroke="'+C[PC[ci]]+'"/>';
       ns.forEach(function(n){var up=n.j%2===0;out+='<circle class="ap-o" cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="8" fill="'+C[PC[ci]]+'" style="--d:'+(n.j*.18).toFixed(2)+'s"/><text class="ap-t" x="'+n.x.toFixed(1)+'" y="'+(up?n.y-22:n.y+32).toFixed(1)+'" text-anchor="middle" style="--d:'+(n.j*.18).toFixed(2)+'s">'+n.s+'</text>'});
       out+='</g>'});
+    // Inspiration (Glenn, 10 dec): zoom out to the whole path and close the loop, as in the deck: quitters bring in the next colleagues
+    (function(){var a=nodes[nodes.length-1],f=nodes[0],ld='M '+a.x.toFixed(1)+' '+a.y.toFixed(1)+' C 1210 '+(a.y+40).toFixed(1)+', 1200 420, 1040 446 C 840 474, 330 474, '+(f.x+10).toFixed(1)+' '+(f.y+22).toFixed(1);
+      out+='<defs><marker id="apLp" markerWidth="11" markerHeight="11" refX="7" refY="5.5" orient="auto"><path d="M0 0.5 L10 5.5 L0 10.5 L3 5.5 Z" fill="#AE3F74"/></marker></defs><g class="ap-loop"><path d="'+ld+'" fill="none" stroke="#AE3F74" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" marker-end="url(#apLp)"/><circle r="9" fill="#D65D75"><animateMotion id="apMot" dur="3s" begin="indefinite" fill="freeze" path="'+ld+'"/></circle></g>'})();
     pg.innerHTML=out;
     var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
-    function zoomTo(i){var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4;
+    function zoomTo(i){var svgEl=document.getElementById('ap-path');svgEl.classList.toggle('full',i===4);
+      if(i===4){pg.style.transform='translate(90px,6px) scale(.85)';var mo=document.getElementById('apMot');if(mo&&mo.beginElement)setTimeout(function(){try{mo.beginElement()}catch(e){}},700);return}
+      var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4;
       pg.style.transform='translate('+(600-mx*s).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
     var tk=null,trk=root.querySelectorAll('.us-trk span');
     function fitSt(){[].forEach.call(root.querySelectorAll('.us-st'),function(b){var st=b.querySelector('.st2'),w=b.clientWidth,h=b.clientHeight||200,sc=Math.min(w/440,h/200);st.style.transform='scale('+sc.toFixed(3)+')';st.style.left=((w-440*sc)/2).toFixed(0)+'px';st.style.top=Math.max(0,(h-200*sc)/2).toFixed(0)+'px'})}

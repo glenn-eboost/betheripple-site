@@ -1547,6 +1547,36 @@ button svg,button i,button img{pointer-events:none}
 @keyframes c2spin{to{transform:rotate(360deg)}}
 .c2tx b{color:#55c7c7;font-weight:700}
 .sp.c2late{opacity:0}.us-p.on .sp.c2late{animation:ozfo .4s ease 3.4s forwards,spMv .9s cubic-bezier(.2,.8,.2,1) var(--t) forwards}
+
+/* 12u15: calmer comparison visuals: sessions are short moments with long gaps; people never crowd behind blocks */
+.c2ses{width:12px;height:12px;border-radius:50%;background:#8a95a3;opacity:0}
+.c2gap{height:16px;border-radius:9px;background:rgba(241,113,77,.16);border:1px dashed rgba(241,113,77,.55);opacity:0}
+.us-p.on .c2ses.ga{animation:ozpop .4s ease var(--t) forwards}
+.us-p.on .c2gap.ga,.us-p.on .c2tx.ga{animation:ozfo .5s ease var(--t) forwards}
+.c2tx.ga{opacity:0}
+.sp.c2one{opacity:0;--c:#F1714D}.us-p.on .sp.c2one{animation:ozfo .5s ease var(--t) forwards}
+.sp.c2in{opacity:0;--c:#55c7c7}.us-c.w .sp.c2in{animation:ozpop .4s ease var(--t) forwards}
+.us-p.on .sp.c2fade{animation:c2out .6s ease var(--t) forwards}@keyframes c2out{to{opacity:.12}}
+.us-p.on .c2q.ga{animation:ozpop .5s ease var(--t) forwards}
+.us-p:not(.on) .ga{animation:none!important}
+
+/* 12u20: the result as an Apple-style bento: one big guaranteed-ROI tile, three smaller tiles, each with one big value */
+.bt{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:40px}
+.bt-t{position:relative;overflow:hidden;border-radius:30px;background:#1f2c36;padding:30px 30px 28px;display:flex;flex-direction:column;opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d),transform .7s cubic-bezier(.2,.8,.2,1) var(--d)}
+.ap-res.on .bt-t{opacity:1;transform:none}
+.bt-l{font:700 16px Manrope,sans-serif;color:#9aa5b2}
+.bt-v{display:block;margin-top:auto;padding-top:26px;font:800 clamp(40px,4.4vw,64px)/1 Outfit,sans-serif;letter-spacing:-.04em;color:#f5f5f7}
+.bt-v svg{width:64px;height:64px;color:#55c7c7;display:block}
+.bt-t p{margin:12px 0 0;font:500 18px/1.4 Manrope,sans-serif;color:#c9d0d8;max-width:22em}
+.bt0{grid-row:1/3;min-height:420px;background:radial-gradient(80% 70% at 70% 30%,rgba(85,199,199,.22),rgba(85,199,199,0) 70%),#1f2c36}
+.bt0 .bt-v{font-size:clamp(96px,11vw,168px);background:linear-gradient(115deg,#55c7c7,#A8C355);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bt0 .bt-l{color:#55c7c7}
+.bt-r{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:2px solid rgba(85,199,199,.3);animation:btR 5s ease-out infinite}.bt-r.r2{animation-delay:2.5s}
+@keyframes btR{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.bt2 .bt-v{font-size:clamp(30px,3vw,42px)}
+.bt3{grid-column:2/4}
+@media (max-width:900px){.bt{grid-template-columns:1fr}.bt0{grid-row:auto;min-height:300px}.bt3{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){.bt-r{animation:none}}
 </style>
 </head>
 <body>
@@ -2484,10 +2514,10 @@ button svg,button i,button img{pointer-events:none}
             chips:['Buiten de werkuren: geen verloren uren, geen probleem met ploegen','Een belevenis, geen vergaderzaal','In groep, en toch persoonlijk','Engagementsbijdrage van €55: de organisatie kiest. Ook te geven als korting aan een partner.'],ch:[1,2]},
           {n:'3 jaar ondersteuning',s:'Niet één kans. Drie jaar lang nieuwe kansen.',img:'/app-screen-280.png',steps:['Stopbuddies','SOS-hulp','Hervalpreventie','Reactivatie'],
             chips:['24/7 SOS-knop','Proactieve, gerichte interventies','Niet gestopt? We volgen je verder op','Altijd opnieuw deelnemen, gratis'],ch:[2,3,4]},
-          {n:'Inspiratie',s:'Elke stopper inspireert collega’s. Niet als held, wel als levend bewijs.',ripple:1,steps:['Levend bewijs','Collega’s volgen','Rimpeleffect','Mentale vrijheid'],
+          {n:'Inspiratie',s:'Elke stopper inspireert collega’s, partners en vrienden. Niet als held, wel als levend bewijs.',ripple:1,steps:['Levend bewijs','Collega’s volgen','Rimpeleffect','Mentale vrijheid'],
             chips:['Partners en collega’s stappen mee in','Een cultuur van mentale vrijheid'],ch:[4,5]}
         ],chn:['Deelnemen','Stoppen','Gestopt blijven','Vrij zijn','Impact']},
-      res:{k:'Het resultaat',h:'Je investeert in <span>resultaat.</span>',items:[['Gemeten','Data en ROI per medewerker, drie jaar lang.'],['Gegarandeerd','Een minimale ROI in het contract. Niet gehaald? We betalen terug.'],['Ontzorgd','HR communiceert enkel. Wij doen de rest.'],['Buiten de werkuren','Geen verloren werktijd, ook niet bij ploegwerk.']]},
+      res:{k:'Het resultaat',h:'<em>En dit krijgt jouw organisatie ervoor.</em>Je investeert in <span>resultaat.</span>',bt:[['Gegarandeerd','1,5×','Minimale ROI in het contract. Niet gehaald? We betalen terug.'],['Gemeten','3 jaar','Data en ROI per medewerker.'],['Ontzorgd','Wij doen de rest.','HR communiceert enkel.'],['Buiten de werkuren','MOON','Eenvoudig, ook bij ploegwerk.']],items:[['Gemeten','Data en ROI per medewerker, drie jaar lang.'],['Gegarandeerd','Een minimale ROI in het contract. Niet gehaald? We betalen terug.'],['Ontzorgd','HR communiceert enkel. Wij doen de rest.'],['Buiten de werkuren','Eenvoudig, ook bij ploegwerk.']]},
       proof:['Bewijs','Resultaten van onze eerste edities','Binnenkort hier: cijfers en verhalen van deelnemers.']
     }:{
       kick:'Research',h:'Three years of research.<br><span>One innovative approach.</span>',
@@ -2509,10 +2539,10 @@ button svg,button i,button img{pointer-events:none}
             chips:['Outside working hours: no lost hours, no shift problem','An experience, not a meeting room','In a group, yet personal','€55 commitment fee: the organisation chooses. Also to give as a discount to a partner.'],ch:[1,2]},
           {n:'3 years of support',s:'Not one chance. Three years of new chances.',img:'/app-screen-280.png',steps:['Quit buddies','SOS help','Relapse prevention','Reactivation'],
             chips:['24/7 SOS button','Proactive, targeted interventions','Not quit yet? We keep following up','Take part again anytime, free'],ch:[2,3,4]},
-          {n:'Inspiration',s:'Every quitter inspires colleagues. Not as a hero, but as living proof.',ripple:1,steps:['Living proof','Colleagues follow','Ripple effect','Mental freedom'],
+          {n:'Inspiration',s:'Every quitter inspires colleagues, partners and friends. Not as a hero, but as living proof.',ripple:1,steps:['Living proof','Colleagues follow','Ripple effect','Mental freedom'],
             chips:['Partners and colleagues join in','A culture of mental freedom'],ch:[4,5]}
         ],chn:['Taking part','Quitting','Staying quit','Being free','Impact']},
-      res:{k:'The result',h:'You invest in <span>results.</span>',items:[['Measured','Data and ROI per employee, for three years.'],['Guaranteed','A minimum ROI in the contract. Not reached? We pay back.'],['No extra work','HR only communicates. We do the rest.'],['Outside working hours','No lost working time, not even with shift work.']]},
+      res:{k:'The result',h:'<em>And this is what your organisation gets.</em>You invest in <span>results.</span>',bt:[['Guaranteed','1.5×','A minimum ROI in the contract. Not reached? We pay back.'],['Measured','3 years','Data and ROI per employee.'],['No extra work','We do the rest.','HR only communicates.'],['Outside working hours','MOON','Simple, even with shift work.']],items:[['Measured','Data and ROI per employee, for three years.'],['Guaranteed','A minimum ROI in the contract. Not reached? We pay back.'],['No extra work','HR only communicates. We do the rest.'],['Outside working hours','Simple, even with shift work.']]},
       proof:['Proof','Results of our first editions','Coming soon: numbers and stories from participants.']
     };
     var esc=function(x){return x};
@@ -2538,13 +2568,13 @@ button svg,button i,button img{pointer-events:none}
       p1:{k:'Eerste sessie: kennismaken, op een vaste dag.',app:'Vooraf, in onze app, op eigen tempo',a:['Leegte','Spanning','Verdriet','Verveling'],plan:'Persoonlijk plan',it:['Ankers','Mijlpalen','Omgeving klaar'],bar:'Klaar voor de veranderingsdag'},
       p2:{ses:'8 sessies · 14 weken',alone:'ertussen alleen',drop:'4 op 10 haken af',day:'1 dag · buiten de werkuren',stop:'Ik stop.',fu:'nog niet? we volgen op',ck:'Een reeks over maanden. Wie een sessie mist, haakt makkelijk af.',cw:'Eén immersieve dag, samen. Wie nog rookt, volgen we verder op.'},
       p3:{endm:'einde reeks',unseen:'herval: amper zicht',yrs:['1 j','2 j','3 j'],sos:'SOS',back:'opnieuw',st:'stress',calm:'emotieregulatie',ck:'Opvolging zolang ze komen. Na een jaar weet bijna niemand het.',cw:'Drie jaar: SOS-knop, gerichte interventies, altijd opnieuw deelnemen. En een nieuwe manier om met stress om te gaan.'},
-      p4:{rk:'Rendement?',rk2:'Niemand meet het.',rw2:'minimale ROI, in het contract',hr:'HR communiceert enkel',ck:'Na de reeks stopt het verhaal.',cw:'Elke stopper inspireert collega’s en partners. Wij meten de impact.'}}
+      p4:{rk:'Rendement?',rk2:'Niemand meet het.',rw2:'minimale ROI, in het contract',hr:'HR communiceert enkel',ck:'Na de reeks stopt het verhaal.',cw:'Elke stopper inspireert collega’s, partners en vrienden. Wij meten de impact.'}}
      :{k:'Classic',w:'be the ripple',note:'Illustrative',trk:'The five challenges',prep:'Prepares for',uk:'What we do differently',uh:'<em>Along the way we meet the five challenges.</em>This is how <span>we solve them.</span>',ut:['Taking part','Preparing','Quitting','Staying quit and free','Impact'],us:['Whoever is ready joins. At the moment that is right for them.','Ready for the quit day, before it even starts.','One day that changes everything. Together.','Not one chance, but three years by their side.','Every quitter inspires. We measure it.'],
       p0:{inv:'1 invitation',ev:'moment to join',y2:'year 2 →',ck:'One invitation, one date. Whoever is not ready then misses the boat.',nk:'about 1 in 10 take part',cw:'A whole year of personal activation, without spam. Whoever is ready joins at the next moment.',nw:'everyone can join when they are ready'},
       p1:{k:'First session: getting to know each other, on a fixed day.',app:'Beforehand, in our app, at their own pace',a:['Emptiness','Tension','Sadness','Boredom'],plan:'Personal plan',it:['Anchors','Milestones','Environment ready'],bar:'Ready for the change day'},
       p2:{ses:'8 sessions · 14 weeks',alone:'alone in between',drop:'4 in 10 drop out',day:'1 day · outside working hours',stop:'I quit.',fu:'not yet? we follow up',ck:'A series over months. Miss one session and it is easy to drop out.',cw:'One immersive day, together. Whoever still smokes, we keep following up.'},
       p3:{endm:'end of series',unseen:'relapse: hardly seen',yrs:['1 y','2 y','3 y'],sos:'SOS',back:'again',st:'stress',calm:'emotion regulation',ck:'Follow-up as long as they come. After a year, hardly anyone knows.',cw:'Three years: SOS button, targeted interventions, take part again anytime. And a new way to handle stress.'},
-      p4:{rk:'Return?',rk2:'Nobody measures it.',rw2:'minimum ROI, in the contract',hr:'HR only communicates',ck:'After the series, the story ends.',cw:'Every quitter inspires colleagues and partners. We measure the impact.'}};
+      p4:{rk:'Return?',rk2:'Nobody measures it.',rw2:'minimum ROI, in the contract',hr:'HR only communicates',ck:'After the series, the story ends.',cw:'Every quitter inspires colleagues, partners and friends. We measure the impact.'}};
     var LOGO='<img src="/logo-icon-white.svg" alt="" width="14" height="13">';
     function D(cls,st,html){return '<div class="'+cls+'" style="'+st+'">'+(html||'')+'</div>'}
     function P(x,y,cls,st){return '<i class="sp '+(cls||'')+'" style="left:'+x+'px;top:'+y+'px;'+(st||'')+'"></i>'}
@@ -2599,17 +2629,17 @@ button svg,button i,button img{pointer-events:none}
     var CMP=NL?[
       ['Een mail en een affiche.','Daar stopt het vaak. ± 1 op 10 neemt deel.','Persoonlijke activatie: we spelen in op waar iemand staat.','Wie klaar is, stapt in. Wie twijfelt, houden we warm. Zonder spam.'],
       ['Eerste sessie: kennismaken, op een vaste dag.','Voorbereiden begint pas in de groep.','Persoonlijke intake in onze app, op eigen tempo.','Ankers, mijlpalen en omgeving: klaar vóór de dag.'],
-      ['8 sessies over 14 weken. Ertussen alleen.','4 op 10 haken af.','Eén immersieve dag, samen, buiten de werkuren.','Wie nog rookt, volgen we verder op.'],
-      ['Opvolging zolang ze komen.','Na een jaar weet bijna niemand het.','3 jaar: SOS-knop, gerichte interventies, opnieuw deelnemen.','En een nieuwe manier om met stress om te gaan.'],
-      ['Na de reeks stopt het verhaal.','Rendement? Niemand meet het.','Elke stopper inspireert collega’s en partners.','Minimale ROI in het contract. HR communiceert enkel.']]
+      ['8 sessies, gespreid over 14 weken.','Sessies zijn momenten. Ertussen sta je er alleen voor.','Eén immersieve dag, samen.','Je stopt niet alleen, maar met een groep. Zonder verloren werkuren.'],
+      ['Opvolging zolang ze komen.','Wie afhaakt of hervalt, verdwijnt uit beeld. Na een jaar weet bijna niemand het.','3 jaar: SOS-knop, gerichte interventies, opnieuw deelnemen.','En een nieuwe manier om met stress om te gaan.'],
+      ['Na de reeks stopt het verhaal.','Rendement? Niemand meet het.','Elke stopper inspireert collega’s, partners en vrienden.','Minimale ROI in het contract. HR communiceert enkel.']]
      :[
       ['An email and a poster.','That is often where it stops. About 1 in 10 take part.','Personal activation: we respond to where each person stands.','Whoever is ready joins. Whoever hesitates, we keep in touch. Without spam.'],
       ['First session: getting to know each other, on a fixed day.','Preparing only starts in the group.','A personal intake in our app, at their own pace.','Anchors, milestones and environment: ready before the day.'],
-      ['8 sessions over 14 weeks. Alone in between.','4 in 10 drop out.','One immersive day, together, outside working hours.','Whoever still smokes, we keep following up.'],
-      ['Follow-up as long as they come.','After a year, hardly anyone knows.','3 years: SOS button, targeted interventions, take part again.','And a new way to handle stress.'],
-      ['After the series, the story ends.','Return? Nobody measures it.','Every quitter inspires colleagues and partners.','A minimum ROI in the contract. HR only communicates.']];
-    var W2=NL?{inv:'uitnodiging',site:'onze website',rdy:'klaar: instappen bij een event',notyet:'nog niet klaar',keep:'we blijven in contact',ev:'instapmoment',camp:'campagne loopt door',d1:'dag 1',intro:'kennismaken',ready:'klaar',day:'1 dag',fu:'opvolging',reeks:'reeks',sos:'SOS',again:'opnieuw',st:'stress',calm:'rust',roi:'ROI',contract:'in het contract',m:['jan','apr','jul','okt']}
-                :{inv:'invitation',site:'our website',rdy:'ready: join an event',notyet:'not ready yet',keep:'we stay in touch',ev:'moment to join',camp:'campaign keeps running',d1:'day 1',intro:'introduction',ready:'ready',day:'1 day',fu:'follow-up',reeks:'series',sos:'SOS',again:'again',st:'stress',calm:'calm',roi:'ROI',contract:'in the contract',m:['Jan','Apr','Jul','Oct']};
+      ['8 sessions, spread over 14 weeks.','Sessions are moments. In between, you are on your own.','One immersive day, together.','You do not quit alone but with a group. Without lost working hours.'],
+      ['Follow-up as long as they come.','Whoever drops out or relapses disappears from view. After a year, hardly anyone knows.','3 years: SOS button, targeted interventions, take part again.','And a new way to handle stress.'],
+      ['After the series, the story ends.','Return? Nobody measures it.','Every quitter inspires colleagues, partners and friends.','A minimum ROI in the contract. HR only communicates.']];
+    var W2=NL?{alone:'ertussen: alleen',ses8:'8 momenten van ± 2 uur',wk14:'14 weken',after:'buiten de werkuren',x0:'start',endm:'einde reeks',x12:'+12 mnd',inv:'uitnodiging',site:'onze website',rdy:'klaar: instappen bij een event',notyet:'nog niet klaar',keep:'we blijven in contact',ev:'instapmoment',camp:'campagne loopt door',d1:'dag 1',intro:'kennismaken',ready:'klaar',day:'1 dag',fu:'opvolging',reeks:'reeks',sos:'SOS',again:'opnieuw',st:'stress',calm:'rust',roi:'ROI',contract:'in het contract',m:['jan','apr','jul','okt']}
+                :{alone:'in between: alone',ses8:'8 moments of about 2 hours',wk14:'14 weeks',after:'outside working hours',x0:'start',endm:'end of series',x12:'+12 mo',inv:'invitation',site:'our website',rdy:'ready: join an event',notyet:'not ready yet',keep:'we stay in touch',ev:'moment to join',camp:'campaign keeps running',d1:'day 1',intro:'introduction',ready:'ready',day:'1 day',fu:'follow-up',reeks:'series',sos:'SOS',again:'again',st:'stress',calm:'calm',roi:'ROI',contract:'in the contract',m:['Jan','Apr','Jul','Oct']};
     function Q(x,y,cls,st){return '<i class="sp '+(cls||'')+'" style="left:'+x+'px;top:'+y+'px;'+(st||'')+'"></i>'}
     function side(i,w){var h='';
       if(i===0&&!w){h+=D('c2ico','left:20px;top:46px','<svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5zM5 7l7 5 7-5" fill="currentColor"/></svg>')+D('c2ico','left:68px;top:46px','<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="currentColor"/></svg>');
@@ -2626,16 +2656,18 @@ button svg,button i,button img{pointer-events:none}
       if(i===1&&w){h+='<img class="sapp" src="/app-screen-280.png" alt="" style="left:16px;top:4px;width:80px">';
         S.p1.a.forEach(function(a,k){h+=D('sanc','left:120px;top:'+(8+k*36)+'px;--t:'+(.4+k*.35).toFixed(2)+'s',a)});
         h+=D('splan','left:250px;top:14px;width:176px;--t:1.9s','<b>'+S.p1.plan+'</b>'+S.p1.it.map(function(t,k){return '<span style="--t:'+(2.3+k*.35).toFixed(2)+'s">'+t+'</span>'}).join('')+'<u><i></i></u>')}
-      if(i===2&&!w){h+=D('c2ln','left:20px;top:140px;width:400px');for(var b=0;b<8;b++)h+=D('sblk','left:'+(20+b*50)+'px;top:134px;width:30px');
-        h+=D('scur','left:16px;top:131px;--t:.5s;--w:400px')+D('c2tx','left:20px;top:156px',S.p2.ses);
-        var OUT={1:1.3,4:2.0,6:2.7,9:3.4,11:4.0};for(var k=0;k<12;k++)h+=OUT[k]?Q(28+k*32,98,'out','--t:'+OUT[k]+'s'):Q(28+k*32,98,'','')}
-      if(i===2&&w){h+=D('c2day','left:150px;top:76px','<b>☾</b> '+W2.day);
-        [0,1,2].forEach(function(k){h+=D('scig','left:'+(180+k*34)+'px;top:52px;--t:'+(1.6+k*.5).toFixed(1)+'s')});
-        for(var k=0;k<10;k++){var fu=(k===3||k===7),x0=20+(k%5)*16;h+=Q(x0,86+(k>4?16:0),'d2'+(fu?' fu':''),'--d1:'+(150-20)+'px;--d2:'+((fu?(330+(k===7?18:0)):(320+(k%5)*18))-x0)+'px;--y2:'+(fu?62:0)+'px')}
-        h+=D('stx fu','left:372px;top:150px',W2.fu)}
-      if(i===3&&!w){h+=D('c2ln','left:20px;top:140px;width:130px')+D('c2ln fade','left:150px;top:140px;width:270px')+D('c2tx','left:20px;top:156px',W2.reeks);
-        [40,70,100,130,160].forEach(function(x,k){var r={1:1.8,3:2.4,4:3.0}[k];h+=Q(x,100,'gr'+(r?' rel':''),r?'--t:'+r+'s;--dx:'+(120+k*30)+'px':'')});
-        h+=D('c2q','left:400px;top:124px;--t:3.4s','?')}
+      if(i===2&&!w){var GX=function(k){return 34+k*53};h+=D('c2ln','left:20px;top:132px;width:400px');
+        for(var k=0;k<8;k++)h+=D('c2ses ga','left:'+(GX(k)-6)+'px;top:126px;--t:'+(.4+k*.18).toFixed(2)+'s');
+        h+=D('c2gap ga','left:'+(GX(3)+8)+'px;top:124px;width:'+(53-16)+'px;--t:2.2s');
+        h+=Q(GX(3)+19,88,'ga c2one','--t:2.4s')+D('c2tx ga','left:'+(GX(3)-14)+'px;top:64px;--t:2.6s',W2.alone);
+        h+=D('c2tx','left:20px;top:150px',W2.ses8)+D('c2tx','left:360px;top:150px;width:60px;text-align:right',W2.wk14)}
+      if(i===2&&w){h+=D('c2ln','left:20px;top:132px;width:400px')+D('c2day','left:160px;top:110px','<b>☾</b> '+W2.day);
+        for(var k=0;k<7;k++)h+=Q(168+k*17,74,'c2in','--t:'+(.5+k*.12).toFixed(2)+'s');
+        h+=D('c2tx t','left:150px;top:160px;width:140px;text-align:center',W2.after)}
+      if(i===3&&!w){h+=D('c2ln','left:20px;top:130px;width:130px')+D('c2ln fade','left:150px;top:130px;width:270px');
+        [[0,W2.x0],[130,W2.endm],[370,W2.x12]].forEach(function(m){h+=D('c2tx','left:'+(20+m[0])+'px;top:146px',m[1])});
+        for(var k=0;k<7;k++){var gone={0:1.2,2:1.6,3:2.0,5:2.4,6:2.8}[k];h+=Q(26+k*18,94,gone!=null?'ga c2fade':'','--t:'+(gone||0)+'s')}
+        h+=D('c2q ga','left:396px;top:112px;--t:3.6s','?')}
       if(i===3&&w){h+=D('c2ln w','left:20px;top:140px;width:400px');['1 j','2 j','3 j'].forEach(function(y,k){h+=D('syr','left:'+(150+k*133)+'px;top:134px')+D('c2tx','left:'+(142+k*133)+'px;top:156px',NL?y:y.replace('j','y'))});
         h+=D('scur','left:16px;top:131px;--t:.5s;--w:400px');[40,70,100,130,160].forEach(function(x,k){h+=Q(x,100,'gr'+(k===2?' wob':'')+(k===4?' loop':''),'')});
         h+=D('ssos','left:94px;top:78px',W2.sos)+D('sback','left:180px;top:80px;--t:3.2s',W2.again+' ↺');
@@ -2655,8 +2687,8 @@ button svg,button i,button img{pointer-events:none}
     var rs=document.getElementById('research');if(rs){rs.innerHTML=h;h=''}
     h+=jn+us;
     /* result + proof */
-    h+='<div class="ap-in"><div class="ap-res ap-rv"><div class="ap-k">'+T.res.k+'</div><h2 class="ap-h2">'+T.res.h+'</h2><div class="ap-rg">'+T.res.items.map(function(it,i){return '<div class="ap-ri" style="--d:'+(i*.1)+'s"><b>'+it[0]+'</b><span>'+it[1]+'</span></div>'}).join('')+'</div></div>';
-    h+='<div class="ap-proof ap-rv"><div class="ap-k">'+T.proof[0]+'</div><h3>'+T.proof[1]+'</h3><p>'+T.proof[2]+'</p></div></div>';
+    h+='<div class="ap-in"><div class="ap-res ap-rv"><div class="ap-k">'+T.res.k+'</div><h2 class="ap-h2">'+T.res.h+'</h2><div class="bt">'+T.res.bt.map(function(it,i){return '<div class="bt-t bt'+i+'" style="--d:'+(i*.12)+'s"><span class="bt-l">'+it[0]+'</span><b class="bt-v">'+(it[1]==='MOON'?'<svg viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>':it[1])+'</b><p>'+it[2]+'</p>'+(i===0?'<i class="bt-r"></i><i class="bt-r r2"></i>':'')+'</div>'}).join('')+'</div></div>';
+    if(0)h+='<div class="ap-proof ap-rv"><div class="ap-k">'+T.proof[0]+'</div><h3>'+T.proof[1]+'</h3><p>'+T.proof[2]+'</p></div></div>';
     root.innerHTML=h;
 
     /* pie modes */

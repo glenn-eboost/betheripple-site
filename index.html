@@ -695,6 +695,10 @@ section[hidden]{display:none!important}
 .fl .ph2::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,18,.55) 0%,rgba(8,12,18,.18) 45%,rgba(8,12,18,0) 70%),linear-gradient(90deg,rgba(8,12,18,.62) 0%,rgba(8,12,18,.3) 38%,rgba(8,12,18,0) 66%)}
 .hl-card.fl h2.line{text-shadow:0 2px 20px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35);line-height:1.02;letter-spacing:-.025em}
 @media (min-width:761px){.hl-card.fl h2.line{font-size:calc(90 * var(--u))!important;width:calc(860 * var(--u))!important;top:calc(70 * var(--u))!important}}
+/* the closing line of a slide: smaller, wider, two lines, with air above it */
+.hl-card.fl h2.line .late{font-size:.58em;line-height:1.12;letter-spacing:-.02em;margin-top:1em;text-wrap:balance}
+@media (min-width:761px){.hl-card.fl h2.line .late{width:calc(1080 * var(--u))}}
+@media (max-width:760px){.hl-card.fl h2.line .late{font-size:.72em;margin-top:.8em}}
 @media (max-width:760px){.hl-card.fl h2.line{font-size:clamp(26px,7.4vw,36px)!important;top:34px!important}.fl .ph2{height:48%}.org .ob{top:34px}.org .dots{grid-template-columns:repeat(10,calc(22 * var(--u)));gap:calc(10 * var(--u));bottom:24px}.org .dots i{width:calc(22 * var(--u));height:calc(22 * var(--u))}.fl .ph2::after{background:linear-gradient(180deg,rgba(8,12,18,.35) 0%,rgba(8,12,18,0) 40%)}}
 .q .play{top:calc(100% + 8px)}
 
@@ -1079,8 +1083,14 @@ button svg,button i,button img{pointer-events:none}
 .hu-few{margin:72px var(--pad,6vw) 0;border-radius:30px;padding:56px 56px;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;background:radial-gradient(70% 120% at 0% 100%,rgba(85,199,199,.22) 0%,rgba(85,199,199,0) 60%),linear-gradient(135deg,#123a44 0%,#152c38 55%,#18232f 100%);border:1px solid rgba(85,199,199,.16)}
 .hu-dots{display:grid;grid-template-columns:repeat(10,18px);gap:10px}
 .hu-dots i{width:18px;height:18px;border-radius:50%;background:rgba(245,245,247,.16);transition:background .6s ease,transform .6s ease;transition-delay:var(--d)}
-.hu-few.on .hu-dots i.w{background:rgba(245,245,247,.75);animation:huFade 1.2s ease calc(2.4s + var(--d)) forwards}
-.hu-few.on .hu-dots i.k{background:#55c7c7;box-shadow:0 0 14px rgba(85,199,199,.55);transform:scale(1.12)}
+.hu-few.on .hu-dots i.w{background:rgba(245,245,247,.85)}
+.hu-few.s2 .hu-dots i.w{background:rgba(245,245,247,.24);transition-delay:0s}
+.hu-few.s2 .hu-dots i.k{background:#55c7c7;box-shadow:0 0 14px rgba(85,199,199,.6);transform:scale(1.15);transition-delay:.5s}
+.hu-st{display:grid}.hu-st>div{grid-area:1/1;transition:opacity .7s ease,transform .7s ease}
+.hu-b0 .hu-fn{color:#F5F5F7}
+.hu-few .hu-b1{opacity:0;transform:translateY(12px)}.hu-few.s2 .hu-b0{opacity:0;transform:translateY(-12px)}.hu-few.s2 .hu-b1{opacity:1;transform:none;transition-delay:.35s}
+.hu-few .hu-fl{color:#F5F5F7;display:flex;align-items:center;gap:12px}.hu-dot{flex:none;width:14px;height:14px;border-radius:50%}.hu-dot.w{background:rgba(245,245,247,.85)}.hu-dot.k{background:#55c7c7;box-shadow:0 0 10px rgba(85,199,199,.55)}
+.hu-fsub{margin:16px 0 0;font:600 clamp(15px,1.2vw,17px)/1.45 Manrope,sans-serif;color:#9aa5b2;opacity:0;transition:opacity .7s ease .9s}.hu-few.s2 .hu-fsub{opacity:1}
 @keyframes huFade{to{background:rgba(245,245,247,.22)}}
 .hu-fn{font:800 clamp(56px,7vw,96px)/1 Outfit,sans-serif;letter-spacing:-.045em;color:#55c7c7}
 .hu-fn small{font-size:.34em;letter-spacing:0;color:#c9d0d8;font-weight:700}
@@ -2570,7 +2580,12 @@ button svg,button i,button img{pointer-events:none}
       })},{threshold:.7}).observe(sec.querySelector('.hl-vp')||sec);
     }else{st.vis=true;go(0)}
     paint();
-    return {go:go,pause:function(){if(st.playing){st.playing=false;paint()}}};
+    // hold: freeze the story while a sources sheet is open; on release go back one second (out of sight) and play on, on the same slide
+    var hl=null;
+    function hold(on){if(on){if(hl)return;hl={p:st.playing,a:[]};try{hl.a=sec.getAnimations({subtree:true}).filter(function(a){return a.playState==='running'})}catch(e){}hl.a.forEach(function(a){a.pause()});if(st.playing){st.playing=false;paint()}}
+      else{if(!hl)return;var h=hl;hl=null;h.a.forEach(function(a){try{a.currentTime=Math.max(0,(a.currentTime||0)-1000)}catch(e){}a.play()});
+        if(h.p&&!st.held){st.el=Math.max(0,st.el-1000);st.t0=performance.now()-st.el;st.playing=true;paint()}}}
+    return {go:go,hold:hold,pause:function(){if(st.playing){st.playing=false;paint()}}};
   }
 
 
@@ -2625,9 +2640,9 @@ button svg,button i,button img{pointer-events:none}
         {img:'hu-love',n:'+50%',t:'kans op erectieproblemen',m:'bij mannen die roken. Stoppen helpt.',src:['Bron:','Cao e.a., PLOS ONE 2013 (meta-analyse)']},
         {art:'breath',n:'Adem',big:1,t:'en energie komen terug.',m:'1 tot 12 maanden na het stoppen: minder hoesten, minder kortademig.',src:['Bron:','American Cancer Society']}
       ],
-      few:['3 à 5','op 100','houdt het alleen een jaar vol.','Al wil 4 op 10 stoppen, en probeerde 1 op 3 het al.'],fewsrc:['Bronnen:','Hughes e.a., Addiction 2004 · Sciensano, Gezondheidsenquête 2023-24'],
+      few:[['39','op 100','wil stoppen binnen het jaar.'],['1 à 2','op 100','houdt het op eigen kracht een jaar vol.']],fewsub:'Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.',fewsrc:['Bronnen:','Sciensano, Gezondheidsenquête 2023-24 · Hughes e.a., Addiction 2004 · berekend: 39 × 3 à 5%'],
       lg:['wil stoppen','houdt het alleen vol'],
-      turn:['Niet omdat ze zwak zijn.','Maar omdat een product <span>ontworpen is om hen vast te houden.</span>'],cta:'Zo helpen we hen'
+      turn:['Niet omdat ze zwak zijn.','Maar omdat een product <span>ontworpen is om hen vast te houden.</span>'],cta:'Dit is de uitdaging'
     }:{
       h:'But we also need <br class="d">to talk about<br><span>the human cost.</span>',
       hint:'Swipe sideways',prev:'Previous',next:'Next',
@@ -2642,9 +2657,9 @@ button svg,button i,button img{pointer-events:none}
         {img:'hu-love',n:'+50%',t:'risk of erection problems',m:'in men who smoke. Quitting helps.',src:['Source:','Cao et al., PLOS ONE 2013 (meta-analysis)']},
         {art:'breath',n:'Breath',big:1,t:'and energy come back.',m:'1 to 12 months after quitting: less coughing, less short of breath.',src:['Source:','American Cancer Society']}
       ],
-      few:['3 to 5','in 100','make it a year on their own.','Even though 4 in 10 want to quit, and 1 in 3 already tried.'],fewsrc:['Sources:','Hughes et al., Addiction 2004 · Sciensano, Health Interview Survey 2023-24'],
+      few:[['39','in 100','want to quit within the year.'],['1 to 2','in 100','make it a year on their own.']],fewsub:'A quit attempt without help succeeds only 3 to 5 times in 100.',fewsrc:['Sources:','Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004 · calculated: 39 × 3 to 5%'],
       lg:['want to quit','make it alone'],
-      turn:['Not because they are weak.','But because a product <span>was designed to hold on to them.</span>'],cta:'How we help them'
+      turn:['Not because they are weak.','But because a product <span>was designed to hold on to them.</span>'],cta:'This is the challenge'
     };
     function art(k){
       if(k==='plan')return '<div class="hu-art plan" aria-hidden="true"><i class="p1"><svg viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="4"/><path d="M12 16h24"/></svg></i><i class="p2"><svg viewBox="0 0 48 48"><rect x="17" y="14" width="14" height="28" rx="3"/><path d="M20 14v-4h8v4M24 3c3 3 3 5 0 7-3-2-3-4 0-7z"/></svg></i><i class="p3"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path class="hand" d="M24 24V12"/><path d="M24 24l7 5"/></svg></i></div>';
@@ -2655,16 +2670,17 @@ button svg,button i,button img{pointer-events:none}
       h+='<article class="hu-t">'+pic+'<div class="hu-b"><div class="hu-n'+(c.big?' w':'')+'">'+c.n+'</div><p class="hu-l"><b>'+c.t+'</b> '+c.m+'</p><p class="hu-s">'+ICO+'<span><b>'+c.src[0]+'</b> '+c.src[1]+'</span></p></div></article>'});
     h+='<div class="hu-pad" aria-hidden="true"></div></div>';
     h+='<div class="hu-nav"><button type="button" class="hu-a" data-d="-1" aria-label="'+T.prev+'">‹</button><button type="button" class="hu-a" data-d="1" aria-label="'+T.next+'">›</button><span>'+T.hint+'</span></div>';
-    var dots='';for(var i=0;i<100;i++)dots+='<i class="'+(i<4?'k':i<40?'w':'')+'" style="--d:'+((i%10)*.03+Math.floor(i/10)*.05).toFixed(2)+'s"></i>';
-    h+='<div class="hu-few" id="hu-few"><div class="hu-dots" aria-hidden="true">'+dots+'</div><div class="hu-ft"><div class="hu-fn">'+T.few[0]+'<small> '+T.few[1]+'</small></div><p class="hu-fl"><b>'+T.few[2]+'</b> '+T.few[3]+'</p><div class="hu-lg"><span><i class="w"></i>'+T.lg[0]+'</span><span><i class="k"></i>'+T.lg[1]+'</span></div><p class="hu-s">'+ICO+'<span><b>'+T.fewsrc[0]+'</b> '+T.fewsrc[1]+'</span></p></div></div>';
-    h+='<div class="hu-turn"><p><span class="m">'+T.turn[0]+'</span> '+T.turn[1]+'</p><a class="hu-cta" href="#approach">'+T.cta+' <i aria-hidden="true">↓</i></a></div>';
+    var dots='';for(var i=0;i<100;i++)dots+='<i class="'+(i<2?'w k':i<39?'w':'')+'" style="--d:'+((i%10)*.025+Math.floor(i/10)*.045).toFixed(3)+'s"></i>';
+    // two beats on the same 100 dots: first who wants to quit (white), then who makes it alone (turquoise); the dot before each line is the colour in the grid
+    h+='<div class="hu-few" id="hu-few"><div class="hu-dots" aria-hidden="true">'+dots+'</div><div class="hu-ft"><div class="hu-st">'+T.few.map(function(f,k){return '<div class="hu-b'+k+'"><div class="hu-fn">'+f[0]+'<small> '+f[1]+'</small></div><p class="hu-fl"><i class="hu-dot '+(k?'k':'w')+'"></i>'+f[2]+'</p></div>'}).join('')+'</div><p class="hu-fsub">'+T.fewsub+'</p><p class="hu-s">'+ICO+'<span><b>'+T.fewsrc[0]+'</b> '+T.fewsrc[1]+'</span></p></div></div>';
+    h+='<div class="hu-turn"><p><span class="m">'+T.turn[0]+'</span> '+T.turn[1]+'</p><a class="hu-cta" href="#challenge">'+T.cta+' <i aria-hidden="true">↓</i></a></div>';
     root.innerHTML=h;
     var row=document.getElementById('hu-row');
     [].forEach.call(root.querySelectorAll('.hu-a'),function(b){b.addEventListener('click',function(){var t=row.querySelector('.hu-t');row.scrollBy({left:(+b.dataset.d)*(innerWidth>760?row.clientWidth+20:((t?t.offsetWidth:360)+20)),behavior:'smooth'})})});
     function edge(){var a=root.querySelectorAll('.hu-a');a[0].disabled=row.scrollLeft<8;a[1].disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-8}
     row.addEventListener('scroll',edge,{passive:true});edge();
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.45});
-      io.observe(document.getElementById('hu-few'));[].forEach.call(root.querySelectorAll('.hu-t,.hu-h,.hu-turn'),function(el){io.observe(el)})}
+      var hf=document.getElementById('hu-few');new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();setTimeout(function(){hf.classList.add('s2')},3400)}},{threshold:.45}).observe(hf);io.observe(hf);[].forEach.call(root.querySelectorAll('.hu-t,.hu-h,.hu-turn'),function(el){io.observe(el)})}
     else [].forEach.call(root.querySelectorAll('.hu-few,.hu-t,.hu-h,.hu-turn'),function(el){el.classList.add('on')});
   })();
   // 6 · Our approach: research, 10 building blocks, the journey in 5 phases, the result
@@ -3323,10 +3339,10 @@ button svg,button i,button img{pointer-events:none}
       [].forEach.call(v.querySelectorAll('.ozs2-lv'),function(p){var j=+p.getAttribute('data-k');if(j>=0){p.style.cursor='pointer';p.addEventListener('click',function(){spick(j)})}})}
     function sheet(){if(document.getElementById('ozs'))return;var d=document.createElement('div');d.id='ozs';d.className='ozs';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',L.sx.h);
       d.innerHTML='<div class="ozs-bg"></div><div class="ozs-in"><i class="ozs-grip"></i><button type="button" class="ozs-x" aria-label="'+L.close+'">×</button><h3>'+L.sx.h+'</h3><p class="ozs2-sub">'+L.sx.sub+'</p><div class="ozs2"><div class="ozs2-list">'+L.sx.it.map(function(it,i){return '<button type="button" class="ozs2-pill" aria-pressed="false"><i>+</i>'+(it.n&&it.l>0?'<b>'+it.n+'</b> ':'')+it.t+'</button>'}).join('')+'</div><div class="ozs2-v"></div><div class="ozs2-d"></div></div></div>';
-      document.body.appendChild(d);var cls=function(){d.classList.remove('on');document.documentElement.style.overflow=''};
+      document.body.appendChild(d);var cls=function(){d.classList.remove('on');document.documentElement.style.overflow='';if(window.CHS&&CHS.hold)setTimeout(function(){CHS.hold(false)},250)};
       [].forEach.call(d.querySelectorAll('.ozs2-pill'),function(b,i){b.onclick=function(){spick(i)}});
       d.querySelector('.ozs-x').onclick=cls;d.querySelector('.ozs-bg').onclick=cls;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))cls()})}
-    function openSheet(){sheet();spick({1:1,2:2,3:4,4:5,5:6}[cur]||0);var d=document.getElementById('ozs');void d.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});document.documentElement.style.overflow='hidden';try{d.querySelector('.ozs-x').focus({preventScroll:true})}catch(e){}}
+    function openSheet(){if(window.CHS&&CHS.hold)CHS.hold(true);sheet();spick({1:1,2:2,3:4,4:5,5:6}[cur]||0);var d=document.getElementById('ozs');void d.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});document.documentElement.style.overflow='hidden';try{d.querySelector('.ozs-x').focus({preventScroll:true})}catch(e){}}
     function fitOne(r,cv,mt){if(!r)return;var card=r.closest('.hl-card'),w=card?card.offsetWidth:1180,mob=innerWidth<761;r.classList.toggle('m',mob);
       if(mob){var H=card?card.offsetHeight:600,th=(mt.offsetHeight||110)+30,RW=540,s=Math.max(.4,Math.min((w-12)/(RW+24),(H-th-12)/300));cv.style.transform='translate('+(-(56-12)*s+(w-(RW+24)*s)/2)+'px,'+(th-252*s)+'px) scale('+s+')';cv.style.top='0';cv.style.bottom='auto'}else{cv.style.transform='scale('+(w/1180)+')';cv.style.top='0';cv.style.bottom='auto'}}
     function fit(){fitOne(root,canvas,mtxt);fitOne(root2,canvas2,mtxt2)}
@@ -3379,7 +3395,7 @@ button svg,button i,button img{pointer-events:none}
     var wc=function(t){return String(t).trim().split(/\s+/).length}, rd=function(n){return Math.max(2400,Math.round(700+n*240))};
     var LATE=lns.map(function(l){var a=l.querySelector(':scope > span:not(.late)');return a?Math.round(500+wc(a.textContent)*240):1500});
     var DUR=lns.map(function(l){return rd(wc(l.textContent))}).concat(OZC.durs);
-    var playMode=function(){var S=story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:DUR,groups:[NF,NF+6],glabels:NLc?['Vlaanderen','Jouw organisatie','Samen']:['Flanders','Your organisation','Together'],
+    var playMode=function(){var S=window.CHS=story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:DUR,groups:[NF,NF+6],glabels:NLc?['Vlaanderen','Jouw organisatie','Samen']:['Flanders','Your organisation','Together'],
       enter:function(k){showCard(k<NF?0:(k<NF+6?1:2));var im=phs[k]&&phs[k].querySelector('img,video');if(im){im.style.setProperty('--kb',(DUR[k]+1600)+'ms');im.style.animation='none';void im.offsetWidth;im.style.animation=''}phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
       paint:function(k,el){var AMB=['#c9874a','#c9a25a','#b9805f','#3f9e9e','#7d9e3f','#3f8e9e','#3f8e9e','#3f8e9e','#3f8e9e','#3f8e9e'],am=document.getElementById('fl-amb');if(am)am.style.backgroundColor=AMB[Math.min(k,AMB.length-1)];phs.forEach(function(p,i){p.classList.toggle('cur',i===k||(k>=NF&&i===NF-1))});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=LATE[i])});
         var o=k-NF; OZC.show(o>=0?o:-1)}});

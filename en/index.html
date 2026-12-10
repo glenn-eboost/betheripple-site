@@ -976,7 +976,9 @@ button svg,button i,button img{pointer-events:none}
 .oz-rot{position:absolute;left:0;top:0;width:0;height:0;animation:ozrot 18s linear infinite}
 .oz-sat{position:absolute;width:0;height:0}
 .oz-satc{position:absolute;left:-41px;top:-41px;width:82px;height:82px;box-sizing:border-box;border-radius:50%;background:rgba(30,39,51,.95);border:1.5px solid;display:flex;align-items:center;justify-content:center;text-align:center;font:700 11.5px/1.2 Manrope,sans-serif;color:#eef1f4;animation:ozrotr 18s linear infinite;padding:4px}
-.oz-satc.me{background:#f4f2ed}.oz-satc svg{width:44px;height:40px}
+.oz-satc.me{background:#f4f2ed}
+.oz-satc span{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:170px;text-align:center;font:700 16px/1.25 Manrope,sans-serif;color:#eef1f4;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.oz-satc{left:-34px!important;top:-34px!important;width:68px!important;height:68px!important}.oz-satc svg{width:44px;height:40px}
 .oz-hat{position:absolute;right:2.4%;bottom:4.9%;width:44px;height:44px;border:0;border-radius:50%;background:rgba(245,245,247,.12);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:background-color .2s}
 .oz-hat:hover{background:rgba(245,245,247,.22)}.oz-hat svg{width:20px;height:20px}
 :is(#org-st,#sam-st).steps .oz-hat{display:flex}
@@ -1152,7 +1154,7 @@ button svg,button i,button img{pointer-events:none}
 .ap-modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .ap-modes button{height:40px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(245,245,247,.25);background:none;color:#c9d0d8;font:700 14px Manrope,sans-serif;display:inline-flex;align-items:center;gap:8px;transition:background .25s,border-color .25s,color .25s}
 .ap-modes button.on{background:#f5f5f7;border-color:#f5f5f7;color:#1b232e}
-.ap-modes button.btr.on{background:linear-gradient(115deg,#AE3F74 0%,#D65D75 45%,#F1714D 100%);border-color:transparent;color:#fff}
+.ap-modes button.btr.on{background:linear-gradient(115deg,#AE3F74 0%,#D65D75 45%,#F1714D 100%) border-box;border-color:transparent;color:#fff}
 .ap-modes button img{display:block}
 .ap-modes button.on:not(.btr) img{filter:invert(1)}
 .ap-md{min-height:3em;margin:18px 0 0;font:600 17px/1.5 Manrope,sans-serif;color:#c9d0d8;max-width:28em}
@@ -1171,6 +1173,10 @@ button svg,button i,button img{pointer-events:none}
 .ap-jhead{grid-column:1/-1;margin-bottom:8px}
 .ap-jv{position:relative;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 88%,transparent 100%)}
 .ap-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ap-jv{margin-left:calc(-1 * var(--pad,6vw));-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)}
+@media (max-width:760px){.ap-jv{margin-left:-22px;margin-right:-22px;-webkit-mask-image:none;mask-image:none}}
+.ap-lead{fill:none;stroke-width:5;stroke-linecap:round;opacity:.35}
+.ap-jhead .ap-h2{max-width:13em}
 #ap-pg{transition:transform 1.1s cubic-bezier(.65,0,.25,1);transform-origin:0 0}
 .ap-l{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease .2s,opacity .6s}
 .ap-g.on .ap-l,.ap-g.past .ap-l{stroke-dashoffset:0}
@@ -1548,6 +1554,8 @@ button svg,button i,button img{pointer-events:none}
 .ap-j,.us-j{height:auto!important}
 .ap-js,.us-js{position:relative!important;height:min(100vh,900px)!important;min-height:660px}
 .pn{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;align-items:center;padding-top:14px}
+/* the pills and the play button sit together in one capsule, so the button belongs to the row */
+@media (min-width:761px){.pn{justify-self:center;width:max-content;margin-top:14px;padding:5px;border-radius:99px;background:rgba(245,245,247,.05);border:1px solid rgba(245,245,247,.08)}.pn-pp{margin-left:4px}.ap-js{padding-top:76px!important;padding-bottom:34px!important}}
 .pn-b{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 10px;border:0;border-radius:99px;background:rgba(245,245,247,.07);color:#9aa5b2;font:600 14px Manrope,sans-serif;cursor:pointer;transition:background .25s,color .25s}
 .pn-b i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font:800 11px/1 Outfit,sans-serif;font-style:normal}
 .pn-b em{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:rgba(245,245,247,.12);opacity:0}
@@ -2700,9 +2708,9 @@ button svg,button i,button img{pointer-events:none}
       b:{k:'De 10 bouwstenen',h:'<em>Uit dat onderzoek ontwierpen we een programma.</em>Duurzaam stoppen is groeien op <span>tien bouwstenen.</span>',mid:['Duurzaam stoppen','= groeien op','10 bouwstenen'],
         list:['Overtuigingen','Motivatie','Emotieregulatie en innerlijk conflict','Gewoontes','Verslaving','Faalangst wegnemen','Identiteit','Ondersteunende omgeving','Persoonlijk leiderschap','Schijnvoordelen wegnemen'],
         modes:['Methode A','Methode B','be the ripple'],
-        md:['Een gangbare, begeleide methode. Sterk op gewoontes en verslaving. Motivatie en emotieregulatie komen beperkt aan bod.','Een gangbare methode rond overtuigingen. Sterk op het wegnemen van schijnvoordelen.','Alle tien, in één traject. Daarom houden mensen het vol.'],
+        md:['Een gangbare, begeleide methode. Sterk op gewoontes en verslaving. Motivatie en emotieregulatie komen beperkt aan bod.','Een gangbare methode rond overtuigingen. Sterk op het wegnemen van schijnvoordelen.',''],
         note:''},
-      j:{k:'Onze aanpak · het traject voor medewerkers',h:'<em>Zo ziet die groei eruit voor een deelnemer.</em>Een persoonlijke reis naar <span>mentale vrijheid.</span>',solves:'Lost op',
+      j:{k:'Onze aanpak · het traject voor medewerkers',h:'<em>Zo ziet die groei eruit voor een deelnemer.</em>Een persoonlijke reis richting <span>mentale vrijheid.</span>',solves:'Lost op',
         ph:[
           {n:'Activatie',s:'Persoonlijke activatie, zolang we samenwerken. Zonder spam.',steps:['Nieuwsgierigheid','Angst overwinnen','Geloof in succes','Engagement'],
             chips:['Uitnodiging naar onze website','We spelen in op waar iemand staat','Nog niet klaar? We blijven in contact','Instappen wanneer je klaar bent'],ch:[1]},
@@ -2725,9 +2733,9 @@ button svg,button i,button img{pointer-events:none}
       b:{k:'The 10 building blocks',h:'<em>From that research we designed a programme.</em>Quitting for good means growing on <span>ten building blocks.</span>',mid:['Quitting for good','= growing on','10 building blocks'],
         list:['Beliefs','Motivation','Emotion regulation and inner conflict','Habits','Addiction','Removing fear of failure','Identity','Supportive environment','Personal leadership','Removing false benefits'],
         modes:['Method A','Method B','be the ripple'],
-        md:['A common, guided method. Strong on habits and addiction. Motivation and emotion regulation get limited attention.','A common method built on beliefs. Strong on removing false benefits.','All ten, in one journey. That is why people stay quit.'],
+        md:['A common, guided method. Strong on habits and addiction. Motivation and emotion regulation get limited attention.','A common method built on beliefs. Strong on removing false benefits.',''],
         note:''},
-      j:{k:'Our approach · the journey for employees',h:'<em>This is what that growth looks like for a participant.</em>A personal journey to <span>mental freedom.</span>',solves:'Solves',
+      j:{k:'Our approach · the journey for employees',h:'<em>This is what that growth looks like for a participant.</em>A personal journey towards <span>mental freedom.</span>',solves:'Solves',
         ph:[
           {n:'Activation',s:'Personal activation, for as long as we work together. Without spam.',steps:['Curiosity','Overcoming fear','Belief in success','Commitment'],
             chips:['An invitation to our website','We respond to where each person stands','Not ready yet? We stay in touch','Join when you are ready'],ch:[1]},
@@ -2904,9 +2912,9 @@ button svg,button i,button img{pointer-events:none}
     var out='';var PC=[0,2,3,5,7];
     T.j.ph.forEach(function(p,ci){var ns=nodes.filter(function(n){return n.ci===ci}),d='M '+ns[0].x.toFixed(1)+' '+ns[0].y.toFixed(1);for(var q=0;q<ns.length-1;q++)d+=cp(ns[q].i);
       if(ci<4){var nx=nodes[ns[3].i+1];d+=cp(ns[3].i)}
-      out+='<g class="ap-g" data-p="'+ci+'"><path class="ap-l" pathLength="1" d="'+d+'" stroke="'+C[PC[ci]]+'"/>';
+      out+='<g class="ap-g" data-p="'+ci+'">'+(ci===0?'<path class="ap-lead" d="M -900 '+(ns[0].y+60).toFixed(1)+' C -400 '+(ns[0].y+40).toFixed(1)+' '+(ns[0].x-160).toFixed(1)+' '+(ns[0].y+8).toFixed(1)+' '+ns[0].x.toFixed(1)+' '+ns[0].y.toFixed(1)+'" stroke="'+C[PC[0]]+'"/>':'')+'<path class="ap-l" pathLength="1" d="'+d+'" stroke="'+C[PC[ci]]+'"/>';
       ns.forEach(function(n){var up=n.j%2===0;out+='<circle class="ap-o" cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="8" fill="'+C[PC[ci]]+'" style="--d:'+(n.j*.18).toFixed(2)+'s"/><text class="ap-t" x="'+n.x.toFixed(1)+'" y="'+(up?n.y-22:n.y+32).toFixed(1)+'" text-anchor="middle" style="--d:'+(n.j*.18).toFixed(2)+'s">'+n.s+'</text>'});
-      out+='<text class="ap-pt" x="'+(ns[0].x+cw/2).toFixed(1)+'" y="452" text-anchor="middle">'+(ci+1)+' · '+p.n+'</text></g>'});
+      out+='</g>'});
     pg.innerHTML=out;
     var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
     function zoomTo(i){var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4;
@@ -3134,6 +3142,24 @@ button svg,button i,button img{pointer-events:none}
       setTimeout(function(){try{ov.querySelector('.st-ov-x').focus({preventScroll:true})}catch(e){}},300);
       var b=document.getElementById('st-ov-open');if(b)b.addEventListener('click',function(){b.outerHTML='<iframe class="st-ov-fr" src="https://www.linkedin.com/embed/feed/update/'+r.urn+'" title="LinkedIn" loading="lazy"></iframe>'})}
   })();
+  // a real ripple: the whole card turns to water for a moment. A displacement map of rings, made once per shape, moves out from the centre.
+  window.btrLiquid=(function(){var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,svg=null,img,disp,cache={},busy=false;
+    function ensure(){if(svg)return;svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.position='absolute';
+      svg.innerHTML='<filter id="btrLiq" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage id="btrLiqI" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G" id="btrLiqD"/></filter>';
+      document.body.appendChild(svg);img=svg.querySelector('#btrLiqI');disp=svg.querySelector('#btrLiqD')}
+    function frames(W,H,cx,cy){var key=W+'x'+H+'@'+cx.toFixed(2)+','+cy.toFixed(2);if(cache[key])return cache[key];
+      var out=[],F=36,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d'),id=g.createImageData(W,H),d=id.data,ar=W/H,maxR=Math.hypot(Math.max(cx,1-cx)*ar,Math.max(cy,1-cy));
+      for(var f=0;f<F;f++){var t=f/(F-1),front=t*maxR*1.15,amp=Math.pow(1-t,1.4);
+        for(var y=0;y<H;y++)for(var x=0;x<W;x++){var dx=(x/W-cx)*ar,dy=y/H-cy,r=Math.hypot(dx,dy)||1e-6,u=r-front,env=Math.exp(-u*u/0.006),w=Math.sin(u*70)*env*amp,i=(y*W+x)*4;
+          d[i]=128+127*w*dx/r;d[i+1]=128+127*w*dy/r;d[i+2]=128;d[i+3]=255}
+        g.putImageData(id,0,0);out.push(c.toDataURL())}
+      return cache[key]=out}
+    return function(at){if(RM||busy)return;var card=at.closest('.hl-card')||at.parentNode;if(!card)return;ensure();
+      var cr=card.getBoundingClientRect(),ar=at.getBoundingClientRect();if(!cr.width)return;
+      var cx=(ar.left-cr.left)/cr.width,cy=(ar.top-cr.top)/cr.height,H=150,W=Math.round(H*cr.width/cr.height),fr=frames(W,H,cx,cy);
+      busy=true;card.style.filter='url(#btrLiq)';var t0=performance.now(),D=2200;
+      (function step(now){var t=Math.min(1,(now-t0)/D),k=Math.min(fr.length-1,Math.floor(t*fr.length));img.setAttribute('href',fr[k]);disp.setAttribute('scale',(0.032*(1-t*.6)).toFixed(4));
+        if(t<1)requestAnimationFrame(step);else{card.style.filter='';busy=false}})(t0)}})();
   // 7 · Next step (orange-pink) and questions (one big chat field)
   (function(){var nx=document.getElementById('nextstep'),qa=document.getElementById('qa');if(!nx||!qa)return;
     var NL=/^nl/.test(document.documentElement.lang);
@@ -3180,7 +3206,7 @@ button svg,button i,button img{pointer-events:none}
         ['4 · Vrij zijn','Zonder sigaret is nog niet zonder stress.','De pauzes verdwijnen. De drang blijft, en met haperende focus ook het productiviteitsverlies.'],
         ['5 · Impact','De grootste kost zie je niet op de factuur.','Uren tijdens het werk wegen het zwaarst.']],
       c:[null,[[5.0,'Op 100 rokers <b>willen er 39 stoppen</b>.'],[9.2,'Maar <b>vier drempels</b> houden de meesten weg.'],[18.4,'Uiteindelijk <b>nemen er 12 deel</b>.']],
-        [[.6,'<b>12 starten</b> een reeks van 8 sessies, over 14 weken.'],[1.8,'Onderweg <b>haken er 5 af</b>.'],[5.6,'Van de 7 die afronden, is <b>3 gestopt</b>.'],[9.0,'Wie afhaakt of nog rookt, <b>staat er alleen voor</b>.']],
+        [[.6,'<b>12 starten</b> een reeks van 8 sessies, over 14 weken.'],[4.6,'Onderweg <b>haken er 5 af</b>.'],[11.4,'Van de 7 die afronden, is <b>3 gestopt</b>.'],[15.0,'Wie afhaakt of nog rookt, <b>staat er alleen voor</b>.']],
         [[1.0,'Aan het einde van de reeks is <b>45%</b> van wie afrondt gestopt.'],[3.3,'Daarna hervalt <b>meer dan de helft</b>, vooral in de eerste maanden.'],[6.2,'Na een jaar is nog <b>17%</b> van wie startte gestopt.'],[9.8,'En na een jaar <b>weet bijna niemand het</b>. Een reeks volgt op zolang ze komen, na een eendaagse sessie is er geen opvolging.']],
         [[.6,'Stress, spanning en verveling <b>blijven</b>.'],[2.6,'De rookpauzes verdwijnen: <b>productiviteitswinst</b>.'],[6.2,'Maar zonder nieuwe uitlaatklep <b>hapert de focus</b>.']],
         [[.6,'Rookstopbegeleiding loopt vaak op twee manieren: <b>één sessie van een dag</b> of <b>een reeks van 8 groepssessies</b>.'],[3.2,'Begeleiding en HR: <b>dat zie je op de factuur</b>.'],[5.6,'Uren tijdens het werk <b>zie je niet</b>. Bij een reeks wegen ze het zwaarst.'],[9.8,'En het rendement? <b>Dat meet niemand.</b>'],[13.4,'Meet de ROI op <b>minstens 1 jaar</b>, liefst op 3.']]],
@@ -3197,7 +3223,7 @@ button svg,button i,button img{pointer-events:none}
       see:'Wat je te zien krijgt',see2:'van wie startte, is gestopt',yr:'Na een jaar',yr2:'is nog gestopt (studies: 8 tot 24%). Dat meet niemand.',last:'laatste sessie',y1:'1 jaar',measure:'Hier stopt de meting',early3:'70% van het herval: eerste 3 maanden',x0:'start',x1:'einde reeks',x12:'+12 mnd',vis1:'Reeks van sessies, daarna opvolgsessies',fade:'zicht op wie nog komt',vis2:'Eén dag',nosee:'daarna geen zicht',yr2s:'nog gestopt na een jaar',range:'Belgische studies: 16 tot 19%. Internationaal 8 tot 24%. Na een jaar weet bijna niemand het.',quit3:'Gestopt, over 3 jaar',early:'De meeste hervallen gebeuren in de eerste drie maanden. Net na de laatste meting.',
       stress:'Stress · spanning · verveling',need:'“Ik heb iets nodig.”',pauses:'Rookpauzes',focus:'Focus',win:'↑ weg: productiviteitswinst',loss:'↓ blijft haperen: productiviteitsverlies',
       f1:'Eendaagse sessie',f2:'Reeks van 8 sessies',lg:['begeleiding','HR','uren tijdens het werk'],hidden:'onzichtbaar productiviteitsverlies ↘',quit:'Gestopt',endm:'einde reeks',yrs:['1 j','2 j','3 j'],roi1:'Het rendement meet niemand.',roi2:'ROI meet je op minstens 1 jaar, liefst op 3.',
-      end:['Samen','Samen halen we meer uit elke rookstop.','Tabakologen doen fantastisch werk. Met een vernieuwende aanpak helpen we mee om veel van deze uitdagingen op te lossen.','Ontdek hoe we het doen'],
+      end:['Samen','Samen halen we meer uit elke rookstop.','Tabakologen doen fantastisch werk. Met een vernieuwende aanpak helpen we deze uitdagingen aan te pakken.','Ontdek hoe we het doen'],
       who:['Tabak&shy;ologen','HR &amp; preventie','Ex-rokers'],
       src:'Bronnen',sheet:'Zo komen we aan deze cijfers.',close:'Sluiten',
       ov:[['39','willen stoppen','Dagelijkse rokers in België die het komende jaar willen stoppen.','Sciensano, Gezondheidsenquête 2023-2024'],['12','nemen deel','Deelname aan gratis rookstopprogramma’s op het werk, over twee jaar. Verschilt sterk per bedrijf.','American Journal of Public Health'],['7','maken de reeks af','58% volgt de meeste sessies van een groepsprogramma van 8 sessies. Een infosessie vooraf, waarna vaak de helft afhaakt, tellen we niet mee.','Groepsprogramma op het werk en in ziekenhuizen, VS (2012)'],['3','gestopt na de reeks','Van wie de begeleiding afrondt, is ± 45% gestopt aan het einde. Belgische cijfers.','Tabakstop, integratierapport 2011 (43%) · Tabakstop, coachingrapport (48%)'],['2','nog gestopt na een jaar','± 17% van wie startte. Belgische studies: 16 tot 19%. Internationaal 8 tot 24%.','Tabakstop, integratierapport 2011 (16%) · CHU Liège, Revue Médicale de Liège 2024 (19%) · Addiction 2005 (15%) · Cochrane 2017 (± 9%) · Spanish Journal of Psychology 2013 (24%)']],
@@ -3213,7 +3239,7 @@ button svg,button i,button img{pointer-events:none}
         ['4 · Being free','No cigarette is not yet no stress.','The breaks disappear. The urge stays, and with a wandering focus the lost productivity stays too.'],
         ['5 · Impact','The biggest cost is not on the invoice.','Hours during work weigh the most.']],
       c:[null,[[5.0,'Of 100 smokers, <b>39 want to quit</b>.'],[9.2,'But <b>four hurdles</b> keep most of them away.'],[18.4,'In the end, <b>12 take part</b>.']],
-        [[.6,'<b>12 start</b> a series of 8 sessions, over 14 weeks.'],[1.8,'Along the way, <b>5 drop out</b>.'],[5.6,'Of the 7 who finish, <b>3 have quit</b>.'],[9.0,'Whoever drops out or still smokes <b>is on their own</b>.']],
+        [[.6,'<b>12 start</b> a series of 8 sessions, over 14 weeks.'],[4.6,'Along the way, <b>5 drop out</b>.'],[11.4,'Of the 7 who finish, <b>3 have quit</b>.'],[15.0,'Whoever drops out or still smokes <b>is on their own</b>.']],
         [[1.0,'At the end of the series, <b>45%</b> of those who finish have quit.'],[3.3,'Then <b>more than half</b> relapse, mostly in the first months.'],[6.2,'After a year, <b>17%</b> of those who started are still quit.'],[9.8,'And after a year <b>hardly anyone knows</b>. A series follows up as long as people come, after a one-day session there is no follow-up.']],
         [[.6,'Stress, tension and boredom <b>stay</b>.'],[2.6,'The smoke breaks disappear: <b>productivity gained</b>.'],[6.2,'But without a new outlet, <b>focus keeps wandering</b>.']],
         [[.6,'Quit support often comes in two forms: <b>one session of a day</b> or <b>a series of 8 group sessions</b>.'],[3.2,'Support and HR: <b>you see that on the invoice</b>.'],[5.6,'Hours during work <b>you do not see</b>. With a series they weigh the most.'],[9.8,'And the return? <b>Nobody measures it.</b>'],[13.4,'Measure ROI over <b>at least 1 year</b>, better 3.']]],
@@ -3230,13 +3256,13 @@ button svg,button i,button img{pointer-events:none}
       see:'What you get to see',see2:'of those who started have quit',yr:'After a year',yr2:'are still quit (studies: 8 to 24%). Nobody measures it.',last:'last session',y1:'1 year',measure:'Measuring stops here',early3:'70% of relapse: first 3 months',x0:'start',x1:'end of series',x12:'+12 mo',vis1:'Series of sessions, then follow-up sessions',fade:'sight of whoever still comes',vis2:'One day',nosee:'after that, no sight',yr2s:'still quit after a year',range:'Belgian studies: 16 to 19%. International 8 to 24%. After a year, hardly anyone knows.',quit3:'Quit, over 3 years',early:'Most relapses happen in the first three months. Right after the last measurement.',
       stress:'Stress · tension · boredom',need:'“I need something.”',pauses:'Smoke breaks',focus:'Focus',win:'↑ gone: productivity gained',loss:'↓ keeps wandering: productivity lost',
       f1:'One-day session',f2:'Series of 8 sessions',lg:['support','HR','hours during work'],hidden:'invisible lost productivity ↘',quit:'Quit',endm:'end of series',yrs:['1 y','2 y','3 y'],roi1:'Nobody measures the return.',roi2:'Measure ROI over at least 1 year, better 3.',
-      end:['Together','Together we get more out of every quit.','Tobacco specialists do great work. With an innovative approach we help solve many of these challenges.','Discover how we do it'],
+      end:['Together','Together we get more out of every quit.','Tobacco specialists do great work. With an innovative approach we help tackle these challenges.','Discover how we do it'],
       who:['Tobacco specialists','HR &amp; prevention','Former smokers'],
       src:'Sources',sheet:'How we get to these numbers.',close:'Close',
       ov:[['39','want to quit','Daily smokers in Belgium who want to quit in the coming year.','Sciensano, Health Interview Survey 2023-2024'],['12','take part','Participation in free workplace quit programmes, over two years. Varies a lot per company.','American Journal of Public Health'],['7','finish the series','58% attend most sessions of an 8-session group programme. An info session beforehand, after which often half drop out, is not counted.','Group programme at worksites and hospitals, US (2012)'],['3','quit after the series','Of those who finish the guidance, about 45% have quit at the end. Belgian figures.','Tabakstop, integration report 2011 (43%) · Tabakstop, coaching report (48%)'],['2','still quit after a year','About 17% of those who started. Belgian studies: 16 to 19%. International 8 to 24%.','Tabakstop, integration report 2011 (16%) · CHU Liège, Revue Médicale de Liège 2024 (19%) · Addiction 2005 (15%) · Cochrane 2017 (about 9%) · Spanish Journal of Psychology 2013 (24%)']],
       ovf:'<b>Sources:</b> hurdles and drop-out · 2 in 10 smokers are ready to quit now (Prochaska &amp; Velicer 1997) · 1 in 3 do not open an internal email (PoliteMail 2025) · night shifts and peak hours hold back taking part (Poole et al. 2023) · of those who quit, more than half relapse within a year, most in the first months (Tabakstop 2011: from 43% to 16%; Addiction 2005) · a series follows up as long as participants come; after a one-day session there is no follow-up. Numbers differ per organisation. We show cautious averages from several studies, per 100 smokers.'
     };
-    var DURS=[7000,25000,16000,18000,13000,18000,11000];
+    var DURS=[7000,25000,21000,18000,13000,18000,11000];
     var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="#55c7c7"/></svg>';
     var MAN='<svg viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="7" r="6" fill="currentColor"/><path d="M1 31c0-8 5-13 11-13s11 5 11 13z" fill="currentColor"/></svg>';
     var LOGO='<svg viewBox="0 0 900 830" aria-hidden="true"><defs><linearGradient id="ozlg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="890" y2="0"><stop offset="0" stop-color="#E8907A"/><stop offset=".35" stop-color="#DD6A62"/><stop offset=".6" stop-color="#CF4F5E"/><stop offset=".8" stop-color="#C2476B"/><stop offset="1" stop-color="#B13F7E"/></linearGradient></defs><g transform="translate(-10,-10)"><path d="M 55 526 L 105 526 A 55 55 0 0 0 160 471 L 160 462 A 59 59 0 0 1 278 462 L 278 612 A 60 60 0 0 0 398 612 L 398 285 A 59.5 59.5 0 0 1 517 285 L 517 718 A 60 60 0 0 0 637 718 L 637 352 A 60 60 0 0 1 757 352 L 757 520 A 60 60 0 0 0 817 580 L 870 580" fill="none" stroke="url(#ozlg)" stroke-width="55" stroke-linecap="round" stroke-linejoin="round"/><circle cx="219" cy="270" r="64" fill="url(#ozlg)"/><circle cx="457" cy="95" r="64" fill="url(#ozlg)"/><circle cx="697" cy="165" r="64" fill="url(#ozlg)"/></g></svg>';
@@ -3269,12 +3295,12 @@ button svg,button i,button img{pointer-events:none}
       if(b===6){h+='<div class="oz-end"><div class="oz-k" style="color:'+TUR+'">'+L.end[0]+'</div><h3 style="animation:ozin .7s ease .2s both">'+L.end[1]+'</h3><p style="animation:ozin .7s ease .6s both">'+L.end[2]+'</p><a class="oz-btn" href="#research" style="animation:ozin .7s ease 1s both">'+L.end[3]+' ↓</a></div>';
         h+='<div class="oz-orb"><div class="oz-ring0"></div>'+['rgba(85,199,199,.5)','rgba(168,195,85,.45)','rgba(194,85,138,.4)'].map(function(c,i){return '<div class="oz-ring" style="border-color:'+c+';animation-delay:'+(1.6+i)+'s"></div>'}).join('')+'<div class="oz-rot">';
         [[1,''],[0,L.who[0],TUR],[0,L.who[1],GREEN],[0,L.who[2],'#C2558A']].forEach(function(w,i){var a=i*Math.PI/2-Math.PI/2,x=Math.cos(a)*104,y=Math.sin(a)*104;
-          h+='<div class="oz-sat" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"><div class="oz-satc'+(w[0]?' me':'')+'" style="border-color:'+(w[0]?'#f4f2ed':w[2])+'">'+(w[0]?LOGO:'<span>'+w[1]+'</span>')+'</div></div>'});
+          h+='<div class="oz-sat" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"><div class="oz-satc'+(w[0]?' me':'')+'" style="border-color:'+(w[0]?'#f4f2ed':w[2])+(w[0]?'':';background:radial-gradient(circle,'+w[2]+'38 0%,'+w[2]+'14 70%) ,rgba(30,39,51,.95)')+'">'+(w[0]?LOGO:'<span>'+w[1]+'</span>')+'</div></div>'});
         h+='</div></div>';for(var i=0;i<100;i++){var x=700+(i%20)*19,y=334+Math.floor(i/20)*19,dd=Math.hypot(x-810,y-176)/300;h+='<i class="oz-dot s" style="left:'+x+'px;top:'+y+'px;animation:ozwave 1.6s ease-in-out '+f(2+dd*1.2)+' infinite"></i>'}
         return h}
       var MOB=innerWidth<761,RW=MOB?540:790,RX=56,RY=262,K=MOB?1.28:1,fs=function(px){return (px*K).toFixed(1)+'px'};
       var LB='font:600 '+fs(14)+'/1.35 Manrope,sans-serif;color:#9aa5b2;',WT='font:700 '+fs(16)+'/1.3 Manrope,sans-serif;color:#eef1f4;';
-      var FT={1:[[0,-1],[1,-1],[2,18.8]],2:[[0,-1],[1,-1],[2,-1],[3,4.6],[4,5.8]],3:[[0,-1],[1,-1],[2,-1],[3,-1],[4,-1],[5,6.2]]}[b];
+      var FT={1:[[0,-1],[1,-1],[2,18.8]],2:[[0,-1],[1,-1],[2,-1],[3,10.8],[4,12.4]],3:[[0,-1],[1,-1],[2,-1],[3,-1],[4,-1],[5,6.2]]}[b];
       if(FT)h+=funnel(FT);
       h+=text(b);
       if(b===1){var O=5.0,R=[['#F0C82F',9.6],['#F1714D',11.8],['#D65D75',14.0],['#AE3F74',16.2]],N=[14,7,4,2],grp={},p=12;N.forEach(function(n,g){for(var k=0;k<n;k++)grp[p++]=g});
@@ -3289,9 +3315,10 @@ button svg,button i,button img{pointer-events:none}
         R.forEach(function(r,g){h+=E('left:'+lx+'px;top:'+(RY+2+g*(MOB?50:54))+'px;width:'+(MOB?260:330)+'px;display:flex;align-items:center;gap:12px;animation:ozin .5s ease '+f(r[1])+' both',RG(r[0])+'<div style="flex:none;width:'+fs(54)+';font:800 '+fs(30)+'/1 Outfit,sans-serif;letter-spacing:-.03em;color:'+r[0]+'">−'+N[g]+'</div><div style="'+WT+'">'+L.r[g]+'</div>')});
         h+=E('left:'+lx+'px;top:'+(RY+4*(MOB?50:54)+18)+'px;width:'+(MOB?260:330)+'px;padding-top:14px;border-top:1px solid rgba(245,245,247,.16);display:flex;align-items:center;gap:12px;animation:ozin .6s ease 18.6s both','<i style="flex:none;width:14px;height:14px;border-radius:50%;background:'+TUR+';box-shadow:0 0 10px rgba(85,199,199,.6)"></i><div style="flex:none;width:'+fs(54)+';font:800 '+fs(30)+'/1 Outfit,sans-serif;letter-spacing:-.03em;color:'+TUR+'">12</div><div style="'+WT+'">'+L.lv[2]+'</div>')}
       if(b===2){var AX=RX,AW=RW-(MOB?40:160),AY=RY+150,sp=AW/12;
-        for(var s=0;s<8;s++){var sx=AX+s*(AW/8);h+=E('left:'+sx+'px;top:'+(AY-5)+'px;width:'+(AW/8-12).toFixed(0)+'px;height:12px;border-radius:9px;background:rgba(245,245,247,.1)')+E('left:'+sx+'px;top:'+(AY-5)+'px;width:'+(AW/8-12).toFixed(0)+'px;height:12px;border-radius:9px;background:linear-gradient(90deg,#55c7c7,#7fd0c3);box-shadow:0 0 14px rgba(85,199,199,.35);transform-origin:0 50%;animation:ozgx .35s ease '+f(.8+s*.5)+' both')}
-        var OUT={1:1.8,4:2.4,6:3.0,9:3.6,11:4.2};
-        for(var i=0;i<12;i++){var an=[],dy=0;if(OUT[i]!=null){an.push('ozcR .4s ease '+f(OUT[i])+' forwards','ozmv .8s cubic-bezier(.4,0,.2,1) '+f(OUT[i]+.25)+' forwards','ozdim .6s ease 5.2s forwards');dy=132}else if([2,3,7,10].indexOf(i)>-1){an.push('ozcR .4s ease 5.8s forwards')}else an.push('ozcG .5s ease 5.8s forwards');
+        // sentence first, then the picture (12 people, 8 empty sessions), then what happens, slowly: session by session, one dropout at a time
+        for(var s=0;s<8;s++){var sx=AX+s*(AW/8);h+=E('left:'+sx+'px;top:'+(AY-5)+'px;width:'+(AW/8-12).toFixed(0)+'px;height:12px;border-radius:9px;background:rgba(245,245,247,.1);animation:ozfo .6s ease 1.6s both')+E('left:'+sx+'px;top:'+(AY-5)+'px;width:'+(AW/8-12).toFixed(0)+'px;height:12px;border-radius:9px;background:linear-gradient(90deg,#55c7c7,#7fd0c3);box-shadow:0 0 14px rgba(85,199,199,.35);transform-origin:0 50%;animation:ozgx .6s ease '+f(3.4+s*.9)+' both')}
+        var OUT={1:5.2,4:6.4,6:7.6,9:8.8,11:10.0};
+        for(var i=0;i<12;i++){var an=['ozfo .6s ease '+f(1.6+i*.04)+' both'],dy=0;if(OUT[i]!=null){an.push('ozcR .5s ease '+f(OUT[i])+' forwards','ozmv 1s cubic-bezier(.4,0,.2,1) '+f(OUT[i]+.3)+' forwards','ozdim .8s ease 15.2s forwards');dy=132}else if([2,3,7,10].indexOf(i)>-1){an.push('ozcR .5s ease 12.0s forwards')}else an.push('ozcG .6s ease 12.0s forwards');
           h+=man(AX+6+i*sp,RY+56,TUR,an,0,dy,OUT[i]!=null?'#5d6876':CORAL,MOB?28:30)}}
       if(b===3){var CX0=RX+10,CX1=RX+RW-(MOB?76:110),CY0=RY+18,CY1=RY+200,XM=15.5,Mx=function(m){return CX0+(CX1-CX0)*m/XM},Vy=function(v){return CY1-(CY1-CY0)*v/60};
         var pts=[[0,0],[.6,18],[1,32],[1.5,40],[2,44],[3.5,45],[4,41],[4.5,36],[5,32],[5.5,29],[6.5,25],[8,22],[9.5,20],[12.5,18],[15.5,17]],d='';pts.forEach(function(p){d+=(d?' L ':'M ')+Mx(p[0]).toFixed(1)+' '+Vy(p[1]).toFixed(1)});
@@ -3364,7 +3391,7 @@ button svg,button i,button img{pointer-events:none}
       if(b>=0&&cur<0){pend=b;pt=setTimeout(function(){pend=null;show2(b)},850);return}
       pend=null;show2(b)}
     function show2(b){if(!root||b===cur)return;cur=b;
-      if(b===6&&root2){canvas2.innerHTML=beat(6);var o2=canvas2.querySelector('.oz-end');mtxt2.innerHTML=o2?o2.outerHTML:'';fit();return}
+      if(b===6&&root2){canvas2.innerHTML=beat(6);var o2=canvas2.querySelector('.oz-end');mtxt2.innerHTML=o2?o2.outerHTML:'';fit();setTimeout(function(){if(cur===6&&window.btrLiquid){var ob=canvas2.querySelector('.oz-orb');if(ob)btrLiquid(ob)}},1500);return}
       if(root2){canvas2.innerHTML='';mtxt2.innerHTML=''}
       root.classList.toggle('photo',b===0);root.classList.toggle('hint',b===1);root.classList.toggle('steps',b>=1&&b<=5);root.classList.toggle('end',b===6);
       canvas.innerHTML=b<0?'':beat(b);var o=canvas.querySelector('.oz-open,.oz-end'),ph=canvas.querySelector('.oz-photo');mtxt.innerHTML=(b>=1&&b<=5)?text(b):((ph?ph.outerHTML:'')+(o?o.outerHTML:''));fit()}

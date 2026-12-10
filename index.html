@@ -1775,7 +1775,7 @@ button svg,button i,button img{pointer-events:none}
 .st-real:hover{background:#fff;transform:translateY(-1px)}
 .st-who{margin-top:12px;font:500 13.5px/1.4 Manrope,sans-serif;color:rgba(245,245,247,.62)}
 .st-nav{position:absolute;left:50%;bottom:clamp(16px,3vh,30px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;pointer-events:auto;opacity:0;transition:opacity 4.5s cubic-bezier(.45,0,.25,1);margin:0}
-.impact.st-ready:not(.calc-on) .st-nav{opacity:1}
+.impact.st-ready:not(.calc-on) .st-nav,.impact.build:not(.calc-on) .st-nav,.impact.built:not(.calc-on) .st-nav{opacity:1}
 .impact.calc-on .wst{display:none}
 .st-nav .org-how{margin:0;white-space:nowrap;flex:none}
 .st-nav .s-segs .grp.cij .gd{display:none}
@@ -2744,7 +2744,7 @@ button svg,button i,button img{pointer-events:none}
     var NL=/^nl/.test(document.documentElement.lang);
     var ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
     var T=NL?{
-      h:'Maar we moeten het ook hebben over<br><span>de kost voor je mensen.</span>',
+      h:'Maar we moeten het ook hebben over<br><span>de impact op je mensen.</span>',
       hint:'Schuif opzij',prev:'Vorige',next:'Volgende',
       tiles:[
         {img:'hu-money',n:'± €520',t:'bruto loon per maand',m:'gaat naar nicotine. Elke maand opnieuw.',src:['Bronnen:','Sciensano 2023-24 · Belgische pakjesprijzen']},
@@ -2761,7 +2761,7 @@ button svg,button i,button img{pointer-events:none}
       lg:['wil stoppen','houdt het alleen vol'],
       turn:['Niet omdat ze zwak zijn.','Maar omdat een product <span>ontworpen is om hen vast te houden.</span>'],cta:'Dit is de uitdaging'
     }:{
-      h:'But we also need to talk about<br><span>the cost for your people.</span>',
+      h:'But we also need to talk about<br><span>the impact on your people.</span>',
       hint:'Swipe sideways',prev:'Previous',next:'Next',
       tiles:[
         {img:'hu-money',n:'± €520',t:'gross pay a month',m:'goes to nicotine. Every month again.',src:['Sources:','Sciensano 2023-24 · Belgian pack prices']},

@@ -683,7 +683,7 @@ section[hidden]{display:none!important}
 /* The challenge as an online ad (9 dec, 18u14): big type, word by word, slow Ken Burns on every photo, text always readable */
 @media (prefers-reduced-motion:no-preference){
 .hl-card .ph2 img,.hl-card .ph2 video{transition:none;transform:none;animation:kbA var(--kb,7s) linear both;animation-play-state:paused}
-.hl-card .ph2[data-k="1"] img,.hl-card .ph2[data-k="1"] video,.hl-card .ph2[data-k="3"] img{animation-name:kbB}
+.hl-card .ph2[data-k="0"] img,.hl-card .ph2[data-k="0"] video,.hl-card .ph2[data-k="2"] img{animation-name:kbB}
 .hl-card .ph2.cur img,.hl-card .ph2.cur video{animation-play-state:running}
 @keyframes kbA{from{transform:scale(1.16) translate(-1.6%,1%)}to{transform:scale(1.03) translate(1%,-.6%)}}
 @keyframes kbB{from{transform:scale(1.03) translate(1.4%,.4%)}to{transform:scale(1.16) translate(-1.4%,-1%)}}
@@ -872,8 +872,8 @@ section[hidden]{display:none!important}
 #challenge::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* first beat of the challenge: text bottom left, so the faces stay free */
-@media (min-width:761px){.hl-card.fl h2.line[data-k="0"]{top:auto!important;bottom:calc(72 * var(--u));left:calc(72 * var(--u))!important;font-size:calc(62 * var(--u))!important;width:calc(470 * var(--u))!important}
-  .fl .ph2[data-k="0"]::after{background:linear-gradient(0deg,rgba(8,12,18,.62) 0%,rgba(8,12,18,.22) 38%,rgba(8,12,18,0) 62%)}}
+@media (min-width:761px){.hl-card.fl h2.line[data-k="friends"]{top:auto!important;bottom:calc(72 * var(--u));left:calc(72 * var(--u))!important;font-size:calc(62 * var(--u))!important;width:calc(470 * var(--u))!important}
+  .fl .ph2[data-k="friends"]::after{background:linear-gradient(0deg,rgba(8,12,18,.62) 0%,rgba(8,12,18,.22) 38%,rgba(8,12,18,0) 62%)}}
 .rip-bg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* 21u05 About the ripple: pause button; first photo runs to the card edges and melts into the card; name with chips */
@@ -1441,6 +1441,9 @@ button svg,button i,button img{pointer-events:none}
   .us-out{font-size:12.5px}
   .us-lab{height:22px;font-size:10px}.us-lab.w{font-size:11px}
 }
+
+/* 11u25: key words in the Flanders lines, kept together on one line */
+.fl h2.line .hlw{font-weight:inherit;color:#55C7C7;white-space:nowrap}.hl-card.fl h2.line .wd.hlw{color:#55C7C7}
 </style>
 </head>
 <body>
@@ -2776,11 +2779,10 @@ button svg,button i,button img{pointer-events:none}
   })();
   (function(){
     var B=[
-      {h:'It started with a friend. A party. Belonging.',img:'ch-friends',pos:'88% 50%',box:[112,640,640],fs:54,alt:'Friends sharing a cigarette on a street in Flanders at night'},
-      {h:'Today, 910,000 people in Flanders smoke.',img:'ch-square',pos:'50% 30%',box:[112,96,820],alt:'A busy square in Flanders, people around you'},
-      {h:'Up to half will die from it. 14 years too early.',img:'ch-hospital',pos:'50% 0%',box:[112,76,640],fs:68,alt:'A family together at a hospital bed'},
-      {h:'And only 210 tobacco specialists to help them.',late:'A fight they can never win alone.',lc:'#F1714D',img:'ch-specialist',pos:'50% 50%',box:[112,80,900],fs:52,alt:'A tobacco specialist standing strong in front of a crowd'},
-      {h:'We need a solution that scales.',late:'We’ve developed it.',lc:'#55C7C7',img:'ch-hero-fl',pos:'50% 50%',box:[112,110,1100],alt:'A full venue, people standing up together'}
+      {h:'Today, *910,000 people* in Flanders *smoke or vape*.',img:'ch-square',pos:'50% 30%',box:[112,96,820],alt:'A busy square in Flanders, people around you'},
+      {h:'Up to half *will die from it*. *14 years* too early.',img:'ch-hospital',pos:'50% 0%',box:[112,76,640],fs:68,alt:'A family together at a hospital bed'},
+      {h:'And only *210 tobacco specialists* to help them.',late:'A fight they can never win alone.',lc:'#F1714D',img:'ch-specialist',pos:'50% 50%',box:[112,80,900],fs:52,alt:'A tobacco specialist standing strong in front of a crowd'},
+      {h:'We need a solution that *scales*.',late:'We’ve developed it.',lc:'#55C7C7',img:'ch-hero-fl',pos:'50% 50%',box:[112,110,1100],alt:'A full venue, people standing up together'}
     ];
     var ph=$('fl-ph'), ln=$('fl-lines'); if(!ph)return;
     ph.innerHTML=B.map(function(b,k){
@@ -2789,7 +2791,7 @@ button svg,button i,button img{pointer-events:none}
       return '<div class="ph2" data-k="'+k+'">'+pic+'</div>';
     }).join('');
     ln.innerHTML=B.map(function(b,k){
-      return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+(b.late?'<span class="late" style="color:'+b.lc+'">'+esc(b.late)+'</span>':'')+'</h2>';
+      return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t).replace(/\*([^*]+)\*/g,'<b class="hlw">$1</b>')+'</span>'}).join('')+(b.late?'<span class="late" style="color:'+b.lc+'">'+esc(b.late)+'</span>':'')+'</h2>';
     }).join('');
     var phs=[].slice.call(ph.children), lns=[].slice.call(ln.children);
     var NLc=/^nl/.test(document.documentElement.lang);
@@ -2800,7 +2802,10 @@ button svg,button i,button img{pointer-events:none}
     window.addEventListener('resize',sizeCards); setTimeout(sizeCards,0);
     // words in, one after the other; each part lasts as long as reading it takes (≈ 4 words a second + a beat)
     lns.forEach(function(l){var i=0;[].forEach.call(l.querySelectorAll(':scope > span'),function(sp){var late=sp.classList.contains('late'),j=0;
-      sp.innerHTML=sp.textContent.trim().split(/\s+/).map(function(w){return '<i class="wd" style="--i:'+(late?0:i++)+';--j:'+(j++)+'">'+w+'</i>'}).join(' ')})});
+      var out='',wd=function(w,c){out+='<i class="wd'+(c?' '+c:'')+'" style="--i:'+(late?0:i++)+';--j:'+(j++)+'">'+w+'</i>'};
+      [].forEach.call(sp.childNodes,function(n){if(n.nodeType===1){wd(esc(n.textContent),'hlw');return}
+        var t=esc(n.textContent);(t.match(/\s+|[^\s]+/g)||[]).forEach(function(p){if(/^\s/.test(p))out+=' ';else if(/^[.,!?;:]+$/.test(p)&&out)out=out.replace(/<\/i>$/,p+'</i>');else wd(p)})});
+      sp.innerHTML=out.trim()})});
     var wc=function(t){return String(t).trim().split(/\s+/).length}, rd=function(n){return Math.max(2400,Math.round(700+n*240))};
     var LATE=lns.map(function(l){var a=l.querySelector(':scope > span:not(.late)');return a?Math.round(500+wc(a.textContent)*240):1500});
     var DUR=lns.map(function(l){return rd(wc(l.textContent))}).concat(OZC.durs);

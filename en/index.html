@@ -1444,6 +1444,22 @@ button svg,button i,button img{pointer-events:none}
 
 /* 11u25: key words in the Flanders lines, kept together on one line */
 .fl h2.line .hlw{font-weight:inherit;color:#55C7C7;white-space:nowrap}.hl-card.fl h2.line .wd.hlw{color:#55C7C7}
+
+/* 11u30: the 'figures are sourced' hint sits right next to the hat, arrow ends just before it */
+.oz-hint{position:absolute;right:calc(2.4% + 46px);bottom:calc(4.9% + 14px);display:flex;align-items:flex-end;gap:4px;color:#55c7c7;pointer-events:none;opacity:0;z-index:3}
+.oz-hint span{max-width:330px;text-align:right;font:400 26px/1.12 Hand,cursive;transform:rotate(-2deg);transform-origin:100% 100%;margin-bottom:22px}
+.oz-hint svg{flex:none;width:46px;height:30px}
+:is(#org-st,#sam-st).hint .oz-hint{animation:ozHint 3.8s ease .2s both}
+@keyframes ozHint{0%{opacity:0;transform:translateY(6px)}12%{opacity:1;transform:none}84%{opacity:1}100%{opacity:0}}
+@media (max-width:760px){.oz-hint{right:60px;bottom:28px}.oz-hint span{font-size:19px;max-width:220px;margin-bottom:18px}}
+
+/* 11u35: org opening in the same style as the Flanders lines: big white type top left, key words teal, no kicker */
+.oz-open{left:88px;top:72px;bottom:auto;width:860px}
+.oz-open h3{font-size:64px;line-height:1.04;letter-spacing:-.035em;margin:0;text-shadow:0 2px 20px rgba(0,0,0,.45)}
+.oz-open h3.t{color:#F5F5F7;margin-top:0}
+.oz-open .hlw{font-weight:inherit;color:#55c7c7;white-space:nowrap}
+.oz-photo::after{background:linear-gradient(180deg,rgba(12,16,22,.82) 0%,rgba(12,16,22,.42) 42%,rgba(12,16,22,0) 72%),linear-gradient(90deg,rgba(12,16,22,.5) 0%,rgba(12,16,22,0) 62%)}
+@media (max-width:760px){:is(#org-st,#sam-st).m .oz-mt .oz-open h3{font-size:clamp(26px,7.4vw,36px)}}
 </style>
 </head>
 <body>
@@ -2619,7 +2635,7 @@ button svg,button i,button img{pointer-events:none}
     var NL=/^nl/.test(document.documentElement.lang),TUR='#55c7c7',GREEN='#A8C355',CORAL='#F1714D',root=null,canvas=null,mtxt=null,cur=-2;
     var COL=[TUR,'#7fd0c3',GREEN,'#E8C547',CORAL];
     var L=NL?{
-      open:['Rookstopbegeleiding aanbieden is een sterke stap.','Alleen: onderweg wachten mogelijk vijf uitdagingen.','Dat verschilt per organisatie.'],
+      open:['Rookstopbegeleiding aanbieden is een <b class="hlw">sterke stap</b>.','Maar mogelijk herken je <b class="hlw">volgende uitdagingen</b>.',''],
       kick:'Jouw organisatie',per:'Per 100 rokers',
       lv:['rokers','willen stoppen','nemen deel','maken de reeks af','gestopt na de reeks','nog gestopt na een jaar'],
       hint:'Alle cijfers zijn wetenschappelijk onderbouwd. Meer weten?',
@@ -2639,7 +2655,7 @@ button svg,button i,button img{pointer-events:none}
       ov:[['39','willen stoppen','Dagelijkse rokers in België die het komende jaar willen stoppen.','Sciensano, Gezondheidsenquête 2023-2024'],['12','nemen deel','Deelname aan gratis rookstopprogramma’s op het werk, over twee jaar. Verschilt sterk per bedrijf.','American Journal of Public Health'],['7','maken de reeks af','58% volgt de meeste sessies van een groepsprogramma van 8 sessies. Een infosessie vooraf, waarna vaak de helft afhaakt, tellen we niet mee.','Groepsprogramma op het werk en in ziekenhuizen, VS (2012)'],['3','gestopt na de reeks','Van wie de begeleiding afrondt, is ± 45% gestopt aan het einde. Belgische cijfers.','Tabakstop, integratierapport 2011 (43%) · Tabakstop, coachingrapport (48%)'],['2','nog gestopt na een jaar','± 17% van wie startte. Belgische studies: 16 tot 19%. Internationaal 8 tot 24%.','Tabakstop, integratierapport 2011 (16%) · CHU Liège, Revue Médicale de Liège 2024 (19%) · Addiction 2005 (15%) · Cochrane 2017 (± 9%) · Spanish Journal of Psychology 2013 (24%)']],
       ovf:'<b>Bronnen:</b> drempels en uitval · 2 op 10 rokers is klaar om nu te stoppen (Prochaska &amp; Velicer 1997) · 1 op 3 opent een interne mail niet (PoliteMail 2025) · nachtshifts en piekuren remmen deelname (Poole e.a. 2023) · van wie gestopt is, hervalt meer dan de helft binnen het jaar, de meesten in de eerste maanden (Tabakstop 2011: van 43% naar 16%; Addiction 2005) · een reeks volgt op zolang deelnemers komen; na een eendaagse sessie is er geen opvolging. Cijfers verschillen per organisatie. We tonen voorzichtige gemiddelden uit meerdere studies, per 100 rokers.'
     }:{
-      open:['Offering quit support is a strong step.','Only: up to five challenges may lie ahead.','It differs for every organisation.'],
+      open:['Offering quit support is a <b class="hlw">strong step</b>.','But you may recognise the <b class="hlw">following challenges</b>.',''],
       kick:'Your organisation',per:'Per 100 smokers',
       lv:['smokers','want to quit','take part','finish the series','quit after the series','still quit after a year'],
       hint:'Every number is scientifically backed. Want to know more?',
@@ -2674,29 +2690,31 @@ button svg,button i,button img{pointer-events:none}
     var LV=[100,39,12,7,3,2],LY=[96,162,228,294,360,426],cx=964,W0=210,LW=LV.map(function(v){return W0*Math.sqrt(v/100)});
     function wAt(y){if(y<=LY[0])return LW[0];if(y>=452)return 28;var n=LY.length;for(var i=0;i<n;i++){var y0=LY[i],y1=i<n-1?LY[i+1]:452,w0=LW[i],w1=i<n-1?LW[i+1]:28;if(y<=y1){var t=(y-y0)/(y1-y0);t=t*t*(3-2*t);return w0+(w1-w0)*t}}return 28}
     function outline(a,z){var Lp=[],R=[];for(var y=a;y<=z;y+=4){var w=wAt(y)/2;Lp.push((cx-w).toFixed(1)+' '+y);R.push((cx+w).toFixed(1)+' '+y)}var w2=wAt(z)/2;Lp.push((cx-w2).toFixed(1)+' '+z);R.push((cx+w2).toFixed(1)+' '+z);return 'M '+Lp.join(' L ')+' L '+R.reverse().join(' L ')+' Z'}
-    function funnel(act){var h='<svg class="oz-fun oz-fx" width="1180" height="572" aria-hidden="true"><defs><linearGradient id="ozfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55c7c7" stop-opacity=".16"/><stop offset="1" stop-color="#55c7c7" stop-opacity=".05"/></linearGradient></defs><path d="'+outline(96,452)+'" fill="url(#ozfg)" stroke="rgba(245,245,247,.16)"/>'+(act!=null?'<path d="'+outline(LY[act[0]],act[1]>act[0]?LY[act[1]]:452)+'" fill="#55c7c7" fill-opacity=".38" style="animation:ozfo .8s ease .3s both"/>':'')+'</svg>';
-      h+=E('left:904px;top:52px;width:120px;text-align:center;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6f7a88',L.per,'oz-fx');
-      LV.forEach(function(v,i){var on=act!=null&&i>=act[0]&&i<=act[1],w=LW[i];
-        h+=E('left:'+(cx-w/2)+'px;top:'+LY[i]+'px;width:'+w+'px;height:1px;background:rgba(245,245,247,.2)','','oz-fx');
-        h+=E('left:'+(cx+w/2+12)+'px;top:'+(LY[i]-12)+'px;width:112px','<div style="font:800 21px/1 Outfit,sans-serif;color:'+(on?TUR:'#c9d0d8')+'">'+v+'</div><div style="font:600 11px/1.25 Manrope,sans-serif;color:'+(on?'#cfeeee':'#7d8896')+';margin-top:2px">'+L.lv[i]+'</div>','oz-fx')});
+    function funnel(act,T){/* T: per-level appear times; when given, only those levels are built, one by one */
+      var n=T?T.length:LV.length,end=T?Math.min(452,LY[n-1]+34):452,svg='<svg class="oz-fun oz-fx" width="1180" height="572" aria-hidden="true"><defs><linearGradient id="ozfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55c7c7" stop-opacity=".16"/><stop offset="1" stop-color="#55c7c7" stop-opacity=".05"/></linearGradient></defs>';
+      if(T){for(var q=0;q<n;q++){var a=LY[q],z=q<n-1?LY[q+1]:end;svg+='<path d="'+outline(a,z)+'" fill="url(#ozfg)" stroke="rgba(245,245,247,.16)" style="animation:ozfo .7s ease '+f(T[q])+' both"/>'}}
+      else svg+='<path d="'+outline(96,452)+'" fill="url(#ozfg)" stroke="rgba(245,245,247,.16)"/>';
+      if(act!=null){var az=act[1]>act[0]?LY[act[1]]:(T?end:452);svg+='<path d="'+outline(LY[act[0]],az)+'" fill="#55c7c7" fill-opacity=".38" style="animation:ozfo .8s ease '+(T?f(T[act[1]]+.2):'.3s')+' both"/>'}
+      var h=svg+'</svg>';
+      h+=E('left:904px;top:52px;width:120px;text-align:center;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6f7a88'+(T?';animation:ozfo .6s ease '+f(T[0])+' both':''),L.per,'oz-fx');
+      LV.slice(0,n).forEach(function(v,i){var on=act!=null&&i>=act[0]&&i<=act[1],w=LW[i],an=T?';animation:ozin .6s cubic-bezier(.2,.8,.2,1) '+f(T[i]+.15)+' both':'';
+        h+=E('left:'+(cx-w/2)+'px;top:'+LY[i]+'px;width:'+w+'px;height:1px;background:rgba(245,245,247,.2)'+(T?';animation:ozfo .6s ease '+f(T[i])+' both':''),'','oz-fx');
+        h+=E('left:'+(cx+w/2+12)+'px;top:'+(LY[i]-12)+'px;width:112px'+an,'<div style="font:800 21px/1 Outfit,sans-serif;color:'+(on?TUR:'#c9d0d8')+'">'+v+'</div><div style="font:600 11px/1.25 Manrope,sans-serif;color:'+(on?'#cfeeee':'#7d8896')+';margin-top:2px">'+L.lv[i]+'</div>','oz-fx')});
       return h}
-    function text(b){var s=L.s[b];return '<div class="oz-t"><div class="oz-k" style="color:'+COL[b-1]+'">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>'}
+    function text(b){var s=L.s[b];return '<div class="oz-t"'+(b===1?' style="animation:ozfo .8s ease 4s both"':'')+'><div class="oz-k" style="color:'+COL[b-1]+'">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>'}
     function beat(b){var h='';
-      if(b===0){return '<div class="oz-photo"><img src="/org-open.jpg" alt="" loading="lazy"></div><div class="oz-open"><div class="oz-k" style="color:'+TUR+'">'+L.kick+'</div><h3 style="animation:ozin .8s ease .2s both">'+L.open[0]+'</h3><h3 class="t" style="animation:ozin .8s ease 1.4s both">'+L.open[1]+'</h3><p style="animation:ozfo .8s ease 2.4s both">'+L.open[2]+'</p></div>'}
+      if(b===0){return '<div class="oz-photo"><picture><source type="image/webp" srcset="/org-step-960.webp 960w, /org-step.webp 1345w" sizes="(max-width:760px) 100vw, 1180px"><img src="/org-step.jpg" alt="" loading="lazy"></picture></div><div class="oz-open"><h3 style="animation:ozin .8s ease .2s both">'+L.open[0]+'</h3><h3 class="t" style="animation:ozin .8s ease 1.4s both">'+L.open[1]+'</h3>'+(L.open[2]?'<p style="animation:ozfo .8s ease 2.4s both">'+L.open[2]+'</p>':'')+'</div>'}
       if(b===6){h+='<div class="oz-end"><div class="oz-k" style="color:'+TUR+'">'+L.end[0]+'</div><h3 style="animation:ozin .7s ease .2s both">'+L.end[1]+'</h3><p style="animation:ozin .7s ease .6s both">'+L.end[2]+'</p><a class="oz-btn" href="#research" style="animation:ozin .7s ease 1s both">'+L.end[3]+' ↓</a></div>';
         h+='<div class="oz-orb"><div class="oz-ring0"></div>'+['rgba(85,199,199,.5)','rgba(168,195,85,.45)','rgba(194,85,138,.4)'].map(function(c,i){return '<div class="oz-ring" style="border-color:'+c+';animation-delay:'+(1.6+i)+'s"></div>'}).join('')+'<div class="oz-rot">';
         [[1,''],[0,L.who[0],TUR],[0,L.who[1],GREEN],[0,L.who[2],'#C2558A']].forEach(function(w,i){var a=i*Math.PI/2-Math.PI/2,x=Math.cos(a)*104,y=Math.sin(a)*104;
           h+='<div class="oz-sat" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"><div class="oz-satc'+(w[0]?' me':'')+'" style="border-color:'+(w[0]?'#f4f2ed':w[2])+'">'+(w[0]?LOGO:'<span>'+w[1]+'</span>')+'</div></div>'});
         h+='</div></div>';for(var i=0;i<100;i++){var x=700+(i%20)*19,y=334+Math.floor(i/20)*19,dd=Math.hypot(x-810,y-176)/300;h+='<i class="oz-dot s" style="left:'+x+'px;top:'+y+'px;animation:ozwave 1.6s ease-in-out '+f(2+dd*1.2)+' infinite"></i>'}
         return h}
-      h+=funnel({1:[1,2],2:[2,4],3:[4,5],4:[5,5],5:[5,5]}[b])+text(b);
+      h+=funnel({1:[1,2],2:[2,4],3:[4,5],4:[5,5],5:[5,5]}[b],b===1?[4.8,6.2,13.4]:null)+text(b);
       var MOB=innerWidth<761,RW=MOB?540:790,RX=56,RY=262,K=MOB?1.28:1,fs=function(px){return (px*K).toFixed(1)+'px'};
       var LB='font:600 '+fs(12)+'/1.35 Manrope,sans-serif;color:#8a95a3;',WT='font:700 '+fs(14)+'/1.3 Manrope,sans-serif;color:#eef1f4;';
       function BIG(x,y,n,lab,col,t,sz){return E('left:'+x+'px;top:'+y+'px;width:200px;animation:ozin .6s cubic-bezier(.2,.8,.2,1) '+f(t)+' both','<div style="font:800 '+fs(sz||56)+'/1 Outfit,sans-serif;letter-spacing:-.045em;color:'+col+'">'+n+'</div><div style="'+LB+'margin-top:6px;color:#c9d0d8">'+lab+'</div>')}
-      if(b===1){var O=3.4,R=[['#7b8796',4.6+O],['#7f95c4',5.6+O],['#a98bc0',6.6+O],['#c2a277',7.6+O]],N=[14,7,4,2],grp={},p=12;N.forEach(function(n,g){for(var k=0;k<n;k++)grp[p++]=g});
-        h+=E('left:'+(RX+10)+'px;top:'+(RY+70)+'px;width:420px;font:400 '+fs(30)+'/1.15 Hand,cursive;color:'+TUR+';transform:rotate(-2deg);animation:ozfo .5s ease .3s both,ozout .6s ease 3.2s forwards',L.hint,'oz-fx');
-        h+='<svg class="oz-fun oz-fx" width="1180" height="572" style="animation:ozfo .5s ease .6s both,ozout .6s ease 3.2s forwards" aria-hidden="true"><path d="M'+(RX+40)+' '+(RY+128)+' C '+(RX+220)+' 560, 860 560, 1100 524" pathLength="1" fill="none" stroke="#55c7c7" stroke-width="2.2" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1;animation:ozdraw 1.1s ease .7s forwards"/><path d="M1088 514 L1102 523 L1090 534" fill="none" stroke="#55c7c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;animation:ozfo .3s ease 1.7s forwards"/></svg>';
-        h+=E('left:1108px;top:500px;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px '+TUR+';animation:ozfo .4s ease .5s both,ozpls 1s ease-in-out .9s 2,ozout .4s ease 3.2s forwards','','oz-fx');
+      if(b===1){var O=5.0,R=[['#7b8796',4.6+O],['#7f95c4',5.6+O],['#a98bc0',6.6+O],['#c2a277',7.6+O]],N=[14,7,4,2],grp={},p=12;N.forEach(function(n,g){for(var k=0;k<n;k++)grp[p++]=g});
         var st=MOB?23:25;
         for(var i=0;i<100;i++){var an=[];if(i<39){an.push('ozT .45s ease '+f(1+O+i*.03)+' forwards');if(grp[i]!=null)an.push('ozR .5s ease '+f(R[grp[i]][1]+(i%3)*.05)+' forwards');else an.push('ozpls 1.4s ease-in-out '+f(8.6+O)+' 2')}
           h+='<i class="oz-dot" style="left:'+(RX+(i%10)*st)+'px;top:'+(RY+Math.floor(i/10)*st)+'px;--r:'+(grp[i]!=null?R[grp[i]][0]:'')+';animation:'+['ozfo .5s ease '+f(O-.2+(i%10)*.02)+' both'].concat(an).join(',')+'"></i>'}
@@ -2766,14 +2784,14 @@ button svg,button i,button img{pointer-events:none}
       if(mob){var H=card?card.offsetHeight:600,th=(mt.offsetHeight||110)+30,RW=540,s=Math.max(.4,Math.min((w-12)/(RW+24),(H-th-12)/300));cv.style.transform='translate('+(-(56-12)*s+(w-(RW+24)*s)/2)+'px,'+(th-252*s)+'px) scale('+s+')';cv.style.top='0';cv.style.bottom='auto'}else{cv.style.transform='scale('+(w/1180)+')';cv.style.top='0';cv.style.bottom='auto'}}
     function fit(){fitOne(root,canvas,mtxt);fitOne(root2,canvas2,mtxt2)}
     var root2=null,canvas2=null,mtxt2=null;
-    function init(ost,sam){root=ost;ost.innerHTML='<div class="oz"><div class="oz-cv" id="oz-cv"></div><div class="oz-mt" id="oz-mt"></div><button type="button" class="oz-hat" aria-label="'+L.src+'">'+HAT+'</button></div>';
+    function init(ost,sam){root=ost;ost.innerHTML='<div class="oz"><div class="oz-cv" id="oz-cv"></div><div class="oz-mt" id="oz-mt"></div><div class="oz-hint" aria-hidden="true"><span>'+L.hint+'</span><svg viewBox="0 0 46 30" fill="none"><path d="M3 5 C 16 3, 30 10, 39 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M31 20 L40 22 L39 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><button type="button" class="oz-hat" aria-label="'+L.src+'">'+HAT+'</button></div>';
       canvas=ost.querySelector('.oz-cv');mtxt=ost.querySelector('.oz-mt');ost.querySelector('.oz-hat').onclick=function(e){e.stopPropagation();openSheet()};
       if(sam){root2=sam;sam.innerHTML='<div class="oz"><div class="oz-cv"></div><div class="oz-mt"></div></div>';canvas2=sam.querySelector('.oz-cv');mtxt2=sam.querySelector('.oz-mt');sam.classList.add('end')}
       window.addEventListener('resize',fit);setTimeout(fit,0)}
     function show(b){if(!root||b===cur)return;cur=b;
       if(b===6&&root2){canvas2.innerHTML=beat(6);var o2=canvas2.querySelector('.oz-end');mtxt2.innerHTML=o2?o2.outerHTML:'';fit();return}
       if(root2){canvas2.innerHTML='';mtxt2.innerHTML=''}
-      root.classList.toggle('photo',b===0);root.classList.toggle('steps',b>=1&&b<=5);root.classList.toggle('end',b===6);
+      root.classList.toggle('photo',b===0);root.classList.toggle('hint',b===1);root.classList.toggle('steps',b>=1&&b<=5);root.classList.toggle('end',b===6);
       canvas.innerHTML=b<0?'':beat(b);var o=canvas.querySelector('.oz-open,.oz-end'),ph=canvas.querySelector('.oz-photo');mtxt.innerHTML=(b>=1&&b<=5)?text(b):((ph?ph.outerHTML:'')+(o?o.outerHTML:''));fit()}
     return {durs:DURS,init:init,show:show,fit:fit,reset:function(){cur=-2}};
   })();

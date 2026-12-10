@@ -1035,7 +1035,7 @@ button svg,button i,button img{pointer-events:none}
 .oz-wv path{fill:none;stroke-width:1.6;opacity:0;transform-origin:0 0;transform-box:view-box;animation:ozwv 7.5s cubic-bezier(.2,.6,.3,1) infinite;vector-effect:non-scaling-stroke}
 @media (prefers-reduced-motion:reduce){.oz-wv path{animation:none;opacity:.25}}
 @keyframes ozring{0%{transform:scale(.2);opacity:.7}100%{transform:scale(3.4);opacity:0}}
-@keyframes ozwave{0%,100%{background-color:rgba(245,245,247,.16)}35%{background-color:#55c7c7}}
+@keyframes ozwave{0%,100%{background-color:rgba(245,245,247,.16);box-shadow:0 0 0 rgba(85,199,199,0)}35%{background-color:#55c7c7;box-shadow:0 0 10px rgba(85,199,199,.65)}}
 @media (prefers-reduced-motion:reduce){.oz *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 /* sources sheet */
 .ozs{position:fixed;inset:0;z-index:150;visibility:hidden}
@@ -1867,6 +1867,9 @@ button svg,button i,button img{pointer-events:none}
 .hu-few .hu-src{margin-top:auto;padding-top:24px}
 .hu-few .hu-src b{margin-right:4px}
 @media (max-width:760px){.hu-few .hu-st{grid-template-columns:1fr 1fr;column-gap:18px}.hu-few .hu-fn{font-size:40px}.hu-few .hu-src{cursor:pointer}.hu-few .hu-src span{display:none}.hu-few .hu-src.open span{display:inline}.hu-few .hu-src b{color:#55c7c7}}
+
+/* 10 dec: .org (impact grid) leaked into the challenge cards .hl-card.org -> cards were not equal. Reset so every slide card is identical */
+.hl-card.org{display:block;max-width:none;width:auto;margin:0;padding:0;gap:0;grid-template-columns:none;text-align:left}
 </style>
 </head>
 <body>
@@ -3473,7 +3476,8 @@ button svg,button i,button img{pointer-events:none}
         h+='<div class="oz-orb"><svg class="oz-wv" viewBox="-230 -230 460 460" aria-hidden="true">'+['#55C7C7','#A8C355','#C2558A','#55C7C7','#A8C355'].map(function(c,i){return '<path d="'+wv(60,5,6,i*1.3)+'" style="stroke:'+c+';animation-delay:'+(1.2+i*1.5).toFixed(1)+'s"/>'}).join('')+'</svg><div class="oz-rot">';
         [[1,''],[0,L.who[0],TUR],[0,L.who[1],GREEN],[0,L.who[2],'#C2558A']].forEach(function(w,i){var a=i*Math.PI/2-Math.PI/2,x=Math.cos(a)*104,y=Math.sin(a)*104;
           h+='<div class="oz-sat" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"><div class="oz-satc'+(w[0]?' me':'')+'" style="border-color:'+(w[0]?'#f4f2ed':w[2])+(w[0]?'':';background:radial-gradient(circle,'+w[2]+'38 0%,'+w[2]+'14 70%) ,rgba(30,39,51,.95)')+'">'+(w[0]?LOGO:'<span>'+w[1]+'</span>')+'</div></div>'});
-        h+='</div></div>';
+        // 10 dec (Glenn): the dot field with the passing blue glow is back
+        h+='</div></div>';for(var i=0;i<100;i++){var x=700+(i%20)*19,y=392+Math.floor(i/20)*19,dd=Math.hypot(x-810,y-176)/300;h+='<i class="oz-dot s" style="left:'+x+'px;top:'+y+'px;animation:ozwave 1.6s ease-in-out '+f(2+dd*1.2)+' infinite"></i>'}
         return h}
       var MOB=innerWidth<761,RW=MOB?540:790,RX=56,RY=262,K=MOB?1.28:1,fs=function(px){return (px*K).toFixed(1)+'px'};
       var LB='font:600 '+fs(14)+'/1.35 Manrope,sans-serif;color:#9aa5b2;',WT='font:700 '+fs(16)+'/1.3 Manrope,sans-serif;color:#eef1f4;';
@@ -3481,7 +3485,7 @@ button svg,button i,button img{pointer-events:none}
       if(FT)h+=funnel(FT);
       h+=text(b);
       if(b===1){var O=5.0,R=[['#F0C82F',9.6],['#F1714D',11.8],['#D65D75',14.0],['#AE3F74',16.2]],N=[14,7,4,2],grp={},p=12;N.forEach(function(n,g){for(var k=0;k<n;k++)grp[p++]=g});
-        var st=MOB?26:27;
+        var st=MOB?21:27;
         for(var i=0;i<100;i++){var an=['ozfo .5s ease '+f(O+(i%10)*.02)+' both'];
           if(i<39){an.push('ozT .45s ease '+f(1+O+i*.03)+' forwards');if(grp[i]!=null)an.push('ozRf .4s ease '+f(R[grp[i]][1]+(i%3)*.05)+' forwards','ozoff .7s ease '+f(R[grp[i]][1]+.85)+' forwards');else an.push('ozpls 1.4s ease-in-out '+f(18.8)+' 2')}
           else an.push('ozdim .8s ease '+f(9.2)+' forwards');
@@ -3490,12 +3494,14 @@ button svg,button i,button img{pointer-events:none}
         // the numbers stay: each hurdle adds a line in its own colour, with the ring the dots get; the result comes last
         var RG=function(c){return '<i style="flex:none;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px '+c+'"></i>'};
         // 10 dec (Glenn): the 39 who want to quit stand on top, a line runs down dot by dot through each hurdle to the 12 who take part
-        var RH=MOB?46:48,LW=(MOB?260:330),Y0=RY+2,Yg=function(g){return Y0+(g+1)*RH+12},YF=Yg(4)+14,cy=function(y){return y+15},TL=[7.4].concat(R.map(function(r){return r[1]}));
-        h+=E('left:'+lx+'px;top:'+Y0+'px;width:'+LW+'px;padding-bottom:12px;border-bottom:1px solid rgba(245,245,247,.16);display:flex;align-items:center;gap:12px;animation:ozin .5s ease 7.4s both','<i style="flex:none;width:14px;height:14px;border-radius:50%;background:#dfe4ea"></i><div style="flex:none;width:'+fs(54)+';font:800 '+fs(30)+'/1 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7">39</div><div style="'+WT+'">'+L.lv[1]+'</div>');
-        var ys=[cy(Y0)].concat(R.map(function(r,g){return cy(Yg(g))})).concat([cy(YF+14)]),ts=TL.concat([18.6]);
-        for(var q=0;q<ys.length-1;q++)h+=E('left:'+(lx+6)+'px;top:'+(ys[q]+9)+'px;width:2px;height:'+(ys[q+1]-ys[q]-18)+'px;border-radius:2px;background:rgba(245,245,247,.28);transform-origin:50% 0;animation:ozgy .6s ease '+f(ts[q+1]-.45)+' both');
-        R.forEach(function(r,g){h+=E('left:'+lx+'px;top:'+Yg(g)+'px;width:'+LW+'px;display:flex;align-items:center;gap:12px;animation:ozin .5s ease '+f(r[1])+' both',RG(r[0])+'<div style="flex:none;width:'+fs(54)+';font:800 '+fs(30)+'/1 Outfit,sans-serif;letter-spacing:-.03em;color:'+r[0]+'">−'+N[g]+'</div><div style="'+WT+'">'+L.r[g]+'</div>')});
-        h+=E('left:'+lx+'px;top:'+YF+'px;width:'+LW+'px;padding-top:14px;border-top:1px solid rgba(245,245,247,.16);display:flex;align-items:center;gap:12px;animation:ozin .6s ease 18.6s both','<i style="flex:none;width:14px;height:14px;border-radius:50%;background:'+TUR+';box-shadow:0 0 10px rgba(85,199,199,.6)"></i><div style="flex:none;width:'+fs(54)+';font:800 '+fs(30)+'/1 Outfit,sans-serif;letter-spacing:-.03em;color:'+TUR+'">12</div><div style="'+WT+'">'+L.lv[2]+'</div>')}
+        if(MOB)lx=RX;var ST=MOB?35:40,GP=MOB?40:50,LW=(MOB?RW:390),Y0=MOB?RY+st*10+10:RY+2,Yg=function(g){return Y0+GP+g*ST},YF=Yg(3)+GP,cy=function(y){return y+15},TL=[7.4].concat(R.map(function(r){return r[1]}));
+        // 10 dec (Glenn): Apple-style — no horizontal rules; one thin line runs from dot to dot (never through text), the start and the result are a size larger
+        var ROW='width:'+LW+'px;height:30px;display:flex;align-items:center;gap:14px;',NUM=function(sz,c){return 'flex:none;width:'+fs(58)+';font:800 '+fs(sz)+'/1 Outfit,sans-serif;letter-spacing:-.03em;color:'+c};
+        h+=E('left:'+lx+'px;top:'+Y0+'px;'+ROW+'animation:ozin .5s ease 7.4s both','<i style="flex:none;width:14px;height:14px;border-radius:50%;background:#dfe4ea"></i><div style="'+NUM(34,'#f5f5f7')+'">39</div><div style="'+WT+'">'+L.lv[1]+'</div>');
+        var ys=[cy(Y0)].concat(R.map(function(r,g){return cy(Yg(g))})).concat([cy(YF)]),ts=TL.concat([18.6]),CL=['rgba(223,228,234,.55)'].concat(R.map(function(r){return r[0]+'8c'})).concat(['rgba(85,199,199,.6)']);
+        for(var q=0;q<ys.length-1;q++)h+=E('left:'+(lx+6.25)+'px;top:'+(ys[q]+11)+'px;width:1.5px;height:'+(ys[q+1]-ys[q]-22)+'px;border-radius:2px;background:linear-gradient(180deg,'+CL[q]+','+CL[q+1]+');transform-origin:50% 0;animation:ozgy .6s ease '+f(ts[q+1]-.45)+' both');
+        R.forEach(function(r,g){h+=E('left:'+lx+'px;top:'+Yg(g)+'px;'+ROW+'animation:ozin .5s ease '+f(r[1])+' both',RG(r[0])+'<div style="'+NUM(26,r[0])+'">−'+N[g]+'</div><div style="'+WT+'">'+L.r[g]+'</div>')});
+        h+=E('left:'+lx+'px;top:'+YF+'px;'+ROW+'animation:ozin .6s ease 18.6s both','<i style="flex:none;width:14px;height:14px;border-radius:50%;background:'+TUR+';box-shadow:0 0 10px rgba(85,199,199,.6)"></i><div style="'+NUM(34,TUR)+'">12</div><div style="'+WT+'">'+L.lv[2]+'</div>')}
       if(b===2){var AX=RX,AW=RW-(MOB?40:160),AY=RY+150,sp=AW/12;
         // sentence first, then the picture (12 people, 8 empty sessions), then what happens, slowly: session by session, one dropout at a time
         for(var s=0;s<8;s++){var sx=AX+s*(AW/8);h+=E('left:'+sx+'px;top:'+(AY-5)+'px;width:'+(AW/8-12).toFixed(0)+'px;height:12px;border-radius:9px;background:rgba(245,245,247,.1);animation:ozfo .6s ease 1.6s both')+E('left:'+sx+'px;top:'+(AY-5)+'px;width:'+(AW/8-12).toFixed(0)+'px;height:12px;border-radius:9px;background:linear-gradient(90deg,#55c7c7,#7fd0c3);box-shadow:0 0 14px rgba(85,199,199,.35);transform-origin:0 50%;animation:ozgx .6s ease '+f(3.4+s*.9)+' both')}

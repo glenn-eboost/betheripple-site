@@ -2741,7 +2741,7 @@ button svg,button i,button img{pointer-events:none}
     var NL=/^nl/.test(document.documentElement.lang);
     var ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
     var T=NL?{
-      h:'Maar we moeten het ook <br class="d">hebben over<br><span>de menselijke kost.</span>',
+      h:'Maar we moeten het ook hebben over<br><span>de kost voor je mensen.</span>',
       hint:'Schuif opzij',prev:'Vorige',next:'Volgende',
       tiles:[
         {img:'hu-money',n:'± €520',t:'bruto loon per maand',m:'gaat naar nicotine. Elke maand opnieuw.',src:['Bronnen:','Sciensano 2023-24 · Belgische pakjesprijzen']},
@@ -2758,7 +2758,7 @@ button svg,button i,button img{pointer-events:none}
       lg:['wil stoppen','houdt het alleen vol'],
       turn:['Niet omdat ze zwak zijn.','Maar omdat een product <span>ontworpen is om hen vast te houden.</span>'],cta:'Dit is de uitdaging'
     }:{
-      h:'But we also need <br class="d">to talk about<br><span>the human cost.</span>',
+      h:'But we also need to talk about<br><span>the cost for your people.</span>',
       hint:'Swipe sideways',prev:'Previous',next:'Next',
       tiles:[
         {img:'hu-money',n:'± €520',t:'gross pay a month',m:'goes to nicotine. Every month again.',src:['Sources:','Sciensano 2023-24 · Belgian pack prices']},
@@ -3260,7 +3260,7 @@ button svg,button i,button img{pointer-events:none}
       if(lock){e.preventDefault();return}
       acc+=d;if(Math.abs(acc)<40){e.preventDefault();return}
       var k=cur+(acc>0?1:-1);acc=0;lock=true;
-      if(k>=N){shut();return}
+      if(k>=N){lock=false;return}
       e.preventDefault();if(k<0){shut();return}go(k)},{passive:false});
     // touch: swipe left opens the stories and goes on, swipe right goes back
     var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});
@@ -4019,7 +4019,7 @@ requestAnimationFrame(tick);
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var SEL='#impact,#challenge,#human,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
+  var SEL='#challenge,#human,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){userAt=performance.now()},{passive:true})});
   function target(){var vh=innerHeight,best=null,bd=1e9;[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.height)return;
       var t=r.height<vh*.92?r.top-(vh-r.height)/2:r.top;if(r.height>=vh*.92&&el.id!=='impact'&&el.id!=='challenge'&&el.id!=='behind'&&el.id!=='usp'&&el.id!=='ap-j')t=r.top;var d=Math.abs(t);if(d<bd){bd=d;best=t}});
@@ -4028,7 +4028,7 @@ requestAnimationFrame(tick);
     if(document.documentElement.style.overflow==='hidden'||document.body.classList.contains('chat-on')||innerWidth<=760)return;
     if(performance.now()-userAt>1400)return;
     var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
-    var t=target();if(t===null)return;busy=true;scrollBy({top:t,behavior:'smooth'});setTimeout(function(){busy=false},700)},180)},{passive:true});
+    var t=target(),dir=scrollY-lastY;lastY=scrollY;if(t===null||!dir||(t>0)!==(dir>0))return;busy=true;scrollBy({top:t,behavior:'smooth'});setTimeout(function(){busy=false;lastY=scrollY},700)},180)},{passive:true});
 })();
 </script>
 <!--CC-->

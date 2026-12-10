@@ -1210,7 +1210,7 @@ button svg,button i,button img{pointer-events:none}
 /* 10 dec (Glenn): only the current phase on the path, nothing running in from the sides */
 .ap-g{transition:opacity .6s ease}.ap-g:not(.on){opacity:0}
 .ap-path.full .ap-g{opacity:1}.ap-path.full .ap-l{stroke-width:9!important}.ap-path.full .ap-o{r:10px;stroke:#14212A;stroke-width:4px}.ap-path.full .ap-g .ap-l{opacity:1;stroke-dashoffset:0}.ap-path.full .ap-o{opacity:1}.ap-path.full .ap-t{opacity:0!important}
-.ap-loop{opacity:0;transition:opacity .8s ease .9s}.ap-path.full .ap-loop{opacity:1}
+.ap-loop{opacity:0;transition:opacity .8s ease .9s}.ap-path.full .ap-loop{opacity:1}.ap-path.nolp .ap-loop{opacity:0;transition:none}
 #ap-j .pn-b em,#ap-j .pn-pp{display:none}
 .ap-o{opacity:0;stroke:#1b232e;stroke-width:3;transition:opacity .4s}
 .ap-g.on .ap-o{opacity:1;transition-delay:calc(.5s + var(--d))}.ap-g.past .ap-o{opacity:.4}
@@ -2852,7 +2852,8 @@ button svg,button i,button img{pointer-events:none}
       defs+='<linearGradient id="apS'+i+'" gradientUnits="userSpaceOnUse" x1="'+f1(g0[0])+'" y1="'+f1(g0[1])+'" x2="'+f1(g1[0])+'" y2="'+f1(g1[1])+'"><stop offset="0" stop-color="'+mix(cpv,C[i])+'"/><stop offset=".5" stop-color="'+C[i]+'"/><stop offset="1" stop-color="'+mix(C[i],cn)+'"/></linearGradient>';
       seg+='<path class="ap-bg" d="'+slice(i,R1)+'"/><path class="ap-seg" data-i="'+i+'" fill="url(#apS'+i+')" d="'+slice(i,R0+2*RC+4)+'"/>';
       var lp=pt(am,R1+26),anc=Math.cos(am)>.25?'start':Math.cos(am)<-.25?'end':'middle';
-      var L2=T.b.list[i].split(/ (?:en|and) /);lab+='<text class="ap-lab" data-i="'+i+'" x="'+f1(lp[0])+'" y="'+f1(lp[1]+6-(L2.length>1?10:0)+(Math.sin(am)>.9?8:0)-(Math.sin(am)<-.9?4:0))+'" text-anchor="'+anc+'">'+(L2.length>1?'<tspan x="'+f1(lp[0])+'">'+L2[0]+'</tspan><tspan x="'+f1(lp[0])+'" dy="22">&amp; '+L2[1]+'</tspan>':T.b.list[i])+'</text>'}
+      var L2=T.b.list[i].split(/ (?:en|and) /),amp='&amp; ';if(L2.length<2&&/omgeving|environment/i.test(T.b.list[i])){L2=T.b.list[i].split(' ');amp=''}
+      lab+='<text class="ap-lab" data-i="'+i+'" x="'+f1(lp[0])+'" y="'+f1(lp[1]+6-(L2.length>1?10:0)+(Math.sin(am)>.9?8:0)-(Math.sin(am)<-.9?4:0))+'" text-anchor="'+anc+'">'+(L2.length>1?'<tspan x="'+f1(lp[0])+'">'+L2[0]+'</tspan><tspan x="'+f1(lp[0])+'" dy="22">'+amp+L2[1]+'</tspan>':T.b.list[i])+'</text>'}
     var pie='<svg class="ap-pie" viewBox="-150 0 900 600" role="img" aria-label="'+T.b.list.join(', ')+'"><defs>'+defs+'</defs><g class="ap-segs">'+seg+'</g>'+lab+'</svg>';
     h+='<div class="ap-b ap-rv"><div class="ap-flow" aria-hidden="true"><i class="ln"></i>'+C.map(function(c,i){return '<b style="--c:'+c+';--t:'+(i*.11).toFixed(2)+'s"></b>'}).join('')+'</div><div class="ap-bt"><div class="ap-k">'+T.b.k+'</div><h2 class="ap-h2">'+T.b.h+'</h2><div class="ap-modes" role="tablist">'+T.b.modes.map(function(m,i){return '<button type="button" role="tab" data-m="'+i+'"'+(i===2?' class="btr"':'')+'>'+(i===2?'<img src="/logo-icon-white.svg" alt="" width="16" height="15">':'')+m+'</button>'}).join('')+'</div><p class="ap-md" id="ap-md" aria-live="polite"></p>'+(T.b.note?'<p class="ap-note">'+T.b.note+'</p>':'')+'</div>'+pie+'<ol class="ap-leg">'+T.b.list.map(function(l,i){return '<li class="ap-lab2" data-i="'+i+'" style="--c:'+C[i]+'">'+l+'</li>'}).join('')+'</ol></div>';
     h+='</div>';
@@ -3023,7 +3024,8 @@ button svg,button i,button img{pointer-events:none}
       out+='<defs><marker id="apLp" markerWidth="11" markerHeight="11" refX="7" refY="5.5" orient="auto"><path d="M0 0.5 L10 5.5 L0 10.5 L3 5.5 Z" fill="#AE3F74"/></marker></defs><g class="ap-loop"><path d="'+ld+'" fill="none" stroke="#AE3F74" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" marker-end="url(#apLp)"/><circle r="9" fill="#D65D75"><animateMotion id="apMot" dur="3s" begin="indefinite" fill="freeze" path="'+ld+'"/></circle></g>'})();
     pg.innerHTML=out;
     var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
-    function zoomTo(i){var svgEl=document.getElementById('ap-path');svgEl.classList.toggle('full',i===4);
+    function zoomTo(i,ov){var svgEl=document.getElementById('ap-path');svgEl.classList.toggle('full',i===4||!!ov);svgEl.classList.toggle('nolp',!!ov);
+      if(ov){pg.style.transform='translate(90px,6px) scale(.85)';return}
       if(i===4){pg.style.transform='translate(90px,6px) scale(.85)';var mo=document.getElementById('apMot');if(mo&&mo.beginElement)setTimeout(function(){try{mo.beginElement()}catch(e){}},700);return}
       var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4;
       pg.style.transform='translate('+(600-mx*s).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
@@ -3032,8 +3034,10 @@ button svg,button i,button img{pointer-events:none}
     function ticks(i){clearTimeout(tk);var done=[];TICK.forEach(function(t,k){if(k<i)done=done.concat(t)});[].forEach.call(trk,function(sp){sp.classList.toggle('done',done.indexOf(+sp.dataset.c)>-1)});
       tk=setTimeout(function(){TICK[i].forEach(function(c){var sp=trk[c-1];if(sp&&!sp.classList.contains('done')){sp.classList.add('done','pop');setTimeout(function(){sp.classList.remove('pop')},700)}})},4400);
       if(i===4){var el=root.querySelector('.ap-roi'),t0=null;if(el){(function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0-1200)/1600);el.textContent=(Math.max(0,p)*1.5).toFixed(1).replace('.',NL?',':'.')+'×';if(p<1)requestAnimationFrame(f)})(performance.now())}}}
-    function show(i){if(i===cur)return;cur=i;[].forEach.call(panels,function(p,k){p.classList.toggle('on',k===i)});
-      [].forEach.call(gs,function(g,k){g.classList.toggle('on',k===i);g.classList.toggle('past',k<i)});zoomTo(i)}
+    // 10 dec (Glenn): the first time the journey comes into view, show the whole path first, then zoom in on phase 1
+    var ovDone=false;
+    function show(i,force){var first=i===0&&!ovDone;if(first&&force){ovDone=true;zoomTo(0,true);setTimeout(function(){if(cur===0)zoomTo(0)},3000)}if(i===cur)return;cur=i;[].forEach.call(panels,function(p,k){p.classList.toggle('on',k===i)});
+      [].forEach.call(gs,function(g,k){g.classList.toggle('on',k===i);g.classList.toggle('past',k<i)});zoomTo(i,first)}
     /* 11u58: no more scroll-jacking. A pill row with play and pause runs each part on its own; the page scrolls on as usual */
     function player(sec,n,showFn,dur){var nav=sec.querySelector('.pn'),bs=nav.querySelectorAll('.pn-b'),pp=nav.querySelector('.pn-pp'),i=0,el=0,last=0,playing=true,held=false,vis=false;
       function paint(){[].forEach.call(bs,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.style.setProperty('--p',k<i?'100%':'0%')});pp.classList.toggle('play',!playing||held);pp.setAttribute('aria-label',(!playing||held)?(NL?'Afspelen':'Play'):(NL?'Pauze':'Pause'))}

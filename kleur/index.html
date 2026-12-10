@@ -1510,6 +1510,22 @@ button svg,button i,button img{pointer-events:none}
 #research .ap-k,#approach .ap-k,.us-head .ap-k{display:none}
 .ap-rk,.oz-k{text-transform:none;letter-spacing:0;font-size:15px}
 .us-trk small,.us-lab,.ap-solves,.sl,.nx-k,.qa-k{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
+
+/* 11u58: journey and 'what we do differently' as cards with a pill row, no scroll-jacking */
+.ap-j,.us-j{height:auto!important}
+.ap-js,.us-js{position:relative!important;height:min(100vh,900px)!important;min-height:660px}
+.pn{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;align-items:center;padding-top:14px}
+.pn-b{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 10px;border:0;border-radius:99px;background:rgba(245,245,247,.07);color:#9aa5b2;font:600 14px Manrope,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.pn-b i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font:800 11px/1 Outfit,sans-serif;font-style:normal}
+.pn-b em{position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:rgba(245,245,247,.12);opacity:0}
+.pn-b u{display:block;height:100%;width:var(--p,0%);border-radius:2px;background:#55c7c7}
+.pn-b:hover{background:rgba(245,245,247,.12);color:#e6eaee}
+.pn-b.on{background:rgba(245,245,247,.16);color:#f5f5f7}.pn-b.on em{opacity:1}
+.pn-b.done i{background:#55c7c7;border-color:#55c7c7;color:#14212a}
+.pn-pp{width:42px;height:42px;border:0;border-radius:50%;background:rgba(245,245,247,.1);cursor:pointer;position:relative}
+.pn-pp::before,.pn-pp::after{content:"";position:absolute;top:14px;width:4px;height:14px;border-radius:2px;background:#f5f5f7}.pn-pp::before{left:15px}.pn-pp::after{left:23px}
+.pn-pp.play::before{left:16px;width:0;height:0;border-radius:0;background:none;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #f5f5f7}.pn-pp.play::after{display:none}
+@media (max-width:760px){.pn{gap:6px}.pn-b{padding:0 10px}.pn-b span{display:none}.pn-b.on span{display:inline}.ap-js,.us-js{height:100svh!important;min-height:600px;max-height:860px}.pn{flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.pn::-webkit-scrollbar{display:none}.pn-b,.pn-pp{flex:none}}
 </style>
 </head>
 <body>
@@ -2430,7 +2446,7 @@ button svg,button i,button img{pointer-events:none}
     var T=NL?{
       kick:'Onderzoek',h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',
       r:[{k:'Onderzoek 1 · mensen',h:'Wat deden wie duurzaam stopten anders?',p:'Niet meer wilskracht. Bij hen ging een proces van maanden of jaren vooraf. Dat proces brengen wij samen in één dag, met voorbereiding in onze app en opvolging erna.',chip:['10% nicotine','90% psychologisch proces']},
-         {k:'Onderzoek 2 · stopmethodes',h:'Welke patronen leiden tot succes?',p:'We vergeleken de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes. De patronen achter duurzaam stoppen werden tien bouwstenen.',chip:['Patronen','10 bouwstenen']}],
+         {k:'Onderzoek 2 · stopmethodes',h:'Welke patronen leiden tot succes?',p:'We vergeleken de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes. De patronen achter duurzaam stoppen werden tien bouwstenen.',chip:['Patronen van succes','10 bouwstenen']}],
       b:{k:'De 10 bouwstenen',h:'Duurzaam stoppen is groeien op <span>tien bouwstenen.</span>',mid:['Duurzaam stoppen','= groeien op','10 bouwstenen'],
         list:['Overtuigingen','Motivatie','Emotieregulatie en innerlijk conflict','Gewoontes','Verslaving','Faalangst wegnemen','Identiteit','Ondersteunende omgeving','Persoonlijk leiderschap','Schijnvoordelen wegnemen'],
         modes:['Methode A','Methode B','be the ripple'],
@@ -2455,7 +2471,7 @@ button svg,button i,button img{pointer-events:none}
     }:{
       kick:'Research',h:'Three years of research.<br><span>One innovative approach.</span>',
       r:[{k:'Research 1 · people',h:'What did lasting quitters do differently?',p:'Not more willpower. A process of months or years came first. We bring that process together in one day, with preparation in our app and follow-up after.',chip:['10% nicotine','90% psychological process']},
-         {k:'Research 2 · quit methods',h:'Which patterns lead to success?',p:'We compared the most effective, scientifically backed quit methods. The patterns behind quitting for good became ten building blocks.',chip:['Patterns','10 building blocks']}],
+         {k:'Research 2 · quit methods',h:'Which patterns lead to success?',p:'We compared the most effective, scientifically backed quit methods. The patterns behind quitting for good became ten building blocks.',chip:['Patterns of success','10 building blocks']}],
       b:{k:'The 10 building blocks',h:'Quitting for good means growing on <span>ten building blocks.</span>',mid:['Quitting for good','= growing on','10 building blocks'],
         list:['Beliefs','Motivation','Emotion regulation and inner conflict','Habits','Addiction','Removing fear of failure','Identity','Supportive environment','Personal leadership','Removing false benefits'],
         modes:['Method A','Method B','be the ripple'],
@@ -2557,7 +2573,7 @@ button svg,button i,button img{pointer-events:none}
     T.j.ph.forEach(function(p,i){
       var vis=p.ripple?'<div class="ap-rip" aria-hidden="true"><i></i><i></i><i></i><b></b>'+[0,1,2,3,4,5,6,7].map(function(k){return '<em style="--a:'+(k*45)+'deg;--d:'+(1+k*.15).toFixed(2)+'s"></em>'}).join('')+'</div>':(p.img?'<img class="ap-pic'+(p.wide?' w':'')+'" src="'+p.img+'" alt="" loading="lazy">':'');
       jn+='<article class="ap-p" data-p="'+i+'" style="--c:'+C[[0,2,3,5,7][i]]+'"><div class="ap-pn"><span>'+(i+1)+'</span>'+p.n+'</div><p class="ap-ps">'+p.s+'</p>'+(p.extra?'<p class="ap-px">'+p.extra+'</p>':'')+'<div class="ap-pb">'+vis+'<ul class="ap-chips">'+p.chips.map(function(c,k){return '<li style="--d:'+(.25+k*.12).toFixed(2)+'s">'+c+'</li>'}).join('')+'</ul></div></article>'});
-    jn+='</div><div class="ap-dots">'+T.j.ph.map(function(p,i){return '<button type="button" data-g="'+i+'" aria-label="'+p.n+'"></button>'}).join('')+'</div></div></div>';
+    jn+='</div>'+'<div class="pn">'+T.j.ph.map(function(p,i){return '<button type="button" class="pn-b"><i>'+(i+1)+'</i><span>'+p.n+'</span><em><u></u></em></button>'}).join('')+'<button type="button" class="pn-pp" aria-label="Pauze"></button></div>'+'</div></div>';
     /* what we do differently: per challenge two cards side by side, classic left, be the ripple right */
     var CMP=NL?[
       ['Eén uitnodiging, één datum.','± 1 op 10 neemt deel','Een activatiecampagne die het hele jaar doorloopt. Zonder spam.','Meerdere instapmomenten: wie klaar is, stapt in.'],
@@ -2611,7 +2627,7 @@ button svg,button i,button img{pointer-events:none}
         +'<div class="us-c k"><div class="us-lab">'+S.k+'</div><h4>'+c[0]+'</h4><div class="us-st">'+side(i,0)+'</div><p class="us-out">'+c[1]+'</p></div>'
         +'<div class="us-c w"><div class="us-lab w">'+LOGO+S.w+'</div><h4>'+c[2]+'</h4><div class="us-st">'+side(i,1)+'</div><p class="us-out">'+c[3]+'</p></div></div>'
         +'<div class="ap-solves">'+(TICK[i].length?T.j.solves+' '+TICK[i].map(function(c){return '<span style="--cc:'+CH[c-1]+'">✓ '+c+' · '+T.j.chn[c-1]+'</span>'}).join(''):S.prep+' <span style="--cc:'+CH[1]+'">2 · '+T.j.chn[1]+'</span>')+'</div></article>'});
-    us+='</div><div class="us-dots">'+T.j.ph.map(function(p,i){return '<button type="button" aria-label="'+S.ut[i]+'"></button>'}).join('')+'</div></div></div></div>';
+    us+='</div>'+'<div class="pn">'+S.ut.map(function(p,i){return '<button type="button" class="pn-b"><i>'+(i+1)+'</i><span>'+p+'</span><em><u></u></em></button>'}).join('')+'<button type="button" class="pn-pp" aria-label="Pauze"></button></div>'+'</div></div></div>';
     var rs=document.getElementById('research');if(rs){rs.innerHTML=h;h=''}
     h+=jn+us;
     /* result + proof */
@@ -2637,7 +2653,7 @@ button svg,button i,button img{pointer-events:none}
       ns.forEach(function(n){var up=n.j%2===0;out+='<circle class="ap-o" cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="8" fill="'+C[PC[ci]]+'" style="--d:'+(n.j*.18).toFixed(2)+'s"/><text class="ap-t" x="'+n.x.toFixed(1)+'" y="'+(up?n.y-22:n.y+32).toFixed(1)+'" text-anchor="middle" style="--d:'+(n.j*.18).toFixed(2)+'s">'+n.s+'</text>'});
       out+='<text class="ap-pt" x="'+(ns[0].x+cw/2).toFixed(1)+'" y="452" text-anchor="middle">'+(ci+1)+' · '+p.n+'</text></g>'});
     pg.innerHTML=out;
-    var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p'),dots=root.querySelectorAll('.ap-dots button'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
+    var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
     function zoomTo(i){var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4;
       pg.style.transform='translate('+(600-mx*s).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
     var tk=null,trk=root.querySelectorAll('.us-trk span');
@@ -2645,16 +2661,21 @@ button svg,button i,button img{pointer-events:none}
     function ticks(i){clearTimeout(tk);var done=[];TICK.forEach(function(t,k){if(k<i)done=done.concat(t)});[].forEach.call(trk,function(sp){sp.classList.toggle('done',done.indexOf(+sp.dataset.c)>-1)});
       tk=setTimeout(function(){TICK[i].forEach(function(c){var sp=trk[c-1];if(sp&&!sp.classList.contains('done')){sp.classList.add('done','pop');setTimeout(function(){sp.classList.remove('pop')},700)}})},4400);
       if(i===4){var el=root.querySelector('.ap-roi'),t0=null;if(el){(function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0-1200)/1600);el.textContent=(Math.max(0,p)*1.5).toFixed(1).replace('.',NL?',':'.')+'×';if(p<1)requestAnimationFrame(f)})(performance.now())}}}
-    function show(i){if(i===cur)return;cur=i;[].forEach.call(panels,function(p,k){p.classList.toggle('on',k===i)});[].forEach.call(dots,function(d,k){d.classList.toggle('on',k===i)});
+    function show(i){if(i===cur)return;cur=i;[].forEach.call(panels,function(p,k){p.classList.toggle('on',k===i)});
       [].forEach.call(gs,function(g,k){g.classList.toggle('on',k===i);g.classList.toggle('past',k<i)});zoomTo(i)}
-    function onS(){var r=J.getBoundingClientRect(),run=J.offsetHeight-innerHeight;var p=Math.min(.999,Math.max(0,-r.top/run));show(Math.floor(p*5))}
-    [].forEach.call(dots,function(d,k){d.addEventListener('click',function(){var run=J.offsetHeight-innerHeight;scrollTo({top:J.getBoundingClientRect().top+scrollY+run*(k+.5)/5,behavior:'smooth'})})});
-    addEventListener('scroll',function(){requestAnimationFrame(onS)},{passive:true});addEventListener('resize',function(){var c=cur;cur=-1;show(Math.max(0,c))});show(0);
-    var UJ=document.getElementById('us-j'),upan=root.querySelectorAll('.us-p'),udots=root.querySelectorAll('.us-dots button'),ucur=-1;
-    function ushow(i){if(i===ucur)return;ucur=i;fitSt();ticks(i);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i)});[].forEach.call(udots,function(d,k){d.classList.toggle('on',k===i)})}
-    function onU(){var r=UJ.getBoundingClientRect(),run=UJ.offsetHeight-innerHeight;ushow(Math.floor(Math.min(.999,Math.max(0,-r.top/run))*5))}
-    [].forEach.call(udots,function(d,k){d.addEventListener('click',function(){var run=UJ.offsetHeight-innerHeight;scrollTo({top:UJ.getBoundingClientRect().top+scrollY+run*(k+.5)/5,behavior:'smooth'})})});
-    addEventListener('scroll',function(){requestAnimationFrame(onU)},{passive:true});addEventListener('resize',function(){fitSt()});ushow(0);setTimeout(fitSt,300);
+    /* 11u58: no more scroll-jacking. A pill row with play and pause runs each part on its own; the page scrolls on as usual */
+    function player(sec,n,showFn,dur){var nav=sec.querySelector('.pn'),bs=nav.querySelectorAll('.pn-b'),pp=nav.querySelector('.pn-pp'),i=0,el=0,last=0,playing=true,held=false,vis=false;
+      function paint(){[].forEach.call(bs,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.style.setProperty('--p',k<i?'100%':'0%')});pp.classList.toggle('play',!playing||held);pp.setAttribute('aria-label',(!playing||held)?(NL?'Afspelen':'Play'):(NL?'Pauze':'Pause'))}
+      function go(k){i=k;el=0;showFn(k);paint()}
+      function tick(ts){var dt=last?ts-last:0;last=ts;if(vis&&playing&&!held&&!document.hidden){el+=dt;var p=Math.min(1,el/dur);bs[i].style.setProperty('--p',(p*100).toFixed(1)+'%');if(p>=1){if(i<n-1)go(i+1);else{playing=false;paint()}}}requestAnimationFrame(tick)}
+      [].forEach.call(bs,function(b,k){b.addEventListener('click',function(){go(k)})});
+      pp.addEventListener('click',function(){if(!playing||held){if(!playing&&i===n-1&&el>=dur)go(0);playing=true;held=false}else held=true;paint()});
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.45}).observe(sec);else vis=true;
+      go(0);requestAnimationFrame(tick)}
+    player(J,5,show,9000);
+    var UJ=document.getElementById('us-j'),upan=root.querySelectorAll('.us-p'),ucur=-1;
+    function ushow(i){if(i===ucur)return;ucur=i;fitSt();ticks(i);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i)})}
+    addEventListener('resize',function(){fitSt();var c=cur;cur=-1;show(Math.max(0,c))});player(UJ,5,ushow,11000);setTimeout(fitSt,300);
     /* reveal */
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');if(e.target.classList.contains('ap-b'))startAuto();io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(document.querySelectorAll('#research .ap-rv,#approach .ap-rv'),function(el){io.observe(el)})}
     else{[].forEach.call(document.querySelectorAll('#research .ap-rv,#approach .ap-rv'),function(el){el.classList.add('on')});setMode(2)}

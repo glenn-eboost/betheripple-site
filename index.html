@@ -2433,7 +2433,7 @@ button svg,button i,button img{pointer-events:none}
       b:{k:'De 10 bouwstenen',h:'Duurzaam stoppen is groeien op <span>tien bouwstenen.</span>',mid:['Duurzaam stoppen','= groeien op','10 bouwstenen'],
         list:['Overtuigingen','Motivatie','Emotieregulatie en innerlijk conflict','Gewoontes','Verslaving','Faalangst wegnemen','Identiteit','Ondersteunende omgeving','Persoonlijk leiderschap','Schijnvoordelen wegnemen'],
         modes:['Methode A','Methode B','be the ripple'],
-        md:['Een gangbare methode rond overtuigingen. Sterk op het wegnemen van schijnvoordelen.','Een gangbare, begeleide methode. Sterk op motivatie, gewoontes en verslaving.','Alle tien, in één traject. Daarom houden mensen het vol.'],
+        md:['Een gangbare, begeleide methode. Sterk op motivatie, gewoontes en verslaving.','Een gangbare methode rond overtuigingen. Sterk op het wegnemen van schijnvoordelen.','Alle tien, in één traject. Daarom houden mensen het vol.'],
         note:''},
       j:{k:'Onze aanpak · het traject voor medewerkers',h:'Een persoonlijke reis naar <span>mentale vrijheid.</span>',solves:'Lost op',
         ph:[
@@ -2458,7 +2458,7 @@ button svg,button i,button img{pointer-events:none}
       b:{k:'The 10 building blocks',h:'Quitting for good means growing on <span>ten building blocks.</span>',mid:['Quitting for good','= growing on','10 building blocks'],
         list:['Beliefs','Motivation','Emotion regulation and inner conflict','Habits','Addiction','Removing fear of failure','Identity','Supportive environment','Personal leadership','Removing false benefits'],
         modes:['Method A','Method B','be the ripple'],
-        md:['A common method built on beliefs. Strong on removing false benefits.','A common, guided method. Strong on motivation, habits and addiction.','All ten, in one journey. That is why people stay quit.'],
+        md:['A common, guided method. Strong on motivation, habits and addiction.','A common method built on beliefs. Strong on removing false benefits.','All ten, in one journey. That is why people stay quit.'],
         note:''},
       j:{k:'Our approach · the journey for employees',h:'A personal journey to <span>mental freedom.</span>',solves:'Solves',
         ph:[
@@ -2619,7 +2619,7 @@ button svg,button i,button img{pointer-events:none}
     root.innerHTML=h;
 
     /* pie modes */
-    var SETS=[[0,4,9],[0,1,3,4,5,7],[0,1,2,3,4,5,6,7,8,9]],mode=-1,auto=null,pieEl=document.querySelector('.ap-pie'),md=document.getElementById('ap-md'),mb=document.querySelectorAll('.ap-modes button');
+    var SETS=[[0,1,3,4,5,7],[0,4,9],[0,1,2,3,4,5,6,7,8,9]],mode=-1,auto=null,pieEl=document.querySelector('.ap-pie'),md=document.getElementById('ap-md'),mb=document.querySelectorAll('.ap-modes button');
     function setMode(m){mode=m;[].forEach.call(document.querySelectorAll('.ap-seg,.ap-lab,.ap-lab2'),function(e){e.classList.toggle('off',SETS[m].indexOf(+e.dataset.i)<0)});[].forEach.call(mb,function(b,i){b.classList.toggle('on',i===m);b.setAttribute('aria-selected',i===m)});md.textContent=T.b.md[m];pieEl.classList.toggle('all',m===2)}
     [].forEach.call(mb,function(b){b.addEventListener('click',function(){clearInterval(auto);auto=null;setMode(+b.dataset.m)})});
     function startAuto(){if(auto)return;var seq=[0,1,2],k=0;setMode(0);auto=setInterval(function(){k++;if(k>=seq.length){clearInterval(auto);auto=null;return}setMode(seq[k])},3200)}

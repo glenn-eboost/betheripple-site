@@ -3194,7 +3194,7 @@ button svg,button i,button img{pointer-events:none}
     function btrCta(R){var c=document.querySelector('.topnav .cta');if(!c)return;var st=0,w={},rk=null;
       try{rk=localStorage.getItem('btr-rk');w=JSON.parse(localStorage.getItem('btr-who')||'{}')||{}}catch(e){}
       if(R.done)st=1;if(st&&(w.co||window.BTRCO)&&R.total>0)st=2;
-      var t=st===2?(NL?'Stop je verlies van € '+R.fmt(R.total)+' per jaar':'Stop your € '+R.fmt(R.total)+' yearly loss'):st===1?(NL?'Werk je rapport af':'Finish your report'):(NL?'Je jaarlijkse nicotinekost':'Your yearly nicotine cost');
+      var t=st===2?(NL?'Stop je verlies van € '+R.fmt(R.total)+' per jaar':'Stop your € '+R.fmt(R.total)+' yearly loss'):st===1?(NL?'Ontdek je volledige impact':'See your full impact'):(NL?'Je jaarlijkse nicotinekost':'Your yearly nicotine cost');
       var sv=c.querySelector('svg');if(c.getAttribute('data-st')===String(st)&&c.textContent===t)return;c.setAttribute('data-st',st);c.textContent=t;if(sv)c.insertBefore(sv,c.firstChild)}
     window.nxDraw=function(){var R=window.btrRep?btrRep():{done:false},h;
       if(R.done){var body=encodeURIComponent((NL?'Mijn cijfers: ':'My numbers: ')+R.n+(R.n===1?(NL?' rokende medewerker, € ':' smoking employee, € '):(NL?' rokende medewerkers, € ':' smoking employees, € '))+R.fmt(R.total)+(NL?' per jaar, ':' a year, ')+R.fmt(R.hours)+(NL?' uur.':' hours.')+(function(){var v='';try{v=localStorage.getItem('btr-via')||''}catch(e){}return v?'\n\nVia: '+v:''})());

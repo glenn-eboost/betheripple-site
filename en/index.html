@@ -906,6 +906,11 @@ section[hidden]{display:none!important}
 .impact .org-r>*{opacity:0;transition:opacity .8s cubic-bezier(.2,.8,.2,1) .15s}
 .impact.build2 .org-r>*{opacity:1}
 .impact.built .org-r>*{transition:none}
+/* step by step: numbers, then 1. count, a short pause, the timeline, then 2. drag; the photo and 3. follow */
+.impact .q .play{opacity:0;transition:opacity .7s ease}
+.impact.build .q .play{opacity:1;transition-delay:2.1s}
+.impact.build2 .org-r>.org-hint{transition-delay:1.05s}
+.impact.built .q .play,.impact.built .org-r>.org-hint{transition:none}
 
 /* 21u45: the line lights up word by word; line 2 on one line; chevron in a coloured circle */
 .impact .grip-t{gap:.5em}
@@ -1648,7 +1653,7 @@ button svg,button i,button img{pointer-events:none}
 .st-i.n{filter:saturate(.6) brightness(.75)}
 .st-i:focus-visible{outline:3px solid #55C7C7;outline-offset:6px}
 .impact:not(.st-ready) .st-i{transition:none}
-.st-hint{position:absolute;display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#55C7C7;font:600 25px/1.1 Hand,cursive;transform:rotate(-2deg);text-align:right;opacity:0;transition:opacity .8s ease .4s;pointer-events:none}
+.st-hint{position:absolute;display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#55C7C7;font:600 25px/1.1 Hand,cursive;transform:rotate(-2deg);text-align:right;opacity:0;transition:opacity .7s ease .35s;pointer-events:none}
 .st-hint svg{width:46px;height:40px;margin-right:24px}
 .impact.st-ready:not(.st-on):not(.calc-on) .st-hint{opacity:1}
 .st-tx{position:absolute;max-width:440px;text-align:left;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
@@ -2558,7 +2563,7 @@ button svg,button i,button img{pointer-events:none}
     ws=[].slice.call(t.querySelectorAll('.gw'));
     function cl(x){return x<0?0:x>1?1:x}
     function size(){sc.style.height=(im.offsetHeight+innerHeight*.6)+'px'}
-    function build(){im.classList.add('build');setTimeout(function(){im.classList.add('build2')},900)}
+    function build(){im.classList.add('build');if(im.classList.contains('built'))im.classList.add('build2');else setTimeout(function(){im.classList.add('build2')},3300)}
     function finish(keep){if(done)return;done=true;im.classList.add('gone');build();window.removeEventListener('scroll',on);
       t.style.opacity=0}
     function f(){q=0;if(done)return;var vh=innerHeight,r=sc.getBoundingClientRect(),run=sc.offsetHeight-im.offsetHeight;
@@ -3051,7 +3056,7 @@ button svg,button i,button img{pointer-events:none}
     // scrolling the page on always brings the numbers back
     addEventListener('scroll',function(){if(open&&Math.abs(scrollY-y0)>70)shut()},{passive:true});
     // show the peek only once the numbers have finished building
-    var rdy=setInterval(function(){if(im.classList.contains('build2')||im.classList.contains('built')){clearInterval(rdy);setTimeout(function(){im.classList.add('st-ready');lay()},RM?0:2600)}},300);
+    var rdy=setInterval(function(){if(im.classList.contains('build2')||im.classList.contains('built')){clearInterval(rdy);setTimeout(function(){im.classList.add('st-ready');lay()},RM||im.classList.contains('built')?0:2100)}},300);
     addEventListener('resize',lay);lay();paint();
     // the real story: their words, or the real post (screenshot with name and photo blurred; the original only as an official embed in an overlay)
     var ov=document.createElement('div');ov.className='st-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-hidden','true');

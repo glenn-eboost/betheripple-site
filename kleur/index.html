@@ -1526,6 +1526,16 @@ button svg,button i,button img{pointer-events:none}
 .pn-pp::before,.pn-pp::after{content:"";position:absolute;top:14px;width:4px;height:14px;border-radius:2px;background:#f5f5f7}.pn-pp::before{left:15px}.pn-pp::after{left:23px}
 .pn-pp.play::before{left:16px;width:0;height:0;border-radius:0;background:none;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #f5f5f7}.pn-pp.play::after{display:none}
 @media (max-width:760px){.pn{gap:6px}.pn-b{padding:0 10px}.pn-b span{display:none}.pn-b.on span{display:inline}.ap-js,.us-js{height:100svh!important;min-height:600px;max-height:860px}.pn{flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.pn::-webkit-scrollbar{display:none}.pn-b,.pn-pp{flex:none}}
+
+/* 12u05: the story runs research -> programme (10 blocks) -> participant journey -> the five challenges solved; a grey lead-in line in each headline carries the thread */
+.ap-h2 em{display:block;font-style:normal;font-size:.5em;font-weight:600;letter-spacing:-.01em;color:#9aa5b2;margin-bottom:.4em;max-width:none}
+/* 'how we solve them': one thing at a time. First the classic card, then be the ripple; no tracker, no tick row, one colour */
+#usp .us-trk,#usp .ap-solves,#usp .us-top .ap-ps{display:none!important}
+#usp .us-p{--c:#55c7c7!important}
+#usp .us-c{transition:opacity .6s ease,transform .6s ease}
+#usp .us-c.w{opacity:0;transform:translateY(12px)}
+#usp .us-p.w-in .us-c.w{opacity:1;transform:none}
+#usp .us-p.w-in .us-c.k{opacity:.45}
 </style>
 </head>
 <body>
@@ -2447,12 +2457,12 @@ button svg,button i,button img{pointer-events:none}
       kick:'Onderzoek',h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',
       r:[{k:'Onderzoek 1 · mensen',h:'Wat deden wie duurzaam stopten anders?',p:'Niet meer wilskracht. Bij hen ging een proces van maanden of jaren vooraf. Dat proces brengen wij samen in één dag, met voorbereiding in onze app en opvolging erna.',chip:['10% nicotine','90% psychologisch proces']},
          {k:'Onderzoek 2 · stopmethodes',h:'Welke patronen leiden tot succes?',p:'We vergeleken de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes. De patronen achter duurzaam stoppen werden tien bouwstenen.',chip:['Patronen van succes','10 bouwstenen']}],
-      b:{k:'De 10 bouwstenen',h:'Duurzaam stoppen is groeien op <span>tien bouwstenen.</span>',mid:['Duurzaam stoppen','= groeien op','10 bouwstenen'],
+      b:{k:'De 10 bouwstenen',h:'<em>Uit dat onderzoek ontwierpen we een programma.</em>Duurzaam stoppen is groeien op <span>tien bouwstenen.</span>',mid:['Duurzaam stoppen','= groeien op','10 bouwstenen'],
         list:['Overtuigingen','Motivatie','Emotieregulatie en innerlijk conflict','Gewoontes','Verslaving','Faalangst wegnemen','Identiteit','Ondersteunende omgeving','Persoonlijk leiderschap','Schijnvoordelen wegnemen'],
         modes:['Methode A','Methode B','be the ripple'],
         md:['Een gangbare, begeleide methode. Sterk op motivatie, gewoontes en verslaving.','Een gangbare methode rond overtuigingen. Sterk op het wegnemen van schijnvoordelen.','Alle tien, in één traject. Daarom houden mensen het vol.'],
         note:''},
-      j:{k:'Onze aanpak · het traject voor medewerkers',h:'Een persoonlijke reis naar <span>mentale vrijheid.</span>',solves:'Lost op',
+      j:{k:'Onze aanpak · het traject voor medewerkers',h:'<em>Zo ziet die groei eruit voor een deelnemer.</em>Een persoonlijke reis naar <span>mentale vrijheid.</span>',solves:'Lost op',
         ph:[
           {n:'Activatie',s:'Een persoonlijke campagne, een jaar lang. Zonder spam.',steps:['Nieuwsgierigheid','Angst overwinnen','Geloof in succes','Engagement'],
             chips:['Start via jullie interne communicatie','Persoonlijke e-mails, op het juiste moment','Meerdere instapmomenten per jaar','Altijd plaats: grote events'],ch:[1]},
@@ -2472,12 +2482,12 @@ button svg,button i,button img{pointer-events:none}
       kick:'Research',h:'Three years of research.<br><span>One innovative approach.</span>',
       r:[{k:'Research 1 · people',h:'What did lasting quitters do differently?',p:'Not more willpower. A process of months or years came first. We bring that process together in one day, with preparation in our app and follow-up after.',chip:['10% nicotine','90% psychological process']},
          {k:'Research 2 · quit methods',h:'Which patterns lead to success?',p:'We compared the most effective, scientifically backed quit methods. The patterns behind quitting for good became ten building blocks.',chip:['Patterns of success','10 building blocks']}],
-      b:{k:'The 10 building blocks',h:'Quitting for good means growing on <span>ten building blocks.</span>',mid:['Quitting for good','= growing on','10 building blocks'],
+      b:{k:'The 10 building blocks',h:'<em>From that research we designed a programme.</em>Quitting for good means growing on <span>ten building blocks.</span>',mid:['Quitting for good','= growing on','10 building blocks'],
         list:['Beliefs','Motivation','Emotion regulation and inner conflict','Habits','Addiction','Removing fear of failure','Identity','Supportive environment','Personal leadership','Removing false benefits'],
         modes:['Method A','Method B','be the ripple'],
         md:['A common, guided method. Strong on motivation, habits and addiction.','A common method built on beliefs. Strong on removing false benefits.','All ten, in one journey. That is why people stay quit.'],
         note:''},
-      j:{k:'Our approach · the journey for employees',h:'A personal journey to <span>mental freedom.</span>',solves:'Solves',
+      j:{k:'Our approach · the journey for employees',h:'<em>This is what that growth looks like for a participant.</em>A personal journey to <span>mental freedom.</span>',solves:'Solves',
         ph:[
           {n:'Activation',s:'A personal campaign, for a whole year. Without spam.',steps:['Curiosity','Overcoming fear','Belief in success','Commitment'],
             chips:['Starts through your internal communication','Personal emails, at the right moment','Several moments a year to take part','Always room: large events'],ch:[1]},
@@ -2512,13 +2522,13 @@ button svg,button i,button img{pointer-events:none}
     /* journey */
     /* journey: per phase an animation 'classic vs be the ripple' that ticks off the challenges */
     var TICK=[[1],[],[2],[3,4],[5]];
-    var S=NL?{k:'Klassiek',w:'be the ripple',note:'Illustratief',trk:'De vijf uitdagingen',prep:'Bereidt voor op',uk:'Wat we anders doen',uh:'Vijf uitdagingen. <span>Eén aanpak.</span>',ut:['Deelnemen','Voorbereiden','Stoppen','Gestopt én vrij blijven','Impact'],us:['Wie klaar is, stapt in. Op het moment dat het voor hen klopt.','Klaar voor de stopdag, nog vóór die begint.','Eén dag die alles verandert. Samen.','Niet één kans, maar drie jaar naast hen.','Elke stopper inspireert. Wij meten het.'],
+    var S=NL?{k:'Klassiek',w:'be the ripple',note:'Illustratief',trk:'De vijf uitdagingen',prep:'Bereidt voor op',uk:'Wat we anders doen',uh:'<em>Onderweg komen we de vijf uitdagingen tegen.</em>Zo lossen <span>we ze op.</span>',ut:['Deelnemen','Voorbereiden','Stoppen','Gestopt én vrij blijven','Impact'],us:['Wie klaar is, stapt in. Op het moment dat het voor hen klopt.','Klaar voor de stopdag, nog vóór die begint.','Eén dag die alles verandert. Samen.','Niet één kans, maar drie jaar naast hen.','Elke stopper inspireert. Wij meten het.'],
       p0:{inv:'1 uitnodiging',ev:'instapmoment',y2:'jaar 2 →',ck:'Eén uitnodiging, één datum. Wie dan niet klaar is, valt uit de boot.',nk:'± 1 op 10 neemt deel',cw:'Een jaar lang persoonlijk geactiveerd, zonder spam. Wie klaar is, stapt in op het volgende moment.',nw:'iedereen kan instappen wanneer die klaar is'},
       p1:{k:'Eerste sessie: kennismaken, op een vaste dag.',app:'Vooraf, in onze app, op eigen tempo',a:['Leegte','Spanning','Verdriet','Verveling'],plan:'Persoonlijk plan',it:['Ankers','Mijlpalen','Omgeving klaar'],bar:'Klaar voor de veranderingsdag'},
       p2:{ses:'8 sessies · 14 weken',alone:'ertussen alleen',drop:'4 op 10 haken af',day:'1 dag · buiten de werkuren',stop:'Ik stop.',fu:'nog niet? we volgen op',ck:'Een reeks over maanden. Wie een sessie mist, haakt makkelijk af.',cw:'Eén immersieve dag, samen. Wie nog rookt, volgen we verder op.'},
       p3:{endm:'einde reeks',unseen:'herval: amper zicht',yrs:['1 j','2 j','3 j'],sos:'SOS',back:'opnieuw',st:'stress',calm:'emotieregulatie',ck:'Opvolging zolang ze komen. Na een jaar weet bijna niemand het.',cw:'Drie jaar: SOS-knop, gerichte interventies, altijd opnieuw deelnemen. En een nieuwe manier om met stress om te gaan.'},
       p4:{rk:'Rendement?',rk2:'Niemand meet het.',rw2:'minimale ROI, in het contract',hr:'HR communiceert enkel',ck:'Na de reeks stopt het verhaal.',cw:'Elke stopper inspireert collega’s en partners. Wij meten de impact.'}}
-     :{k:'Classic',w:'be the ripple',note:'Illustrative',trk:'The five challenges',prep:'Prepares for',uk:'What we do differently',uh:'Five challenges. <span>One approach.</span>',ut:['Taking part','Preparing','Quitting','Staying quit and free','Impact'],us:['Whoever is ready joins. At the moment that is right for them.','Ready for the quit day, before it even starts.','One day that changes everything. Together.','Not one chance, but three years by their side.','Every quitter inspires. We measure it.'],
+     :{k:'Classic',w:'be the ripple',note:'Illustrative',trk:'The five challenges',prep:'Prepares for',uk:'What we do differently',uh:'<em>Along the way we meet the five challenges.</em>This is how <span>we solve them.</span>',ut:['Taking part','Preparing','Quitting','Staying quit and free','Impact'],us:['Whoever is ready joins. At the moment that is right for them.','Ready for the quit day, before it even starts.','One day that changes everything. Together.','Not one chance, but three years by their side.','Every quitter inspires. We measure it.'],
       p0:{inv:'1 invitation',ev:'moment to join',y2:'year 2 →',ck:'One invitation, one date. Whoever is not ready then misses the boat.',nk:'about 1 in 10 take part',cw:'A whole year of personal activation, without spam. Whoever is ready joins at the next moment.',nw:'everyone can join when they are ready'},
       p1:{k:'First session: getting to know each other, on a fixed day.',app:'Beforehand, in our app, at their own pace',a:['Emptiness','Tension','Sadness','Boredom'],plan:'Personal plan',it:['Anchors','Milestones','Environment ready'],bar:'Ready for the change day'},
       p2:{ses:'8 sessions · 14 weeks',alone:'alone in between',drop:'4 in 10 drop out',day:'1 day · outside working hours',stop:'I quit.',fu:'not yet? we follow up',ck:'A series over months. Miss one session and it is easy to drop out.',cw:'One immersive day, together. Whoever still smokes, we keep following up.'},
@@ -2670,12 +2680,12 @@ button svg,button i,button img{pointer-events:none}
       function tick(ts){var dt=last?ts-last:0;last=ts;if(vis&&playing&&!held&&!document.hidden){el+=dt;var p=Math.min(1,el/dur);bs[i].style.setProperty('--p',(p*100).toFixed(1)+'%');if(p>=1){if(i<n-1)go(i+1);else{playing=false;paint()}}}requestAnimationFrame(tick)}
       [].forEach.call(bs,function(b,k){b.addEventListener('click',function(){go(k)})});
       pp.addEventListener('click',function(){if(!playing||held){if(!playing&&i===n-1&&el>=dur)go(0);playing=true;held=false}else held=true;paint()});
-      if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.45}).observe(sec);else vis=true;
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){var was=vis;vis=es[0].isIntersecting;if(vis&&!was&&el<60&&!held){showFn(i,true)}},{threshold:.45}).observe(sec);else vis=true;
       go(0);requestAnimationFrame(tick)}
     player(J,5,show,9000);
     var UJ=document.getElementById('us-j'),upan=root.querySelectorAll('.us-p'),ucur=-1;
-    function ushow(i){if(i===ucur)return;ucur=i;fitSt();ticks(i);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i)})}
-    addEventListener('resize',function(){fitSt();var c=cur;cur=-1;show(Math.max(0,c))});player(UJ,5,ushow,11000);setTimeout(fitSt,300);
+    var uwt=null;function ushow(i,force){if(i===ucur&&!force)return;ucur=i;fitSt();ticks(i);clearTimeout(uwt);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i);p.classList.remove('w-in')});var P=upan[i];uwt=setTimeout(function(){var st=P.querySelector('.us-c.w .us-st');if(st)st.innerHTML=st.innerHTML;fitSt();P.classList.add('w-in')},4200)}
+    addEventListener('resize',function(){fitSt();var c=cur;cur=-1;show(Math.max(0,c))});player(UJ,5,ushow,12500);setTimeout(fitSt,300);
     /* reveal */
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');if(e.target.classList.contains('ap-b'))startAuto();io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(document.querySelectorAll('#research .ap-rv,#approach .ap-rv'),function(el){io.observe(el)})}
     else{[].forEach.call(document.querySelectorAll('#research .ap-rv,#approach .ap-rv'),function(el){el.classList.add('on')});setMode(2)}

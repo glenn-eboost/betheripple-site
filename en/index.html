@@ -1783,9 +1783,7 @@ button svg,button i,button img{pointer-events:none}
   <div class="prog" aria-hidden="true"></div>
   <a class="brand" href="#top" aria-label="Be the Ripple, back to top"><span class="logo full lw"><img src="/logo-icon.svg" alt="" width="34" height="31"><span><b>be</b> the ripple</span></span><img class="logo icon" src="/logo-icon-white.svg" alt="" width="41" height="38"></a>
   <div class="links">
-    <a href="#top" data-s="top">Mission</a>
     <a href="#impact" data-s="impact">The impact</a>
-    <a href="#human" data-s="human">Your people</a>
     <a href="#challenge" data-s="challenge">The challenge</a>
     <a href="#research" data-s="research">Research</a>
     <a href="#approach" data-s="approach">Our approach</a>
@@ -2631,9 +2629,11 @@ button svg,button i,button img{pointer-events:none}
     [].forEach.call(t.querySelectorAll('.g1,.g2'),function(sp){var nodes=[].slice.call(sp.childNodes),h='';nodes.forEach(function(n){if(n.nodeType===3){h+=n.textContent.split(/(\s+)/).map(function(w){return /^\s+$/.test(w)||!w?w:'<i class="gw">'+w+'</i>'}).join('')}else{h+='<i class="gw">'+n.outerHTML+'</i>'}});sp.innerHTML=h});
     ws=[].slice.call(t.querySelectorAll('.gw'));
     function cl(x){return x<0?0:x>1?1:x}
-    function size(){sc.style.height=(im.offsetHeight+innerHeight*1.6)+'px'}
+    function size(){sc.style.height=(im.offsetHeight+(done?0:innerHeight*.9))+'px'}
     function build(){im.classList.add('build');if(im.classList.contains('built'))im.classList.add('build2');else setTimeout(function(){im.classList.add('build2')},3300)}
-    function finish(keep){if(done)return;done=true;im.classList.add('gone');build();window.removeEventListener('scroll',on);
+    function finish(keep){if(done)return;var s=Math.max(0,Math.min(-sc.getBoundingClientRect().top,sc.offsetHeight-im.offsetHeight));done=true;im.classList.add('gone');build();window.removeEventListener('scroll',on);
+      /* the runway is used up: take it away so the page scrolls on at once (no dead scroll while the picture stands still) */
+      sc.style.height=im.offsetHeight+'px';if(s)window.scrollTo({top:Math.max(0,window.scrollY-s),behavior:'instant'});
       t.style.opacity=0}
     function f(){q=0;if(done)return;var vh=innerHeight,r=sc.getBoundingClientRect(),run=sc.offsetHeight-im.offsetHeight;
       if(im.classList.contains('calc-on')){finish(false);return}
@@ -2642,9 +2642,9 @@ button svg,button i,button img{pointer-events:none}
       var k=r.top>0?0:-r.top/run,n=ws.length;
       // Apple-style: the sentence is there, dim; while pinned the words light up one by one, the line holds, then it leaves
       var n1=t.querySelectorAll('.g1 .gw').length;
-      ws.forEach(function(w,i){var a=r.top>0?0:(i<n1?cl((k-.02-(i/n1)*.22)/.05):cl((k-.27-((i-n1)/Math.max(1,n-n1))*.08)/.05));
+      ws.forEach(function(w,i){var a=r.top>0?0:cl((k-.02)/.1);
         w.style.opacity=(.16+.84*a).toFixed(3);w.style.transform='none';w.style.filter='none'});
-      if(r.top<=0){var z=cl((k-.47)/.12);t.style.transform='scale('+(1+.04*z).toFixed(4)+')';t.style.opacity=(1-z).toFixed(3);if(k>=.6)finish(true)}else t.style.transform=''}
+      if(r.top<=0){var z=cl((k-.36)/.14);t.style.transform='scale('+(1+.04*z).toFixed(4)+')';t.style.opacity=(1-z).toFixed(3);if(k>=.5)finish(true)}else t.style.transform=''}
     function on(){if(!q)q=requestAnimationFrame(f)}
     size();window.addEventListener('resize',function(){size();on()});
     if(matchMedia('(prefers-reduced-motion: reduce)').matches||/rapport=/.test(location.hash)||sc.getBoundingClientRect().top<-20){im.classList.add('built');finish(false);return}

@@ -1117,12 +1117,14 @@ button svg,button i,button img{pointer-events:none}
   .hu-dots{grid-template-columns:repeat(10,1fr);gap:7px}.hu-dots i{width:auto;aspect-ratio:1;height:auto}
   .hu-turn{flex-direction:column;align-items:flex-start;gap:26px;padding-top:56px}
 }
-/* 11u20: desktop shows only whole tiles, three per view, paged by the arrows */
+/* 10 dec 14u15: three tiles fill the width, the fourth peeks in; the row runs to the screen edges; the arrows page by three */
 @media (min-width:761px){
-  .hu-row{margin:0 var(--pad,6vw);padding:4px 0 8px;scroll-padding-left:0;overflow-x:auto;clip-path:inset(-30px 0 -30px 0)}
-  .hu-pad{display:none}
+  .hu-row{margin:0;padding:4px var(--pad,6vw) 8px;scroll-padding-left:var(--pad,6vw)}
+  .hu-pad{display:block;flex:0 0 1px}
   .hu-t{flex:0 0 calc((100% - 40px) / 3)}
 }
+/* vertical scrolling over the row always scrolls the page; only sideways moves the row */
+.hu-row{overflow-y:hidden;touch-action:pan-x pan-y}
 @media (prefers-reduced-motion:reduce){.hu-h,.hu-t,.hu-turn{opacity:1;transform:none;transition:none}.hu-few .hu-dots i{transition:none;animation:none!important}}
 
 /* 23u20: our approach */
@@ -2677,10 +2679,10 @@ button svg,button i,button img{pointer-events:none}
     h+='<div class="hu-turn"><p><span class="m">'+T.turn[0]+'</span> '+T.turn[1]+'</p><a class="hu-cta" href="#challenge">'+T.cta+' <i aria-hidden="true">↓</i></a></div>';
     root.innerHTML=h;
     var row=document.getElementById('hu-row');
-    [].forEach.call(root.querySelectorAll('.hu-a'),function(b){b.addEventListener('click',function(){var t=row.querySelector('.hu-t');row.scrollBy({left:(+b.dataset.d)*(innerWidth>760?row.clientWidth+20:((t?t.offsetWidth:360)+20)),behavior:'smooth'})})});
+    [].forEach.call(root.querySelectorAll('.hu-a'),function(b){b.addEventListener('click',function(){var t=row.querySelector('.hu-t');row.scrollBy({left:(+b.dataset.d)*(innerWidth>760?row.clientWidth-2*parseFloat(getComputedStyle(row).paddingLeft)+20:((t?t.offsetWidth:360)+20)),behavior:'smooth'})})});
     function edge(){var a=root.querySelectorAll('.hu-a');a[0].disabled=row.scrollLeft<8;a[1].disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-8}
     row.addEventListener('scroll',edge,{passive:true});edge();
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.45});
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);if(e.target.classList.contains('hu-t'))[].forEach.call(root.querySelectorAll('.hu-t'),function(t){t.classList.add('on')})}})},{threshold:.45});
       var hf=document.getElementById('hu-few');new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();setTimeout(function(){hf.classList.add('s2')},3400)}},{threshold:.45}).observe(hf);io.observe(hf);[].forEach.call(root.querySelectorAll('.hu-t,.hu-h,.hu-turn'),function(el){io.observe(el)})}
     else [].forEach.call(root.querySelectorAll('.hu-few,.hu-t,.hu-h,.hu-turn'),function(el){el.classList.add('on')});
   })();

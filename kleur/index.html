@@ -1853,6 +1853,21 @@ button svg,button i,button img{pointer-events:none}
 /* 10 dec (Glenn): '1 à 2 op 100' and 'Niet omdat ze zwak zijn…' in one frame */
 .hu-turn.in-few{grid-column:1/-1;padding:clamp(28px,4vh,40px) 0 0;margin-top:8px;border-top:1px solid rgba(245,245,247,.1);opacity:1;transform:none}
 .hu-turn.in-few p{font-size:clamp(24px,calc(2.6*var(--vu)),38px)}
+
+/* 10 dec (Glenn): both numbers side by side, both colours stay; the 39 become rings; less text; sources aligned with the bottom of the dots */
+.hu-few{align-items:stretch}
+.hu-few .hu-ft{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.hu-few .hu-st{grid-template-columns:auto auto;justify-content:start;column-gap:clamp(32px,5vw,72px)}
+.hu-few .hu-st>div{grid-area:auto!important}
+.hu-few.s2 .hu-b0{opacity:1!important;transform:none!important}
+.hu-few .hu-fn{font-size:clamp(48px,calc(5.6*var(--vu)),84px)}
+.hu-few .hu-fsub{display:none}
+.hu-few.s2 .hu-dots i.w{background:transparent;box-shadow:inset 0 0 0 2px rgba(245,245,247,.7)}
+.hu-few.s2 .hu-dots i.k{background:#55c7c7;box-shadow:0 0 14px rgba(85,199,199,.6)}
+.hu-few .hu-dot.w{background:transparent;box-shadow:inset 0 0 0 2px rgba(245,245,247,.75)}
+.hu-few .hu-src{margin-top:auto;padding-top:24px}
+.hu-few .hu-src b{margin-right:4px}
+@media (max-width:760px){.hu-few .hu-st{grid-template-columns:1fr 1fr;column-gap:18px}.hu-few .hu-fn{font-size:40px}.hu-few .hu-src{cursor:pointer}.hu-few .hu-src span{display:none}.hu-few .hu-src.open span{display:inline}.hu-few .hu-src b{color:#55c7c7}}
 </style>
 </head>
 <body>
@@ -2758,7 +2773,7 @@ button svg,button i,button img{pointer-events:none}
         {img:'hu-love',n:'+50%',t:'kans op erectieproblemen',m:'bij mannen die roken. Stoppen helpt.',src:['Bron:','Cao e.a., PLOS ONE 2013 (meta-analyse)']},
         {art:'breath',n:'Adem',big:1,t:'en energie komen terug.',m:'1 tot 12 maanden na het stoppen: minder hoesten, minder kortademig.',src:['Bron:','American Cancer Society']}
       ],
-      few:[['39','op 100','wil stoppen binnen het jaar.'],['1 à 2','op 100','houdt het op eigen kracht een jaar vol.']],fewsub:'Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.',fewsrc:['Bronnen:','Sciensano, Gezondheidsenquête 2023-24 · Hughes e.a., Addiction 2004 · berekend: 39 × 3 à 5%'],
+      few:[['39','op 100','wil stoppen binnen het jaar.'],['1 à 2','op 100','houdt het op eigen kracht een jaar vol.']],fewsub:'Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.',fewsrc:['Bronnen:','Sciensano, Gezondheidsenquête 2023-24 · Hughes e.a., Addiction 2004'],
       lg:['wil stoppen','houdt het alleen vol'],
       turn:['Niet omdat ze zwak zijn.','Maar omdat een product <span>ontworpen is om hen vast te houden.</span>'],cta:'Dit is de uitdaging'
     }:{
@@ -2775,7 +2790,7 @@ button svg,button i,button img{pointer-events:none}
         {img:'hu-love',n:'+50%',t:'risk of erection problems',m:'in men who smoke. Quitting helps.',src:['Source:','Cao et al., PLOS ONE 2013 (meta-analysis)']},
         {art:'breath',n:'Breath',big:1,t:'and energy come back.',m:'1 to 12 months after quitting: less coughing, less short of breath.',src:['Source:','American Cancer Society']}
       ],
-      few:[['39','in 100','want to quit within the year.'],['1 to 2','in 100','make it a year on their own.']],fewsub:'A quit attempt without help succeeds only 3 to 5 times in 100.',fewsrc:['Sources:','Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004 · calculated: 39 × 3 to 5%'],
+      few:[['39','in 100','want to quit within the year.'],['1 to 2','in 100','make it a year on their own.']],fewsub:'A quit attempt without help succeeds only 3 to 5 times in 100.',fewsrc:['Sources:','Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004'],
       lg:['want to quit','make it alone'],
       turn:['Not because they are weak.','But because a product <span>was designed to hold on to them.</span>'],cta:'This is the challenge'
     };
@@ -2790,7 +2805,7 @@ button svg,button i,button img{pointer-events:none}
     h+='<div class="hu-nav"><button type="button" class="hu-a" data-d="-1" aria-label="'+T.prev+'">‹</button><button type="button" class="hu-a" data-d="1" aria-label="'+T.next+'">›</button></div>';
     var dots='';for(var i=0;i<100;i++)dots+='<i class="'+(i<2?'w k':i<39?'w':'')+'" style="--d:'+((i%10)*.025+Math.floor(i/10)*.045).toFixed(3)+'s"></i>';
     // two beats on the same 100 dots: first who wants to quit (white), then who makes it alone (turquoise); the dot before each line is the colour in the grid
-    h+='<div class="hu-few" id="hu-few"><div class="hu-dots" aria-hidden="true">'+dots+'</div><div class="hu-ft"><div class="hu-st">'+T.few.map(function(f,k){return '<div class="hu-b'+k+'"><div class="hu-fn">'+f[0]+'<small> '+f[1]+'</small></div><p class="hu-fl"><i class="hu-dot '+(k?'k':'w')+'"></i>'+f[2]+'</p></div>'}).join('')+'</div><p class="hu-fsub">'+T.fewsub+'</p><p class="hu-s">'+ICO+'<span><b>'+T.fewsrc[0]+'</b> '+T.fewsrc[1]+'</span></p></div>'+
+    h+='<div class="hu-few" id="hu-few"><div class="hu-dots" aria-hidden="true">'+dots+'</div><div class="hu-ft"><div class="hu-st">'+T.few.map(function(f,k){return '<div class="hu-b'+k+'"><div class="hu-fn">'+f[0]+'<small> '+f[1]+'</small></div><p class="hu-fl"><i class="hu-dot '+(k?'k':'w')+'"></i>'+f[2]+'</p></div>'}).join('')+'</div><p class="hu-s hu-src" onclick="this.classList.toggle(\'open\')">'+ICO+'<b>'+T.fewsrc[0]+'</b><span> '+T.fewsrc[1]+'</span></p></div>'+
       '<div class="hu-turn in-few"><p><span class="m">'+T.turn[0]+'</span> '+T.turn[1]+'</p><a class="hu-cta" href="#challenge">'+T.cta+' <i aria-hidden="true">↓</i></a></div></div>';
     root.innerHTML=h;
     var row=document.getElementById('hu-row');

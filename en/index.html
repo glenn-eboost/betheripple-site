@@ -61,7 +61,7 @@ a{color:inherit}
 .topnav .links a{color:var(--mute);text-decoration:none;transition:color .2s}
 .topnav .links a:hover,.topnav .links a.on{color:var(--ink)}
 .topnav .cta{font-size:14px;padding:8px 16px;min-height:36px}
-.topnav .links a.go{color:#F1714D}.topnav .links a.go:hover,.topnav .links a.go.on{color:#ff9a7e}
+
 .rk-k:empty{display:none}
 .rip{position:fixed;inset:0;z-index:400;visibility:hidden;pointer-events:none;--x:50%;--y:0px;--r:2000px}
 .rip.on{visibility:visible;pointer-events:auto}
@@ -1848,6 +1848,10 @@ button svg,button i,button img{pointer-events:none}
 @media (min-width:761px){.ap-js{padding-bottom:var(--navgap)!important}}
 .u2-in{padding-bottom:var(--navgap)}
 @media (min-width:761px){.pn{background:none!important;border:0!important;padding:0!important}}
+
+/* 10 dec (Glenn): '1 à 2 op 100' and 'Niet omdat ze zwak zijn…' in one frame */
+.hu-turn.in-few{grid-column:1/-1;padding:clamp(28px,4vh,40px) 0 0;margin-top:8px;border-top:1px solid rgba(245,245,247,.1);opacity:1;transform:none}
+.hu-turn.in-few p{font-size:clamp(24px,calc(2.6*var(--vu)),38px)}
 </style>
 </head>
 <body>
@@ -2649,8 +2653,8 @@ button svg,button i,button img{pointer-events:none}
   // navigation: the link of the part you are reading lights up
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',nextstep:'approach',qa:'approach'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-    ['top','impact','calc','people','why','human','challenge','research','approach','nextstep','qa','behind'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    ['top','impact','calc','people','why','human','challenge','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
   }
 
 
@@ -2782,11 +2786,11 @@ button svg,button i,button img{pointer-events:none}
       var pic=c.art?art(c.art):'<div class="hu-ph"><img src="/'+c.img+'.jpg" alt="" loading="lazy" decoding="async"'+(c.pos?' style="object-position:'+c.pos+'"':'')+'></div>';
       h+='<article class="hu-t">'+pic+'<div class="hu-b"><div class="hu-n'+(c.big?' w':'')+'">'+c.n+'</div><p class="hu-l"><b>'+c.t+'</b> '+c.m+'</p><p class="hu-s">'+ICO+'<span><b>'+c.src[0]+'</b> '+c.src[1]+'</span></p></div></article>'});
     h+='<div class="hu-pad" aria-hidden="true"></div></div>';
-    h+='<div class="hu-nav"><button type="button" class="hu-a" data-d="-1" aria-label="'+T.prev+'">‹</button><button type="button" class="hu-a" data-d="1" aria-label="'+T.next+'">›</button><span>'+T.hint+'</span></div>';
+    h+='<div class="hu-nav"><button type="button" class="hu-a" data-d="-1" aria-label="'+T.prev+'">‹</button><button type="button" class="hu-a" data-d="1" aria-label="'+T.next+'">›</button></div>';
     var dots='';for(var i=0;i<100;i++)dots+='<i class="'+(i<2?'w k':i<39?'w':'')+'" style="--d:'+((i%10)*.025+Math.floor(i/10)*.045).toFixed(3)+'s"></i>';
     // two beats on the same 100 dots: first who wants to quit (white), then who makes it alone (turquoise); the dot before each line is the colour in the grid
-    h+='<div class="hu-few" id="hu-few"><div class="hu-dots" aria-hidden="true">'+dots+'</div><div class="hu-ft"><div class="hu-st">'+T.few.map(function(f,k){return '<div class="hu-b'+k+'"><div class="hu-fn">'+f[0]+'<small> '+f[1]+'</small></div><p class="hu-fl"><i class="hu-dot '+(k?'k':'w')+'"></i>'+f[2]+'</p></div>'}).join('')+'</div><p class="hu-fsub">'+T.fewsub+'</p><p class="hu-s">'+ICO+'<span><b>'+T.fewsrc[0]+'</b> '+T.fewsrc[1]+'</span></p></div></div>';
-    h+='<div class="hu-turn"><p><span class="m">'+T.turn[0]+'</span> '+T.turn[1]+'</p><a class="hu-cta" href="#challenge">'+T.cta+' <i aria-hidden="true">↓</i></a></div>';
+    h+='<div class="hu-few" id="hu-few"><div class="hu-dots" aria-hidden="true">'+dots+'</div><div class="hu-ft"><div class="hu-st">'+T.few.map(function(f,k){return '<div class="hu-b'+k+'"><div class="hu-fn">'+f[0]+'<small> '+f[1]+'</small></div><p class="hu-fl"><i class="hu-dot '+(k?'k':'w')+'"></i>'+f[2]+'</p></div>'}).join('')+'</div><p class="hu-fsub">'+T.fewsub+'</p><p class="hu-s">'+ICO+'<span><b>'+T.fewsrc[0]+'</b> '+T.fewsrc[1]+'</span></p></div>'+
+      '<div class="hu-turn in-few"><p><span class="m">'+T.turn[0]+'</span> '+T.turn[1]+'</p><a class="hu-cta" href="#challenge">'+T.cta+' <i aria-hidden="true">↓</i></a></div></div>';
     root.innerHTML=h;
     var row=document.getElementById('hu-row');
     [].forEach.call(root.querySelectorAll('.hu-a'),function(b){b.addEventListener('click',function(){var t=row.querySelector('.hu-t');row.scrollBy({left:(+b.dataset.d)*(innerWidth>760?row.clientWidth-2*parseFloat(getComputedStyle(row).paddingLeft)+20:((t?t.offsetWidth:360)+20)),behavior:'smooth'})})});

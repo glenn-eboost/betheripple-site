@@ -1863,7 +1863,7 @@ button svg,button i,button img{pointer-events:none}
 .hu-few .hu-fsub{display:none}
 .hu-few.s2 .hu-dots i.w{background:transparent;box-shadow:inset 0 0 0 2px rgba(245,245,247,.7)}
 .hu-few.s2 .hu-dots i.k{background:#55c7c7;box-shadow:0 0 14px rgba(85,199,199,.6)}
-.hu-few .hu-dot.w{background:transparent;box-shadow:inset 0 0 0 2px rgba(245,245,247,.75)}
+.hu-few .hu-dot{transition:background .6s ease,box-shadow .6s ease}.hu-few .hu-dot.w{background:rgba(245,245,247,.85);box-shadow:none}.hu-few.s2 .hu-dot.w{background:transparent;box-shadow:inset 0 0 0 2px rgba(245,245,247,.75)}.hu-few:not(.s2) .hu-dot.k{background:rgba(245,245,247,.24);box-shadow:none}.hu-few.s2 .hu-dot.k{transition-delay:.5s}
 .hu-few .hu-src{margin-top:auto;padding-top:24px}
 .hu-few .hu-src b{margin-right:4px}
 @media (max-width:760px){.hu-few .hu-st{grid-template-columns:1fr 1fr;column-gap:18px}.hu-few .hu-fn{font-size:40px}.hu-few .hu-src{cursor:pointer}.hu-few .hu-src span{display:none}.hu-few .hu-src.open span{display:inline}.hu-few .hu-src b{color:#55c7c7}}
@@ -1884,6 +1884,17 @@ button svg,button i,button img{pointer-events:none}
 .nx-g .nx-c b+span{margin-bottom:18px}.nx-c .nx-facts{margin-bottom:18px}
 .nx-c.w em{background:#1b232e;border-color:#1b232e;color:#fff}
 .nx-c:hover em{transform:translateX(2px)}.nx-c:not(.w):hover em{background:rgba(255,255,255,.14)}
+
+/* 10 dec (Glenn): the chart took too much attention — all attention goes to the numbers. The time chart is now a quiet, low strip */
+@media (min-width:761px){.org-chart{height:clamp(96px,16vh,150px);margin-top:0}}
+.org-bars{gap:2px}
+.org-bars i{background:rgba(245,245,247,.07);border-radius:3px 3px 1px 1px}
+.org-bars i.mk{background:rgba(245,245,247,.16)}
+.org-bars i.on{background:rgba(241,113,77,.55)}.org-bars i.mk.on{background:rgba(247,161,132,.75)}
+.org-hd{width:1.5px;background:rgba(245,245,247,.6)}
+.org-hd::after{width:16px;height:16px;margin-left:-8px;bottom:-8px;box-shadow:0 0 0 5px rgba(245,245,247,.12)}
+.org-hd i{display:none}
+.hu-few .hu-fl{align-items:flex-start}.hu-few .hu-fl .hu-dot{margin-top:.32em}
 </style>
 </head>
 <body>

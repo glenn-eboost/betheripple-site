@@ -3375,7 +3375,7 @@ button svg,button i,button img{pointer-events:none}
     (function(){var tk=0;function up(){tk=0;var r=nx.getBoundingClientRect(),h=innerHeight,q=(h*.92-r.top)/(h*.55);q=q<0?0:q>1?1:q;q=q*q*(3-2*q);nx.style.setProperty('--nxp',q.toFixed(3))}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)nxDraw()},{threshold:.1}).observe(nx);
     qa.innerHTML='<div class="qa-in" data-clarity-mask="true"><div class="nx-k t">'+T.qk+'</div><h2 class="qa-h">'+T.qh+'</h2><form class="qa-f" id="qa-f"><input id="qa-i" autocomplete="off" placeholder="'+T.ph+'" aria-label="'+T.ph+'"><button type="submit" aria-label="'+T.send+'">↑</button></form><div class="qa-s">'+T.sug.map(function(s){return '<button type="button">'+s+'</button>'}).join('')+'</div></div>';
-    function ask(q){q=q.trim();if(!q)return;if(window.askChat)askChat(q);document.getElementById('qa-i').value=''}
+    function ask(q){q=q.trim();if(!q)return;if(window.btrTake)btrTake(document.getElementById('qa-f'),'ask',q);else if(window.askChat)askChat(q);document.getElementById('qa-i').value=''}
     document.getElementById('qa-f').addEventListener('submit',function(e){e.preventDefault();ask(document.getElementById('qa-i').value)});
     [].forEach.call(qa.querySelectorAll('.qa-s button'),function(b){b.addEventListener('click',function(){ask(b.textContent)})});
   })();
@@ -3675,7 +3675,7 @@ button svg,button i,button img{pointer-events:none}
   (function(){
     var B=[
       {h:'Elke ripple begint bij één persoon.',s:'Glenn Jones',chips:['Founder van <b>be</b> the ripple','Psychotherapeut','25 jaar ondernemer','Ex-roker','Spreker']},
-      {h:'Drie bedrijven. Eén rode draad.',s:'Jones Events, e-boost en zijn praktijk als psychotherapeut. be the ripple, zijn nieuwe start-up, brengt die talenten samen.'},
+      {h:'3 bedrijven. 3 passies. Eén nieuwe missie.',s:'Jones Events, e-boost en zijn praktijk als psychotherapeut. be the ripple, zijn nieuwe start-up, brengt die talenten samen.'},
       {h:'Eerst onderzoek. Dan een eerste resultaat. Nu opschalen.',wide:true},
       {h:'Onze standaard.',s:'In alles wat we doen:'}
     ];
@@ -4023,7 +4023,7 @@ requestAnimationFrame(tick);
   var NL=/^nl/.test(document.documentElement.lang),home=chat.parentNode,nextSib=chat.nextSibling,tmr=0;
   var T=NL?{k:'Jouw nicotine-impactrapport',co:'Voor',one:'per medewerker die rookt of vapet',many:' medewerkers die roken of vapen',yr:'per jaar',ev:'elk jaar opnieuw',dag:'per werkdag',f:['FTE extra aanwerving','dagen extra ziekteverzuim','u extra pauzes'],pk:'Jouw potentieel',pv:'± 6×',pt:'per deelnemer die stopt, op 3 jaar. Het exacte potentieel voor jouw organisatie leggen we samen voor.',gk:'Gegarandeerd',gv:'1,5×',gt:'minimale ROI, in het contract',nk:'Volgende stap',nb:'Plan een gesprek',empty:'Vul links je cijfers in. Je rapport groeit mee.',ai:'AI-assistent van be the ripple',rep:'Rapport',chat:'Gesprek'}
    :{k:'Your nicotine impact report',co:'For',one:'per employee who smokes or vapes',many:' employees who smoke or vape',yr:'a year',ev:'every year again',dag:'per working day',f:['FTE extra hires','days extra sick leave','h extra breaks'],pk:'Your potential',pv:'about 6×',pt:'per participant who quits, over 3 years. We work out the exact potential for your organisation together.',gk:'Guaranteed',gv:'1.5×',gt:'minimum ROI, in the contract',nk:'Next step',nb:'Book a call',empty:'Fill in your numbers on the left. Your report grows with you.',ai:'be the ripple AI assistant',rep:'Report',chat:'Conversation'};
-  inn.innerHTML='<div class="tk"><div class="tk-l" id="tk-l"><div class="tk-ai"><i></i>'+T.ai+'</div></div><div class="tk-r" id="tk-r"></div><div class="tk-sw" role="tablist"><button type="button" data-t="l" class="on">'+T.chat+'</button><button type="button" data-t="r">'+T.rep+'</button></div></div>';
+  inn.innerHTML='<div class="tk"><div class="tk-l" id="tk-l"><div class="tk-av"><picture><source type="image/webp" srcset="/glenn-avatar.webp"><img src="/glenn-avatar.jpg" alt="" width="52" height="52"></picture><div><b>Glenn Jones</b><span class="tk-ai"><i></i>'+T.ai+'</span></div></div></div><div class="tk-r" id="tk-r"></div><div class="tk-sw" role="tablist"><button type="button" data-t="l" class="on">'+T.chat+'</button><button type="button" data-t="r">'+T.rep+'</button></div></div>';
   var L=document.getElementById('tk-l'),R=document.getElementById('tk-r'),TK=inn.querySelector('.tk');
   function eu(v){return '€ '+Math.round(v).toLocaleString(NL?'nl-BE':'en-GB')}
   function draw(){var r=window.btrRep?btrRep():null;if(!r)return;var co=window.BTRCO;
@@ -4032,10 +4032,10 @@ requestAnimationFrame(tick);
       '<div class="tk-f"><div><b>'+r.f1(r.fte)+'</b><span>'+T.f[0]+'</span></div><div><b>'+r.fmt(r.sick)+'</b><span>'+T.f[1]+'</span></div><div><b>'+r.fmt(r.pause)+'</b><span>'+T.f[2]+'</span></div></div>'+(r.done?'':'<p class="tk-e">'+T.empty+'</p>')+'</section>'+
       '<section class="tk-s tk-2"><div><div class="tk-k2">'+T.gk+'</div><b class="tk-m">'+T.gv+'</b><p>'+T.gt+'</p></div><div><div class="tk-k2">'+T.pk+'</div><b class="tk-m">'+T.pv+'</b><p>'+T.pt+'</p></div></section>'+
       '<section class="tk-s tk-n2"><div class="tk-k2">'+T.nk+'</div><a class="tk-btn" href="mailto:glenn@joneshumaninnovation.be?subject='+encodeURIComponent(NL?'Gesprek over ons Nicotine Impact Rapport':'Call about our Nicotine Impact Report')+'">'+T.nb+'</a></section>'}
-  window.btrTake=function(btn,mode){if(!btn)btn=document.querySelector('.topnav .cta')||document.body;
+  window.btrTake=function(btn,mode,q){if(!btn)btn=document.querySelector('.topnav .cta')||document.body;
     L.appendChild(chat);chat.classList.add('in-rip','on');chat.classList.remove('min');chat.setAttribute('aria-hidden','false');
     draw();clearInterval(tmr);tmr=setInterval(draw,1200);TK.classList.remove('show-r');
-    openRip(btn);setTimeout(function(){if(mode==='pot'&&window.btrPotChat)btrPotChat();else if(mode==='meet'&&window.btrMeetChat)btrMeetChat();else if(window.btrChatStart)btrChatStart()},700)};
+    openRip(btn);setTimeout(function(){if(mode==='ask'&&q&&window.askChat)askChat(q);else if(mode==='pot'&&window.btrPotChat)btrPotChat();else if(mode==='meet'&&window.btrMeetChat)btrMeetChat();else if(window.btrChatStart)btrChatStart()},700)};
   window.btrTakeClose=function(){clearInterval(tmr);chat.classList.remove('in-rip');if(nextSib&&nextSib.parentNode===home)home.insertBefore(chat,nextSib);else home.appendChild(chat);setTimeout(function(){if(window.btrFold)btrFold()},50)};
   inn.querySelector('.tk-sw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TK.classList.toggle('show-r',b.dataset.t==='r');[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)})});
 })();
@@ -4067,6 +4067,29 @@ requestAnimationFrame(tick);
 .tk-sw{display:flex;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);gap:4px;padding:4px;border-radius:99px;background:rgba(245,245,247,.1)}.tk-sw button{border:0;background:none;color:#c9d0d8;font:700 14px Manrope,sans-serif;height:38px;padding:0 18px;border-radius:99px}.tk-sw button.on{background:#f5f5f7;color:#1b232e}.tk-2{grid-template-columns:1fr}}
 .bt-how{min-height:44px;padding:0 16px 0 18px!important;border:1px solid rgba(85,199,199,.45)!important;border-radius:99px}
 .bt-how:hover{background:rgba(85,199,199,.08)!important}
+
+/* 10 dec (Glenn): Hub layout — left Glenn's avatar and the conversation floating over the background, right a separate panel with the content */
+.tk{grid-template-columns:minmax(320px,440px) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.tk-av{display:flex;align-items:center;gap:14px;margin:0 0 18px 2px}
+.tk-av img{width:52px;height:52px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 2px rgba(85,199,199,.55),0 0 0 6px rgba(85,199,199,.12)}
+.tk-av b{display:block;font:700 17px Outfit,sans-serif;color:#f5f5f7}
+.tk-av .tk-ai{margin:3px 0 0;font:600 12.5px Manrope,sans-serif}
+.chat.in-rip{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:#f5f5f7}
+.chat.in-rip .ch{display:none}
+.chat.in-rip .cb{padding:6px 2px 10px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px);mask-image:linear-gradient(180deg,transparent 0,#000 40px)}
+.chat.in-rip .m{background:rgba(245,245,247,.08);color:#eef1f4;font-size:15.5px;backdrop-filter:blur(6px)}
+.chat.in-rip .m.u{background:#f5f5f7;color:#1b232e}
+.chat.in-rip .m a{color:#7fe0e0}
+.chat.in-rip .ty i{background:#9aa5b2}
+.chat.in-rip .ops button{border-color:rgba(245,245,247,.5);color:#f5f5f7}
+.chat.in-rip .ops button.p{background:#f5f5f7;border-color:#f5f5f7;color:#1b232e}
+.chat.in-rip .cf{border-top:0;padding:12px 0 0}
+.chat.in-rip .cf input{background:rgba(245,245,247,.07);border-color:rgba(245,245,247,.16);color:#f5f5f7;padding:14px 20px}
+.chat.in-rip .cf input::placeholder{color:#8a95a3}.chat.in-rip .cf input:focus{outline:none;border-color:#55c7c7}
+.chat.in-rip .cf button{width:50px;height:50px;background:#55c7c7;color:#1b232e}
+.tk-r{padding:clamp(24px,3vw,40px);border-radius:32px;background:linear-gradient(160deg,rgba(245,245,247,.06),rgba(245,245,247,.02));border:1px solid rgba(245,245,247,.09)}
+.tk-r .tk-s{background:rgba(245,245,247,.05)}
+@media (max-width:860px){.tk-r{padding:20px;border-radius:24px}.tk-av{margin-bottom:10px}}
 </style>
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */

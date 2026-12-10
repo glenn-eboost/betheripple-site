@@ -1638,6 +1638,76 @@ button svg,button i,button img{pointer-events:none}
   .rp-g{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.rp-bg,.rp-core,.rp-l,.rp-tx{transition:none}}
+
+/* 2b · Stories from the workplace: a wheel of round photos to the right of the numbers */
+.wst{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.st-w{position:absolute;left:0;top:0;width:100%;height:100%}
+.st-arc{position:absolute;border-radius:50%;border:1.5px dashed rgba(245,245,247,.14);opacity:0;transition:opacity .6s ease;pointer-events:none}
+.impact.st-on .st-arc{opacity:1}
+.st-i{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;overflow:hidden;cursor:pointer;pointer-events:auto;opacity:0;background:#28313D;box-shadow:0 0 0 8px rgba(245,245,247,.05),0 30px 70px rgba(0,0,0,.45);transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease,filter .7s ease;will-change:transform}
+.st-i img{width:100%;height:100%;object-fit:cover;display:block}
+.st-i.n{filter:saturate(.6) brightness(.75)}
+.st-i:focus-visible{outline:3px solid #55C7C7;outline-offset:6px}
+.impact:not(.st-ready) .st-i{transition:none}
+.st-hint{position:absolute;display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#55C7C7;font:600 25px/1.1 Hand,cursive;transform:rotate(-2deg);text-align:right;opacity:0;transition:opacity .8s ease .4s;pointer-events:none}
+.st-hint svg{width:46px;height:40px;margin-right:24px}
+.impact.st-ready:not(.st-on):not(.calc-on) .st-hint{opacity:1}
+.st-tx{position:absolute;max-width:440px;text-align:left;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.impact.st-on .st-tx{opacity:1;visibility:visible;transition:opacity .5s ease}
+.st-tx>*{opacity:0;transform:translateY(14px)}
+.st-tx.in>*{animation:stIn .8s cubic-bezier(.2,.8,.2,1) both}
+.st-tx.in>*:nth-child(2){animation-delay:.12s}.st-tx.in>*:nth-child(3){animation-delay:.24s}.st-tx.in>*:nth-child(4){animation-delay:.36s}.st-tx.in>*:nth-child(5){animation-delay:.48s}
+@keyframes stIn{to{opacity:1;transform:none}}
+.st-k{font:600 15px/1.3 Manrope,sans-serif;color:#9aa5b2;margin-bottom:14px}
+.st-lab{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:rgba(245,245,247,.08);border:1px solid rgba(245,245,247,.14);font:600 15px/1.25 Manrope,sans-serif;color:#E6EAEE;margin-bottom:22px}
+.st-lab i{width:9px;height:9px;border-radius:50%;background:#F1714D;flex:none}
+.st-line{margin:0;font:700 clamp(28px,2.5vw,38px)/1.14 Outfit,sans-serif;letter-spacing:-.025em;color:#F5F5F7;text-wrap:balance}
+.st-sub{margin:14px 0 0;font:600 clamp(19px,1.5vw,23px)/1.35 Outfit,sans-serif;letter-spacing:-.01em;color:#9aa5b2;text-wrap:balance}
+.st-ft{display:flex;align-items:center;gap:14px;margin-top:26px}
+.st-who{font:500 14.5px/1.4 Manrope,sans-serif;color:#A9B1BC}
+.st-real{flex:none;display:inline-flex;align-items:center;gap:12px;padding:0;border:0;background:none;color:#F5F5F7;cursor:pointer;font:600 15px Manrope,sans-serif}
+.st-real i{width:48px;height:48px;border-radius:50%;background:#F5F5F7;color:#1B232E;display:flex;align-items:center;justify-content:center;transition:background-color .25s}
+.st-real i svg{width:20px;height:20px}
+.st-real:hover i{background:#fff}
+.st-nav{position:absolute;left:50%;bottom:clamp(18px,3.4vh,34px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;pointer-events:auto;opacity:0;transition:opacity .8s ease;margin:0}
+.impact.st-ready:not(.calc-on) .st-nav{opacity:1}
+.impact.calc-on .wst{display:none}
+.st-nav .org-how{margin:0;white-space:nowrap;flex:none}
+.st-nav .s-segs .grp.cij .gd{display:none}
+.st-nav .s-segs .grp.cij{padding-right:16px}
+/* desktop: shift the numbers left and dim them while a story is open */
+.impact .im-a{transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease}
+.impact.st-on .im-a{transform:translateX(var(--stx,-60vw));opacity:.32;cursor:pointer}
+.impact.st-on .im-a *{pointer-events:none}
+.impact .org-cta{display:none}
+@media (max-width:760px){
+  .st-hint{font-size:19px;max-width:150px}.st-hint svg{width:36px;height:30px;margin-right:12px}
+  .st-tx{left:20px!important;right:20px;max-width:none;text-align:center}
+  .st-k{margin-bottom:10px}.st-lab{font-size:13.5px;padding:6px 12px;margin-bottom:14px}
+  .st-line{font-size:24px}.st-sub{font-size:17px;margin-top:10px}
+  .st-ft{justify-content:center;margin-top:18px;flex-direction:column;gap:12px}
+  .impact.st-on .im-a{transform:translateX(-100vw);opacity:0}
+  .st-nav{bottom:16px;gap:8px}
+  .st-nav .org-how span{display:none}.st-nav .org-how{padding:0;width:40px;height:40px;justify-content:center}.st-nav .org-how .chev{display:none}
+}
+@media (prefers-reduced-motion:reduce){.st-i,.impact .im-a{transition:none}.st-tx.in>*{animation:none;opacity:1;transform:none}}
+.st-ov{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none}
+.st-ov.on{visibility:visible;pointer-events:auto}
+.st-ov-bg{position:absolute;inset:0;background:rgba(15,20,27,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .4s ease}
+.st-ov.on .st-ov-bg{opacity:1}
+.st-ov-c{position:relative;width:min(760px,100%);max-height:calc(100vh - 80px);overflow:auto;background:#F5F5F7;color:#1B232E;border-radius:32px 32px 0 0;padding:44px 52px 52px;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.st-ov.on .st-ov-c{transform:none}
+.st-ov-x{position:absolute;top:18px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#E4E6EA;color:#1B232E;font:500 26px/1 Manrope,sans-serif;cursor:pointer}
+.st-ov-k{font:700 15px Manrope,sans-serif;color:#2F8F8F;margin-bottom:10px}
+.st-ov-h{margin:0 0 22px;font:700 30px/1.15 Outfit,sans-serif;letter-spacing:-.02em}
+.st-ov-q{margin:0;padding:26px 28px;border-radius:22px;background:#fff;font:500 21px/1.5 Outfit,sans-serif;letter-spacing:-.005em;color:#1B232E;position:relative}
+.st-ov-q:before{content:"“";position:absolute;left:18px;top:-6px;font:700 64px/1 Outfit,sans-serif;color:#55C7C7}
+.st-ov-q p{margin:0 0 12px}.st-ov-q p:last-child{margin:0}
+.st-ov-m{margin-top:16px;font:500 14.5px/1.5 Manrope,sans-serif;color:#5B6573}
+.st-ov-shot{display:block;width:100%;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.st-ov-open{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:99px;border:0;background:#1B232E;color:#F5F5F7;font:700 15px Manrope,sans-serif;cursor:pointer}
+.st-ov-fr{display:block;width:100%;height:min(680px,70vh);border:0;border-radius:16px;background:#fff}
+@media (max-width:760px){.st-ov-c{padding:34px 22px 34px;border-radius:26px 26px 0 0}.st-ov-h{font-size:24px;padding-right:40px}.st-ov-q{font-size:18px;padding:22px 20px}}
 </style>
 </head>
 <body>
@@ -2908,6 +2978,95 @@ button svg,button i,button img{pointer-events:none}
     if(!RM){sec.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var now=performance.now();if(now-lastMv<140)return;lastMv=now;var b=sec.getBoundingClientRect();emit(e.clientX-b.left,e.clientY-b.top,false);go()});
       sec.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;var b=sec.getBoundingClientRect();emit(e.clientX-b.left,e.clientY-b.top,true);go()})}
     setTimeout(geo,600);addEventListener('load',geo);
+  })();
+  // 2b · Stories from the workplace, to the right of the numbers. Real stories only: what someone told us, or a real post.
+  (function(){var im=document.getElementById('impact');if(!im)return;
+    var NL=/^nl/.test(document.documentElement.lang),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var base={img:'/st-sales',col:'#F1714D',
+      lab:NL?'Omzet verloren in de afsluitfase':'Revenue lost at the closing stage',
+      line:NL?'Net als ik moest closen, wou ik maar één ding: een sigaret.':'Right when I had to close, I wanted one thing: a cigarette.',
+      sub:NL?'Zo verloor ik contracten. Of verkocht ik te goedkoop.':'It cost me contracts. Or I sold too cheaply.',
+      who:NL?'Accountmanager, ex-roker · een relatie van Glenn Jones':'Account manager, ex-smoker · an acquaintance of Glenn Jones',
+      real:{type:'told',
+        h:NL?'Zoals hij het Glenn vertelde':'As he told it to Glenn',
+        q:NL?['Vroeger, toen ik nog rookte, moest ik een verkoopgesprek soms afronden. Net in de afsluitfase, omdat de drang naar een sigaret te groot werd.','Ik heb zo letterlijk contracten verloren, of te goedkoop verkocht. Het is alsof je dringend naar het toilet moet.']
+          :['Back when I smoked, I sometimes had to wrap up a sales meeting. Right at the closing stage, because the urge for a cigarette got too strong.','I literally lost contracts that way, or sold too cheaply. It is like urgently needing the toilet.'],
+        m:NL?'Verteld aan Glenn Jones in december 2026. Zijn naam laten we weg; de woorden zijn van hem.':'Told to Glenn Jones in December 2026. We leave out his name; the words are his.'}};
+    // one real story for now, repeated for this test; each new story gets its own object (type 'told', or 'post' with shot and LinkedIn urn)
+    var S=[base,base,base,base,base,base],N=S.length;
+    var T=NL?{k:'Echte verhalen van de werkvloer',hint:'3. Niet elk verlies staat in cijfers.',real:'Het echte verhaal',cij:'De cijfers',ver:'Verhalen',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
+      :{k:'Real stories from the workplace',hint:'3. Not every loss shows up in numbers.',real:'The real story',cij:'The numbers',ver:'Stories',of:' of ',open:'View the original post',x:'Close'};
+    var QI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5C4 8.4 6.3 6 9.6 5.4l.6 1.8C8.4 7.8 7.4 9 7.3 10.6H10V18H4v-5.5zm10 0c0-4.1 2.3-6.5 5.6-7.1l.6 1.8c-1.8.6-2.8 1.8-2.9 3.4H20V18h-6v-5.5z" fill="currentColor"/></svg>';
+    var st=document.createElement('div');st.className='wst';st.id='st';st.setAttribute('aria-label',T.k);
+    var arrow='<svg viewBox="0 0 46 40" fill="none" aria-hidden="true"><path d="M6 4 C 26 4, 38 14, 40 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M33 27 L40 34 L44 25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    st.innerHTML='<div class="st-w"><div class="st-arc"></div>'+S.map(function(o,k){return '<button type="button" class="st-i" data-k="'+k+'" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"><picture><source type="image/webp" srcset="'+o.img+'.webp"><img src="'+o.img+'.jpg" alt="" loading="lazy" decoding="async"></picture></button>'}).join('')+'</div>'+
+      '<div class="st-hint">'+'<span>'+T.hint+'</span>'+arrow+'</div>'+
+      '<div class="st-tx" id="st-tx" aria-live="polite"></div>'+
+      '<div class="hl-ctrl st-nav" id="st-nav"><div class="s-segs gs" role="tablist" aria-label="'+T.k+'"><div class="grp cij on"><button type="button" class="gl" data-g="0">'+T.cij+'</button><span class="gd"></span></div><div class="grp ver"><button type="button" class="gl" data-g="1">'+T.ver+'</button><span class="gd">'+S.map(function(o,k){return '<button type="button" data-k="'+k+'" role="tab" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"></button>'}).join('')+'</span></div></div></div>';
+    im.appendChild(st);
+    var how=document.getElementById('o-how'),nav=document.getElementById('st-nav');if(how)nav.insertBefore(how,nav.firstChild);
+    var items=[].slice.call(st.querySelectorAll('.st-i')),arc=st.querySelector('.st-arc'),hint=st.querySelector('.st-hint'),tx=document.getElementById('st-tx'),dots=[].slice.call(nav.querySelectorAll('.gd button')),
+      gC=nav.querySelector('.grp.cij'),gV=nav.querySelector('.grp.ver');
+    var cur=0,open=false,y0=0;
+    function M(){return innerWidth<=760}
+    function lay(){var W=im.clientWidth,H=im.clientHeight,m=M(),nv=56;
+      var sz=m?Math.min(210,W*.54):Math.min(320,H*.36),R=m?W*.78:Math.max(460,H*.62),step=m?36:34;
+      var pcx,pcy,ccx,ccy;
+      if(m){pcx=W/2;pcy=nv+24+sz/2;ccx=pcx;ccy=pcy+R}
+      else{pcy=nv+(H-nv)*.47;pcx=open?W*.39:W-72+sz/2;ccx=pcx+R;ccy=pcy}
+      if(m&&!open){pcx=W-40+sz/2;pcy=nv+(H-nv)*.6;ccx=pcx+R;ccy=pcy}
+      st.style.setProperty('--sz',sz+'px');
+      arc.style.cssText='left:'+(ccx-R)+'px;top:'+(ccy-R)+'px;width:'+(2*R)+'px;height:'+(2*R)+'px';
+      items.forEach(function(el,k){var d=k-cur,a,sc=d===0?1:.42,op=d===0?1:Math.abs(d)===1?.55:0;
+        if(!open)op=d===0?1:0;
+        if(m&&open){a=-Math.PI/2+d*step*Math.PI/180}else a=Math.PI+d*step*Math.PI/180;
+        var x=ccx+R*Math.cos(a),y=ccy+R*Math.sin(a);
+        if(!im.classList.contains('st-ready'))op=0;
+        el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc+')';el.style.opacity=op;el.style.pointerEvents=op>0?'':'none';el.classList.toggle('n',d!==0);
+        el.tabIndex=(d===0||open)&&op>0?0:-1});
+      hint.style.right=(m?18:40)+'px';hint.style.top=(pcy-sz/2-(m?84:104))+'px';
+      if(!m){tx.style.left=(pcx+sz/2+56)+'px';tx.style.top=(pcy-sz*.42)+'px';tx.style.maxWidth=Math.min(460,W-(pcx+sz/2+56)-60)+'px';
+        im.style.setProperty('--stx',(-Math.round(W*.62))+'px')}
+      else{tx.style.top=(pcy+sz/2+34)+'px'}}
+    function text(){var o=S[cur];
+      tx.innerHTML='<div class="st-k">'+T.k+'</div><div><span class="st-lab"><i style="background:'+o.col+'"></i>'+o.lab+'</span></div><p class="st-line">'+o.line+'</p><p class="st-sub">'+o.sub+'</p>'+
+        '<div class="st-ft"><button type="button" class="st-real" id="st-real"><i>'+QI+'</i><span>'+T.real+'</span></button><span class="st-who">'+o.who+'</span></div>';
+      tx.classList.remove('in');void tx.offsetWidth;tx.classList.add('in');
+      document.getElementById('st-real').addEventListener('click',function(){real(S[cur])})}
+    function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open);
+      dots.forEach(function(b,k){var on=open&&k===cur;b.setAttribute('aria-selected',on?'true':'false');b.style.setProperty('--p',on?1:0)})}
+    function go(k){if(k<0||k>=N)return false;if(open&&k===cur)return false;cur=k;if(!open){open=true;y0=scrollY;im.classList.add('st-on')}lay();text();paint();return true}
+    function shut(){if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
+    items.forEach(function(el){el.addEventListener('click',function(){var k=+el.dataset.k;if(!open||k!==cur)go(k);else real(S[cur])})});
+    dots.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.k)})});
+    nav.querySelector('.cij .gl').addEventListener('click',shut);nav.querySelector('.ver .gl').addEventListener('click',function(){go(open?cur:0)});
+    document.getElementById('im-a').addEventListener('click',function(e){if(open){e.preventDefault();e.stopPropagation();shut()}},true);
+    // wheel over a photo turns the wheel; at either end the page simply scrolls on
+    var lastW=0;st.querySelector('.st-w').addEventListener('wheel',function(e){if(!open||M())return;var d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<4)return;
+      var k=cur+(d>0?1:-1);if(k<0||k>=N)return;e.preventDefault();var now=Date.now();if(now-lastW<700)return;lastW=now;go(k)},{passive:false});
+    // swipe: left opens the stories, then turns the wheel; right goes back
+    var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});
+    im.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
+      if(dx<0){if(!open)go(0);else go(cur+1)}else{if(open&&cur>0&&M())go(cur-1);else shut()}},{passive:true});
+    addEventListener('keydown',function(e){if(!open||document.querySelector('.st-ov.on'))return;if(e.key==='ArrowDown'||e.key==='ArrowRight'){if(go(cur+1))e.preventDefault()}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){if(cur===0){shut();e.preventDefault()}else if(go(cur-1))e.preventDefault()}else if(e.key==='Escape')shut()});
+    // scrolling the page on always brings the numbers back
+    addEventListener('scroll',function(){if(open&&Math.abs(scrollY-y0)>70)shut()},{passive:true});
+    // show the peek only once the numbers have finished building
+    var rdy=setInterval(function(){if(im.classList.contains('build2')||im.classList.contains('built')){clearInterval(rdy);setTimeout(function(){im.classList.add('st-ready');lay()},RM?0:2600)}},300);
+    addEventListener('resize',lay);lay();paint();
+    // the real story: their words, or the real post (screenshot with name and photo blurred; the original only as an official embed in an overlay)
+    var ov=document.createElement('div');ov.className='st-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-hidden','true');
+    ov.innerHTML='<div class="st-ov-bg"></div><div class="st-ov-c"><button type="button" class="st-ov-x" aria-label="'+T.x+'">×</button><div id="st-ov-in"></div></div>';document.body.appendChild(ov);
+    var lastF=null;function shutOv(){ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';var f=ov.querySelector('iframe');if(f)f.remove();if(lastF)try{lastF.focus({preventScroll:true})}catch(e){}}
+    ov.querySelector('.st-ov-bg').addEventListener('click',shutOv);ov.querySelector('.st-ov-x').addEventListener('click',shutOv);
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))shutOv()});
+    function real(o){var r=o.real,h='<div class="st-ov-k">'+T.real+'</div><h3 class="st-ov-h">'+r.h+'</h3>';
+      if(r.type==='post'){h+='<img class="st-ov-shot" src="'+r.shot+'" alt="">'+(r.urn?'<button type="button" class="st-ov-open" id="st-ov-open">'+T.open+'</button>':'')}
+      else h+='<blockquote class="st-ov-q">'+r.q.map(function(p){return '<p>'+p+'</p>'}).join('')+'</blockquote>';
+      h+='<div class="st-ov-m">'+r.m+'</div>';
+      document.getElementById('st-ov-in').innerHTML=h;lastF=document.activeElement;ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
+      setTimeout(function(){try{ov.querySelector('.st-ov-x').focus({preventScroll:true})}catch(e){}},300);
+      var b=document.getElementById('st-ov-open');if(b)b.addEventListener('click',function(){b.outerHTML='<iframe class="st-ov-fr" src="https://www.linkedin.com/embed/feed/update/'+r.urn+'" title="LinkedIn" loading="lazy"></iframe>'})}
   })();
   // 7 · Next step (orange-pink) and questions (one big chat field)
   (function(){var nx=document.getElementById('nextstep'),qa=document.getElementById('qa');if(!nx||!qa)return;

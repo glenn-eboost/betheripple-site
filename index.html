@@ -683,7 +683,7 @@ section[hidden]{display:none!important}
 /* The challenge as an online ad (9 dec, 18u14): big type, word by word, slow Ken Burns on every photo, text always readable */
 @media (prefers-reduced-motion:no-preference){
 .hl-card .ph2 img,.hl-card .ph2 video{transition:none;transform:none;animation:kbA var(--kb,7s) linear both;animation-play-state:paused}
-.hl-card .ph2[data-k="1"] img,.hl-card .ph2[data-k="1"] video,.hl-card .ph2[data-k="3"] img{animation-name:kbB}
+.hl-card .ph2[data-k="0"] img,.hl-card .ph2[data-k="0"] video,.hl-card .ph2[data-k="2"] img{animation-name:kbB}
 .hl-card .ph2.cur img,.hl-card .ph2.cur video{animation-play-state:running}
 @keyframes kbA{from{transform:scale(1.16) translate(-1.6%,1%)}to{transform:scale(1.03) translate(1%,-.6%)}}
 @keyframes kbB{from{transform:scale(1.03) translate(1.4%,.4%)}to{transform:scale(1.16) translate(-1.4%,-1%)}}
@@ -872,8 +872,8 @@ section[hidden]{display:none!important}
 #challenge::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* first beat of the challenge: text bottom left, so the faces stay free */
-@media (min-width:761px){.hl-card.fl h2.line[data-k="0"]{top:auto!important;bottom:calc(72 * var(--u));left:calc(72 * var(--u))!important;font-size:calc(62 * var(--u))!important;width:calc(470 * var(--u))!important}
-  .fl .ph2[data-k="0"]::after{background:linear-gradient(0deg,rgba(8,12,18,.62) 0%,rgba(8,12,18,.22) 38%,rgba(8,12,18,0) 62%)}}
+@media (min-width:761px){.hl-card.fl h2.line[data-k="friends"]{top:auto!important;bottom:calc(72 * var(--u));left:calc(72 * var(--u))!important;font-size:calc(62 * var(--u))!important;width:calc(470 * var(--u))!important}
+  .fl .ph2[data-k="friends"]::after{background:linear-gradient(0deg,rgba(8,12,18,.62) 0%,rgba(8,12,18,.22) 38%,rgba(8,12,18,0) 62%)}}
 .rip-bg::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* 21u05 About the ripple: pause button; first photo runs to the card edges and melts into the card; name with chips */
@@ -1086,6 +1086,12 @@ button svg,button i,button img{pointer-events:none}
   .hu-few{grid-template-columns:1fr;padding:34px 24px;gap:28px;margin-top:48px}
   .hu-dots{grid-template-columns:repeat(10,1fr);gap:7px}.hu-dots i{width:auto;aspect-ratio:1;height:auto}
   .hu-turn{flex-direction:column;align-items:flex-start;gap:26px;padding-top:56px}
+}
+/* 11u20: desktop shows only whole tiles, three per view, paged by the arrows */
+@media (min-width:761px){
+  .hu-row{margin:0 var(--pad,6vw);padding:4px 0 8px;scroll-padding-left:0;overflow-x:auto;clip-path:inset(-30px 0 -30px 0)}
+  .hu-pad{display:none}
+  .hu-t{flex:0 0 calc((100% - 40px) / 3)}
 }
 @media (prefers-reduced-motion:reduce){.hu-h,.hu-t,.hu-turn{opacity:1;transform:none;transition:none}.hu-few .hu-dots i{transition:none;animation:none!important}}
 
@@ -1435,6 +1441,9 @@ button svg,button i,button img{pointer-events:none}
   .us-out{font-size:12.5px}
   .us-lab{height:22px;font-size:10px}.us-lab.w{font-size:11px}
 }
+
+/* 11u25: key words in the Flanders lines, kept together on one line */
+.fl h2.line .hlw{font-weight:inherit;color:#55C7C7;white-space:nowrap}.hl-card.fl h2.line .wd.hlw{color:#55C7C7}
 </style>
 </head>
 <body>
@@ -2139,8 +2148,8 @@ button svg,button i,button img{pointer-events:none}
     inp.style.width=(.6*Math.max(2,String(S.n).length)+.1).toFixed(2)+'em';
     render();if(window.saveBTR)saveBTR();
   }
-  $('minus').onclick=function(){var n=S.n;setN(n<=10?n-1:Math.ceil(n/5)*5-5)};
-  $('plus').onclick=function(){var n=S.n;setN(n<10?n+1:Math.floor(n/5)*5+5)};
+  $('minus').onclick=function(){var n=S.n;setN(Math.max(1,Math.ceil(n/10)*10-10))};
+  $('plus').onclick=function(){var n=S.n;setN(Math.floor(n/10)*10+10)};
   $('n').oninput=function(e){var v=parseInt(e.target.value,10);if(!isNaN(v))setN(v)};
   $('n').onblur=function(){$('n').value=S.n};
   $('seg').onclick=function(e){var b=e.target.closest('button');if(b){S.i=+b.dataset.k;render();if(window.saveBTR)saveBTR()}};
@@ -2340,7 +2349,7 @@ button svg,button i,button img{pointer-events:none}
     h+='<div class="hu-turn"><p><span class="m">'+T.turn[0]+'</span> '+T.turn[1]+'</p><a class="hu-cta" href="#approach">'+T.cta+' <i aria-hidden="true">↓</i></a></div>';
     root.innerHTML=h;
     var row=document.getElementById('hu-row');
-    [].forEach.call(root.querySelectorAll('.hu-a'),function(b){b.addEventListener('click',function(){var t=row.querySelector('.hu-t');row.scrollBy({left:(+b.dataset.d)*((t?t.offsetWidth:360)+20),behavior:'smooth'})})});
+    [].forEach.call(root.querySelectorAll('.hu-a'),function(b){b.addEventListener('click',function(){var t=row.querySelector('.hu-t');row.scrollBy({left:(+b.dataset.d)*(innerWidth>760?row.clientWidth+20:((t?t.offsetWidth:360)+20)),behavior:'smooth'})})});
     function edge(){var a=root.querySelectorAll('.hu-a');a[0].disabled=row.scrollLeft<8;a[1].disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-8}
     row.addEventListener('scroll',edge,{passive:true});edge();
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.45});
@@ -2770,11 +2779,10 @@ button svg,button i,button img{pointer-events:none}
   })();
   (function(){
     var B=[
-      {h:'Het begon met een vriend. Een feestje. Erbij horen.',img:'ch-friends',pos:'88% 50%',box:[112,640,640],fs:54,alt:'Vrienden delen ’s avonds een sigaret op straat in Vlaanderen'},
-      {h:'Vandaag roken 910.000 Vlamingen.',img:'ch-square',pos:'50% 30%',box:[112,96,820],alt:'Een druk plein in Vlaanderen, mensen rondom je'},
-      {h:'Tot de helft sterft eraan. 14 jaar te vroeg.',img:'ch-hospital',pos:'50% 0%',box:[112,76,640],fs:68,alt:'Een gezin samen aan een ziekenhuisbed'},
-      {h:'En maar 210 tabakologen om hen te helpen.',late:'Een strijd die ze onmogelijk alleen kunnen winnen.',lc:'#F1714D',img:'ch-specialist',pos:'50% 50%',box:[112,80,900],fs:52,alt:'Een tabakoloog staat sterk voor een menigte'},
-      {h:'We hebben een oplossing nodig die schaalbaar is.',late:'Wij hebben ze ontwikkeld.',lc:'#55C7C7',img:'ch-hero-fl',pos:'50% 50%',box:[112,110,1100],alt:'Een volle zaal, mensen staan samen recht'}
+      {h:'Vandaag *roken of vapen* *910.000 Vlamingen*.',img:'ch-square',pos:'50% 30%',box:[112,96,820],alt:'Een druk plein in Vlaanderen, mensen rondom je'},
+      {h:'Tot de helft *sterft eraan*. *14 jaar* te vroeg.',img:'ch-hospital',pos:'50% 0%',box:[112,76,640],fs:68,alt:'Een gezin samen aan een ziekenhuisbed'},
+      {h:'En maar *210 tabakologen* om hen te helpen.',late:'Een strijd die ze onmogelijk alleen kunnen winnen.',lc:'#F1714D',img:'ch-specialist',pos:'50% 50%',box:[112,80,900],fs:52,alt:'Een tabakoloog staat sterk voor een menigte'},
+      {h:'We hebben een oplossing nodig die *schaalbaar* is.',late:'Wij hebben ze ontwikkeld.',lc:'#55C7C7',img:'ch-hero-fl',pos:'50% 50%',box:[112,110,1100],alt:'Een volle zaal, mensen staan samen recht'}
     ];
     var ph=$('fl-ph'), ln=$('fl-lines'); if(!ph)return;
     ph.innerHTML=B.map(function(b,k){
@@ -2783,7 +2791,7 @@ button svg,button i,button img{pointer-events:none}
       return '<div class="ph2" data-k="'+k+'">'+pic+'</div>';
     }).join('');
     ln.innerHTML=B.map(function(b,k){
-      return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+(b.late?'<span class="late" style="color:'+b.lc+'">'+esc(b.late)+'</span>':'')+'</h2>';
+      return '<h2 class="line" data-k="'+k+'" aria-hidden="true" style="left:calc('+b.box[0]+' * var(--u));top:calc('+b.box[1]+' * var(--u));width:calc('+b.box[2]+' * var(--u));font-size:calc('+(b.fs||76)+' * var(--u))">'+b.h.split(/(?<=\.)\s+/).map(function(t){return '<span>'+esc(t).replace(/\*([^*]+)\*/g,'<b class="hlw">$1</b>')+'</span>'}).join('')+(b.late?'<span class="late" style="color:'+b.lc+'">'+esc(b.late)+'</span>':'')+'</h2>';
     }).join('');
     var phs=[].slice.call(ph.children), lns=[].slice.call(ln.children);
     var NLc=/^nl/.test(document.documentElement.lang);
@@ -2794,7 +2802,10 @@ button svg,button i,button img{pointer-events:none}
     window.addEventListener('resize',sizeCards); setTimeout(sizeCards,0);
     // words in, one after the other; each part lasts as long as reading it takes (≈ 4 words a second + a beat)
     lns.forEach(function(l){var i=0;[].forEach.call(l.querySelectorAll(':scope > span'),function(sp){var late=sp.classList.contains('late'),j=0;
-      sp.innerHTML=sp.textContent.trim().split(/\s+/).map(function(w){return '<i class="wd" style="--i:'+(late?0:i++)+';--j:'+(j++)+'">'+w+'</i>'}).join(' ')})});
+      var out='',wd=function(w,c){out+='<i class="wd'+(c?' '+c:'')+'" style="--i:'+(late?0:i++)+';--j:'+(j++)+'">'+w+'</i>'};
+      [].forEach.call(sp.childNodes,function(n){if(n.nodeType===1){wd(esc(n.textContent),'hlw');return}
+        var t=esc(n.textContent);(t.match(/\s+|[^\s]+/g)||[]).forEach(function(p){if(/^\s/.test(p))out+=' ';else if(/^[.,!?;:]+$/.test(p)&&out)out=out.replace(/<\/i>$/,p+'</i>');else wd(p)})});
+      sp.innerHTML=out.trim()})});
     var wc=function(t){return String(t).trim().split(/\s+/).length}, rd=function(n){return Math.max(2400,Math.round(700+n*240))};
     var LATE=lns.map(function(l){var a=l.querySelector(':scope > span:not(.late)');return a?Math.round(500+wc(a.textContent)*240):1500});
     var DUR=lns.map(function(l){return rd(wc(l.textContent))}).concat(OZC.durs);
@@ -2941,7 +2952,7 @@ button svg,button i,button img{pointer-events:none}
     upd();
   })();
 
-  setN(20);
+  setN(1);
 })();
 </script>
 </body>

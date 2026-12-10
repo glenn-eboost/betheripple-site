@@ -1832,6 +1832,13 @@ button svg,button i,button img{pointer-events:none}
 .org-how>svg{width:18px;height:18px;color:#55c7c7}
 .org-how .chev{width:auto;height:auto;background:none;color:#55c7c7;margin:0 0 0 2px}.org-how .chev svg{width:7px;height:12px}.org-how svg{width:18px;height:18px}
 }
+
+/* 10 dec (Glenn): the same room under every navigation row */
+:root{--navgap:clamp(48px,8vh,80px)}
+.hl{padding-bottom:var(--navgap)}
+@media (min-width:761px){.ap-js{padding-bottom:var(--navgap)!important}}
+.u2-in{padding-bottom:var(--navgap)}
+@media (min-width:761px){.pn{background:none!important;border:0!important;padding:0!important}}
 </style>
 </head>
 <body>
@@ -3721,7 +3728,7 @@ button svg,button i,button img{pointer-events:none}
 <!--U2-->
 <style>
 #usp.u2{position:relative;background:radial-gradient(60% 60% at 80% 30%,rgba(85,199,199,.08),transparent 70%),#1b232e;color:#f5f5f7}
-.u2-in{min-height:100svh;box-sizing:border-box;padding:clamp(72px,11vh,120px) var(--pad,6vw) clamp(32px,6vh,64px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,32px)}
+.u2-in{min-height:100svh;box-sizing:border-box;padding:clamp(72px,11vh,120px) var(--pad,6vw) clamp(48px,8vh,80px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,32px)}
 .u2-head .ap-h2{max-width:none}
 /* Apple-style: quiet text tabs, one calm tile, a small dots pill with play/pause */
 .u2-tabs{display:flex;flex-wrap:wrap;gap:4px clamp(18px,2.4vw,36px);border-bottom:1px solid rgba(245,245,247,.08)}

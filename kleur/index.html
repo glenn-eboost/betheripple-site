@@ -1251,8 +1251,8 @@ button svg,button i,button img{pointer-events:none}
   .ap-pie{order:2}}
 
 /* 23u40: next step on the orange-pink gradient, then one big question field */
-.nx{padding:40px var(--pad,6vw) 40px;background:var(--navy,#1b232e)}
-.nx-in{position:relative;border-radius:36px;padding:72px 64px;overflow:hidden;color:#fff;background:linear-gradient(115deg,#AE3F74 0%,#D65D75 45%,#F1714D 100%)}
+.nx{padding:40px calc(var(--pad,6vw)*(1 - var(--nxp,0))) 40px;background:var(--navy,#1b232e)}
+.nx-in{position:relative;border-radius:calc(36px*(1 - var(--nxp,0)));padding:72px calc(64px + var(--pad,6vw)*var(--nxp,0));overflow:hidden;color:#fff;background:linear-gradient(115deg,#AE3F74 0%,#D65D75 45%,#F1714D 100%)}
 .nx-in::after{content:"";position:absolute;right:-140px;bottom:-200px;width:520px;height:520px;border-radius:50%;border:2px solid rgba(255,255,255,.18);box-shadow:0 0 0 60px rgba(255,255,255,.05),0 0 0 140px rgba(255,255,255,.035);pointer-events:none}
 .nx-k{font:700 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:16px}
 .nx-k.t{color:#55c7c7}
@@ -1280,7 +1280,7 @@ button svg,button i,button img{pointer-events:none}
 .qa-s{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 .qa-s button{height:40px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(245,245,247,.2);background:none;color:#c9d0d8;font:600 14px Manrope,sans-serif;transition:border-color .2s,color .2s}
 .qa-s button:hover{border-color:#55c7c7;color:#fff}
-@media (max-width:760px){.nx-in{padding:44px 24px;border-radius:28px}.nx-g{grid-template-columns:1fr}.qa-f input{height:64px;font-size:17px;padding-left:22px}.qa-f button{width:46px;height:46px}}
+@media (max-width:760px){.nx-in{padding:44px calc(24px + var(--pad,6vw)*var(--nxp,0));border-radius:calc(28px*(1 - var(--nxp,0)))}.nx-facts b{font-size:22px!important}.nx-g{grid-template-columns:1fr}.qa-f input{height:64px;font-size:17px;padding-left:22px}.qa-f button{width:46px;height:46px}}
 
 /* 23u50: journey as 'classic vs be the ripple' animations that tick off the five challenges */
 .us-j{position:relative;height:540vh;margin-top:110px}.us-js{position:sticky;top:0;height:100vh;overflow:hidden;box-sizing:border-box;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;row-gap:14px;padding:88px var(--pad,6vw) 26px;background:radial-gradient(60% 60% at 70% 60%,rgba(85,199,199,.06),transparent 70%)}.us-dots{display:flex;gap:8px;justify-content:center}.us-dots button{width:30px;height:6px;border-radius:9px;border:0;background:rgba(245,245,247,.2);transition:background .3s,width .3s}.us-dots button.on{background:#f5f5f7;width:46px}
@@ -1637,6 +1637,8 @@ button svg,button i,button img{pointer-events:none}
 
 /* 12u25: the visitor's own report figure in the next step; the meeting card is then the white one */
 .nx-r .nx-rl{font:700 15px Manrope,sans-serif;opacity:.9}
+.nx-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.28)}.nx-facts div{display:flex;flex-direction:column;gap:2px;padding-right:10px}.nx-facts div+div{padding-left:14px;border-left:1px solid rgba(255,255,255,.22)}.nx-facts b{font:800 clamp(24px,2.3vw,32px)/1.05 Outfit,sans-serif!important;letter-spacing:-.02em;white-space:nowrap}.nx-facts b small{font:700 .55em Outfit,sans-serif;opacity:.75}.nx-facts span{font:500 13.5px/1.35 Manrope,sans-serif!important}
+.nx-c i.nx-live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin:0 8px 0 0;vertical-align:1px;animation:nxLive 1.6s ease-out infinite}@keyframes nxLive{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 .nx-r .nx-big{font:800 clamp(40px,4.6vw,60px)/1 Outfit,sans-serif;letter-spacing:-.04em;margin-top:10px}
 
 /* 9 · Be the ripple: liquid finale + three ways to help */
@@ -2411,7 +2413,8 @@ button svg,button i,button img{pointer-events:none}
   /* 12u25: the next step reads what the visitor already filled in (also on a return visit) */
   try{var w0=JSON.parse(localStorage.getItem('btr-who'));if(w0&&w0.co&&!window.BTRCO)window.BTRCO=w0.co}catch(e){}
   window.btrRep=function(){var sv=null;try{sv=JSON.parse(localStorage.getItem('btr-rk'))}catch(e){}
-    var done=false;try{done=localStorage.getItem('btr-done')==='1'}catch(e){}var n=Math.max(1,S.n||(sv&&sv.n)||1);return {done:done,n:n,total:Math.round(RK.per()*n),hours:Math.round(RK.hours()*n),fmt:function(v){return nf(v,0)}}};
+    var done=false;try{done=localStorage.getItem('btr-done')==='1'}catch(e){}var n=Math.max(1,S.n||(sv&&sv.n)||1);return {done:done,n:n,total:Math.round(RK.per()*n),hours:Math.round(RK.hours()*n),fte:RK.hours()*n/1672,sick:Math.round(RK.sd*n),pause:Math.round(RK.nb*RK.mn/60*220*n),fmt:function(v){return nf(v,0)},f1:function(v){return v>=10?Math.round(v)+'':nf(Math.round(v*10)/10,1)}}};
+  window.btrOpenRep=function(){if(started&&cb.children.length)showChat();else chatStart()};
   // values are kept in this browser: a later visit shows the visitor's own numbers again
   (function(){if(/^#rapport=/.test(location.hash))return;var sv=null;try{sv=JSON.parse(localStorage.getItem('btr-rk'))}catch(e){}
     var m=sv&&sv.s&&String(sv.s).match(/^([\d.]+)-([\d.]+)-([\d.]+)-([012])$/);if(!m)return;
@@ -3178,9 +3181,9 @@ button svg,button i,button img{pointer-events:none}
   // 7 · Next step (orange-pink) and questions (one big chat field)
   (function(){var nx=document.getElementById('nextstep'),qa=document.getElementById('qa');if(!nx||!qa)return;
     var NL=/^nl/.test(document.documentElement.lang);
-    var T=NL?{k:'Samen verder',h:'Benieuwd wat dit voor jouw organisatie betekent?',c1:['Bereken je jaarlijkse nicotinekost','In een paar minuten, met je eigen cijfers.','Start de berekening'],c2:['Plan een meeting','Laten we samen kijken naar de positieve impact op je organisatie, je mensen en je productiviteit.','Plan een gesprek'],subj:'Kennismaking Be the Ripple',r:['Jouw impactrapport','per jaar aan nicotinekost','uur werktijd','Bekijk je rapport'],h2:'Jouw cijfers liggen klaar. Bespreek ze met ons.',c3:['Plan een gesprek over jouw cijfers','In 30 minuten tonen we wat je terugwint, met een minimale ROI in het contract.','Plan een gesprek'],subj2:'Mijn nicotine-impactrapport bespreken',
+    var T=NL?{k:'Samen verder',h:'Benieuwd wat dit voor jouw organisatie betekent?',c1:['Bereken je jaarlijkse nicotinekost','In een paar minuten, met je eigen cijfers.','Start de berekening'],c2:['Plan een meeting','Laten we samen kijken naar de positieve impact op je organisatie, je mensen en je productiviteit.','Plan een gesprek'],subj:'Kennismaking Be the Ripple',r:['Dit kost nicotine je organisatie, vandaag al','per jaar · elk jaar opnieuw','per werkdag','Bekijk je volledige rapport',['FTE','extra aanwerving'],['dagen','extra ziekteverzuim'],['u','extra pauzes']],h2:'Jouw cijfers liggen klaar. Bespreek ze met ons.',c3:['Plan een gesprek over jouw cijfers','In 30 minuten tonen we wat je terugwint, met een minimale ROI in het contract.','Plan een gesprek'],subj2:'Mijn nicotine-impactrapport bespreken',
       qk:'Nog vragen?',qh:'Stel ze gerust.',ph:'Stel je vraag…',send:'Verstuur',sug:['Hoe werkt de ROI-garantie?','Werkt het ook bij ploegwerk?','Wat moet HR doen?']}
-     :{k:'Next step',h:'Curious what this means for your organisation?',c1:['Calculate your yearly nicotine cost','In a few minutes, with your own numbers.','Start the calculation'],c2:['Plan a meeting','Let’s look together at the positive impact on your organisation, your people and your productivity.','Plan a call'],subj:'Getting to know Be the Ripple',r:['Your impact report','a year in nicotine cost','hours of working time','View your report'],h2:'Your numbers are ready. Discuss them with us.',c3:['Plan a call about your numbers','In 30 minutes we show what you win back, with a minimum ROI in the contract.','Plan a call'],subj2:'Discussing my nicotine impact report',
+     :{k:'Next step',h:'Curious what this means for your organisation?',c1:['Calculate your yearly nicotine cost','In a few minutes, with your own numbers.','Start the calculation'],c2:['Plan a meeting','Let’s look together at the positive impact on your organisation, your people and your productivity.','Plan a call'],subj:'Getting to know Be the Ripple',r:['What nicotine costs your organisation, already today','a year · every year again','per working day','View your full report',['FTE','extra hiring'],['days','extra sick leave'],['h','extra breaks']],h2:'Your numbers are ready. Discuss them with us.',c3:['Plan a call about your numbers','In 30 minutes we show what you win back, with a minimum ROI in the contract.','Plan a call'],subj2:'Discussing my nicotine impact report',
       qk:'Questions?',qh:'Just ask.',ph:'Ask your question…',send:'Send',sug:['How does the ROI guarantee work?','Does it work with shift work?','What does HR need to do?']};
     var CALC='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="#F1714D"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".6" fill="#F1714D"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".6" fill="#F1714D"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".6" fill="#F1714D"/><rect x="7.4" y="15.4" width="2.5" height="2.5" rx=".6" fill="#F1714D"/><rect x="10.75" y="15.4" width="2.5" height="2.5" rx=".6" fill="#F1714D"/><rect x="14.1" y="15.4" width="2.5" height="2.5" rx=".6" fill="#F1714D"/></svg>';
     var CAL='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -3190,13 +3193,14 @@ button svg,button i,button img{pointer-events:none}
         var CO=(window.BTRCO||'').replace(/[<>&"]/g,'');var H2=CO?(NL?'De cijfers van '+CO+' liggen klaar. Bespreek ze met ons.':'The numbers for '+CO+' are ready. Discuss them with us.'):T.h2;
         h='<div class="nx-in"><div class="nx-k">'+T.k+'</div><h2 class="nx-h">'+H2+'</h2><div class="nx-g">'+
           '<a class="nx-c w" href="'+MAIL+encodeURIComponent(T.subj2)+'&body='+body+'"><i>'+CAL+'</i><b>'+T.c3[0]+'</b><span>'+T.c3[1]+'</span><em>'+T.c3[2]+' →</em></a>'+
-          '<a class="nx-c nx-r" href="#impact" id="nx-calc"><span class="nx-rl">'+T.r[0]+'</span><b class="nx-big">€ '+R.fmt(R.total)+'</b><span>'+T.r[1]+' · '+R.fmt(R.hours)+' '+T.r[2]+'</span><em>'+T.r[3]+' →</em></a></div></div>'}
+          '<a class="nx-c nx-r" href="#impact" id="nx-calc" data-rep="1"><span class="nx-rl"><i class="nx-live"></i>'+T.r[0]+'</span><b class="nx-big">€ '+R.fmt(R.total)+'</b><span>'+T.r[1]+' · ± € '+R.fmt(Math.round(R.total/220))+' '+T.r[2]+'</span><div class="nx-facts">'+[[R.f1(R.fte),T.r[4]],[R.fmt(R.sick),T.r[5]],[R.fmt(R.pause),T.r[6]]].map(function(f){return '<div><b>'+f[0]+' <small>'+f[1][0]+'</small></b><span>'+f[1][1]+'</span></div>'}).join('')+'</div><em>'+T.r[3]+' →</em></a></div></div>'}
       else h='<div class="nx-in"><div class="nx-k">'+T.k+'</div><h2 class="nx-h">'+T.h+'</h2><div class="nx-g">'+
         '<a class="nx-c w" href="#impact" id="nx-calc"><i>'+CALC+'</i><b>'+T.c1[0]+'</b><span>'+T.c1[1]+'</span><em>'+T.c1[2]+' →</em></a>'+
         '<a class="nx-c" href="'+MAIL+encodeURIComponent(T.subj)+'"><i>'+CAL+'</i><b>'+T.c2[0]+'</b><span>'+T.c2[1]+'</span><em>'+T.c2[2]+' →</em></a></div></div>';
       if(nx.getAttribute('data-h')===h)return;nx.setAttribute('data-h',h);nx.innerHTML=h;
-      document.getElementById('nx-calc').addEventListener('click',function(e){e.preventDefault();document.getElementById('impact').scrollIntoView({behavior:'smooth'});setTimeout(function(){if(window.openCalc)openCalc()},650)})};
+      document.getElementById('nx-calc').addEventListener('click',function(e){e.preventDefault();if(this.dataset.rep&&window.btrOpenRep){btrOpenRep();return}document.getElementById('impact').scrollIntoView({behavior:'smooth'});setTimeout(function(){if(window.openCalc)openCalc()},650)})};
     nxDraw();setTimeout(nxDraw,400);
+    (function(){var tk=0;function up(){tk=0;var r=nx.getBoundingClientRect(),h=innerHeight,q=(h*.92-r.top)/(h*.55);q=q<0?0:q>1?1:q;q=q*q*(3-2*q);nx.style.setProperty('--nxp',q.toFixed(3))}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)nxDraw()},{threshold:.1}).observe(nx);
     qa.innerHTML='<div class="qa-in"><div class="nx-k t">'+T.qk+'</div><h2 class="qa-h">'+T.qh+'</h2><form class="qa-f" id="qa-f"><input id="qa-i" autocomplete="off" placeholder="'+T.ph+'" aria-label="'+T.ph+'"><button type="submit" aria-label="'+T.send+'">↑</button></form><div class="qa-s">'+T.sug.map(function(s){return '<button type="button">'+s+'</button>'}).join('')+'</div></div>';
     function ask(q){q=q.trim();if(!q)return;if(window.askChat)askChat(q);document.getElementById('qa-i').value=''}

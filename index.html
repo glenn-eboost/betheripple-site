@@ -3055,8 +3055,8 @@ button svg,button i,button img{pointer-events:none}
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis){cards();if(!started&&es[0].intersectionRatio>0)story();go()}},{threshold:[0,.28]}).observe(st);
     else{vis=true;story()}
     // the page is water: move or tap and you make your own ripple
-    if(!RM){sec.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var now=performance.now();if(now-lastMv<140)return;lastMv=now;var b=sec.getBoundingClientRect();emit(e.clientX-b.left,e.clientY-b.top,false);go()});
-      sec.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;var b=sec.getBoundingClientRect();emit(e.clientX-b.left,e.clientY-b.top,true);go()})}
+    if(0){sec.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var now=performance.now();if(now-lastMv<140)return;lastMv=now;var b=sec.getBoundingClientRect();emit(e.clientX-b.left,e.clientY-b.top,false);go()})}
+    if(!RM){sec.addEventListener('pointerdown',function(e){if(e.target.closest('a,button'))return;var b=sec.getBoundingClientRect();emit(e.clientX-b.left,e.clientY-b.top,true);go()})}
     setTimeout(geo,600);addEventListener('load',geo);
   })();
   // 2b · Stories from the workplace (v2). Real stories only: what someone told us, or a real post.

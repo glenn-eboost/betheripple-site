@@ -1295,8 +1295,8 @@ button svg,button i,button img{pointer-events:none}
 /* 10 dec (Glenn): the ripple starts where they take action: from 'Plan een gesprek' */
 .nx-in::after{display:none}
 .nx-meet{position:relative;isolation:isolate}
-.nx-meet::before,.nx-meet::after{content:"";position:absolute;left:50px;top:50px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);z-index:-1;pointer-events:none;animation:nxRip 5.5s cubic-bezier(.2,.6,.3,1) infinite}
-.nx-meet::after{animation-delay:2.75s}
+.nx-meet::before,.nx-meet::after{content:"";position:absolute;left:50px;top:50px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);z-index:-1;pointer-events:none;opacity:0}
+.nx-meet.go::before{animation:nxRip 4.5s cubic-bezier(.2,.6,.3,1) .3s 1 both}.nx-meet.go::after{animation:nxRip 4.5s cubic-bezier(.2,.6,.3,1) 1s 1 both}
 @keyframes nxRip{0%{transform:scale(1);opacity:.9}100%{transform:scale(28);opacity:0}}
 @media (prefers-reduced-motion:reduce){.nx-meet::before,.nx-meet::after{animation:none;opacity:0}}
 .nx-c.w:hover{background:#fff}
@@ -1879,6 +1879,12 @@ button svg,button i,button img{pointer-events:none}
 /* 10 dec (Glenn): sources always via a round icon button */
 .st-q .st-real{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(245,245,247,.12);color:#55c7c7;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:0;text-decoration:none;transition:background-color .2s;margin-top:16px}.st-q .st-real i{width:auto;height:auto;background:none;color:#55c7c7}.st-q .st-real i svg{width:17px;height:17px}.st-q .st-real span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.st-q .st-real:hover{background:rgba(245,245,247,.22);text-decoration:none;color:#55c7c7}
 @media (max-width:760px){.hu-few .hu-src{width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(245,245,247,.12);color:#55c7c7;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:0;text-decoration:none;transition:background-color .2s;margin-top:18px;padding:0;align-self:flex-start;flex:none}.hu-few .hu-src b,.hu-few .hu-src span{display:none!important}.hu-few .hu-src svg{width:17px;height:17px;margin:0}.hu-few .hu-src.open{width:auto;height:auto;border-radius:16px;padding:12px 14px;display:flex;gap:8px;color:#9aa5b2;font:500 12px/1.45 Manrope,sans-serif}.hu-few .hu-src.open span{display:inline!important}}
+
+/* 10 dec (Glenn): make clear these are buttons */
+.nx-c em{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:99px;border:1.5px solid rgba(255,255,255,.75);color:#fff;transition:background .2s,transform .2s}
+.nx-g .nx-c b+span{margin-bottom:18px}.nx-c .nx-facts{margin-bottom:18px}
+.nx-c.w em{background:#1b232e;border-color:#1b232e;color:#fff}
+.nx-c:hover em{transform:translateX(2px)}.nx-c:not(.w):hover em{background:rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -3350,6 +3356,9 @@ button svg,button i,button img{pointer-events:none}
       if(R.done)st=1;if(st&&(w.co||window.BTRCO)&&R.total>0)st=2;
       var t=st===2?(NL?'Stop je verlies van € '+R.fmt(R.total)+' per jaar':'Stop your € '+R.fmt(R.total)+' yearly loss'):st===1?(NL?'Ontdek je volledige impact':'See your full impact'):(NL?'Je jaarlijkse nicotinekost':'Your yearly nicotine cost');
       var sv=c.querySelector('svg');if(c.getAttribute('data-st')===String(st)&&c.textContent===t)return;c.setAttribute('data-st',st);c.textContent=t;if(sv)c.insertBefore(sv,c.firstChild)}
+    // 10 dec (Glenn): the ripple plays once, the first time this block is shown
+    var nxVis=false;function nxRipChk(){if(window.__nxRip||!nxVis)return;var mm=nx.querySelector('.nx-meet');if(mm){window.__nxRip=1;mm.classList.add('go')}}
+    try{new IntersectionObserver(function(e){nxVis=e[0].isIntersecting;nxRipChk()},{threshold:.35}).observe(nx)}catch(e){}
     window.nxDraw=function(){var R=window.btrRep?btrRep():{done:false},h;
       if(R.done){var body=encodeURIComponent((NL?'Mijn cijfers: ':'My numbers: ')+R.n+(R.n===1?(NL?' rokende medewerker, € ':' smoking employee, € '):(NL?' rokende medewerkers, € ':' smoking employees, € '))+R.fmt(R.total)+(NL?' per jaar, ':' a year, ')+R.fmt(R.hours)+(NL?' uur.':' hours.')+(function(){var v='';try{v=localStorage.getItem('btr-via')||''}catch(e){}return v?'\n\nVia: '+v:''})());
         var CO=(window.BTRCO||'').replace(/[<>&"]/g,'');var H2=CO?(NL?'De cijfers van '+CO+' liggen klaar. Bespreek ze met ons.':'The numbers for '+CO+' are ready. Discuss them with us.'):T.h2;
@@ -3360,7 +3369,7 @@ button svg,button i,button img{pointer-events:none}
         '<a class="nx-c w" href="#impact" id="nx-calc"><i>'+CALC+'</i><b>'+T.c1[0]+'</b><span>'+T.c1[1]+'</span><em>'+T.c1[2]+' →</em></a>'+
         '<a class="nx-c" href="'+MAIL+encodeURIComponent(T.subj)+'"><i>'+CAL+'</i><b>'+T.c2[0]+'</b><span>'+T.c2[1]+'</span><em>'+T.c2[2]+' →</em></a></div></div>';
       btrCta(R);
-      if(nx.getAttribute('data-h')===h)return;nx.setAttribute('data-h',h);nx.innerHTML=h;
+      if(nx.getAttribute('data-h')===h)return;nx.setAttribute('data-h',h);nx.innerHTML=h;nxRipChk();
       document.getElementById('nx-calc').addEventListener('click',function(e){e.preventDefault();if(this.dataset.rep&&window.btrTake){btrTake(this,'rep');return}if(this.dataset.rep&&window.btrOpenRep){btrOpenRep();return}document.getElementById('impact').scrollIntoView({behavior:'smooth'});setTimeout(function(){if(window.openCalc)openCalc()},650)})};
     nxDraw();setTimeout(nxDraw,400);
     (function(){var tk=0;function up(){tk=0;var r=nx.getBoundingClientRect(),h=innerHeight,q=(h*.92-r.top)/(h*.55);q=q<0?0:q>1?1:q;q=q*q*(3-2*q);nx.style.setProperty('--nxp',q.toFixed(3))}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
@@ -3799,7 +3808,7 @@ button svg,button i,button img{pointer-events:none}
 .u2-ey b{color:var(--cc);font-weight:700}
 .u2-ey .u2-src{margin-left:8px;vertical-align:baseline;border:0;background:none;padding:0;height:auto;color:#55c7c7;font:600 13px Manrope,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .u2-ey .u2-src svg{width:14px;height:14px}.u2-ey .u2-src:hover{text-decoration:underline}
-.u2-t{margin:0;font:700 clamp(26px,calc(2.8*var(--vu)),42px)/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;max-width:14em;text-wrap:balance}
+.u2-t{margin:0;font:700 clamp(30px,calc(3.4*var(--vu)),52px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;max-width:14em;text-wrap:balance}
 .u2-t em{font-style:normal;background:linear-gradient(115deg,#D65D75,#F1714D);-webkit-background-clip:text;background-clip:text;color:transparent}
 .u2-s{margin:14px 0 0;font:500 clamp(16px,calc(1.25*var(--vu)),18px)/1.55 Manrope,sans-serif;color:#aab3be;max-width:28em}
 .u2-k{margin:20px 0 0;font:500 13.5px/1.45 Manrope,sans-serif;color:#6f7a87;max-width:30em}
@@ -3983,7 +3992,8 @@ function fit(){var w=vb.clientWidth-16,h=(vb.clientHeight||360)-16,s=Math.min(1.
 function srcBtn(k,big){return '<button type="button" class="u2-src us-src'+(big?' big':'')+'" aria-label="'+T.src+'" title="'+T.src+'" data-k="'+k+'">'+HAT+'<span>'+T.src+'</span></button>'}
 function show(c,s){TM.forEach(clearTimeout);TM=[];ci=c;si=s;el=0;var C=CH[c],S=C.s[s];
  root.style.setProperty('--cc',C.c);
- tx.innerHTML='<p class="u2-ey"><b>'+T.ch+'</b> '+C.p+(C.ps!=null?srcBtn(C.ps):'')+'</p><h3 class="u2-t">'+S.t+'</h3><p class="u2-s">'+S.s+'</p>'+(S.k?'<p class="u2-k"><span>'+T.kl+':</span>'+S.k+'</p>':'')+(S.src!=null?srcBtn(S.src,1):'');
+ // 10 dec (Glenn): max one sentence on the left; the rest has to be clear from the animation
+ var SK=S.src!=null?S.src:C.ps;tx.innerHTML='<h3 class="u2-t">'+S.t+'</h3>'+(SK!=null?srcBtn(SK,1):'');
 
  root.classList.remove('go');void root.offsetWidth;root.classList.add('go');
  cv.innerHTML='';fit();at(450,function(){V[S.v](cv)});paint()}
@@ -3998,6 +4008,8 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(es){var wa
 requestAnimationFrame(tick);
 })();
 </script>
+<!--/U2-->
+<!--/U2-->
 <!--/U2-->
 <!--/U2-->
 <!--/U2-->

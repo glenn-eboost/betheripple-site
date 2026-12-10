@@ -1718,7 +1718,7 @@ button svg,button i,button img{pointer-events:none}
 .st-sc .dh{fill:transparent;cursor:pointer;pointer-events:auto}
 .st-i{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;pointer-events:auto;opacity:0;background:#28313D;box-shadow:0 30px 80px rgba(0,0,0,.45);transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease,filter .7s ease;will-change:transform}
 .st-i img{width:100%;height:100%;object-fit:cover;display:block}
-.st-i.n{filter:blur(6px) brightness(.55) saturate(.7)}
+.st-i.n{filter:blur(4px) brightness(.8) saturate(.8)}
 .st-i:focus-visible{outline:3px solid #55C7C7;outline-offset:6px}
 .st-i:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(180deg,rgba(12,16,22,.7) 0%,rgba(12,16,22,0) 22%,rgba(12,16,22,0) 54%,rgba(12,16,22,.82) 70%,rgba(12,16,22,.95) 100%);opacity:0;transition:opacity .6s ease}
 .impact.st-on .st-i.a:after{opacity:1}
@@ -1753,7 +1753,17 @@ button svg,button i,button img{pointer-events:none}
 .st-nav .s-segs .grp.cij .gd{display:none}
 .st-nav .s-segs .grp.cij{padding-right:16px}
 .impact .im-a{transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease}
-.impact.st-on .im-a{transform:translateX(var(--stx,-66vw));opacity:.22;cursor:pointer}
+.impact.st-on .im-a{transform:translateX(var(--stx,-66vw));opacity:.1;cursor:pointer}
+.impact.st-on .grip-t{display:none}
+.st-q{position:absolute;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s;pointer-events:none}
+.impact.st-on .st-q{opacity:1;visibility:visible;transition:opacity .5s ease;pointer-events:auto}
+.st-q>*{opacity:0;transform:translateY(12px)}.st-q.in>*{animation:stIn .8s cubic-bezier(.2,.8,.2,1) both}.st-q.in>:nth-child(1){animation-delay:.35s}.st-q.in>:nth-child(2){animation-delay:.7s}
+.st-q{text-align:left}@media (max-width:760px){.st-q{text-align:center}}
+.st-q .st-line{font:700 clamp(24px,2.2vw,34px)/1.18 Outfit,sans-serif;text-shadow:none;text-wrap:pretty}
+.st-q .st-real{margin-top:22px;padding:6px 12px 6px 8px;background:rgba(245,245,247,.06);border:1px solid rgba(245,245,247,.14);color:#9aa5b2;font:600 13px Manrope,sans-serif;gap:8px}
+.st-q .st-real i{width:20px;height:20px;background:none;color:#9aa5b2}.st-q .st-real i svg{width:16px;height:16px}
+.st-q .st-real:hover{background:rgba(245,245,247,.12);color:#e6eaee;transform:none}
+.impact.st-on .st-title{font-size:clamp(34px,3.4vw,54px)}
 .impact.st-on .im-a *{pointer-events:none}
 @media (max-width:760px){
   .st-hint{font-size:19px;max-width:150px}.st-hint svg{width:36px;height:30px;margin-right:12px}
@@ -3075,8 +3085,8 @@ button svg,button i,button img{pointer-events:none}
     var NL=/^nl/.test(document.documentElement.lang),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
     var base={img:'/st-close',col:'#F1714D',
       lab:NL?'Omzet verloren in de afsluitfase':'Revenue lost at the closing stage',
-      line:NL?'Net als ik kon closen, wou ik maar één ding: een sigaret.':'Right when I could close, I wanted one thing: a cigarette.',
-      sub:NL?'Zo heb ik nog contracten verloren of te goedkoop verkocht.':'That is how I lost contracts or sold too cheaply.',
+      line:NL?'Ik verloor contracten, omdat ik net bij het closen snakte naar een sigaret.':'I lost contracts, because right at the close I was craving a cigarette.',
+      sub:'',
       who:NL?'Accountmanager, ex-roker · een relatie van Glenn Jones':'Account manager, ex-smoker · an acquaintance of Glenn Jones',
       real:{type:'told',
         h:NL?'Zoals hij het Glenn vertelde':'As he told it to Glenn',
@@ -3085,8 +3095,9 @@ button svg,button i,button img{pointer-events:none}
         m:NL?'Verteld aan Glenn Jones in december 2026. Zijn naam laten we weg; de woorden zijn van hem.':'Told to Glenn Jones in December 2026. We leave out his name; the words are his.'}};
     // one real story for now, repeated for this test; each new story gets its own object (type 'told', or 'post' with shot and LinkedIn urn)
     var S=[base,base,base,base,base,base],N=S.length;
-    var T=NL?{em:'Niet elk verlies staat in cijfers.',t:'Echte verhalen vanop de werkvloer.',hint:'3. Niet elk verlies staat in cijfers.',real:'Lees het echte verhaal',rk:'Het echte verhaal',cij:'De cijfers',ver:'Verhalen',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
-      :{em:'Not every loss shows up in numbers.',t:'Real stories from the workplace.',hint:'3. Not every loss shows up in numbers.',real:'Read the real story',rk:'The real story',cij:'The numbers',ver:'Stories',of:' of ',open:'View the original post',x:'Close'};
+    var T=NL?{em:'Niet elk verlies staat in cijfers.',t:'Echte verhalen vanop de werkvloer.',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Verhalen',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
+      :{em:'Not every loss shows up in numbers.',t:'Real stories from the workplace.',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Stories',of:' of ',open:'View the original post',x:'Close'};
+    var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
     var QI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5C4 8.4 6.3 6 9.6 5.4l.6 1.8C8.4 7.8 7.4 9 7.3 10.6H10V18H4v-5.5zm10 0c0-4.1 2.3-6.5 5.6-7.1l.6 1.8c-1.8.6-2.8 1.8-2.9 3.4H20V18h-6v-5.5z" fill="currentColor"/></svg>';
     var st=document.createElement('div');st.className='wst';st.id='st';st.setAttribute('aria-label',T.t);
     var arrow='<svg viewBox="0 0 46 40" fill="none" aria-hidden="true"><path d="M6 4 C 26 4, 38 14, 40 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M33 27 L40 34 L44 25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -3094,22 +3105,23 @@ button svg,button i,button img{pointer-events:none}
       '<div class="st-w">'+S.map(function(o,k){return '<button type="button" class="st-i" data-k="'+k+'" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"><picture><source type="image/webp" srcset="'+o.img+'-600.webp 600w, '+o.img+'.webp 1000w" sizes="(max-width:760px) 90vw, 760px"><img src="'+o.img+'.jpg" alt="" loading="lazy" decoding="async"></picture></button>'}).join('')+'</div>'+
       '<div class="st-hint"><span>'+T.hint+'</span>'+arrow+'</div>'+
       '<h3 class="st-title"><em>'+T.em+'</em>'+T.t+'</h3>'+
-      '<div class="st-tx" id="st-tx" aria-live="polite"></div>'+
+      '<div class="st-tx" id="st-tx" aria-live="polite"></div><div class="st-q" id="st-q"></div>'+
       '<div class="hl-ctrl st-nav" id="st-nav"><div class="s-segs gs" role="tablist" aria-label="'+T.t+'"><div class="grp cij on"><button type="button" class="gl" data-g="0">'+T.cij+'</button><span class="gd"></span></div><div class="grp ver"><button type="button" class="gl" data-g="1">'+T.ver+'</button><span class="gd">'+S.map(function(o,k){return '<button type="button" data-k="'+k+'" role="tab" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"></button>'}).join('')+'</span></div></div></div>';
     im.appendChild(st);
     var nav=document.getElementById('st-nav');
     var items=[].slice.call(st.querySelectorAll('.st-i')),sc=st.querySelector('.st-sc'),tr=sc.querySelector('.tr'),grad=sc.querySelector('#stTr'),dts=[].slice.call(sc.querySelectorAll('.dt')),dhs=[].slice.call(sc.querySelectorAll('.dh')),
-      hint=st.querySelector('.st-hint'),ttl=st.querySelector('.st-title'),tx=document.getElementById('st-tx'),dots=[].slice.call(nav.querySelectorAll('.gd button')),gC=nav.querySelector('.grp.cij'),gV=nav.querySelector('.grp.ver');
+      hint=st.querySelector('.st-hint'),ttl=st.querySelector('.st-title'),tx=document.getElementById('st-tx'),sq=document.getElementById('st-q'),dots=[].slice.call(nav.querySelectorAll('.gd button')),gC=nav.querySelector('.grp.cij'),gV=nav.querySelector('.grp.ver');
     var cur=0,open=false,y0=0;
     function M(){return innerWidth<=760}
     function lay(){var W=im.clientWidth,H=im.clientHeight,m=M(),nv=56;
       var sz,R,step,pcx,pcy,ccx,ccy,nsc;
       if(m){sz=Math.min(W-48,(H-nv)*.42);R=W*1.05;step=30;nsc=.62;pcx=W/2;pcy=nv+100+sz/2;ccx=pcx;ccy=pcy+R;
         if(!open){sz=Math.min(210,W*.54);pcx=W-40+sz/2;pcy=nv+(H-nv)*.6;ccx=pcx+R;ccy=pcy}}
-      else{sz=Math.min(760,(H-nv-120)*.98);R=Math.max(820,sz*1.3);step=26;nsc=.62;pcy=nv+14+sz/2;pcx=open?W*.56:W-72+sz/2;ccx=pcx+R;ccy=pcy;
-        if(!open){sz=Math.min(320,H*.36);pcy=nv+(H-nv)*.47;pcx=W-72+sz/2;ccx=pcx+R}}
+      else{sz=Math.min(540,(H-nv-150)*.84,W*.36);nsc=.46;R=Math.max(1000,sz*1.9);pcy=nv+(H-nv-70)/2;pcx=open?W*.7:W-72+sz/2;ccx=pcx+R;ccy=pcy;
+        step=Math.asin(Math.min(.95,(sz*(1+nsc)/2+18)/R))*180/Math.PI;
+        if(!open){sz=Math.min(300,H*.34);pcy=nv+(H-nv)*.47;pcx=W-72+sz/2;ccx=pcx+R}}
       st.style.setProperty('--sz',sz+'px');
-      items.forEach(function(el,k){var d=k-cur,sc2=d===0?1:nsc,op=open?(d===0?1:Math.abs(d)===1?.85:0):(d===0?1:0),a;
+      items.forEach(function(el,k){var d=k-cur,sc2=d===0?1:nsc,op=open?(d===0?1:Math.abs(d)===1?.7:0):(d===0?1:0),a;
         if(m&&open)a=-Math.PI/2+d*step*Math.PI/180;else a=Math.PI+d*step*Math.PI/180;
         var x=ccx+R*Math.cos(a),y=ccy+R*Math.sin(a);
         if(!im.classList.contains('st-ready'))op=0;
@@ -3123,14 +3135,15 @@ button svg,button i,button img{pointer-events:none}
         dts.forEach(function(c,k){var p=P(Math.PI+(k-cur)*ds);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',k===cur?5:3.5);c.classList.toggle('on',k===cur);dhs[k].setAttribute('cx',p[0].toFixed(1));dhs[k].setAttribute('cy',p[1].toFixed(1))});sc.style.display=''}
       else sc.style.display='none';
       hint.style.right=(m?18:40)+'px';hint.style.top=(pcy-sz/2-(m?84:104))+'px';
-      if(m){ttl.style.top=(nv+14)+'px';tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px'}
-      else{ttl.style.left=Math.round(W*.055)+'px';ttl.style.top=(nv+42)+'px';
+      if(m){ttl.style.top=(nv+14)+'px';tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px';sq.style.cssText='left:20px;right:20px;top:'+(pcy+sz/2+18)+'px'}
+      else{var lx=Math.round(W*.06);ttl.style.left=lx+'px';ttl.style.top=(nv+Math.round((H-nv)*.12))+'px';ttl.style.maxWidth=Math.max(280,pcx-sz/2-lx-64)+'px';
         tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px';
-        im.style.setProperty('--stx',(-Math.round(W*.7))+'px')}}
+        sq.style.cssText='left:'+lx+'px;top:'+(nv+Math.round((H-nv)*.12)+ttl.offsetHeight+48)+'px;width:'+Math.max(280,Math.min(520,pcx-sz/2-lx-64))+'px';
+        im.style.setProperty('--stx',(-Math.round(W*.9))+'px')}}
     function text(){var o=S[cur];
-      tx.innerHTML='<div class="st-top"><span class="st-lab"><i style="background:'+o.col+'"></i>'+o.lab+'</span></div>'+
-        '<div class="st-bot"><p class="st-line">'+o.line+'</p><p class="st-sub">'+o.sub+'</p><button type="button" class="st-real" id="st-real"><i>'+QI+'</i><span>'+T.real+'</span></button><div class="st-who">'+o.who+'</div></div>';
-      tx.classList.remove('in');void tx.offsetWidth;tx.classList.add('in');
+      tx.innerHTML='<div class="st-top"><span class="st-lab"><i style="background:'+o.col+'"></i>'+o.lab+'</span></div>';
+      sq.innerHTML='<p class="st-line">“'+o.line+'”</p><button type="button" class="st-real" id="st-real"><i>'+GLOBE+'</i><span>'+T.real+' · '+o.who+'</span></button>';
+      tx.classList.remove('in');sq.classList.remove('in');void tx.offsetWidth;tx.classList.add('in');sq.classList.add('in');
       document.getElementById('st-real').addEventListener('click',function(e){e.stopPropagation();real(S[cur])})}
     function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open);
       dots.forEach(function(b,k){var on=open&&k===cur;b.setAttribute('aria-selected',on?'true':'false');b.style.setProperty('--p',on?1:0)})}
@@ -3143,7 +3156,7 @@ button svg,button i,button img{pointer-events:none}
     document.getElementById('im-a').addEventListener('click',function(e){if(open){e.preventDefault();e.stopPropagation();shut()}},true);
     // wheel and trackpad: one story per gesture (momentum is ignored until the gesture stops); past the last story the page scrolls on, before the first we go back to the numbers
     var acc=0,lock=false,quiet=0;
-    im.addEventListener('wheel',function(e){if(!open||M())return;var d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+    im.addEventListener('wheel',function(e){if(!open||M())return;if(!(e.target.closest&&e.target.closest('.st-i.a,.st-q,.st-tx')))return;var d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
       clearTimeout(quiet);quiet=setTimeout(function(){lock=false;acc=0},240);
       if(lock){e.preventDefault();return}
       acc+=d;if(Math.abs(acc)<40){e.preventDefault();return}
@@ -3837,36 +3850,12 @@ requestAnimationFrame(tick);
 <!--/U2-->
 
 
+
 <!--CC-->
-<style>
-.cc{position:fixed;right:20px;bottom:20px;z-index:120;max-width:380px;box-sizing:border-box;padding:18px 18px 16px;border-radius:20px;background:#222d39;border:1px solid rgba(245,245,247,.12);box-shadow:0 18px 50px rgba(0,0,0,.45);color:#e6eaee;font:500 14px/1.5 Manrope,sans-serif;transform:translateY(16px);opacity:0;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.cc.on{opacity:1;transform:none}
-.cc b{display:block;font:700 16px Outfit,sans-serif;color:#f5f5f7;margin-bottom:6px}
-.cc p{margin:0;color:#c9d0d8}
-.cc details{margin-top:8px;color:#9aa5b2;font-size:13px}.cc summary{cursor:pointer;color:#55c7c7;font-weight:700}
-.cc details p{margin-top:6px;color:#9aa5b2;font-size:13px}
-.cc-b{display:flex;gap:10px;margin-top:14px}
-.cc-b button{flex:1;height:40px;border-radius:99px;border:1px solid rgba(245,245,247,.3);background:transparent;color:#f5f5f7;font:700 14px Manrope,sans-serif;cursor:pointer}
-.cc-b button:hover{background:rgba(245,245,247,.08)}
-.ccl{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
-@media (max-width:520px){.cc{left:12px;right:12px;bottom:12px;max-width:none}}
-</style>
 <script>
-(function(){
-var NL=/^nl/.test(document.documentElement.lang),K='btr-consent',ID='zqyeq0plq1';
-var T=NL?{h:'Mogen we meekijken?',p:'We willen zien hoe bezoekers deze site gebruiken, om ze te verbeteren. Daarvoor gebruiken we Microsoft Clarity, met analytische cookies. Geen reclame, geen verkoop van gegevens.',m:'Meer info',d:'Clarity bewaart anoniem hoe je scrolt en klikt. Wat je typt, wordt afgeschermd. Verantwoordelijke: E-boost bv (Be the Ripple), glenn@joneshumaninnovation.be. Je kan je keuze altijd wijzigen via "Cookies" onderaan de pagina.',no:'Weigeren',ok:'Akkoord',ft:'Cookies'}
-:{h:'May we take a look?',p:'We want to see how visitors use this site, to improve it. For that we use Microsoft Clarity, with analytics cookies. No ads, no selling of data.',m:'More info',d:'Clarity anonymously keeps how you scroll and click. What you type is masked. Controller: E-boost bv (Be the Ripple), glenn@joneshumaninnovation.be. You can change your choice any time via "Cookies" at the bottom of the page.',no:'Decline',ok:'Accept',ft:'Cookies'};
-function get(){try{return localStorage.getItem(K)}catch(e){return null}}
-function set(v){try{localStorage.setItem(K,v)}catch(e){}}
-function load(){if(window.clarity&&window.clarity.q!==undefined)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",ID);window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'})}
-var el=null;
-function show(){if(el){el.classList.add('on');return}el=document.createElement('div');el.className='cc';el.setAttribute('role','dialog');el.setAttribute('aria-label',T.h);
- el.innerHTML='<b>'+T.h+'</b><p>'+T.p+'</p><details><summary>'+T.m+'</summary><p>'+T.d+'</p></details><div class="cc-b"><button type="button" data-v="no">'+T.no+'</button><button type="button" data-v="ok">'+T.ok+'</button></div>';
- document.body.appendChild(el);requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('on')})});
- [].forEach.call(el.querySelectorAll('.cc-b button'),function(b){b.addEventListener('click',function(){var v=b.dataset.v;set(v);el.classList.remove('on');if(v==='ok')load();else if(window.clarity)try{window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'})}catch(e){}})})}
-var ft=document.querySelector('footer span:last-child');if(ft){var a=document.createElement('button');a.type='button';a.className='ccl';a.textContent=T.ft;a.addEventListener('click',show);ft.appendChild(document.createTextNode(' · '));ft.appendChild(a)}
-var v=get();if(v==='ok')load();else if(v!=='no')setTimeout(show,2500);
-})();
+/* Microsoft Clarity without cookies (Glenn, 10 dec: no pop-up): anonymous scroll and click behaviour, typed text masked, no consent banner needed for cookies */
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zqyeq0plq1");
+window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
 </script>
 <!--/CC-->
 

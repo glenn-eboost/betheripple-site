@@ -2216,7 +2216,7 @@ button svg,button i,button img{pointer-events:none}
     [].forEach.call(t.querySelectorAll('.g1,.g2'),function(sp){var nodes=[].slice.call(sp.childNodes),h='';nodes.forEach(function(n){if(n.nodeType===3){h+=n.textContent.split(/(\s+)/).map(function(w){return /^\s+$/.test(w)||!w?w:'<i class="gw">'+w+'</i>'}).join('')}else{h+='<i class="gw">'+n.outerHTML+'</i>'}});sp.innerHTML=h});
     ws=[].slice.call(t.querySelectorAll('.gw'));
     function cl(x){return x<0?0:x>1?1:x}
-    function size(){sc.style.height=(im.offsetHeight+innerHeight*1.1)+'px'}
+    function size(){sc.style.height=(im.offsetHeight+innerHeight*.6)+'px'}
     function build(){im.classList.add('build');setTimeout(function(){im.classList.add('build2')},900)}
     function finish(keep){if(done)return;done=true;im.classList.add('gone');build();window.removeEventListener('scroll',on);
       t.style.opacity=0}
@@ -2225,8 +2225,8 @@ button svg,button i,button img{pointer-events:none}
       if(r.top>=vh){t.style.opacity=0;return}
       t.style.opacity=1;
       var k=r.top>0?0:-r.top/run,n=ws.length;
-      ws.forEach(function(w,i){var a=r.top>0?0:cl((k-.01-(i/n)*.22)/.06);w.style.opacity=(.1+.9*a).toFixed(3);w.style.transform='translateY('+((1-a)*.35).toFixed(3)+'em)';w.style.filter=a<.98?'blur('+((1-a)*6).toFixed(1)+'px)':'none'});
-      if(r.top<=0){var z=cl((k-.36)/.14);t.style.transform='scale('+(1+.08*z).toFixed(4)+')';t.style.opacity=(1-z).toFixed(3);if(k>=.5)finish(true)}else t.style.transform=''}
+      ws.forEach(function(w,i){var a=r.top>0?cl((1-r.top/vh-.35-(i/n)*.4)/.12):1;w.style.opacity=(.1+.9*a).toFixed(3);w.style.transform='translateY('+((1-a)*.35).toFixed(3)+'em)';w.style.filter=a<.98?'blur('+((1-a)*6).toFixed(1)+'px)':'none'});
+      if(r.top<=0){var z=cl(k/.2);t.style.transform='scale('+(1+.08*z).toFixed(4)+')';t.style.opacity=(1-z).toFixed(3);if(k>=.22)finish(true)}else t.style.transform=''}
     function on(){if(!q)q=requestAnimationFrame(f)}
     size();window.addEventListener('resize',function(){size();on()});
     if(matchMedia('(prefers-reduced-motion: reduce)').matches||/rapport=/.test(location.hash)||sc.getBoundingClientRect().top<-20){im.classList.add('built');finish(false);return}

@@ -1292,6 +1292,13 @@ button svg,button i,button img{pointer-events:none}
 .nx-c{display:flex;flex-direction:column;gap:8px;padding:28px 28px 26px;border-radius:26px;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.5);transition:transform .25s ease,background .25s}
 .nx-c:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
 .nx-c.w{background:#fff;color:#1d1d1f;border-color:#fff}
+/* 10 dec (Glenn): the ripple starts where they take action: from 'Plan een gesprek' */
+.nx-in::after{display:none}
+.nx-meet{position:relative;isolation:isolate}
+.nx-meet::before,.nx-meet::after{content:"";position:absolute;left:50px;top:50px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);z-index:-1;pointer-events:none;animation:nxRip 5.5s cubic-bezier(.2,.6,.3,1) infinite}
+.nx-meet::after{animation-delay:2.75s}
+@keyframes nxRip{0%{transform:scale(1);opacity:.9}100%{transform:scale(28);opacity:0}}
+@media (prefers-reduced-motion:reduce){.nx-meet::before,.nx-meet::after{animation:none;opacity:0}}
 .nx-c.w:hover{background:#fff}
 .nx-c i{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);margin-bottom:6px}
 .nx-c.w i{background:#1b232e;color:#fff}
@@ -1644,7 +1651,7 @@ button svg,button i,button img{pointer-events:none}
 .us-p:not(.on) .ga{animation:none!important}
 
 /* 12u20: the result as an Apple-style bento: one big guaranteed-ROI tile, three smaller tiles, each with one big value */
-.bt{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:40px}
+.ap-res .bt{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:40px}
 .bt-t{position:relative;overflow:hidden;border-radius:30px;background:#1f2c36;padding:30px 30px 28px;display:flex;flex-direction:column;opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--d),transform .7s cubic-bezier(.2,.8,.2,1) var(--d)}
 .ap-res.on .bt-t{opacity:1;transform:none}
 .bt-l{font:700 16px Manrope,sans-serif;color:#9aa5b2}
@@ -1663,7 +1670,7 @@ button svg,button i,button img{pointer-events:none}
 .bt-how i{font-style:normal;font-size:20px;line-height:1;transition:transform .2s}.bt-how:hover{color:#7fe0e0}.bt-how:hover i{transform:translateX(3px)}
 .bt3{grid-column:2/4}
 .bt-pot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(245,245,247,.1);position:relative;z-index:1}.bt-pot>div{display:flex;flex-direction:column;gap:4px}.bt-pot b{font:800 clamp(34px,calc(3.4*var(--vu)),48px)/1 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;margin-top:4px}.bt-pot small{font:500 14px Manrope,sans-serif;color:#9aa5b2}.bt-pot .us-src{margin-left:0;align-self:flex-end}
-@media (max-width:900px){.bt{grid-template-columns:1fr}.bt0{grid-row:auto;min-height:300px}.bt3{grid-column:auto}}
+@media (max-width:900px){.ap-res .bt{grid-template-columns:1fr}.bt0{grid-row:auto;min-height:300px}.bt3{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){.bt-r{animation:none}}
 
 /* 12u20: a building block a method only partly covers: visible but soft */
@@ -1768,7 +1775,7 @@ button svg,button i,button img{pointer-events:none}
 .st-real i svg{width:14px;height:14px}
 .st-real:hover{background:#fff;transform:translateY(-1px)}
 .st-who{margin-top:12px;font:500 13.5px/1.4 Manrope,sans-serif;color:rgba(245,245,247,.62)}
-.st-nav{position:absolute;left:50%;bottom:clamp(16px,3vh,30px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;pointer-events:auto;opacity:0;transition:opacity .8s ease;margin:0}
+.st-nav{position:absolute;left:50%;bottom:clamp(16px,3vh,30px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;pointer-events:auto;opacity:0;transition:opacity 4.5s cubic-bezier(.45,0,.25,1);margin:0}
 .impact.st-ready:not(.calc-on) .st-nav{opacity:1}
 .impact.calc-on .wst{display:none}
 .st-nav .org-how{margin:0;white-space:nowrap;flex:none}
@@ -2486,7 +2493,12 @@ button svg,button i,button img{pointer-events:none}
     say(NL?'Het exacte potentieel voor jouw organisatie leggen we je graag voor in een kort gesprek, met hoe we eraan komen. We vertrekken van jullie impactrapport.':'We are happy to show you the exact potential for your organisation in a short call, including how we get there. We start from your impact report.');
     if(!d){say(NL?'Nog geen impactrapport? Dat maak je hier in een paar minuten.':'No impact report yet? You can make it here in a few minutes.');ops([['yes',NL?'Maak mijn impactrapport':'Make my impact report'],['meet',NL?'Plan meteen een gesprek':'Book a call right away']])}
     else ops([['meet',NL?'Plan een gesprek':'Book a call'],['ask',NL?'Ik heb nog een vraag':'I have a question']])};
-  window.btrOpenRep=function(){if(started&&cb.children.length)showChat();else chatStart()};
+  window.btrMeetChat=function(){showChat();started=true;me(NL?'Ik wil een gesprek plannen.':'I want to book a call.');
+    say(NL?'Fijn. In 30 minuten overlopen we jullie cijfers en tonen we wat jullie terugwinnen, met een minimale ROI in het contract.':'Great. In 30 minutes we go through your numbers and show what you win back, with a minimum ROI in the contract.');
+    say(NL?'Kies hieronder hoe je wil plannen. Rechts zie je je rapport, dat nemen we mee in het gesprek.':'Choose below how you want to book. On the right you see your report; we bring it into the call.');
+    ops([['meet',NL?'Plan een gesprek':'Book a call'],['ask',NL?'Ik heb eerst een vraag':'I have a question first']])};
+  window.btrOpenRep=function(){if(window.btrTake){btrTake(null,'rep');return}if(started&&cb.children.length)showChat();else chatStart()};
+  window.btrChatStart=function(){if(started&&cb.children.length)showChat();else chatStart()};window.btrFold=function(){foldChat();saveState()};
   // values are kept in this browser: a later visit shows the visitor's own numbers again
   (function(){if(/^#rapport=/.test(location.hash))return;var sv=null;try{sv=JSON.parse(localStorage.getItem('btr-rk'))}catch(e){}
     var m=sv&&sv.s&&String(sv.s).match(/^([\d.]+)-([\d.]+)-([\d.]+)-([012])$/);if(!m)return;
@@ -2507,7 +2519,7 @@ button svg,button i,button img{pointer-events:none}
       rip.style.setProperty('--x',x+'px');rip.style.setProperty('--y',y+'px');rip.style.setProperty('--r',Math.ceil(Math.hypot(Math.max(x,w-x),Math.max(y,h-y)))+'px')}
     window.openRip=function(btn){last=btn;place(btn);clearTimeout(tm);rip.classList.remove('closing','go');rip.classList.add('on');rip.setAttribute('aria-hidden','false');
       document.documentElement.style.overflow='hidden';void rip.offsetWidth;rip.classList.add('open','go');setTimeout(function(){try{$('rip-x').focus({preventScroll:true})}catch(e){}},650)};
-    window.closeRip=function(){if(!rip.classList.contains('open'))return;if(last)place(last);rip.classList.add('closing');rip.classList.remove('open','go');
+    window.closeRip=function(){if(!rip.classList.contains('open'))return;if(window.btrTakeClose)btrTakeClose();if(last)place(last);rip.classList.add('closing');rip.classList.remove('open','go');
       $('rip-in').style.transform='';tm=setTimeout(function(){rip.classList.remove('on','closing');rip.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';if(last)try{last.focus({preventScroll:true})}catch(e){}},720)};
     $('rip-x').addEventListener('click',closeRip);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&rip.classList.contains('open')){e.stopImmediatePropagation();closeRip()}},true);
@@ -2515,7 +2527,7 @@ button svg,button i,button img{pointer-events:none}
     rip.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;dy=0;rip.classList.add('drag')},{passive:true});
     rip.addEventListener('touchmove',function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);$('rip-in').style.transform='translateY('+dy*.6+'px)';rip.style.opacity=String(1-Math.min(.5,dy/900))},{passive:true});
     rip.addEventListener('touchend',function(){if(y0===null)return;y0=null;rip.classList.remove('drag');rip.style.opacity='';if(dy>90)closeRip();else $('rip-in').style.transform=''},{passive:true});
-    document.addEventListener('click',function(e){var a=e.target.closest('.topnav a.cta,a.hc-cta');if(!a)return;e.preventDefault();e.stopImmediatePropagation();openRip(a)},true);
+    document.addEventListener('click',function(e){var a=e.target.closest('.topnav a.cta,a.hc-cta');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(window.btrTake)btrTake(a,'rep');else openRip(a)},true);
   })();
   document.addEventListener('click',function(e){var a=e.target.closest('a.cta');if(!a||!/Impact|nicotin/i.test(a.textContent)||a.closest('.chat'))return;e.preventDefault();
     $('impact').scrollIntoView({behavior:'smooth'});setTimeout(function(){openCalc();setTimeout(function(){openPn('ka')},900)},550)});
@@ -2995,7 +3007,7 @@ button svg,button i,button img{pointer-events:none}
     var rs=document.getElementById('research');if(rs){rs.innerHTML=h;h=''}
     h+=jn+'<div id="usp"></div>';
     /* result + proof */
-    h+='<div class="ap-in"><div class="ap-res ap-rv"><div class="ap-k">'+T.res.k+'</div><h2 class="ap-h2">'+T.res.h+'</h2><div class="bt">'+T.res.bt.map(function(it,i){return '<div class="bt-t bt'+i+'" style="--d:'+(i*.12)+'s"><span class="bt-l">'+it[0]+'</span><b class="bt-v">'+(it[1]==='MOON'?'<svg viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>':it[1])+'</b><p>'+it[2]+'</p>'+(it[3]?'<div class="bt-pot"><div><span class="bt-l">'+it[3][0]+'</span><b>'+it[3][1]+'</b><small>'+it[3][2]+'</small></div><button type="button" class="bt-how" onclick="window.btrPotChat&&btrPotChat()"><span>'+it[3][3]+'</span><i aria-hidden="true">›</i></button></div>':'')+(i===0?'<i class="bt-r"></i><i class="bt-r r2"></i>':'')+'</div>'}).join('')+'</div></div>';
+    h+='<div class="ap-in"><div class="ap-res ap-rv"><div class="ap-k">'+T.res.k+'</div><h2 class="ap-h2">'+T.res.h+'</h2><div class="bt">'+T.res.bt.map(function(it,i){return '<div class="bt-t bt'+i+'" style="--d:'+(i*.12)+'s"><span class="bt-l">'+it[0]+'</span><b class="bt-v">'+(it[1]==='MOON'?'<svg viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>':it[1])+'</b><p>'+it[2]+'</p>'+(it[3]?'<div class="bt-pot"><div><span class="bt-l">'+it[3][0]+'</span><b>'+it[3][1]+'</b><small>'+it[3][2]+'</small></div><button type="button" class="bt-how" onclick="window.btrTake?btrTake(this,\'pot\'):(window.btrPotChat&&btrPotChat())"><span>'+it[3][3]+'</span><i aria-hidden="true">›</i></button></div>':'')+(i===0?'<i class="bt-r"></i><i class="bt-r r2"></i>':'')+'</div>'}).join('')+'</div></div>';
     if(0)h+='<div class="ap-proof ap-rv"><div class="ap-k">'+T.proof[0]+'</div><h3>'+T.proof[1]+'</h3><p>'+T.proof[2]+'</p></div></div>';
     root.innerHTML=h;
 
@@ -3305,14 +3317,14 @@ button svg,button i,button img{pointer-events:none}
       if(R.done){var body=encodeURIComponent((NL?'Mijn cijfers: ':'My numbers: ')+R.n+(R.n===1?(NL?' rokende medewerker, € ':' smoking employee, € '):(NL?' rokende medewerkers, € ':' smoking employees, € '))+R.fmt(R.total)+(NL?' per jaar, ':' a year, ')+R.fmt(R.hours)+(NL?' uur.':' hours.')+(function(){var v='';try{v=localStorage.getItem('btr-via')||''}catch(e){}return v?'\n\nVia: '+v:''})());
         var CO=(window.BTRCO||'').replace(/[<>&"]/g,'');var H2=CO?(NL?'De cijfers van '+CO+' liggen klaar. Bespreek ze met ons.':'The numbers for '+CO+' are ready. Discuss them with us.'):T.h2;
         h='<div class="nx-in"><div class="nx-k">'+T.k+'</div><h2 class="nx-h">'+H2+'</h2><div class="nx-g">'+
-          '<a class="nx-c w" href="'+MAIL+encodeURIComponent(T.subj2)+'&body='+body+'"><i>'+CAL+'</i><b>'+T.c3[0]+'</b><span>'+T.c3[1]+'</span><em>'+T.c3[2]+' →</em></a>'+
+          '<a class="nx-c w nx-meet" href="'+MAIL+encodeURIComponent(T.subj2)+'&body='+body+'" onclick="if(window.btrTake){event.preventDefault();btrTake(this,\'meet\')}"><i>'+CAL+'</i><b>'+T.c3[0]+'</b><span>'+T.c3[1]+'</span><em>'+T.c3[2]+' →</em></a>'+
           '<a class="nx-c nx-r" href="#impact" id="nx-calc" data-rep="1"><span class="nx-rl"><i class="nx-live"></i>'+T.r[0]+'</span><b class="nx-big">€ '+R.fmt(R.total)+'</b><span>'+T.r[1]+' · ± € '+R.fmt(Math.round(R.total/220))+' '+T.r[2]+'</span><div class="nx-facts">'+[[R.f1(R.fte),T.r[4]],[R.fmt(R.sick),T.r[5]],[R.fmt(R.pause),T.r[6]]].map(function(f){return '<div><b>'+f[0]+' <small>'+f[1][0]+'</small></b><span>'+f[1][1]+'</span></div>'}).join('')+'</div><em>'+T.r[3]+' →</em></a></div></div>'}
       else h='<div class="nx-in"><div class="nx-k">'+T.k+'</div><h2 class="nx-h">'+T.h+'</h2><div class="nx-g">'+
         '<a class="nx-c w" href="#impact" id="nx-calc"><i>'+CALC+'</i><b>'+T.c1[0]+'</b><span>'+T.c1[1]+'</span><em>'+T.c1[2]+' →</em></a>'+
         '<a class="nx-c" href="'+MAIL+encodeURIComponent(T.subj)+'"><i>'+CAL+'</i><b>'+T.c2[0]+'</b><span>'+T.c2[1]+'</span><em>'+T.c2[2]+' →</em></a></div></div>';
       btrCta(R);
       if(nx.getAttribute('data-h')===h)return;nx.setAttribute('data-h',h);nx.innerHTML=h;
-      document.getElementById('nx-calc').addEventListener('click',function(e){e.preventDefault();if(this.dataset.rep&&window.btrOpenRep){btrOpenRep();return}document.getElementById('impact').scrollIntoView({behavior:'smooth'});setTimeout(function(){if(window.openCalc)openCalc()},650)})};
+      document.getElementById('nx-calc').addEventListener('click',function(e){e.preventDefault();if(this.dataset.rep&&window.btrTake){btrTake(this,'rep');return}if(this.dataset.rep&&window.btrOpenRep){btrOpenRep();return}document.getElementById('impact').scrollIntoView({behavior:'smooth'});setTimeout(function(){if(window.openCalc)openCalc()},650)})};
     nxDraw();setTimeout(nxDraw,400);
     (function(){var tk=0;function up(){tk=0;var r=nx.getBoundingClientRect(),h=innerHeight,q=(h*.92-r.top)/(h*.55);q=q<0?0:q>1?1:q;q=q*q*(3-2*q);nx.style.setProperty('--nxp',q.toFixed(3))}addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
     if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)nxDraw()},{threshold:.1}).observe(nx);
@@ -3948,6 +3960,72 @@ requestAnimationFrame(tick);
 
 
 
+<script>
+/* 10 dec (Glenn): every conversion button takes over the whole screen. Left the assistant (clearly AI), right the report that builds itself. */
+(function(){var rip=document.getElementById('rip'),inn=document.getElementById('rip-in'),chat=document.getElementById('chat');if(!rip||!inn||!chat)return;
+  var NL=/^nl/.test(document.documentElement.lang),home=chat.parentNode,nextSib=chat.nextSibling,tmr=0;
+  var T=NL?{k:'Jouw nicotine-impactrapport',co:'Voor',one:'per medewerker die rookt of vapet',many:' medewerkers die roken of vapen',yr:'per jaar',ev:'elk jaar opnieuw',dag:'per werkdag',f:['FTE extra aanwerving','dagen extra ziekteverzuim','u extra pauzes'],pk:'Jouw potentieel',pv:'± 6×',pt:'per deelnemer die stopt, op 3 jaar. Het exacte potentieel voor jouw organisatie leggen we samen voor.',gk:'Gegarandeerd',gv:'1,5×',gt:'minimale ROI, in het contract',nk:'Volgende stap',nb:'Plan een gesprek',empty:'Vul links je cijfers in. Je rapport groeit mee.',ai:'AI-assistent van be the ripple',rep:'Rapport',chat:'Gesprek'}
+   :{k:'Your nicotine impact report',co:'For',one:'per employee who smokes or vapes',many:' employees who smoke or vape',yr:'a year',ev:'every year again',dag:'per working day',f:['FTE extra hires','days extra sick leave','h extra breaks'],pk:'Your potential',pv:'about 6×',pt:'per participant who quits, over 3 years. We work out the exact potential for your organisation together.',gk:'Guaranteed',gv:'1.5×',gt:'minimum ROI, in the contract',nk:'Next step',nb:'Book a call',empty:'Fill in your numbers on the left. Your report grows with you.',ai:'be the ripple AI assistant',rep:'Report',chat:'Conversation'};
+  inn.innerHTML='<div class="tk"><div class="tk-l" id="tk-l"><div class="tk-ai"><i></i>'+T.ai+'</div></div><div class="tk-r" id="tk-r"></div><div class="tk-sw" role="tablist"><button type="button" data-t="l" class="on">'+T.chat+'</button><button type="button" data-t="r">'+T.rep+'</button></div></div>';
+  var L=document.getElementById('tk-l'),R=document.getElementById('tk-r'),TK=inn.querySelector('.tk');
+  function eu(v){return '€ '+Math.round(v).toLocaleString(NL?'nl-BE':'en-GB')}
+  function draw(){var r=window.btrRep?btrRep():null;if(!r)return;var co=window.BTRCO;
+    R.innerHTML='<div class="tk-k">'+T.k+'</div>'+(co?'<div class="tk-co">'+T.co+' <b>'+String(co).replace(/[<>&]/g,'')+'</b></div>':'')+
+      '<section class="tk-s"><b class="tk-big">'+eu(r.total)+'</b><p>'+T.yr+' · <em>'+T.ev+'</em> · ± '+eu(r.total/220)+' '+T.dag+'</p><p class="tk-n">'+(r.n>1?r.n+T.many:T.one)+'</p>'+
+      '<div class="tk-f"><div><b>'+r.f1(r.fte)+'</b><span>'+T.f[0]+'</span></div><div><b>'+r.fmt(r.sick)+'</b><span>'+T.f[1]+'</span></div><div><b>'+r.fmt(r.pause)+'</b><span>'+T.f[2]+'</span></div></div>'+(r.done?'':'<p class="tk-e">'+T.empty+'</p>')+'</section>'+
+      '<section class="tk-s tk-2"><div><div class="tk-k2">'+T.gk+'</div><b class="tk-m">'+T.gv+'</b><p>'+T.gt+'</p></div><div><div class="tk-k2">'+T.pk+'</div><b class="tk-m">'+T.pv+'</b><p>'+T.pt+'</p></div></section>'+
+      '<section class="tk-s tk-n2"><div class="tk-k2">'+T.nk+'</div><a class="tk-btn" href="mailto:glenn@joneshumaninnovation.be?subject='+encodeURIComponent(NL?'Gesprek over ons Nicotine Impact Rapport':'Call about our Nicotine Impact Report')+'">'+T.nb+'</a></section>'}
+  window.btrTake=function(btn,mode){if(!btn)btn=document.querySelector('.topnav .cta')||document.body;
+    L.appendChild(chat);chat.classList.add('in-rip','on');chat.classList.remove('min');chat.setAttribute('aria-hidden','false');
+    draw();clearInterval(tmr);tmr=setInterval(draw,1200);TK.classList.remove('show-r');
+    openRip(btn);setTimeout(function(){if(mode==='pot'&&window.btrPotChat)btrPotChat();else if(mode==='meet'&&window.btrMeetChat)btrMeetChat();else if(window.btrChatStart)btrChatStart()},700)};
+  window.btrTakeClose=function(){clearInterval(tmr);chat.classList.remove('in-rip');if(nextSib&&nextSib.parentNode===home)home.insertBefore(chat,nextSib);else home.appendChild(chat);setTimeout(function(){if(window.btrFold)btrFold()},50)};
+  inn.querySelector('.tk-sw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TK.classList.toggle('show-r',b.dataset.t==='r');[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)})});
+})();
+</script>
+<style>
+.tk{position:absolute;inset:0;display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:clamp(72px,10vh,96px) var(--pad,6vw) clamp(28px,5vh,48px);box-sizing:border-box;opacity:0;transition:opacity .5s ease}
+.rip.open .tk{opacity:1;transition-delay:.55s}
+.tk-l{position:relative;display:flex;flex-direction:column;min-height:0}
+.tk-ai{display:flex;align-items:center;gap:8px;margin:0 0 10px 4px;font:600 13px Manrope,sans-serif;color:#9aa5b2}.tk-ai i{width:8px;height:8px;border-radius:50%;background:#55c7c7;box-shadow:0 0 0 4px rgba(85,199,199,.18)}
+.chat.in-rip{position:relative!important;right:auto!important;bottom:auto!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;flex:1;min-height:0;transform:none!important;opacity:1!important;pointer-events:auto!important;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.chat.in-rip #ch-min{display:none}.chat.in-rip .ch{pointer-events:none;cursor:default}
+.tk-r{min-height:0;overflow:auto;padding-right:6px;color:#f5f5f7}
+.tk-k{font:700 clamp(24px,calc(2.4*var(--vu)),34px)/1.1 Outfit,sans-serif;letter-spacing:-.02em}
+.tk-co{margin-top:6px;font:500 15px Manrope,sans-serif;color:#9aa5b2}.tk-co b{color:#f5f5f7}
+.tk-s{margin-top:clamp(18px,3vh,28px);padding:clamp(20px,3vh,28px);border-radius:24px;background:rgba(245,245,247,.05)}
+.tk-big{display:block;font:800 clamp(44px,calc(5*var(--vu)),72px)/1 Outfit,sans-serif;letter-spacing:-.04em}
+.tk-s p{margin:10px 0 0;font:500 15px/1.5 Manrope,sans-serif;color:#aab3be}.tk-s p em{font-style:normal;color:#F1714D;font-weight:700}
+.tk-n{font-size:13.5px!important;color:#8a95a3!important}
+.tk-f{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;padding-top:16px;border-top:1px solid rgba(245,245,247,.1)}
+.tk-f div{padding-right:12px}.tk-f b{display:block;font:700 26px/1 Outfit,sans-serif}.tk-f span{display:block;margin-top:6px;font:500 13px/1.35 Manrope,sans-serif;color:#9aa5b2}
+.tk-e{color:#55c7c7!important;font-weight:600!important}
+.tk-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tk-k2{font:700 14px Manrope,sans-serif;color:#9aa5b2}
+.tk-m{display:block;margin-top:8px;font:800 40px/1 Outfit,sans-serif;letter-spacing:-.03em;background:linear-gradient(115deg,#55c7c7,#A8C355);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tk-n2{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tk-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:linear-gradient(115deg,#AE3F74,#D65D75 45%,#F1714D);color:#fff;font:700 16px Manrope,sans-serif;text-decoration:none}
+.tk-sw{display:none}
+@media (max-width:860px){.tk{grid-template-columns:1fr;padding:64px 14px 74px}.tk-r{display:none}.tk.show-r .tk-r{display:block}.tk.show-r .tk-l{display:none}
+.tk-sw{display:flex;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);gap:4px;padding:4px;border-radius:99px;background:rgba(245,245,247,.1)}.tk-sw button{border:0;background:none;color:#c9d0d8;font:700 14px Manrope,sans-serif;height:38px;padding:0 18px;border-radius:99px}.tk-sw button.on{background:#f5f5f7;color:#1b232e}.tk-2{grid-template-columns:1fr}}
+.bt-how{min-height:44px;padding:0 16px 0 18px!important;border:1px solid rgba(85,199,199,.45)!important;border-radius:99px}
+.bt-how:hover{background:rgba(85,199,199,.08)!important}
+</style>
+<script>
+/* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var SEL='#impact,#challenge,#human,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
+  ['wheel','touchmove','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){userAt=performance.now()},{passive:true})});
+  function target(){var vh=innerHeight,best=null,bd=1e9;[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.height)return;
+      var t=r.height<vh*.92?r.top-(vh-r.height)/2:r.top;if(r.height>=vh*.92&&el.id!=='impact'&&el.id!=='challenge'&&el.id!=='behind'&&el.id!=='usp'&&el.id!=='ap-j')t=r.top;var d=Math.abs(t);if(d<bd){bd=d;best=t}});
+    return bd<innerHeight*.16&&bd>6?best:null}
+  addEventListener('scroll',function(){if(busy)return;clearTimeout(tm);tm=setTimeout(function(){
+    if(document.documentElement.style.overflow==='hidden'||document.body.classList.contains('chat-on')||innerWidth<=760)return;
+    if(performance.now()-userAt>1400)return;
+    var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
+    var t=target();if(t===null)return;busy=true;scrollBy({top:t,behavior:'smooth'});setTimeout(function(){busy=false},700)},180)},{passive:true});
+})();
+</script>
 <!--CC-->
 <script>
 /* Analytics without a pop-up (Glenn, 10 dec): no analytics or ad cookies are set. Clarity: anonymous scroll and click behaviour, typed text masked. GA4: consent mode with storage denied, so only cookieless pings. */

@@ -2099,7 +2099,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     <span class="who" id="who" aria-live="polite">medewerker.</span></span></h2>
   <div class="org-kick" id="o-kick"></div>
   <div class="org-big" id="o-cost" aria-live="polite"></div>
-  <div class="org-per"><i class="org-lp">productiviteitsverlies</i><span>productiviteitsverlies na</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · elk jaar opnieuw</em></div>
+  <div class="org-per"><i class="org-lp">verlies aan productiviteit &amp; marge</i><span>verlies aan productiviteit &amp; marge na</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · elk jaar opnieuw</em></div>
   <div class="org-loss" id="o-loss"></div>
   <div class="org-tiles">
    <button type="button" class="org-t infobtn" data-k="fte" aria-haspopup="dialog"><b><em id="o-fte"></em> <small>FTE</small></b><span>extra aanwerving</span></button>
@@ -2788,14 +2788,14 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
   function perTxt(m){if(NLo)return m<12?m+(m===1?' maand':' maanden'):(m%12?Math.floor(m/12)+' jaar en '+(m%12)+' mnd':(m/12)+' jaar');
     return m<12?m+(m===1?' month':' months'):(m%12?Math.floor(m/12)+(m<24?' year ':' years ')+(m%12)+' mo':(m/12)+(m===12?' year':' years'))}
   function orgDraw(){var c=$('o-cost');if(!c)return;var n=S.n,m=S.m,fte=RK.hours()*n/1672;
-    c.textContent=eur(RK.per()*n*m/12);$('o-per').textContent=perTxt(m);var oe=$('o-ever');if(oe)oe.hidden=m!==12;
+    c.textContent=eur(RK.per()*n*m/12);$('o-per').textContent=perTxt(m);var oe=$('o-ever');if(oe){oe.hidden=false;oe.textContent=' · '+(NLo?(m===12?'elk jaar opnieuw':m===1?'elke maand opnieuw':'elke '+perTxt(m)+' opnieuw'):(m===12?'every year again':m===1?'every month again':'every '+perTxt(m)+' again'))}   // 11 dec (Glenn): the orange line follows the time line
     // 11 dec (Glenn): at 1 year 'after 1 year' goes — 'every year again' already says it
-    var opw=document.querySelector('.org-per');if(opw)opw.classList.toggle('yr',m===12);
+    var opw=document.querySelector('.org-per');if(opw)opw.classList.add('yr');
     $('o-fte').textContent=fte>=10?Math.round(fte)+'':nf(Math.round(Math.round(fte*100)/10)/10,1);
     $('o-sick').textContent=nf(Math.round(RK.sd*n*m/12));$('o-hrs').textContent=nf(Math.round(RK.nb*RK.mn/60*220*n*m/12));
     // 11 dec (Glenn), variant B: an invisible loss that comes back every year; what doing nothing means, per role
-    var ol=$('o-loss');if(ol){var LT=NLo?{k:'Een onzichtbare verliespost',n:'Niks doen betekent',r:[['FTE','extra aanwerven','om je normale productiviteit terug te halen','CFO'],['dagen','extra ziekteverzuim','minder stabiliteit in je planning','HR · COO'],['u','extra pauzes','oneerlijk tegenover collega’s die doorwerken','HR'],['u','focus op de drang','in plaats van op het werk: meer stress','CEO']]}
-        :{k:'An invisible loss',n:'Doing nothing means',r:[['FTE','extra hiring','to get back to your normal productivity','CFO'],['days','extra sick leave','less stability in your planning','HR · COO'],['h','extra breaks','unfair to colleagues who keep working','HR'],['h','focus on cravings','instead of on the work: more stress','CEO']]};
+    var ol=$('o-loss');if(ol){var LT=NLo?{k:'Een onzichtbare verliespost',n:'Niks doen betekent',r:[['FTE','extra<br class="b4"> aanwerven','om je normale productiviteit terug te halen','CFO'],['dagen','extra<br class="b4"> ziekteverzuim','minder stabiliteit in je planning','HR · COO'],['u','extra<br class="b4"> pauzes','oneerlijk tegenover collega’s die doorwerken','HR'],['u','<span class="a4">focus op de drang</span><span class="b4">focus verloren<br>aan de drang</span>','in plaats van op het werk: meer stress','CEO']]}
+        :{k:'An invisible loss',n:'Doing nothing means',r:[['FTE','extra<br class="b4"> hiring','to get back to your normal productivity','CFO'],['days','extra<br class="b4"> sick leave','less stability in your planning','HR · COO'],['h','extra<br class="b4"> breaks','unfair to colleagues who keep working','HR'],['h','<span class="a4">focus on cravings</span><span class="b4">focus lost<br>to cravings</span>','instead of on the work: more stress','CEO']]};
       var V=[$('o-fte').textContent,$('o-sick').textContent,$('o-hrs').textContent,nf(Math.round(RK.fo/100*1672*n*m/12))];
       $('o-kick').textContent=LT.k;
       ol.innerHTML='<div class="ol-n">'+LT.n+'</div>'+LT.r.map(function(r,i){return '<div class="ol-r"><b>'+V[i]+'<small>'+r[0]+'</small></b><div class="ol-t"><strong>'+r[1]+'</strong><span>'+r[2]+'</span></div><i class="ol-w">'+r[3]+'</i></div>'}).join('')}
@@ -3459,7 +3459,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       var sz,R,step,pcx,pcy,ccx,ccy,nsc;
       if(m){sz=Math.min(W-48,(H-nv)*.42);R=W*1.05;step=30;nsc=.62;pcx=W/2;pcy=nv+100+sz/2;ccx=pcx;ccy=pcy+R;
         if(!open){sz=Math.min(210,W*.54);pcx=W-40+sz/2;pcy=nv+(H-nv)*.6;ccx=pcx+R;ccy=pcy}}
-      else{sz=Math.min(540,(H-nv-150)*.84,W*.36);nsc=.46;R=Math.max(1000,sz*1.9);pcy=nv+(H-nv-70)/2;pcx=open?W*.7:W-72+sz/2;ccx=pcx+R;ccy=pcy;
+      else{sz=Math.min(540,(H-nv-150)*.84,W*.36);nsc=.46;R=Math.max(1000,sz*1.9);pcy=nv+(H-nv-70)/2;pcx=open?Math.max(W*.33,W*.05+sz/2+60):W-72+sz/2;ccx=pcx+R;ccy=pcy;
         step=Math.asin(Math.min(.95,(sz*(1+nsc)/2+18)/R))*180/Math.PI;
         if(!open){sz=Math.min(300,H*.34);pcy=nv+(H-nv)*.47;pcx=W-72+sz/2;ccx=pcx+R}}
       st.style.setProperty('--sz',sz+'px');
@@ -3482,9 +3482,10 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       // 11 dec (Glenn, variant B): the hint sits right above 'Verhalen' and points down to it
       if(!m&&im.classList.contains('vb')){var gv=nav.querySelector('.grp.ver'),ir2=im.getBoundingClientRect(),vr=gv&&gv.getBoundingClientRect();if(vr&&vr.width){hint.classList.remove('lo');hint.style.right=Math.max(16,Math.round(ir2.right-vr.right))+'px';hint.style.top=Math.round(vr.top-ir2.top-hint.offsetHeight-6)+'px'}}
       if(m){ttl.style.top=(nv+14)+'px';tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px';sq.style.cssText='left:20px;right:20px;top:'+(pcy+sz/2+18)+'px'}
-      else{var lx=Math.round(W*.06);ttl.style.left=lx+'px';ttl.style.top=(nv+Math.round((H-nv)*.12))+'px';ttl.style.maxWidth=Math.max(280,pcx-sz/2-lx-64)+'px';
+      else{// 11 dec (Glenn): the photo and its arc sit left of centre; the text belongs to the photo and sits right of it, left-aligned
+        var lx=Math.round(pcx+sz/2+64),tw=Math.max(280,Math.min(620,W-lx-Math.round(W*.06)));ttl.style.left=lx+'px';ttl.style.top=(nv+Math.round((H-nv)*.12))+'px';ttl.style.maxWidth=tw+'px';
         tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px';
-        sq.style.cssText='left:'+lx+'px;top:0;width:'+Math.max(280,Math.min(700,pcx-sz/2-lx-72))+'px';
+        sq.style.cssText='left:'+lx+'px;top:0;width:'+tw+'px';
         // one whole (Glenn, 10 dec): title and quote form one block, vertically centred on the photo
         var bh=ttl.offsetHeight+18+sq.offsetHeight,t0=Math.max(nv+24,Math.round(pcy-bh/2));ttl.style.top=t0+'px';sq.style.top=(t0+ttl.offsetHeight+18)+'px';
         im.style.setProperty('--stx',(-Math.round(W*.9))+'px')}}
@@ -3495,7 +3496,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       document.getElementById('st-real').addEventListener('click',function(e){e.stopPropagation();real(S[cur])})}
     function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open&&!cv);if(gO)gO.classList.toggle('on',cv);
       dots.forEach(function(b,k){var on=open&&!cv&&k===cur;b.setAttribute('aria-selected',on?'true':'false');b.style.setProperty('--p',on?1:0)})}
-    function go(k){if(k<0||k>=N)return false;if(cv&&open&&k===cur){setCv(false);return true}if(open&&k===cur)return false;if(cv)setCv(false);cur=k;if(!open){open=true;y0=scrollY;im.classList.add('st-on')}lay();text();paint();return true}
+    function go(k){if(k<0||k>=N)return false;if(cv&&open&&k===cur){setCv(false);return true}if(open&&k===cur)return false;if(cv)setCv(false);cur=k;if(!open){open=true;y0=scrollY;im.classList.add('st-on')}text();lay();paint();return true}
     function shut(){setCv(false);if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
     function setCv(on){if(cv===on)return;cv=on;im.classList.toggle('cv-on',on);var c=document.getElementById('im-c');if(c)c.setAttribute('aria-hidden',on?'false':'true');paint()}
     function toStage(n){if(n===0)shut();else if(n===1){setCv(false);if(!open)go(cur<0?0:cur)}else{if(!open)go(cur<0?0:cur);setCv(true)}}
@@ -3533,6 +3534,22 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       if(absS&&sg===absS&&now-absT<160&&now-abs0<1500&&!(absMin<absPk*.7&&ad>absMin*1.6+2)){absT=now;absPk=Math.max(absPk,ad);absMin=Math.min(absMin,ad);e.preventDefault();return}
       absS=0;holdB=null;var y=scrollY-B0(),H=RH()/2;
       [0,H,2*H].forEach(function(b){if(absS)return;if((y<b-.5&&y+d>=b-.5)||(y>b+.5&&y+d<=b+.5)){e.preventDefault();scrollTo(0,B0()+b);absS=sg;absT=abs0=now;absPk=absMin=ad;holdB=b}})},{passive:false});
+    // 11 dec (Glenn): scrolling over a photo steps photo to photo, one step per gesture; scrolling anywhere else scrolls the page.
+    // One gesture = one step: the momentum tail of a trackpad or a free-spinning wheel is swallowed. A pause (180 ms), a stronger new swipe
+    // or a change of direction starts a new gesture. At the first or last photo the same gesture moves to the page before or after.
+    var phA=0,phLock=0,phT=0,phPk=0,phMin=0,phS=0;
+    im.addEventListener('wheel',function(e){if(!open||cv||!e.target.closest||!e.target.closest('.st-i')||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
+      e.preventDefault();e.stopPropagation();
+      var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=innerHeight;
+      var now=Date.now(),ad=Math.abs(d),sg=d>0?1:d<0?-1:0;if(!sg)return;
+      var gap=now-phT;phT=now;
+      if(phLock){var fresh=gap>180||sg!==phS||(now-phLock>450&&phMin<phPk*.7&&ad>phMin*1.6+2);
+        if(!fresh){phPk=Math.max(phPk,ad);phMin=Math.min(phMin,ad);return}
+        phLock=0;phA=0}
+      if(gap>180||sg!==phS)phA=0;phS=sg;phA+=d;
+      if(Math.abs(phA)<24)return;
+      phLock=now;phPk=phMin=ad;phA=0;
+      var k=cur+sg;if(k>=0&&k<N){go(k)}else if(k<0){toStage(0);toAnchor(0)}else{toStage(2);toAnchor(2)}},{passive:false});
     // touch: swipe left opens the stories and goes on, swipe right goes back
     var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});
     im.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
@@ -4472,6 +4489,21 @@ requestAnimationFrame(tick);
 .hl-ctrl .grp:has(.gl:focus-visible){box-shadow:0 0 0 2px #55c7c7}
 @media (max-width:760px){.hl-ctrl .grp:not(.on){padding-right:12px}.hl-ctrl .grp:not(.on) .gd{margin-left:-6px}}
 
+/* 11 dec (Glenn): variant D — every tile label has two lines: 'extra' on its own line, 'focus lost / to cravings' */
+.b4{display:none}
+@media (min-width:761px){.impact.vb.v4 br.b4{display:inline}.impact.vb.v4 span.b4{display:inline}.impact.vb.v4 span.a4{display:none}.impact.vb.v4 .ol-t strong span.b4{font:inherit;color:inherit;margin:0}}
+/* 11 dec (Glenn): variant D — once the counter is used, its hint leaves; a moment later a hint for the time line writes itself in. Never both at once */
+.org-hint2{display:none}
+@media (min-width:761px){
+ .impact.vb.v4 .org-hint2{display:flex;position:absolute;right:0;bottom:calc(100% + 14px);align-items:center;gap:8px; color:#55C7C7;font:600 26px/1 Hand,cursive!important;transform:rotate(-2deg);pointer-events:none;white-space:nowrap}
+ .impact.vb.v4 .org-hint2 span{font:600 26px/1.1 Hand,cursive!important;letter-spacing:.01em}
+ .impact.vb.v4 .org-hint2 span{clip-path:inset(-20% 100% -20% 0)}
+ .impact.vb.v4 .org-hint2 path{stroke-dasharray:90;stroke-dashoffset:90}
+ .impact.vb.v4.touched .q .play{opacity:0!important;transition:opacity .4s ease!important;transition-delay:0s!important}
+ .impact.vb.v4.touched .org-hint2 span{animation:hwW 1.1s cubic-bezier(.45,.05,.4,1) .8s forwards}
+ .impact.vb.v4.touched .org-hint2 path{animation:hwA .55s ease-out 1.9s forwards}
+ .impact.vb.v4.dragged .org-hint2{opacity:0;transition:opacity .4s ease}
+}
 /* 11 dec (Glenn): the light glides, it never jumps — the position is animated between scroll steps */
 @property --gx{syntax:'<percentage>';inherits:true;initial-value:71%}
 @property --gy{syntax:'<percentage>';inherits:true;initial-value:44%}
@@ -4708,6 +4740,17 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 /* 11 dec (Glenn): variant D — the time line is never wider than the question above it */
 (function(){var q=document.getElementById('impact-t');if(!q)return;var o=q.closest('.org');function m(){var r=document.createRange();r.selectNodeContents(q);var w=0,L=q.getBoundingClientRect().left;[].forEach.call(r.getClientRects(),function(x){w=Math.max(w,x.right-L)});if(w)o.style.setProperty('--qw',Math.ceil(w)+'px')}
  m();addEventListener('resize',m);if(document.fonts)document.fonts.ready.then(m);if(window.ResizeObserver)new ResizeObserver(m).observe(q);document.addEventListener('input',function(e){if(e.target.id==='n')setTimeout(m,30)});document.addEventListener('click',function(e){if(e.target.closest('.step'))setTimeout(m,30)})})();
+</script>
+<script>
+/* 11 dec (Glenn): counter used -> 'Count who smokes' leaves, then the time-line hint appears; using the time line removes it */
+(function(){var im=document.getElementById('impact'),ch=document.getElementById('o-chart');if(!im||!ch)return;var NL=/^nl/.test(document.documentElement.lang);
+ var h=document.createElement('div');h.className='org-hint2';h.setAttribute('aria-hidden','true');
+ h.innerHTML='<svg width="40" height="22" viewBox="0 0 40 22" fill="none"><path d="M3 11h34M9 5 3 11l6 6M31 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+(NL?'Sleep naar 3 of 5 jaar':'Drag to 3 or 5 years')+'</span>';ch.appendChild(h);
+ function t(){im.classList.add('touched')}
+ document.addEventListener('input',function(e){if(e.target.id==='n')t()});
+ im.addEventListener('click',function(e){if(e.target.closest('.q .step'))t()});
+ ch.addEventListener('pointerdown',function(){if(im.classList.contains('touched'))im.classList.add('dragged')});
+ ch.addEventListener('input',function(){if(im.classList.contains('touched'))im.classList.add('dragged')})})();
 </script>
 
 <style id="kp-live"></style>

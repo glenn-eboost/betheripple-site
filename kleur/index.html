@@ -1984,6 +1984,20 @@ button svg,button i,button img{pointer-events:none}
 .impact.vb .org-bars i.mk.on{background:rgba(245,245,247,.6)}
 .impact.vb .org-hd{background:rgba(245,245,247,.5)}
 @media (max-width:760px){.vab{position:relative;top:auto;right:auto;align-self:flex-end;margin:0 0 12px}.impact.vb .org-chart{height:64px;margin-top:28px}.impact.vb .org-per{color:#c9d0d8}}
+
+/* 11 dec (Glenn): phone menu over the whole screen, the call to action at the bottom of it, the chapter name bold and plain like the logo */
+.links .mcta{display:none}
+@media (max-width:760px){
+ .mnav{background:none;padding:0 6px;height:44px;font:700 19px/1 Outfit,sans-serif;letter-spacing:-.01em;text-transform:lowercase;gap:7px}
+ .mnav svg{width:13px;height:9px;opacity:.55}
+ .topnav .links{height:calc(100vh - var(--nav,56px));height:calc(100dvh - var(--nav,56px));padding:12px 26px calc(28px + env(safe-area-inset-bottom));background:#1b232e;border-bottom:0;overflow-y:auto;font-size:26px}
+ .topnav .links a{padding:17px 2px}
+ .topnav .links a:nth-last-child(2){border-bottom:0}
+ .topnav .links .mcta{align-self:stretch;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:auto;padding:0 24px;height:56px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 17px Manrope,sans-serif;border-bottom:0}
+ .topnav .links .mcta svg{width:20px;height:20px;--ck:#F1714D}
+ .topnav .links .mcta svg rect:first-child{fill:#1b232e}
+ .topnav .links{overscroll-behavior:contain}
+}
 </style>
 </head>
 <body>
@@ -1992,7 +2006,7 @@ button svg,button i,button img{pointer-events:none}
 <nav class="topnav" aria-label="Pagina">
   <div class="prog" aria-hidden="true"></div>
   <a class="brand" href="#top" aria-label="Be the Ripple, terug naar boven"><span class="logo full lw"><img src="/logo-icon.svg" alt="" width="34" height="31"><span><b>be</b> the ripple</span></span><img class="logo icon" src="/logo-icon-white.svg" alt="" width="41" height="38"></a>
-  <button type="button" class="mnav" id="mnav" aria-expanded="false" aria-controls="mlinks"><span id="mnav-t">Menu</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" class="mnav" id="mnav" aria-expanded="false" aria-controls="mlinks"><span id="mnav-t">menu</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="links" id="mlinks">
     <a href="#impact" data-s="impact">De impact</a>
     <a href="#challenge" data-s="challenge">De uitdaging</a>
@@ -2800,9 +2814,10 @@ button svg,button i,button img{pointer-events:none}
   // navigation: the link of the part you are reading lights up
   (function(){var v=$('vision');if(!v)return;if(!('IntersectionObserver' in window)){v.classList.add('in');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){v.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(v)})();
   // 11 dec (Glenn): on a phone the top bar shows the chapter you are in; a tap opens the menu
-  (function(){var b=$('mnav'),nv=document.querySelector('.topnav');if(!b||!nv)return;function set(o){nv.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+  (function(){var b=$('mnav'),nv=document.querySelector('.topnav');if(!b||!nv)return;function set(o){if(o){var oc2=nv.querySelector(':scope>a.cta'),old=$('mlinks').querySelector('.mcta');if(oc2){var c2=oc2.cloneNode(true);c2.classList.add('mcta');if(old)old.replaceWith(c2);else $('mlinks').appendChild(c2)}}nv.classList.toggle('open',o);document.documentElement.classList.toggle('mnav-open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+    var oc=nv.querySelector(':scope>a.cta');if(oc&&!$('mlinks').querySelector('.mcta')){var c=oc.cloneNode(true);c.classList.add('mcta');$('mlinks').appendChild(c)}
     b.addEventListener('click',function(e){e.stopPropagation();set(!nv.classList.contains('open'))});
-    $('mlinks').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+    window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#mlinks a'))set(false)},true);
     document.addEventListener('click',function(e){if(nv.classList.contains('open')&&!e.target.closest('.topnav'))set(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
     var ly=scrollY;window.addEventListener('scroll',function(){if(Math.abs(scrollY-ly)>40&&nv.classList.contains('open'))set(false);if(!nv.classList.contains('open'))ly=scrollY},{passive:true})})();
@@ -2812,7 +2827,7 @@ button svg,button i,button img{pointer-events:none}
     w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});set(v)})();
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'Menu'}})},{rootMargin:'-45% 0px -50% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'menu'}})},{rootMargin:'-45% 0px -50% 0px'});
     ['top','impact','calc','people','why','human','challenge','vision','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
   }
 
@@ -3477,7 +3492,7 @@ button svg,button i,button img{pointer-events:none}
     var CAL='<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     var MAIL='mailto:glenn@joneshumaninnovation.be?subject=';
     /* the menu button follows the journey: no report yet -> yearly cost; started -> finish it; finished -> stop the loss */
-    function btrCta(R){var c=document.querySelector('.topnav .cta');if(!c)return;var st=0,w={},rk=null;
+    function btrCta(R){var c=document.querySelector('.topnav>.cta');if(!c)return;var st=0,w={},rk=null;
       try{rk=localStorage.getItem('btr-rk');w=JSON.parse(localStorage.getItem('btr-who')||'{}')||{}}catch(e){}
       if(R.done)st=1;if(st&&(w.co||window.BTRCO)&&R.total>0)st=2;
       var t=st===2?(NL?'Stop je verlies van € '+R.fmt(R.total)+' per jaar':'Stop your € '+R.fmt(R.total)+' yearly loss'):st===1?(NL?'Ontdek je volledige impact':'See your full impact'):(NL?'Je jaarlijkse nicotinekost':'Your yearly nicotine cost');
@@ -4158,7 +4173,7 @@ requestAnimationFrame(tick);
       '<div class="tk-f"><div><b>'+r.f1(r.fte)+'</b><span>'+T.f[0]+'</span></div><div><b>'+r.fmt(r.sick)+'</b><span>'+T.f[1]+'</span></div><div><b>'+r.fmt(r.pause)+'</b><span>'+T.f[2]+'</span></div></div>'+(r.done?'':'<p class="tk-e">'+T.empty+'</p>')+'</section>'+
       '<section class="tk-s tk-2"><div><div class="tk-k2">'+T.gk+'</div><b class="tk-m">'+T.gv+'</b><p>'+T.gt+'</p></div><div><div class="tk-k2">'+T.pk+'</div><b class="tk-m">'+T.pv+'</b><p>'+T.pt+'</p></div></section>'+
       '<section class="tk-s tk-n2"><div class="tk-k2">'+T.nk+'</div><a class="tk-btn" href="mailto:glenn@joneshumaninnovation.be?subject='+encodeURIComponent(NL?'Gesprek over ons Nicotine Impact Rapport':'Call about our Nicotine Impact Report')+'">'+T.nb+'</a></section>'}
-  window.btrTake=function(btn,mode,q){if(!btn)btn=document.querySelector('.topnav .cta')||document.body;
+  window.btrTake=function(btn,mode,q){if(!btn)btn=document.querySelector('.topnav>.cta')||document.body;
     L.appendChild(chat);chat.classList.add('in-rip','on');chat.classList.remove('min');chat.setAttribute('aria-hidden','false');
     draw();clearInterval(tmr);tmr=setInterval(draw,1200);TK.classList.remove('show-r');
     openRip(btn);setTimeout(function(){if(mode==='ask'&&q&&window.askChat)askChat(q);else if(mode==='pot'&&window.btrPotChat)btrPotChat();else if(mode==='meet'&&window.btrMeetChat)btrMeetChat();else if(window.btrChatStart)btrChatStart()},700)};

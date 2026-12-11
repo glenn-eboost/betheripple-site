@@ -2119,6 +2119,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
  <div class="hc-row"><p class="hc-q"><span>Dit zijn gemiddelden.</span> Wat kost nicotine jouw organisatie?</p><a class="cta hc-cta" href="#impact"><i class="cic"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg></i><span>Bereken het voor jouw organisatie</span></a><button type="button" class="hc2" id="hc2" aria-expanded="false" aria-controls="im-b"><span class="hl1">Hoe komen we tot deze cijfers?</span><span class="hl2">De impact van nicotine</span><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
 
 </section>
+<div class="im-run" id="im-run" aria-hidden="true"></div>
 </div>
 
 <section class="slide ask pin snap" id="calc" aria-labelledby="calc-t" hidden>
@@ -3485,32 +3486,31 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     function go(k){if(k<0||k>=N)return false;if(open&&k===cur)return false;cur=k;if(!open){open=true;y0=scrollY;im.classList.add('st-on')}lay();text();paint();return true}
     function shut(){if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
     items.forEach(function(el){el.addEventListener('click',function(){var k=+el.dataset.k;if(!open||k!==cur)go(k)})});
-    dots.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.k)})});
+    dots.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.k);toAnchor(1)})});
     dts.concat(dhs).forEach(function(c){c.addEventListener('click',function(){go(+c.getAttribute('data-k'))})});
-    nav.querySelector('.cij .gl').addEventListener('click',shut);nav.querySelector('.ver .gl').addEventListener('click',function(){go(open?cur:0)});
-    document.getElementById('im-a').addEventListener('click',function(e){if(open){e.preventDefault();e.stopPropagation();shut()}},true);
+    nav.querySelector('.cij .gl').addEventListener('click',function(){shut();toAnchor(0)});nav.querySelector('.ver .gl').addEventListener('click',function(){go(open?cur:0);toAnchor(1)});
+    document.getElementById('im-a').addEventListener('click',function(e){if(open){e.preventDefault();e.stopPropagation();shut();toAnchor(0)}},true);
     // wheel and trackpad: one story per gesture (momentum is ignored until the gesture stops); past the last story the page scrolls on, before the first we go back to the numbers
     var acc=0,lock=false,quiet=0;
     // 11 dec (Glenn): scrolling is a page turn. Scroll down on the numbers -> the stories come in from the right (one gesture);
     // in the stories you scroll on down the page as usual; scroll up at the top of the stories -> back to the numbers. Stories are stepped by hand (dots, arrows), not by scrolling
-    // 11 dec (Glenn), round 2: two pages with a hard stop. Scrolling into the numbers stops there (background and bottom nav stay put);
-    // a new, deliberate scroll gesture (with some slack) brings in the stories; then the page scrolls on. Upwards the same in reverse.
-    var busy=0,settle=function(){busy=Date.now()+1100},top0=function(){return scrollY+im.getBoundingClientRect().top},hold=function(){scrollTo({top:top0(),behavior:'smooth'})};
-    addEventListener('wheel',function(e){if(M()||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
-      var d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,r=im.getBoundingClientRect();
-      if(r.top>innerHeight||r.bottom<0){acc=0;return}
-      clearTimeout(quiet);quiet=setTimeout(function(){lock=false},260);
-      if(Date.now()<busy){e.preventDefault();return}                 // wait until the page is fully there
-      if(lock){if(Math.abs(r.top)<6||(d>0&&r.top>0&&r.top-d<2)||(d<0&&r.top<0&&r.top-d>-2)){e.preventDefault()}return}
-      var at=Math.abs(r.top)<6;
-      if(d>0){ // down
-        if(!at&&r.top>0&&r.top-d<2){e.preventDefault();lock=true;acc=0;hold();settle();return}          // arriving from above: stop at the page
-        if(!open&&at){e.preventDefault();acc+=d;if(acc>140){acc=0;lock=true;go(0);settle()}return}      // numbers -> stories after a deliberate push
-        acc=0;return}                                                                        // stories: the page scrolls on
-      if(d<0){ // up
-        if(!at&&r.top<0&&r.top-d>-2){e.preventDefault();lock=true;acc=0;hold();settle();return}         // coming back from below: stop at the page
-        if(open&&at){e.preventDefault();acc+=d;if(acc<-140){acc=0;lock=true;shut();settle()}return}     // stories -> numbers
-        acc=0}},{passive:false});
+    // 11 dec (Glenn), round 3: native scrolling, Apple-style. The numbers page is pinned (sticky) over a runway one screen tall:
+    // scrolling through the runway swaps numbers <-> stories while background and bottom nav stay put. Intent: a push past 30% of the
+    // runway in the direction you move changes the page; less settles back when you stop. Momentum never carries you past a page:
+    // the rest of a gesture is absorbed at each page (numbers, stories), a new gesture or a change of direction goes on at once.
+    var run=document.getElementById('im-run'),B0=function(){return run.getBoundingClientRect().top+scrollY-im.offsetHeight},RH=function(){return run.offsetHeight},
+        pin=function(){return !M()&&run&&run.offsetHeight>0},lastY=scrollY,absS=0,absT=0,setl=0,auto=false;
+    function toAnchor(k,sm){if(!pin())return;var t=B0()+(k?RH():0);if(Math.abs(scrollY-t)<2)return;auto=true;scrollTo({top:t,behavior:sm===false?'auto':'smooth'});clearTimeout(setl);setl=setTimeout(function(){auto=false},900)}
+    addEventListener('scroll',function(){if(!pin())return;var y=scrollY-B0(),H=RH(),dn=scrollY>lastY;lastY=scrollY;
+      if(y<-innerHeight*.6||y>H+innerHeight*.9){return}
+      if(y>=H-1&&!open)go(cur<0?0:cur);else if(y<=1&&open)shut();   // outside the runway the position decides
+      else if(!auto){if(dn&&!open&&y>H*.3)go(cur<0?0:cur);else if(!dn&&open&&y<H*.7&&y<H)shut()}
+      clearTimeout(setl);setl=setTimeout(function(){auto=false;var y2=scrollY-B0();if(y2>2&&y2<H-2)toAnchor(open?1:0)},170)},{passive:true});
+    addEventListener('wheel',function(e){if(!pin()||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
+      var d=e.deltaY,sg=d>0?1:d<0?-1:0,now=Date.now();if(!sg)return;
+      if(absS&&sg===absS&&now-absT<180){absT=now;e.preventDefault();return}   // the tail of the gesture that reached a page
+      absS=0;var y=scrollY-B0(),H=RH();
+      [0,H].forEach(function(b){if(absS)return;if((y<b-.5&&y+d>=b-.5)||(y>b+.5&&y+d<=b+.5)){e.preventDefault();scrollTo(0,B0()+b);absS=sg;absT=now}})},{passive:false});
     // touch: swipe left opens the stories and goes on, swipe right goes back
     var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});
     im.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
@@ -4318,6 +4318,10 @@ requestAnimationFrame(tick);
 .st-q .st-real.st-src i{color:#55c7c7}.st-q .st-real.st-src i svg{width:18px;height:18px}
 .st-q .st-real.st-src span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
 .st-q .st-real.st-src:hover{color:#fff}
+
+/* 11 dec (Glenn), round 3: slide 2 pinned over a one-screen runway (desktop) */
+.im-run{display:none}
+@media (min-width:761px){.iscene>.impact{position:sticky!important;top:0}.im-run{display:block;height:100vh;height:100svh}}
 </style>
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */

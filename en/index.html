@@ -3432,8 +3432,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
         m:NL?'Verteld aan Glenn Jones in december 2026. Zijn naam laten we weg; de woorden zijn van hem.':'Told to Glenn Jones in December 2026. We leave out his name; the words are his.'}};
     // one real story for now, repeated for this test; each new story gets its own object (type 'told', or 'post' with shot and LinkedIn urn)
     var S=[base,base,base,base,base,base],N=S.length;
-    var T=NL?{em:'Zo uit zich dit in organisaties.',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Wat kost nicotine <span>jullie</span> organisatie?',cb:'Bereken het met Glenn',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
-      :{em:'This is how it shows up in organisations.',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',org:'Your organisation',ck:'These were averages.',ch:'What does nicotine cost <span>your</span> organisation?',cb:'Work it out with Glenn',cr:'Your nicotine impact report',cs:'Tailored to your numbers',ca:'be the ripple AI assistant',of:' of ',open:'View the original post',x:'Close'};
+    var T=NL?{em:'Zo uit zich dit in organisaties.',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Bereken wat nicotine <span>jullie</span> organisatie elk jaar kost.',cb:'Start de berekening',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
+      :{em:'This is how it shows up in organisations.',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',org:'Your organisation',ck:'These were averages.',ch:'Calculate what nicotine costs <span>your</span> organisation every year.',cb:'Start the calculation',cr:'Your nicotine impact report',cs:'Tailored to your numbers',ca:'be the ripple AI assistant',of:' of ',open:'View the original post',x:'Close'};
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>';
     var HATI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
@@ -3446,8 +3446,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       '<h3 class="st-title"><em>'+T.em+'</em>'+T.t+'</h3>'+
       '<div class="st-tx" id="st-tx" aria-live="polite"></div><div class="st-q" id="st-q"></div>'+
       '<div class="hl-ctrl st-nav" id="st-nav"><div class="s-segs gs" role="tablist" aria-label="'+T.t+'"><div class="grp cij on"><button type="button" class="gl" data-g="0">'+T.cij+'</button><span class="gd"></span></div><div class="grp ver"><button type="button" class="gl" data-g="1">'+T.ver+'</button><span class="gd">'+S.map(function(o,k){return '<button type="button" data-k="'+k+'" role="tab" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"></button>'}).join('')+'</span></div><div class="grp orga"><button type="button" class="gl" data-g="2">'+T.org+'</button><span class="gd"></span></div></div></div>'+
-      '<div class="im-c" id="im-c" aria-hidden="true"><div class="imc-l"><p class="imc-k">'+T.ck+'</p><h3 class="imc-h">'+T.ch+'</h3><button type="button" class="imc-btn" id="imc-btn"><span class="imc-av"><img src="/glenn-avatar.jpg" alt="" width="36" height="36"></span>'+T.cb+' <i aria-hidden="true">→</i></button></div>'+
-      '<div class="imc-v" aria-hidden="true"><div class="imc-card"><div class="imc-ct">'+T.cr+'</div><div class="imc-cs">'+T.cs+'</div><div class="imc-big"><i></i></div><div class="imc-row"><i></i><i></i><i></i></div><div class="imc-bars">'+[22,30,38,47,55,64,72,80,88,96].map(function(h,k){return '<b style="height:'+h+'%;--d:'+(k*.05).toFixed(2)+'s"></b>'}).join('')+'</div></div><div class="imc-chip"><img src="/glenn-avatar.jpg" alt="" width="40" height="40"><div><b>Glenn Jones</b><span><i></i>'+T.ca+'</span></div></div></div></div>';
+      '<div class="im-c" id="im-c" aria-hidden="true"><div class="imc-l"><p class="imc-k">'+T.ck+'</p><h3 class="imc-h">'+T.ch+'</h3><button type="button" class="imc-btn" id="imc-btn">'+T.cb+' <i aria-hidden="true">→</i></button></div>'+
+      '<div class="imc-v" aria-hidden="true"><div class="imc-card"><div class="imc-ct">'+T.cr+'</div><div class="imc-cs">'+T.cs+'</div><div class="imc-big"><i></i></div><div class="imc-row"><i></i><i></i><i></i></div><div class="imc-bars">'+[22,30,38,47,55,64,72,80,88,96].map(function(h,k){return '<b style="height:'+h+'%;--d:'+(k*.05).toFixed(2)+'s"></b>'}).join('')+'</div></div></div></div>';
     im.appendChild(st);
     var nav=document.getElementById('st-nav');
     var items=[].slice.call(st.querySelectorAll('.st-i')),sc=st.querySelector('.st-sc'),tr=sc.querySelector('.tr'),grad=sc.querySelector('#stTr'),dts=[].slice.call(sc.querySelectorAll('.dt')),dhs=[].slice.call(sc.querySelectorAll('.dh')),
@@ -4436,19 +4436,31 @@ requestAnimationFrame(tick);
  .impact.vb.v3 .ol-t{margin-top:4px}
 }
 
-/* 11 dec (Glenn): variant D — question bigger on the left with the time line right under it; the four tiles side by side over the full width; 'Doing nothing means' bigger; no kicker */
+/* 11 dec (Glenn): variant D — question bigger on the left with the time line right under it; right: the amount, then the four metrics together as one 2x2 block (no grey sub-lines); no kicker */
 @media (min-width:761px){
- .impact.vb.v4 .org{max-width:1320px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"q big" "q per" "q cta" "tl ." "tk ." "loss loss";grid-template-rows:1fr auto 1fr auto auto auto;column-gap:clamp(40px,5vw,88px);row-gap:0;align-items:start}
+ .impact.vb.v4 .org{max-width:1320px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"q big" "q per" "q loss" "tl loss" "tk cta";grid-template-rows:auto auto 1fr auto auto;column-gap:clamp(40px,5vw,88px);row-gap:0;align-items:start}
  .impact.vb.v4 .org .q{--h:clamp(40px,calc(5.4*var(--vu)),78px);align-self:center;margin:0}
  .impact.vb.v4 .org-kick{display:none}
- .impact.vb.v4 .org-big{align-self:end}
- .impact.vb.v4 .org-chart{grid-area:tl;align-self:end;margin:clamp(64px,9vh,96px) 0 0!important;height:clamp(40px,6vh,60px)}
+ .impact.vb.v4 .org-chart{grid-area:tl;align-self:end;margin:clamp(56px,8vh,88px) 0 0!important;height:clamp(40px,6vh,60px)}
  .impact.vb.v4 .org-ticks{grid-area:tk;align-self:start;margin-top:10px}
  .impact.vb.v4 .org-hint{display:none}
- .impact.vb.v4 .org-cta{align-self:start;margin:clamp(18px,3vh,30px) 0 0!important}
- .impact.vb.v4 .org-loss{grid-area:loss;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,4vh,48px)}
- .impact.vb.v4 .ol-n{font:700 clamp(22px,calc(2*var(--vu)),30px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7;margin:0 0 clamp(8px,1.4vh,14px)}
+ .impact.vb.v4 .org-cta{align-self:start;margin:clamp(14px,2.2vh,22px) 0 0!important}
+ .impact.vb.v4 .org-loss{grid-area:loss;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,12px);margin-top:clamp(16px,2.8vh,28px);align-self:start}
+ .impact.vb.v4 .ol-n{font:700 clamp(18px,calc(1.6*var(--vu)),24px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7;margin:0 0 clamp(4px,.8vh,8px)}
+ .impact.vb.v4 .ol-r{padding:clamp(12px,2vh,20px) clamp(14px,1.4vw,20px)}
+ .impact.vb.v4 .ol-r b{font-size:clamp(28px,calc(3*var(--vu)),46px)}
+ .impact.vb.v4 .ol-t{margin-top:clamp(4px,.8vh,8px)}
+ .impact.vb.v4 .ol-t span{display:none}
 }
+
+/* 11 dec (Glenn): every pill navigation — dots only inside the active pill; the whole pill is clickable and lights up on hover */
+.hl-ctrl .grp:not(.on) .gd{display:none}
+.hl-ctrl .grp:not(.on){padding-right:18px;cursor:pointer}
+.hl-ctrl .grp:not(.on):hover{background:rgba(245,245,247,.15)}
+.hl-ctrl .grp:not(.on):hover .gl{color:#F5F5F7}
+.hl-ctrl .grp .gl:focus-visible{outline:none}
+.hl-ctrl .grp:has(.gl:focus-visible){box-shadow:0 0 0 2px #55c7c7}
+@media (max-width:760px){.hl-ctrl .grp:not(.on){padding-right:12px}}
 
 /* 11 dec (Glenn): variant C and D — the light sits behind the numbers, also under the slogan (one shared background layer) */
 @media (min-width:761px){
@@ -4461,9 +4473,9 @@ requestAnimationFrame(tick);
 .impact.cv-on .im-c{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
 .impact.cv-on .st-w,.impact.cv-on .st-sc,.impact.cv-on .st-title,.impact.cv-on .st-q,.impact.cv-on .st-tx{opacity:0!important;transform:translateX(-6vw);pointer-events:none!important;transition:opacity .5s ease,transform .7s ease}
 .imc-k{margin:0;font:600 clamp(16px,calc(1.3*var(--vu)),20px)/1.3 Manrope,sans-serif;color:#9aa5b2}
-.imc-h{margin:12px 0 0;font:700 clamp(36px,calc(4.4*var(--vu)),68px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7;max-width:9.5em;text-wrap:balance}
+.imc-h{margin:12px 0 0;font:700 clamp(36px,calc(4.4*var(--vu)),68px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7;max-width:11em;text-wrap:balance}
 .imc-h span{color:#55c7c7}
-.imc-btn{margin-top:clamp(28px,4.4vh,44px);display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 26px 0 10px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 17px Manrope,sans-serif;cursor:pointer;box-shadow:0 14px 40px rgba(241,113,77,.28);transition:transform .2s,box-shadow .2s}
+.imc-btn{margin-top:clamp(28px,4.4vh,44px);display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 17px Manrope,sans-serif;cursor:pointer;box-shadow:0 14px 40px rgba(241,113,77,.28);transition:transform .2s,box-shadow .2s}
 .imc-btn:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(241,113,77,.36)}
 .imc-btn i{font-style:normal}
 .imc-av{width:40px;height:40px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(27,35,46,.25)}.imc-av img{width:100%;height:100%;object-fit:cover;display:block}
@@ -4657,5 +4669,9 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
 })();
 </script>
 <!--/RSB-->
+<script>
+/* 11 dec (Glenn): a click anywhere on a pill acts like a click on its label */
+document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.hl-ctrl .grp');if(!g||e.target.closest('button'))return;var l=g.querySelector('.gl');if(l)l.click()});
+</script>
 </body>
 </html>

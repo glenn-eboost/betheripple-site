@@ -1933,9 +1933,6 @@ button svg,button i,button img{pointer-events:none}
 @media (max-width:1140px) and (min-width:761px){.topnav .cta{font-size:0;gap:0;padding:0;width:44px;justify-content:center}.topnav .cta svg{margin:0}}
 @media (max-width:1000px) and (min-width:761px){.topnav .logo.full,.logo.full.lw{display:none}.topnav .logo.icon{display:block;height:34px}.topnav .links{font-size:13px}}
 
-/* 11 dec (Glenn): no slogan before the numbers */
-.impact .grip-t{display:none!important}
-
 /* 11 dec (Glenn): phone navigation — chapter name in the bar, tap opens the menu (Apple-style) */
 .mnav{display:none}
 @media (max-width:760px){
@@ -1950,6 +1947,16 @@ button svg,button i,button img{pointer-events:none}
  .topnav .links a:last-child{border-bottom:0}
  .topnav .links a.on{color:#fff}
 }
+
+/* 11 dec (Glenn): slide 2 is plain scrolling. The background stands still; the slogan is there at once and scrolls up like any page, the numbers follow over the same background */
+.iscene{position:relative;background:var(--navy)}
+.iscene::before{content:"";display:block;position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;background:radial-gradient(900px 420px at 50% 14%,#293443 0%,rgba(41,52,67,.5) 45%,rgba(27,35,46,0) 74%),var(--navy);pointer-events:none}
+.iscene>.impact{position:relative;top:auto;background:transparent}
+.grip-s{position:relative;z-index:1;margin:0;min-height:82vh;min-height:82svh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;padding:var(--nav,64px) 40px 0;text-align:center;font:700 clamp(29px,calc(4.4*var(--vu)),68px)/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:#F5F5F7}
+.grip-s b{color:#F1714D;font-weight:700}
+.grip-s .g1{max-width:15em;text-wrap:balance}
+.grip-s .g2{font-size:.5em;color:#8A95A3;letter-spacing:-.01em}
+@media (max-width:760px){.grip-s{padding:var(--nav,64px) 24px 0;min-height:76svh}}
 </style>
 </head>
 <body>
@@ -1983,7 +1990,7 @@ button svg,button i,button img{pointer-events:none}
 </section>
 
 <div class="iscene" id="iscene">
-<section class="slide impact snap" id="impact" aria-labelledby="impact-t"><p class="grip-t" aria-hidden="true"><span class="g1"><b>Nicotine</b> heeft meer grip op jouw organisatie dan je denkt.</span><span class="g2">Onzichtbaar. Maar jij betaalt de rekening.</span></p>
+<p class="grip-s"><span class="g1"><b>Nicotine</b> heeft meer grip op jouw organisatie dan je denkt.</span><span class="g2">Onzichtbaar. Maar jij betaalt de rekening.</span></p><section class="slide impact snap" id="impact" aria-labelledby="impact-t">
  <div class="imx" id="imx">
  <div class="im-a" id="im-a">
  
@@ -2834,7 +2841,7 @@ button svg,button i,button img{pointer-events:none}
       if(i<0||j<0||j>=cs.length)return;lock=now+900;cs[j].click()},{passive:false})});
 
   // the impact scene (Apple style): as the slide scrolls in, the line lights up word by word in its middle; the slide then holds while the line makes way and the organisation content builds; after that the page scrolls on normally (once)
-  (function(){var sc=document.getElementById('iscene'),im=document.getElementById('impact'),t=im&&im.querySelector('.grip-t');if(!sc||!t)return;
+  (function(){var sc=document.getElementById('iscene'),im=document.getElementById('impact');if(!sc||!im)return;im.classList.add('built','build','build2','gone');return;var t;
     var q=0,done=false,ws=[];
     [].forEach.call(t.querySelectorAll('.g1,.g2'),function(sp){var nodes=[].slice.call(sp.childNodes),h='';nodes.forEach(function(n){if(n.nodeType===3){h+=n.textContent.split(/(\s+)/).map(function(w){return /^\s+$/.test(w)||!w?w:'<i class="gw">'+w+'</i>'}).join('')}else{h+='<i class="gw">'+n.outerHTML+'</i>'}});sp.innerHTML=h});
     ws=[].slice.call(t.querySelectorAll('.gw'));
@@ -2854,8 +2861,6 @@ button svg,button i,button img{pointer-events:none}
         w.style.opacity=(.16+.84*a).toFixed(3);w.style.transform='none';w.style.filter='none'});
       if(r.top<=0){var z=cl((k-.3)/.14);if(k>=.42&&!im.classList.contains('build'))build();t.style.transform='scale('+(1+.04*z).toFixed(4)+')';t.style.opacity=(1-z).toFixed(3);if(k>=.97)finish(true)}else t.style.transform=''}
     function on(){if(!q)q=requestAnimationFrame(f)}
-    // 11 dec (Glenn): the slogan animation before the numbers is gone — the numbers come straight away
-    im.classList.add('built');finish(false);return;
     size();window.addEventListener('resize',function(){size();on()});
     if(matchMedia('(prefers-reduced-motion: reduce)').matches||/rapport=/.test(location.hash)||sc.getBoundingClientRect().top<-20){im.classList.add('built');finish(false);return}
     document.addEventListener('click',function(e){if(e.target.closest('a[href="#impact"],#o-how,.topnav .cta,.topnav .links a,.hu-cta,.oz-btn'))finish(false)},true);

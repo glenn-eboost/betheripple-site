@@ -543,7 +543,7 @@ footer{padding:28px var(--pad) 36px;border-top:1px solid rgba(244,242,237,.08);f
 .hl-h{margin:0 0 clamp(20px,3.5vh,36px);padding:0 var(--pad);font:700 clamp(29px,calc(4.4*var(--vu)),60px)/1.05 Outfit,sans-serif;letter-spacing:-.02em;color:var(--ink)}
 .hl-vp{position:relative}
 .hl-track{display:flex;gap:24px;padding:0 var(--pad);transition:transform .8s cubic-bezier(.25,.8,.25,1);will-change:transform}
-.hl-card{position:relative;flex:0 0 min(1180px,calc(100vw - 2 * var(--pad) - 80px),calc((100svh - var(--nav) - 300px) * 1.6));aspect-ratio:1440/900;border-radius:28px;overflow:hidden;background:#253041;border:1px solid rgba(245,245,247,.14);box-shadow:0 30px 80px rgba(5,8,12,.45);--u:calc(var(--cw,1180px) / 1440);transition:opacity .6s ease,transform .8s cubic-bezier(.25,.8,.25,1)}
+.hl-card{position:relative;flex:0 0 min(1180px,calc(100vw - 2 * var(--pad) - 80px),calc((100svh - var(--nav) - 250px) * 1.6));aspect-ratio:1440/900;border-radius:28px;overflow:hidden;background:#253041;border:1px solid rgba(245,245,247,.14);box-shadow:0 30px 80px rgba(5,8,12,.45);--u:calc(var(--cw,1180px) / 1440);transition:opacity .6s ease,transform .8s cubic-bezier(.25,.8,.25,1)}
 .hl-card.off{opacity:.45;cursor:pointer;transform:scale(.97)}
 .hl-card.off:hover{opacity:.6}
 .hl-card .stage{left:0;top:0;width:100%;height:100%;transform:none}
@@ -640,7 +640,7 @@ section[hidden]{display:none!important}
 
 /* Apple-style cards (9 dec): larger, ratio like apple.com, same colour as the background with a soft sheen */
 @media (min-width:761px){
-.hl-card{flex-basis:min(calc((100vw - 2 * var(--pad)) / .85 - 90px),calc((100svh - var(--nav) - 290px) / .85 * 2.06));aspect-ratio:2040/990;border-radius:32px;background:linear-gradient(160deg,rgba(245,245,247,.045) 0%,rgba(245,245,247,.012) 45%,rgba(245,245,247,0) 100%),var(--navy);border:1px solid rgba(245,245,247,.16);box-shadow:none}
+.hl-card{flex-basis:min(calc((100vw - 2 * var(--pad)) / .85 - 90px),calc((100svh - var(--nav) - 245px) / .85 * 2.06));aspect-ratio:2040/990;border-radius:32px;background:linear-gradient(160deg,rgba(245,245,247,.045) 0%,rgba(245,245,247,.012) 45%,rgba(245,245,247,0) 100%),var(--navy);border:1px solid rgba(245,245,247,.16);box-shadow:none}
 .hl-card.br{background:radial-gradient(55% 65% at 25% 35%,rgba(62,79,100,.35) 0%,rgba(62,79,100,0) 70%),radial-gradient(50% 55% at 80% 72%,rgba(54,69,88,.3) 0%,rgba(54,69,88,0) 70%),var(--navy)}
 .hl-card.off{opacity:.55;transform:none}
 .hl-card.br .br-svg{top:calc(52 * var(--u))}
@@ -1846,7 +1846,10 @@ button svg,button i,button img{pointer-events:none}
 }
 
 /* 10 dec (Glenn): the same room under every navigation row */
-:root{--navgap:clamp(48px,8vh,80px)}
+/* 11 dec 17u44 (Glenn): navigation lower everywhere, more room for the content */
+:root{--navgap:clamp(20px,3.5vh,34px)}
+/* the navigation row sits on the same line at the bottom of every slide; the content is centred in the room above it */
+@media (min-width:761px){.hl>.hl-ctrl{margin-top:auto!important}.hl>.hl-vp{margin-top:auto}html[data-ch="b"] #challenge>.hl-h,html[data-ch="c"] #challenge>.hl-h{margin-top:auto}html[data-ch="b"] #challenge>.hl-vp,html[data-ch="c"] #challenge>.hl-vp{margin-top:0}}
 .hl{padding-bottom:var(--navgap)}
 @media (min-width:761px){.ap-js{padding-bottom:var(--navgap)!important}}
 .u2-in{padding-bottom:var(--navgap)}
@@ -4398,7 +4401,7 @@ requestAnimationFrame(tick);
 
 /* 11 dec (Glenn): slide 2 — bottom nav at the same distance from the bottom as in the challenge; content centred between the header and that nav */
 @media (min-width:761px){
- .slide.impact{--nb:clamp(48px,12vh,96px);--cg:clamp(20px,4vh,48px);padding-top:calc(var(--nav) + var(--cg))!important;padding-bottom:calc(var(--nb) + 52px + var(--cg))!important}
+ .slide.impact{--nb:var(--navgap);--cg:clamp(20px,4vh,48px);padding-top:calc(var(--nav) + var(--cg))!important;padding-bottom:calc(var(--nb) + 52px + var(--cg))!important}
  .impact .st-nav{bottom:var(--nb)}
 }
 
@@ -4455,7 +4458,7 @@ requestAnimationFrame(tick);
  .impact.vb.v2 .ol-r b{font-size:clamp(28px,calc(3*var(--vu)),46px)}
  .impact.vb.v2 .ol-t strong{font-size:clamp(16px,calc(1.35*var(--vu)),21px)}
  .impact.vb.v2 .ol-t span{font-size:clamp(13.5px,calc(1.1*var(--vu)),16px)}
- .impact.vb .vab{top:auto;bottom:calc(var(--nb,60px) + 12px)}
+ .impact.vb .vab{top:auto;bottom:calc(var(--nb,60px) + 64px)}
 }
 @media (min-width:761px) and (max-height:820px){
  .impact.vb.v2 .org-big{font-size:clamp(52px,calc(6*var(--vu)),84px)}
@@ -4743,7 +4746,7 @@ requestAnimationFrame(tick);
 .hr-vl li small{display:block;margin-top:3px;font:700 11px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 
 /* why it is not willpower: a story in steps (circle + chart) */
-.wy{min-height:100svh;box-sizing:border-box;padding:calc(var(--nav,64px) + clamp(40px,8vh,96px)) var(--pad,6vw) clamp(48px,12vh,96px);display:flex;flex-direction:column;position:relative}
+.wy{min-height:100svh;box-sizing:border-box;padding:calc(var(--nav,64px) + clamp(40px,8vh,96px)) var(--pad,6vw) var(--navgap,30px);display:flex;flex-direction:column;position:relative}
 .wy .vab{top:calc(var(--nav,64px) + 14px)}
 .wy-v{display:none;flex:1;min-height:0}html[data-wy="a"] .wy-a,html[data-wy="b"] .wy-b,html[data-wy="c"] .wy-c{display:grid}
 .wy-h{margin:0;font:700 clamp(30px,calc(3.8*var(--vu)),52px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;max-width:17em;text-wrap:balance}
@@ -5051,7 +5054,7 @@ html[data-fw="b"] #hu-few,html[data-fw="c"] #hu-few{display:none}
 <style>
 /* 11 dec 17u05 (Glenn): The challenge breathes more (B: smaller cards, more space; C: the title sits left of the first card and slides away with it) */
 #challenge>.vab,#vision>.vab{position:absolute;top:calc(var(--nav,64px) + 14px);right:clamp(16px,3vw,40px);z-index:8}
-html[data-ch="b"] #challenge .hl-card,html[data-ch="c"] #challenge .hl-card{flex-basis:min(calc((100vw - 2 * var(--pad)) * .78),calc((100svh - var(--nav) - 380px) / .85 * 2.06))}
+html[data-ch="b"] #challenge .hl-card,html[data-ch="c"] #challenge .hl-card{flex-basis:min(calc((100vw - 2 * var(--pad)) * .86),calc((100svh - var(--nav) - 300px) / .85 * 2.06))}
 html[data-ch="b"] #challenge .hl-h{margin-bottom:clamp(32px,5.5vh,60px)}
 html[data-ch="b"] #challenge .hl-ctrl,html[data-ch="c"] #challenge .hl-ctrl{margin-top:clamp(28px,4.5vh,48px)}
 html[data-ch="c"] #challenge .hl-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0}
@@ -5128,7 +5131,7 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
 #research.rb .rsb{display:block}
 #research.rb .ap-in>.ap-h,#research.rb .ap-in>.ap-rs,#research.rb .ap-flow{display:none!important}
 .rsb{position:relative;height:400vh;height:400svh;margin:0 calc(-1*var(--pad,6vw))}
-.rsb-st{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav,64px) + clamp(20px,4vh,48px)) var(--pad,6vw) clamp(48px,12vh,96px);box-sizing:border-box;overflow:hidden}
+.rsb-st{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav,64px) + clamp(20px,4vh,48px)) var(--pad,6vw) var(--navgap,30px);box-sizing:border-box;overflow:hidden}
 .rsb-st::before{content:"";position:absolute;inset:0;background:radial-gradient(min(1000px,70vw) min(640px,80vh) at var(--rx,72%) 58%,rgba(85,199,199,.10) 0%,rgba(85,199,199,0) 70%);transition:background .9s ease;pointer-events:none}
 .rsb-h{position:relative;margin:0;font:700 clamp(30px,calc(3.8*var(--vu)),58px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7}
 .rsb-h span{color:#55c7c7}
@@ -5140,7 +5143,7 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
 .rsb-tx h3{margin:14px 0 0;font:700 clamp(26px,calc(2.8*var(--vu)),46px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;max-width:15em;text-wrap:balance}
 .rsb-tx h3 .l1{white-space:nowrap}
 .rsb-tx p{margin:16px 0 0;font:500 clamp(16px,calc(1.3*var(--vu)),20px)/1.5 Manrope,sans-serif;color:#aab3be;max-width:24em}
-.rsb-v{position:relative;height:100%;max-height:460px;min-height:0;display:flex;align-items:center;justify-content:center}
+.rsb-v{position:relative;height:100%;max-height:540px;min-height:0;display:flex;align-items:center;justify-content:center}
 .rsb-v svg{width:100%;height:100%;overflow:visible}
 .rsb-nav{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;margin-top:clamp(20px,3.5vh,36px)}
 .rsb-nav button{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 8px;border:0;border-radius:99px;background:rgba(245,245,247,.06);color:#8a95a3;font:600 15px Manrope,sans-serif;cursor:pointer;transition:background-color .3s,color .3s}

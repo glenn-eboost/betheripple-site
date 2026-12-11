@@ -4265,7 +4265,15 @@ requestAnimationFrame(tick);
   window.btrTake=function(btn,mode,q){if(!btn)btn=document.querySelector('.topnav>.cta')||document.body;
     L.appendChild(chat);chat.classList.add('in-rip','on');chat.classList.remove('min');chat.setAttribute('aria-hidden','false');
     draw();clearInterval(tmr);tmr=setInterval(draw,1200);TK.classList.remove('show-r');
-    openRip(btn);setTimeout(function(){if(mode==='ask'&&q&&window.askChat)askChat(q);else if(mode==='pot'&&window.btrPotChat)btrPotChat();else if(mode==='meet'&&window.btrMeetChat)btrMeetChat();else if(window.btrChatStart)btrChatStart()},700)};
+    hi();openRip(btn);setTimeout(function(){if(mode==='ask'&&q&&window.askChat)askChat(q);else if(mode==='pot'&&window.btrPotChat)btrPotChat();else if(mode==='meet'&&window.btrMeetChat)btrMeetChat();else if(window.btrChatStart)btrChatStart()},700)};
+  // 11 dec (Glenn): the conversation opens once with 'Hey! Goeiemiddag' and Glenn's face, then the answer follows at once.
+  // Not again for a next question; once the greeting has scrolled up, the small header (face, name, AI assistant) takes its place at the top
+  var hiObs=null;
+  function hi(){var cb=document.getElementById('cb');if(!cb)return;var g=cb.querySelector('.m-hi');
+    if(!g){var h=new Date().getHours(),w=NL?(h<12?'Goeiemorgen':h<18?'Goeiemiddag':'Goeienavond'):(h<12?'Good morning':h<18?'Good afternoon':'Good evening');
+      g=document.createElement('div');g.className='m-hi';g.innerHTML='<span class="m-hi-av"><picture><source type="image/webp" srcset="/glenn-avatar.webp"><img src="/glenn-avatar.jpg" alt="" width="64" height="64"></picture></span><div><span>Glenn Jones</span><b>Hey! '+w+'</b></div>';
+      cb.insertBefore(g,cb.firstChild)}
+    if('IntersectionObserver' in window){if(hiObs)hiObs.disconnect();hiObs=new IntersectionObserver(function(es){L.classList.toggle('hi-off',!es[0].isIntersecting)},{root:cb,threshold:.15});hiObs.observe(g)}else L.classList.add('hi-off')}
   window.btrTakeClose=function(){clearInterval(tmr);chat.classList.remove('in-rip');if(nextSib&&nextSib.parentNode===home)home.insertBefore(chat,nextSib);else home.appendChild(chat);setTimeout(function(){if(window.btrFold)btrFold()},50)};
   inn.querySelector('.tk-sw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TK.classList.toggle('show-r',b.dataset.t==='r');[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)})});
 })();
@@ -4391,6 +4399,17 @@ requestAnimationFrame(tick);
  .impact.vb.v2 .org .q{--h:clamp(30px,calc(3.6*var(--vu)),50px)}
  .impact.vb .org-chart{margin-top:clamp(24px,4vh,40px);height:clamp(36px,6vh,52px)}
 }
+
+/* 11 dec (Glenn): greeting once, then the small header appears when it scrolls away (as in the Hub) */
+.m-hi{display:flex;align-items:center;gap:16px;padding:6px 2px 16px;background:none!important;box-shadow:none!important}
+.m-hi-av{flex:none;width:64px;height:64px;border-radius:50%;padding:3px;background:#1b232e;box-shadow:0 0 0 2px #55c7c7,0 0 0 8px rgba(85,199,199,.12)}
+.m-hi-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.m-hi span{display:block;font:700 14px/1.2 Outfit,sans-serif;color:#9aa5b2}
+.m-hi b{display:block;margin-top:2px;font:700 clamp(24px,calc(2.2*var(--vu)),32px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7}
+.tk-av{transition:opacity .35s ease,transform .35s ease}
+.tk-l:not(.hi-off) .tk-av{opacity:0;transform:translateY(-6px);pointer-events:none}
+.tk-av img{box-shadow:0 0 0 2px #55c7c7,0 0 0 7px rgba(27,35,46,.9),0 0 0 8px rgba(85,199,199,.18)!important}
+.tk-av .tk-ai i{width:9px;height:9px;box-shadow:0 0 0 5px rgba(27,35,46,.9),0 0 0 6px rgba(85,199,199,.25)}
 </style>
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */

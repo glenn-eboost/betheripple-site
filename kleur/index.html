@@ -3415,7 +3415,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       lab:NL?'Omzet verloren in de afsluitfase':'Revenue lost at the closing stage',
       line:NL?'Ik verloor contracten, omdat ik net bij het closen snakte naar een sigaret.':'I lost contracts, because right at the close I was craving a cigarette.',
       sub:'',
-      who:NL?'Accountmanager, ex-roker · een relatie van Glenn Jones':'Account manager, ex-smoker · an acquaintance of Glenn Jones',
+      who:NL?'Salesmanager, ex-roker · een relatie van Glenn Jones':'Sales manager, ex-smoker · an acquaintance of Glenn Jones',
       real:{type:'told',
         h:NL?'Zoals hij het Glenn vertelde':'As he told it to Glenn',
         q:NL?['Vroeger, toen ik nog rookte, moest ik een verkoopgesprek soms afronden. Net in de afsluitfase, omdat de drang naar een sigaret te groot werd.','Ik heb zo letterlijk contracten verloren, of te goedkoop verkocht. Het is alsof je dringend naar het toilet moet.']
@@ -3425,6 +3425,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     var S=[base,base,base,base,base,base],N=S.length;
     var T=NL?{em:'Niet elk verlies staat in cijfers.',t:'Echte verhalen vanop de werkvloer.',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Verhalen',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
       :{em:'Not every loss shows up in numbers.',t:'Real stories from the workplace.',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Stories',of:' of ',open:'View the original post',x:'Close'};
+    var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>';
     var HATI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
     var QI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5C4 8.4 6.3 6 9.6 5.4l.6 1.8C8.4 7.8 7.4 9 7.3 10.6H10V18H4v-5.5zm10 0c0-4.1 2.3-6.5 5.6-7.1l.6 1.8c-1.8.6-2.8 1.8-2.9 3.4H20V18h-6v-5.5z" fill="currentColor"/></svg>';
@@ -3477,7 +3478,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
         im.style.setProperty('--stx',(-Math.round(W*.9))+'px')}}
     function text(){var o=S[cur];
       tx.innerHTML='<div class="st-top"><span class="st-lab"><i style="background:'+o.col+'"></i>'+o.lab+'</span></div>';
-      sq.innerHTML='<p class="st-line">“'+o.line+'”</p><p class="st-who2">'+o.who+'</p><button type="button" class="st-real" id="st-real" aria-label="'+T.real+'" title="'+T.real+'"><i>'+HATI+'</i><span>'+T.real+'</span></button>';
+      sq.innerHTML='<p class="st-line">“'+o.line+'”</p><p class="st-who2">'+o.who+'</p><button type="button" class="st-real st-src" id="st-real" aria-label="'+T.real+'"><i>'+GLOBE+'</i><span>'+T.real+'</span></button>';
       tx.classList.remove('in');sq.classList.remove('in');void tx.offsetWidth;tx.classList.add('in');sq.classList.add('in');
       document.getElementById('st-real').addEventListener('click',function(e){e.stopPropagation();real(S[cur])})}
     function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open);
@@ -4312,6 +4313,12 @@ requestAnimationFrame(tick);
  .slide.impact{--nb:clamp(48px,12vh,96px);--cg:clamp(20px,4vh,48px);padding-top:calc(var(--nav) + var(--cg))!important;padding-bottom:calc(var(--nb) + 52px + var(--cg))!important}
  .impact .st-nav{bottom:var(--nb)}
 }
+
+/* 11 dec (Glenn): a story points to its original source — globe + 'Bron', not the science hat */
+.st-q .st-real.st-src{width:auto;padding:0 18px 0 14px;gap:8px;border-radius:99px;color:#e6eaee;font:600 15px/1 Manrope,sans-serif}
+.st-q .st-real.st-src i{color:#55c7c7}.st-q .st-real.st-src i svg{width:18px;height:18px}
+.st-q .st-real.st-src span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.st-q .st-real.st-src:hover{color:#fff}
 </style>
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */

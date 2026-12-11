@@ -2911,7 +2911,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   // 11 dec (Glenn): variant B chosen; the A/B switch is gone
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'hire',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'menu'}})},{rootMargin:'-45% 0px -50% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'hire',qa:'results',nextstep:'results',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'menu'}})},{rootMargin:'-45% 0px -50% 0px'});
     ['top','impact','calc','people','why','hire','human','challenge','vision','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
   }
 
@@ -4211,7 +4211,7 @@ var CH=NL?[
   {v:'roi',t:'Zo zeker zijn we van onze resultaten.',s:'Daarom garanderen we een <b>minimum</b> ROI, in onze overeenkomst. Niet gehaald? We betalen terug.',src:7},
   {v:'more',t:'Meer mensen bereikt, <em>meer winst</em>.',s:'We bereiken tot 80 van je 100 rokers en vapers, in plaats van ± 12. Elke extra stopper levert ± €3.300 productiviteit per jaar op. Zo ligt de totale winst veel hoger.',k:'± 12 op 100 nemen deel.',src:8},
   {v:'hr',t:'Minimale impact op HR.',s:'HR communiceert enkel. Wij doen de rest, en rapporteren drie jaar lang.'},
-  {v:'ripple',t:'Elke stopper <em>inspireert</em>.',s:'Niet vanuit ego, maar om te helpen: collega’s, partner, vrienden, kinderen.'}]}]
+  {v:'ripple',t:'Elke stopper <em>inspireert</em>.',s:'Daar zetten we actief op in. Niet vanuit ego, maar om te helpen: collega’s, partner, vrienden, kinderen.'}]}]
 :[
  {n:'Taking part',c:'#55C7C7',p:'Out of 100 smokers, 39 want to quit. In the end only 12 take part.',ps:1,s:[
   {v:'reach',t:'Up to <em>80%</em> of your smokers and vapers reached.',s:'Because everyone joins at the moment they are ready.',k:'About 1 in 10 take part.',src:8},
@@ -4238,7 +4238,7 @@ var CH=NL?[
   {v:'roi',t:'That is how sure we are of our results.',s:'So we guarantee a <b>minimum</b> ROI, in our agreement. Not reached? We pay back.',src:7},
   {v:'more',t:'More people reached, <em>more gain</em>.',s:'We reach up to 80 of your 100 smokers and vapers, instead of about 12. Every extra quitter brings about €3,300 in productivity a year. So the total gain is much higher.',k:'About 12 in 100 take part.',src:8},
   {v:'hr',t:'Minimal impact on HR.',s:'HR only communicates. We do the rest, and report for three years.'},
-  {v:'ripple',t:'Every quitter <em>inspires</em>.',s:'Not from ego, but to help: colleagues, partner, friends, children.'}]}];
+  {v:'ripple',t:'Every quitter <em>inspires</em>.',s:'We actively build on that. Not from ego, but to help: colleagues, partner, friends, children.'}]}];
 var L=NL?{wil:'wil al stoppen',via:'stapt in via persoonlijke activatie',goal:'doel',ask:'vraagt zelf',story:'een verhaal',answer:'een antwoord',inv:'een uitnodiging',year:'het hele jaar door, op vraag',co:'je bedrijf',coS:'verstuurt onze mails',btr:'be the ripple',btrS:'volgt een jaar persoonlijk op',hr:'HR',hrS:'niets te organiseren',c1:'Rokers- en vapercommunity',c2:'Eén uitdaging',c3:'Samen',ev:['jan','apr','jul','okt'],ny:'nog niet klaar',rd:'klaar: stapt in',q:['Waarom rook je?','Wat houdt je tegen?','Wie staat achter je?','Wanneer is het moeilijk?'],prof:'Jouw profiel',plan:'Jouw persoonlijke reis',pl:['Motivatie','Angst overwinnen','Geloof in succes','Omgeving voorbereid','Mentaal klaar voor de dag'],nic:'nicotine',blocks:'alle 10 bouwstenen',pain:'Pijn',painS:'Eén beet: bang van alle honden',joy:'Plezier',joyS:'Eén lied: twintig jaar later nog kippenvel',anch:'verankerd in je brein',mot:'maximale motivatie',led:'leven vanuit leiderschap',crv:'craving',str:'kracht',hours:'± 8 uur, samen',app:'in de app',live:'live sessies online',y3:'3 jaar',urge:'de drang komt',help:'meteen hulp',tl:['Ademoefening','Als-dan-plan','Coach','Live sessie'],now:'nu nodig',pro:'wij volgen proactief op',ms:[['1','dag'],['1','week'],['1','maand'],['3','mnd'],['1','jaar']],rel:'herval',nxt:'volgende event',back:'opnieuw geactiveerd',min:'minimaal',inc:'in onze overeenkomst',pot:'potentieel ± 6×',hrc:'HR communiceert',we:['Activatie','Events','Opvolging','Rapportage'],wedo:'wij',sat:['Collega’s','Partner','Vrienden','Kinderen']}
  :{wil:'already want to quit',via:'join through personal activation',goal:'goal',ask:'asks',story:'a story',answer:'an answer',inv:'an invitation',year:'all year round, on request',co:'your company',coS:'sends our emails',btr:'be the ripple',btrS:'follows up personally for a year',hr:'HR',hrS:'nothing to organise',c1:'Smoker and vaper community',c2:'One challenge',c3:'Together',ev:['Jan','Apr','Jul','Oct'],ny:'not ready yet',rd:'ready: joins',q:['Why do you smoke?','What holds you back?','Who has your back?','When is it hard?'],prof:'Your profile',plan:'Your personal journey',pl:['Motivation','Overcoming fear','Belief in success','Surroundings prepared','Mentally ready for the day'],nic:'nicotine',blocks:'all 10 building blocks',pain:'Pain',painS:'One bite: afraid of all dogs',joy:'Pleasure',joyS:'One song: still goosebumps twenty years on',anch:'anchored in your brain',mot:'maximum motivation',led:'living from leadership',crv:'craving',str:'strength',hours:'about 8 hours, together',app:'in the app',live:'live sessions online',y3:'3 years',urge:'the urge comes',help:'help at once',tl:['Breathing','If-then plan','Coach','Live session'],now:'needed now',pro:'we follow up proactively',ms:[['1','day'],['1','week'],['1','month'],['3','mo'],['1','year']],rel:'relapse',nxt:'next event',back:'activated again',min:'minimum',inc:'in our agreement',pot:'potential about 6×',hrc:'HR communicates',we:['Activation','Events','Follow-up','Reporting'],wedo:'us',sat:['Colleagues','Partner','Friends','Children']};
 function D(cls,st,h){return '<div class="'+cls+'" style="'+st+'">'+(h||'')+'</div>'}
@@ -4672,7 +4672,7 @@ requestAnimationFrame(tick);
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var SEL='#challenge,#vision,#hire .hr-s,#wy,#human,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
+  var SEL='#challenge,#vision,#hire .hr-s,#wy,#human,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#results,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){userAt=performance.now()},{passive:true})});
   function target(){var vh=innerHeight,best=null,bd=1e9;[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.height)return;
       var t=r.height<vh*.92?r.top-(vh-r.height)/2:r.top;if(r.height>=vh*.92&&el.id!=='impact'&&el.id!=='challenge'&&el.id!=='behind'&&el.id!=='usp'&&el.id!=='ap-j')t=r.top;var d=Math.abs(t);if(d<bd){bd=d;best=t}});
@@ -5404,6 +5404,187 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
  [].forEach.call(ul.children,function(li,i){if(I[i]&&!li.querySelector('.vs-ic')){var d=document.createElement('i');d.className='vs-ic';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 24 24">'+I[i]+'</svg>';li.insertBefore(d,li.firstChild)}});
  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){ul.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(ul);else ul.classList.add('in')})();
 </script>
+<!--RES-->
+<style>
+/* 11 dec 18u08 (Glenn): a break in the story before the results. "If you take action, this is what you can expect": your people, your organisation, Flanders. Three backgrounds to compare (?rb=a|b|c). */
+#approach .rs-ppl,#approach .ap-in:has(> .ap-res){display:none!important}
+.res{position:relative;overflow:hidden;color:var(--fg);background:var(--bg);--pad2:var(--pad,6vw)}
+.res[data-rb="a"]{--bg:linear-gradient(115deg,#9C3A70 0%,#C9516F 50%,#E2694F 100%);--fg:#fff;--mut:rgba(255,255,255,.8);--acc:#fff;--card:rgba(255,255,255,.13);--cardb:rgba(255,255,255,.22);--pill:rgba(255,255,255,.16);--pillon:#fff;--pillonfg:#9C3A70;--dot:#fff;--dim:rgba(255,255,255,.28)}
+.res[data-rb="b"]{--bg:#F3F1EE;--fg:#1b232e;--mut:#5b6673;--acc:#1d8a8a;--card:#fff;--cardb:rgba(27,35,46,.08);--pill:rgba(27,35,46,.06);--pillon:#1b232e;--pillonfg:#fff;--dot:#1b232e;--dim:rgba(27,35,46,.16)}
+.res[data-rb="c"]{--bg:radial-gradient(60% 70% at 85% 10%,rgba(214,93,117,.28) 0%,rgba(214,93,117,0) 70%),radial-gradient(50% 60% at 5% 100%,rgba(174,63,116,.22) 0%,rgba(174,63,116,0) 70%),#22182f;--fg:#f5f5f7;--mut:#b6aec2;--acc:#f08aa8;--card:rgba(255,255,255,.06);--cardb:rgba(255,255,255,.1);--pill:rgba(255,255,255,.08);--pillon:#f5f5f7;--pillonfg:#22182f;--dot:#f5f5f7;--dim:rgba(255,255,255,.2)}
+.res .vab{position:absolute;top:calc(var(--nav,64px) + 14px);right:clamp(16px,3vw,40px);z-index:8;background:var(--pill);border-color:var(--cardb)}
+.res .vab button{color:var(--mut)}.res .vab button.on{background:var(--pillon);color:var(--pillonfg)}
+.res-in{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(var(--nav,64px) + clamp(28px,5vh,56px)) var(--pad2) var(--navgap,30px)}
+.res-k{display:flex;align-items:center;gap:10px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.res-k i{width:22px;height:2px;border-radius:2px;background:currentColor}
+.res-h{margin:12px 0 0;font:700 min(clamp(28px,calc(2.9*var(--vu)),44px),5.2vh)/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:var(--fg)}
+@media (min-width:761px){.res-h br{display:none}}
+.res-h span{opacity:.62}
+.res-stage{position:relative;flex:1;min-height:0;margin-top:clamp(12px,2.6vh,36px)}
+.res-p{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.res-p.on{opacity:1;visibility:visible;transition:opacity .5s ease .4s,visibility 0s}
+.res-ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:700 min(clamp(22px,calc(2.2*var(--vu)),32px),3.8vh)/1.15 Outfit,sans-serif;letter-spacing:-.02em;color:var(--fg)}
+.res-ph b{color:var(--acc)}
+.res-ph .us-src,.res-note .us-src{align-self:center}
+.res .hu-sb{margin:0;align-self:center;flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--pill)}.res .hu-sb svg{width:16px;height:16px;fill:var(--acc)}
+.res .us-src{margin-left:0;padding:0;flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--pill);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.res .us-src svg{width:16px;height:16px;fill:var(--acc)}
+.res-note{display:flex;align-items:center;gap:10px;margin-top:8px;font:500 14px/1.4 Manrope,sans-serif;color:var(--mut)}
+/* people: a rising path that grows thicker, like the folder */
+.res-tl{position:relative;flex:1;min-height:0;margin:6px 0 0;box-sizing:border-box;padding:clamp(40px,6.5vh,72px) 0 clamp(52px,8vh,84px)}
+.res-tlb{position:relative;width:100%;height:100%}
+.res-tlw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:1000/400;height:min(100%,calc((100vw - 2*var(--pad2))*.4));max-width:100%;--fs:13px}
+.res-tlw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.res-lab{position:absolute;width:17%;font:500 var(--fs)/1.3 Manrope,sans-serif;color:var(--mut);opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.res-lab.on{opacity:1;transform:none}
+.res-tlw.cmp .res-lab .d{display:none}.res-tlw.cmp .res-lab{width:13%}
+.res-lab.up{transform-origin:100% 100%}
+.res-lab b{display:block;white-space:nowrap;font:800 19px/1.1 Outfit,sans-serif;color:var(--fg);letter-spacing:-.01em}
+.res-lab b small{font:700 13px Manrope,sans-serif;color:var(--mut);margin-left:3px}
+.res-eur{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:99px;background:var(--fg);color:var(--bgsolid,#1b232e);font:800 12.5px/1.4 Manrope,sans-serif;white-space:nowrap}
+.res[data-rb="a"] .res-eur{background:#fff;color:#9C3A70}
+.res[data-rb="b"] .res-eur{background:#1b232e;color:#fff}
+.res[data-rb="c"] .res-eur{background:#f5f5f7;color:#22182f}
+.res-win{position:absolute;font:800 clamp(18px,calc(1.7*var(--vu)),26px)/1 Outfit,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--acc);opacity:0;transition:opacity .6s ease}
+.res-win.on{opacity:1}
+.res-tll{display:none}
+/* organisation: maximal reach x guaranteed return */
+.res-org{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,20px);margin-top:clamp(12px,2.4vh,26px)}
+.res-mx{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:clamp(10px,1.4vw,20px)}
+.res-op{align-self:center;font:300 clamp(40px,calc(4.4*var(--vu)),66px)/1 Outfit,sans-serif;color:var(--acc);opacity:0;transform:scale(.7);transition:opacity .4s ease,transform .4s ease}
+.res-t{position:relative;border-radius:24px;padding:clamp(18px,2.4vh,28px) clamp(18px,1.8vw,28px);background:var(--card);border:1px solid var(--cardb);opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.res[data-rb="b"] .res-t{box-shadow:0 10px 30px rgba(27,35,46,.06)}
+.res-org.go .res-t,.res-org.go .res-op{opacity:1;transform:none}
+.res-t .l{display:block;font:700 12px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.res-t .v{display:block;margin-top:12px;font:800 clamp(40px,calc(4.6*var(--vu)),72px)/.95 Outfit,sans-serif;letter-spacing:-.04em;color:var(--fg)}
+.res-t .v small{font-size:.42em;letter-spacing:-.01em}
+.res-t p{margin:10px 0 0;font:500 clamp(14px,calc(1.1*var(--vu)),16.5px)/1.45 Manrope,sans-serif;color:var(--mut)}
+.res-t .pot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--cardb);font:600 13.5px Manrope,sans-serif;color:var(--mut)}
+.res-t .pot b{color:var(--fg);font:800 17px Outfit,sans-serif;margin-right:4px}
+.res-t .bt-how{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--cardb);background:none;color:var(--fg);font:600 13px Manrope,sans-serif;cursor:pointer}
+.res-t.eq{background:var(--pillon);border-color:transparent}
+.res-t.eq .l{color:var(--pillonfg);opacity:.7}.res-t.eq .v,.res-t.eq p{color:var(--pillonfg)}.res-t.eq p{opacity:.8}
+.res-sm{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px)}
+.res-sm .res-t{padding:clamp(14px,2vh,22px) clamp(16px,1.6vw,24px)}
+.res-sm .res-t b{display:block;font:700 18px/1.2 Outfit,sans-serif;color:var(--fg)}
+.res-sm .res-t p{margin-top:6px}
+/* Flanders: the ripple */
+.res-fl{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.res-flt p{margin:0;font:600 clamp(20px,calc(2*var(--vu)),30px)/1.3 Outfit,sans-serif;color:var(--fg);letter-spacing:-.01em;max-width:18em}
+.res-flt p b{color:var(--acc)}
+.res-flt .sub{margin-top:14px;font:500 clamp(15px,calc(1.2*var(--vu)),18px)/1.5 Manrope,sans-serif;color:var(--mut)}
+.res-rp{position:relative;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.res-rp svg{width:100%;height:100%;max-height:520px;overflow:visible}
+.res-rp .ring{fill:none;stroke:var(--acc);stroke-width:2;opacity:0}
+.res-rp.go .ring{animation:resring 4.2s cubic-bezier(.2,.6,.3,1) infinite}
+.res-rp.go .ring.r2{animation-delay:1.4s}.res-rp.go .ring.r3{animation-delay:2.8s}
+@keyframes resring{0%{r:20px;opacity:.7}100%{r:240px;opacity:0}}
+.res-rp .rpd{fill:var(--dim);opacity:1;transition:fill .5s ease}
+.res-rp .rpd.lit{fill:var(--acc)}
+.res-cnt{font:800 64px Outfit,sans-serif;letter-spacing:-.04em;fill:var(--fg)}
+.res-cl{font:700 15px Manrope,sans-serif;fill:var(--mut)}
+/* navigation row at the bottom, arrows fixed right */
+.res-nav{position:relative;display:flex;justify-content:center;align-items:center;margin-top:clamp(14px,2.6vh,28px);min-height:46px}
+.res-tabs{display:flex;gap:10px}
+.res-tabs button{height:46px;padding:0 22px;border:0;border-radius:99px;background:var(--pill);color:var(--mut);font:600 16px Manrope,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.res-tabs button:hover{color:var(--fg)}
+.res-tabs button.on{background:var(--pillon);color:var(--pillonfg)}
+.res-fx{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:10px}
+.res-fx button{width:44px;height:44px;border-radius:50%;border:0;background:var(--pill);color:var(--fg);font:500 22px/1 Outfit,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.res-fx button:disabled{opacity:.3;cursor:default}
+@media (max-width:760px){
+ .res .vab{display:none}
+ .res-in{min-height:0;padding:72px 22px 48px}
+ .res-stage{flex:none}
+ .res-p{position:relative;inset:auto;opacity:1;visibility:visible;margin-top:44px}
+ .res-nav{display:none}
+ .res-tl{flex:none}.res-tlw{display:none}
+ .res-tll{display:block;list-style:none;margin:16px 0 0;padding:0}
+ .res-tll li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--cardb);font:500 14px/1.4 Manrope,sans-serif;color:var(--mut)}
+ .res-tll li b{font:800 17px Outfit,sans-serif;color:var(--fg)}
+ .res-tll .res-eur{margin:6px 0 0}
+ .res-mx{grid-template-columns:1fr}.res-op{justify-self:center;font-size:40px}
+ .res-sm{grid-template-columns:1fr}
+ .res-t,.res-op{opacity:1;transform:none}
+ .res-fl{grid-template-columns:1fr}.res-rp{height:320px}
+}
+@media (prefers-reduced-motion:reduce){.res-rp.go .ring{animation:none}}
+</style>
+<script>
+(function(){var nx=document.getElementById('nextstep');if(!nx||document.getElementById('results'))return;
+ var NL=/^nl/.test(document.documentElement.lang);
+ var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
+ function hat(k,l){return '<button type="button" class="us-src" data-k="'+k+'" aria-label="'+l+'">'+HAT+'</button>'}
+ /* the sheet with explanation and sources of the human chapter (11: after the last cigarette, 0: gross pay) */
+ function hat2(i,l){return '<button type="button" class="hu-sb" data-i="'+i+'" aria-label="'+l+'">'+HAT+'</button>'}
+ /* recovery: WHO and NHS, same as the hat sheet "After the last cigarette". Amounts: the site's own basis, ± €520 gross a month (± €235 net on cigarettes), today's prices, no inflation */
+ var T=NL?{k:'Actie',h:'Als jij actie neemt, <br><span>dan is dit wat je mag verwachten.</span>',tabs:['Je mensen','Je organisatie','Vlaanderen'],prev:'Vorige',next:'Volgende',src:'Bronnen',
+   p1:'<b>Je mensen.</b> Na de laatste sigaret begint het herstel meteen.',note:'Bruto: wat ze moeten verdienen om het netto aan sigaretten uit te geven. Aan de prijzen van vandaag.',win:'Win for life',
+   tl:[['20','min.','Hartslag en bloeddruk dalen.'],['12','uur','Koolmonoxide in het bloed weer normaal.'],['48','uur','Smaak en geur beginnen te herstellen.'],['2-12','weken','De longen werken beter.'],['1-9','mnd.','Minder hoesten, minder kortademig.'],['1','jaar','Risico op hart- en vaatziekten ± gehalveerd.','± €6.200 bruto'],['5-15','jaar','Risico op een beroerte = niet-roker.','na 5 jaar ± €31.000'],['10','jaar','Risico op longkanker ± gehalveerd.','± €62.000 bruto'],['15','jaar','Risico op hart- en vaatziekten = niet-roker.','± €94.000 bruto']],
+   p2:'<b>Je organisatie.</b> Je investeert in resultaat.',
+   mx:[['Maximaal activeren','tot 80%','van je rokers en vapers bereikt. We zetten alles in om hen te laten instappen.',8],['Gegarandeerd','1,5×','Minimale ROI in onze overeenkomst. Niet gehaald? We betalen terug.'],['Jouw resultaat','Meer','mensen die stoppen. Meer productiviteit terug.']],
+   pot:['± 6×','per deelnemer die stopt, op 3 jaar','Hoe komen we hieraan?'],
+   sm:[['Buiten de werkuren','Geen verlies aan werkuren, dus je winst blijft. Ook bij ploegwerk.'],['Frequente ROI-rapportage','Anoniem gemeten, drie jaar lang.'],['Ontzorgd','HR communiceert enkel. Wij doen de rest.']],
+   p3:'<b>Vlaanderen.</b> Samen starten we de rimpel.',fl:'Je helpt ons met onze missie: <b>1.000 mensen</b> helpen stoppen in 2027.',fl2:'Om te beginnen. Elke stopper inspireert collega’s, partners en vrienden. Zo groeit de rimpel.',cl:'mensen in 2027',you:'jouw organisatie'}
+  :{k:'Action',h:'If you take action, <br><span>this is what you can expect.</span>',tabs:['Your people','Your organisation','Flanders'],prev:'Previous',next:'Next',src:'Sources',
+   p1:'<b>Your people.</b> After the last cigarette, recovery starts right away.',note:'Gross: what they need to earn to spend it net on cigarettes. At today’s prices.',win:'Win for life',
+   tl:[['20','min.','Heart rate and blood pressure drop.'],['12','hours','Carbon monoxide in the blood back to normal.'],['48','hours','Taste and smell start to recover.'],['2-12','weeks','The lungs work better.'],['1-9','months','Less coughing, less short of breath.'],['1','year','Risk of heart disease about halved.','± €6,200 gross'],['5-15','years','Risk of stroke = non-smoker.','after 5 years ± €31,000'],['10','years','Risk of lung cancer about halved.','± €62,000 gross'],['15','years','Risk of heart disease = non-smoker.','± €94,000 gross']],
+   p2:'<b>Your organisation.</b> You invest in results.',
+   mx:[['Maximum activation','up to 80%','of your smokers and vapers reached. We do everything to get them on board.',8],['Guaranteed','1.5×','Minimum ROI in our agreement. Not reached? We pay back.'],['Your result','More','people who quit. More productivity back.']],
+   pot:['± 6×','per participant who quits, over 3 years','How do we get there?'],
+   sm:[['Outside working hours','No lost working hours, so your gain stays. Also with shift work.'],['Frequent ROI reporting','Measured anonymously, for three years.'],['Taken care of','HR only communicates. We do the rest.']],
+   p3:'<b>Flanders.</b> Together we start the ripple.',fl:'You help us with our mission: helping <b>1,000 people</b> quit in 2027.',fl2:'To begin with. Every quitter inspires colleagues, partners and friends. That is how the ripple grows.',cl:'people in 2027',you:'your organisation'};
+ /* the path: wide and rising, thin at the start, thick at the end; the time axis is not to scale */
+ var TS=[.02,.13,.24,.35,.46,.57,.68,.79,.9];
+ function pt(t){return [40+880*t,370-300*Math.pow(t,1.7)]}
+ var CS=[[85,199,199],[185,221,55],[240,200,47],[224,69,123]];
+ function col(t){var k=Math.min(CS.length-2,Math.floor(t*(CS.length-1))),f=t*(CS.length-1)-k,a=CS[k],b=CS[k+1];return 'rgb('+[0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*f)}).join(',')+')'}
+ function tlSvg(){var N=110,seg='';for(var i=0;i<N;i++){var t0=i/N,t1=(i+1.6)/N,a=pt(t0),b=pt(Math.min(1,t1));seg+='<line class="sg" data-t="'+t0.toFixed(3)+'" x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke-width="'+(5+25*Math.pow(t0,1.3)).toFixed(1)+'" stroke-linecap="round" style="stroke:var(--line,'+col(t0)+');opacity:0"/>'}
+   var e=pt(1),p=pt(.985),ang=Math.atan2(e[1]-p[1],e[0]-p[0])*180/Math.PI;
+   var arr='<polygon class="sg ar" data-t="0.999" points="0,-34 46,0 0,34" transform="translate('+(e[0]-6).toFixed(1)+' '+e[1].toFixed(1)+') rotate('+ang.toFixed(1)+')" style="fill:var(--line,'+col(1)+');opacity:0"/>';
+   var dots=TS.map(function(t,i){var q=pt(t);return '<circle class="md" data-i="'+i+'" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="7" style="fill:var(--bgsolid2,#fff);stroke:var(--dot);stroke-width:3;opacity:0"/>'}).join('');
+   return '<svg viewBox="0 0 1000 400" aria-hidden="true">'+seg+arr+dots+'</svg>'}
+ function tlLabs(){return T.tl.map(function(m,i){var q=pt(TS[i]),up=i%2===1,x=q[0]/10,y=q[1]/4;var st=up?'right:'+(100-x-1.2).toFixed(2)+'%;bottom:'+(100-y+5).toFixed(2)+'%;text-align:right':'left:'+(x-1.2).toFixed(2)+'%;top:'+(y+5.5).toFixed(2)+'%';
+   return '<div class="res-lab'+(up?' up':'')+'" data-i="'+i+'" style="'+st+'">'+(m[3]&&up?'<span class="res-eur">'+m[3]+'</span>':'')+'<b>'+m[0]+'<small>'+m[1]+'</small></b><span class="d">'+m[2]+'</span>'+(m[3]&&!up?'<br><span class="res-eur" style="margin:6px 0 0">'+m[3]+'</span>':'')+'</div>'}).join('')}
+ function tlList(){return '<ul class="res-tll">'+T.tl.map(function(m){return '<li><b>'+m[0]+' '+m[1]+'</b><span>'+m[2]+(m[3]?'<br><span class="res-eur">'+m[3]+'</span>':'')+'</span></li>'}).join('')+'</ul>'}
+ var p1='<article class="res-p on" data-i="0"><div class="res-ph"><span>'+T.p1+'</span>'+hat2(11,T.src)+'</div><div class="res-note">'+T.note+hat2(0,T.src)+'</div><div class="res-tl"><div class="res-tlb"><div class="res-tlw">'+tlSvg()+tlLabs()+'<div class="res-win" style="right:5%;top:-4%">'+T.win+'</div></div></div>'+tlList()+'</div></article>';
+ var mx=T.mx.map(function(m,i){return (i?'<div class="res-op" aria-hidden="true">'+(i===1?'×':'=')+'</div>':'')+'<div class="res-t'+(i===2?' eq':'')+'" style="transition-delay:'+(i*.35)+'s"><span class="l">'+m[0]+'</span><span class="v">'+m[1]+'</span><p>'+m[2]+'</p>'+(m[3]?'<div style="margin-top:10px">'+hat(m[3],T.src)+'</div>':'')+(i===1?'<div class="pot"><span><b>'+T.pot[0]+'</b>'+T.pot[1]+'</span><button type="button" class="bt-how" onclick="window.btrTake?btrTake(this,\'pot\'):(window.btrPotChat&&btrPotChat())"><span>'+T.pot[2]+'</span><i aria-hidden="true">›</i></button></div>':'')+'</div>'}).join('');
+ var sm=T.sm.map(function(m,i){return '<div class="res-t" style="transition-delay:'+(1.2+i*.15)+'s"><b>'+m[0]+'</b><p>'+m[1]+'</p></div>'}).join('');
+ var p2='<article class="res-p" data-i="1"><div class="res-ph"><span>'+T.p2+'</span></div><div class="res-org"><div class="res-mx">'+mx+'</div><div class="res-sm">'+sm+'</div></div></article>';
+ /* Flanders: 1,000 dots around your organisation; a ripple passes and lights them up from the centre outwards */
+ function rp(){var d='',n=0,R=0,cx=250,cy=250;var pts=[];for(var ring=1;n<1000;ring++){R=38+ring*9.2;var c=Math.floor(2*Math.PI*R/9.6);for(var j=0;j<c&&n<1000;j++,n++){var a=j/c*2*Math.PI+ring*.37;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a),ring])}}
+   d=pts.map(function(p){return '<circle class="rpd" data-r="'+p[2]+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3"/>'}).join('');
+   return '<svg viewBox="0 0 500 500" aria-hidden="true">'+d+'<circle class="ring" cx="250" cy="250" r="20"/><circle class="ring r2" cx="250" cy="250" r="20"/><circle class="ring r3" cx="250" cy="250" r="20"/><circle cx="250" cy="250" r="30" style="fill:var(--acc)"/><text class="res-cnt" x="250" y="'+(250+R+58)+'" text-anchor="middle">0</text><text class="res-cl" x="250" y="'+(250+R+84)+'" text-anchor="middle">'+T.cl+'</text></svg>'}
+ var p3='<article class="res-p" data-i="2"><div class="res-ph"><span>'+T.p3+'</span></div><div class="res-fl"><div class="res-flt"><p>'+T.fl+'</p><p class="sub">'+T.fl2+'</p></div><div class="res-rp">'+rp()+'</div></div></article>';
+ var sec=document.createElement('section');sec.className='res';sec.id='results';sec.setAttribute('aria-labelledby','res-h');
+ sec.innerHTML='<div class="vab" data-k="rb" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button></div><div class="res-in"><div class="res-k"><i></i>'+T.k+'</div><h2 class="res-h" id="res-h">'+T.h+'</h2><div class="res-stage">'+p1+p2+p3+'</div><div class="res-nav"><div class="res-tabs" role="tablist">'+T.tabs.map(function(t,i){return '<button type="button" role="tab"'+(i?'':' class="on" aria-selected="true"')+'>'+t+'</button>'}).join('')+'</div><div class="res-fx"><button type="button" class="prv" aria-label="'+T.prev+'">‹</button><button type="button" class="nxt" aria-label="'+T.next+'">›</button></div></div></div>';
+ nx.parentNode.insertBefore(sec,nx);
+ var tlw=sec.querySelector('.res-tlw');function fs(){if(tlw)var w=tlw.getBoundingClientRect().width;tlw.style.setProperty('--fs',Math.max(11.5,Math.min(14,w/68)).toFixed(1)+'px');tlw.classList.toggle('cmp',w>0&&w<700)}fs();addEventListener('resize',fs);setTimeout(fs,400);
+ /* variant: ?rb= or remembered, default a */
+ var rb='a';try{rb=(location.search.match(/[?&]rb=(a|b|c)/)||[])[1]||localStorage.getItem('btr-rb')||'a'}catch(e){}
+ function setRb(v){sec.dataset.rb=v;[].forEach.call(sec.querySelectorAll('.vab button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-rb',v)}catch(e){}
+   sec.style.setProperty('--bgsolid2',v==='a'?'#C9516F':v==='b'?'#F3F1EE':'#22182f');sec.style.setProperty('--line',v==='a'?'#fff':'')}
+ setRb(rb);sec.querySelector('.vab').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setRb(b.dataset.v)});
+ var P=sec.querySelectorAll('.res-p'),B=sec.querySelectorAll('.res-tabs button'),prv=sec.querySelector('.prv'),nxt=sec.querySelector('.nxt'),cur=0,played=[0,0,0];
+ function show(i){cur=i;[].forEach.call(P,function(p,k){p.classList.toggle('on',k===i)});[].forEach.call(B,function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});prv.disabled=i===0;nxt.disabled=i===P.length-1;setTimeout(function(){play(i)},500)}
+ [].forEach.call(B,function(b,k){b.addEventListener('click',function(){show(k)})});prv.addEventListener('click',function(){if(cur>0)show(cur-1)});nxt.addEventListener('click',function(){if(cur<P.length-1)show(cur+1)});
+ var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function play(i){if(played[i])return;played[i]=1;
+  if(i===0){var sg=P[0].querySelectorAll('.sg'),md=P[0].querySelectorAll('.md'),lb=P[0].querySelectorAll('.res-lab'),wn=P[0].querySelector('.res-win'),D=RM?1:4200,t0=performance.now(),shown=-1;
+   (function f(now){var u=Math.min(1,(now-t0)/D);[].forEach.call(sg,function(s){if(+s.dataset.t<=u)s.style.opacity=1});
+     TS.forEach(function(t,k){if(t<=u&&k>shown){shown=k;md[k].style.opacity=1;lb[k].classList.add('on')}});if(u>=1)wn.classList.add('on');if(u<1)requestAnimationFrame(f)})(t0)}
+  if(i===1)P[1].querySelector('.res-org').classList.add('go');
+  if(i===2){var rpw=P[2].querySelector('.res-rp'),pd=rpw.querySelectorAll('.rpd'),cnt=rpw.querySelector('.res-cnt'),mr=+pd[pd.length-1].dataset.r,t1=performance.now(),D2=RM?1:3600,lit=0,fmt=NL?'.':',';rpw.classList.add('go');
+   (function g(now){var u=Math.min(1,(now-t1)/D2),rr=u*mr;for(;lit<pd.length&&+pd[lit].dataset.r<=rr;lit++)pd[lit].classList.add('lit');var n=Math.round(1000*u);cnt.textContent=n>=1000?'1'+fmt+'000':String(n);if(u<1)requestAnimationFrame(g)})(t1)}}
+ if(innerWidth<761){P[1].querySelector('.res-org').classList.add('go')}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(innerWidth<761){var k=[].indexOf.call(P,e.target);if(k>=0)play(k)}else play(cur)}})},{threshold:.35}).observe(sec);
+   if(innerWidth<761)[].forEach.call(P,function(p){new IntersectionObserver(function(es){if(es[0].isIntersecting)play([].indexOf.call(P,p))},{threshold:.3}).observe(p)})}
+ /* the menu item "Action" now leads here, and lights up while this chapter is in view */
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting){[].forEach.call(document.querySelectorAll('.topnav .links a'),function(l){l.classList.toggle('on',l.dataset.s==='results')})}},{rootMargin:'-45% 0px -50% 0px'}).observe(sec);
+ var a=document.querySelector('.topnav .links a[data-s="nextstep"]');if(a){a.setAttribute('href','#results');a.dataset.s='results'}
+})();
+</script>
+<!--/RES-->
 
 <style id="kp-live"></style>
 <style>

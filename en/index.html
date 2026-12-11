@@ -2080,7 +2080,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 </section>
 
 <div class="iscene" id="iscene">
-<p class="grip-s"><span class="g1"><b>Nicotine</b> has a firmer grip on your organisation than you think.</span><span class="g2">Invisible. But you pay the bill.</span></p><section class="slide impact snap vb v2" id="impact" aria-labelledby="impact-t"><div class="vab" id="vab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c" class="on">C</button></div>
+<p class="grip-s"><span class="g1"><b>Nicotine</b> has a firmer grip on your organisation than you think.</span><span class="g2">Invisible. But you pay the bill.</span></p><section class="slide impact snap vb v2" id="impact" aria-labelledby="impact-t"><div class="vab" id="vab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button><button type="button" data-v="d" class="on">D</button></div>
  <div class="imx" id="imx">
  <div class="im-a" id="im-a">
  
@@ -4427,6 +4427,21 @@ requestAnimationFrame(tick);
  .impact.vb.v3 .ol-r b{font-size:clamp(26px,calc(2.6*var(--vu)),38px)}
  .impact.vb.v3 .ol-t{margin-top:4px}
 }
+
+/* 11 dec (Glenn): variant D — like C, but the time line sits on the left under the question: everything you can adjust together */
+@media (min-width:761px){
+ .impact.vb.v4 .org{grid-template-areas:"q kick" "q big" "q per" "q loss" "tl loss" "tk cta";grid-template-rows:auto auto auto 1fr auto auto;row-gap:0}
+ .impact.vb.v4 .org .q{align-self:end;margin-bottom:clamp(70px,10vh,110px)}
+ .impact.vb.v4 .org-chart{grid-area:tl;align-self:end;margin:0 0 0!important;height:clamp(40px,6vh,60px)}
+ .impact.vb.v4 .org-ticks{grid-area:tk;align-self:start;margin-top:10px}
+ .impact.vb.v4 .org-hint{display:none}
+ .impact.vb.v4 .org-cta{align-self:start}
+}
+
+/* 11 dec (Glenn): variant C and D — the light sits behind the numbers, also under the slogan (one shared background layer) */
+@media (min-width:761px){
+ .iscene:has(.impact.v3)::before{background:radial-gradient(min(1100px,70vw) min(680px,80vh) at var(--gx,71%) var(--gy,44%),#334259 0%,rgba(51,66,89,.6) 40%,rgba(27,35,46,0) 72%),var(--navy)}
+}
 </style>
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
@@ -4459,9 +4474,19 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
 <script>
 // 11 dec (Glenn): slide 2 variant A (3 small tiles) / B (an invisible loss, what doing nothing means). B by default; ?v=a to compare
 (function(){var im=document.getElementById('impact'),w=document.getElementById('vab');if(!im||!w)return;
-  function set(v){im.classList.toggle('v2',v==='b'||v==='c');im.classList.toggle('v3',v==='c');[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-v3',v)}catch(e){}}
-  var v='c';try{v=(location.search.match(/[?&]v=(a|b|c)/)||[])[1]||localStorage.getItem('btr-v3')||'c'}catch(e){}set(v);
+  function set(v){im.classList.toggle('v2',v!=='a');im.classList.toggle('v3',v==='c'||v==='d');im.classList.toggle('v4',v==='d');[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-v4',v)}catch(e){}}
+  var v='d';try{v=(location.search.match(/[?&]v=(a|b|c|d)/)||[])[1]||localStorage.getItem('btr-v4')||'d'}catch(e){}set(v);
   w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)})})();
+</script>
+
+<script>
+// 11 dec (Glenn): in C and D the light starts centred behind the slogan and glides to behind the numbers as you scroll on
+(function(){var sc=document.getElementById('iscene'),im=document.getElementById('impact'),g=document.querySelector('.grip-s');if(!sc||!im||!g)return;var tk=0;
+  function up(){tk=0;if(innerWidth<761)return;var gr=g.getBoundingClientRect(),vh=innerHeight,a=gr.top+gr.height/2-vh/2,b=im.getBoundingClientRect().top;
+    // 0 while the slogan is centred, 1 once the numbers page has arrived
+    var span=Math.max(1,a-b),p=Math.max(0,Math.min(1,-a/span));if(b<=0)p=1;p=p*p*(3-2*p);
+    sc.style.setProperty('--gx',(50+21*p).toFixed(2)+'%');sc.style.setProperty('--gy',(50-6*p).toFixed(2)+'%')}
+  addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
 </script>
 </body>
 </html>

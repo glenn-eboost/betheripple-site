@@ -4488,5 +4488,11 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
     sc.style.setProperty('--gx',(50+21*p).toFixed(2)+'%');sc.style.setProperty('--gy',(50-6*p).toFixed(2)+'%')}
   addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
 </script>
+
+<script>
+// 11 dec (Glenn): every in-page button glides to its page instead of jumping (runs last; links that already have their own behaviour are left alone)
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var t=document.getElementById(id.slice(1));if(!t)return;
+  e.preventDefault();var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});try{history.replaceState(null,'',id)}catch(x){}});
+</script>
 </body>
 </html>

@@ -4486,6 +4486,22 @@ requestAnimationFrame(tick);
 .impact.cv-on .im-c{opacity:1;transform:none;pointer-events:none;transition-delay:.15s}
 .impact.cv-on .im-c>*{pointer-events:auto}
 .impact.cv-on .st-w,.impact.cv-on .st-sc,.impact.cv-on .st-title,.impact.cv-on .st-q,.impact.cv-on .st-tx{opacity:0!important;transform:translateX(-6vw);pointer-events:none!important;transition:opacity .5s ease,transform .7s ease}
+/* 11 dec (Glenn): text never slides over text. Between the three pages the old page leaves first (0.25 s), the new one only starts after it is gone (from 0.4 s) */
+.impact .im-a{transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .5s ease .4s}
+.impact.st-on .im-a{transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .25s ease}
+.st-q,.st-tx{transition:opacity .25s ease,visibility 0s .25s}
+.impact.st-on .st-q,.impact.st-on .st-tx{transition:opacity .5s ease .4s}
+.st-title{transition:opacity .25s ease,transform .25s ease}
+.impact.st-on .st-title{transition:opacity .5s ease .45s,transform .6s ease .45s}
+.st-sc{transition:opacity .25s ease}
+.impact.st-on .st-sc{transition:opacity .6s ease .4s}
+.im-c{transition:opacity .25s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.impact.cv-on .im-c{transition:opacity .5s ease .4s,transform .8s cubic-bezier(.2,.8,.2,1) .3s}
+.impact.cv-on .st-w,.impact.cv-on .st-sc,.impact.cv-on .st-title,.impact.cv-on .st-q,.impact.cv-on .st-tx{transition:opacity .25s ease,transform .5s ease}
+
+/* 11 dec (Glenn): the label of a story sits at the bottom inside the photo */
+.impact .st-tx{justify-content:flex-end}
+.impact .st-top{padding:0 0 9%}
 .imc-k{margin:0;font:600 clamp(16px,calc(1.3*var(--vu)),20px)/1.3 Manrope,sans-serif;color:#9aa5b2}
 .imc-h{margin:12px 0 0;font:700 clamp(36px,calc(4.4*var(--vu)),68px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7;max-width:11em;text-wrap:balance}
 .imc-h span{color:#55c7c7}

@@ -1956,6 +1956,33 @@ button svg,button i,button img{pointer-events:none}
 .grip-s .g1{max-width:15em;text-wrap:balance}
 .grip-s .g2{font-size:.5em;color:#8A95A3;letter-spacing:-.01em}
 @media (max-width:760px){.grip-s{padding:var(--nav,64px) 24px 0;min-height:76svh}}
+
+/* 11 dec (Glenn): variant B of slide 2 — title left, the cost right, the three numbers under it, the time strip low at the bottom; colour only where the focus belongs */
+.impact{position:relative}.vab{position:absolute;top:calc(var(--nav,64px) + 14px);right:clamp(16px,3vw,40px);z-index:8;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(245,245,247,.08);border:1px solid rgba(245,245,247,.12)}
+.vab button{width:34px;height:28px;border:0;border-radius:99px;background:none;color:#8a95a3;font:700 13px Manrope,sans-serif;cursor:pointer}
+.vab button.on{background:#f5f5f7;color:#1b232e}
+.impact.st-on .vab{display:none}
+@media (min-width:761px){
+ .impact.vb .org{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"q big" "q per" "tiles cta" "chart chart" "ticks ticks" "hint hint";column-gap:clamp(40px,6vw,96px);row-gap:0;align-items:end;max-width:1180px}
+ .impact.vb .org-l,.impact.vb .org-r{display:contents}
+ .impact.vb .org .q{grid-area:q;align-self:center;margin:0;--h:clamp(34px,calc(4.2*var(--vu)),62px)}
+ .impact.vb .org-big{grid-area:big;margin:0;font-size:clamp(60px,calc(8.4*var(--vu)),128px)}
+ .impact.vb .org-per{grid-area:per;align-self:start;margin-top:10px;color:#c9d0d8;font-size:clamp(18px,calc(1.6*var(--vu)),23px)}
+ .impact.vb .org-per b{color:#fff}
+ .impact.vb .org-tiles{grid-area:tiles;margin-top:clamp(56px,9vh,80px)!important;padding-top:clamp(18px,3vh,24px);max-width:none}
+ .impact.vb .org-tiles b{color:#c9d0d8}
+ .impact.vb .org-cta{grid-area:cta;align-self:end;margin-top:0!important;justify-content:flex-start}
+ .impact.vb .org-chart{grid-area:chart;height:clamp(40px,7vh,64px);margin-top:clamp(30px,6vh,56px)}
+ .impact.vb .org-ticks{grid-area:ticks;margin-top:10px}
+ .impact.vb .org-hint{grid-area:hint;margin-top:6px}
+ .impact.vb .org-l>*,.impact.vb .org-r{opacity:1;transform:none}
+}
+.impact.vb .org-bars i{background:rgba(245,245,247,.06)}
+.impact.vb .org-bars i.mk{background:rgba(245,245,247,.14)}
+.impact.vb .org-bars i.on{background:rgba(245,245,247,.38)}
+.impact.vb .org-bars i.mk.on{background:rgba(245,245,247,.6)}
+.impact.vb .org-hd{background:rgba(245,245,247,.5)}
+@media (max-width:760px){.vab{position:relative;top:auto;right:auto;align-self:flex-end;margin:0 0 12px}.impact.vb .org-chart{height:64px;margin-top:28px}.impact.vb .org-per{color:#c9d0d8}}
 </style>
 </head>
 <body>
@@ -1991,6 +2018,7 @@ button svg,button i,button img{pointer-events:none}
 <div class="iscene" id="iscene">
 <p class="grip-s"><span class="g1"><b>Nicotine</b> has a firmer grip on your organisation than you think.</span><span class="g2">Invisible. But you pay the bill.</span></p><section class="slide impact snap" id="impact" aria-labelledby="impact-t">
  <div class="imx" id="imx">
+ <div class="vab" role="group" aria-label="Layout variant"><button type="button" data-v="a" class="on">A</button><button type="button" data-v="b">B</button></div>
  <div class="im-a" id="im-a">
  
  <div class="org">
@@ -2777,6 +2805,10 @@ button svg,button i,button img{pointer-events:none}
     document.addEventListener('click',function(e){if(nv.classList.contains('open')&&!e.target.closest('.topnav'))set(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
     var ly=scrollY;window.addEventListener('scroll',function(){if(Math.abs(scrollY-ly)>40&&nv.classList.contains('open'))set(false);if(!nv.classList.contains('open'))ly=scrollY},{passive:true})})();
+  // 11 dec: A/B switch for slide 2 (remembered on this device; ?v=b also works)
+  (function(){var im=$('impact'),w=document.querySelector('.vab');if(!im||!w)return;var v='a';try{v=localStorage.getItem('btr-v2')||'a'}catch(e){}if(/[?&]v=b/.test(location.search))v='b';if(/[?&]v=a/.test(location.search))v='a';
+    function set(x){v=x;im.classList.toggle('vb',x==='b');[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===x)});try{localStorage.setItem('btr-v2',x)}catch(e){}}
+    w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});set(v)})();
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'Menu'}})},{rootMargin:'-45% 0px -50% 0px'});

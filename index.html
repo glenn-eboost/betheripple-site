@@ -5314,7 +5314,7 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
    '<div class="rsb-ab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b" class="on">B</button></div></div>';
   inn.insertBefore(d,inn.querySelector('.ap-b'));
   var ab=document.createElement('div');ab.className='rsb-ab rsb-abA';ab.innerHTML='<button type="button" data-v="a" class="on">A</button><button type="button" data-v="b">B</button>';rs.appendChild(ab);
-  var S=[].slice.call(d.querySelectorAll('.rsb-s')),N=[].slice.call(d.querySelectorAll('.rsb-nav button')),cur=0;
+  var S=[].slice.call(d.querySelectorAll('.rsb-s')),N=[].slice.call(d.querySelectorAll('.rsb-nav button:not(.rsb-rp)')),cur=0;
   var gpT=0,rcT=[];
   function gpRun(art){var m=art.querySelector('.gp-m');if(!m)return;art.classList.remove('gp','gpk');m.setAttribute('d','');clearTimeout(gpT);
    gpT=setTimeout(function(){var N=90,cx=280,cy=210,r=150,A=[],B=[],t0=performance.now();

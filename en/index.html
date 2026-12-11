@@ -2017,6 +2017,19 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 @media (max-width:760px){.impact.vb .org .q .w1{display:inline}.impact.vb .org .q .r1::after{content:none!important}}
 /* menu details */
 @media (max-width:760px){.mnav svg{margin-top:3px}.topnav .links .mcta{align-self:center;width:min(100%,360px)}}
+
+/* 11 dec (Glenn): Vision is no sales page. First the people (freedom), then — with room in between — the organisation (results, not sessions) */
+.vs{flex-direction:column;justify-content:flex-start}
+.vs-lead{margin:clamp(18px,3vh,28px) 0 0;max-width:34em;font:600 clamp(18px,calc(1.45*var(--vu)),23px)/1.5 Manrope,sans-serif;color:rgba(255,255,255,.92)}
+.vs-org{width:100%;max-width:1240px;margin:clamp(120px,20vh,220px) auto 0;padding-top:clamp(40px,7vh,72px);border-top:1px solid rgba(255,255,255,.22)}
+.vs-h2{margin:0;font:700 clamp(30px,calc(3.8*var(--vu)),56px)/1.05 Outfit,sans-serif;letter-spacing:-.03em;color:#fff}
+.vs-h2 span{color:#FFE3D6}
+.vs-four{list-style:none;margin:clamp(32px,6vh,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.vs-four li{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid rgba(255,255,255,.7)}
+.vs-four b{font:700 clamp(20px,calc(1.7*var(--vu)),26px)/1.1 Outfit,sans-serif;letter-spacing:-.015em}
+.vs-four span{font:500 15px/1.5 Manrope,sans-serif;color:rgba(255,255,255,.88)}
+.vs-org .vs-btn{margin-top:clamp(40px,7vh,64px)}
+@media (max-width:860px){.vs-org{margin-top:96px;padding-top:40px}.vs-four{grid-template-columns:1fr 1fr;gap:24px 18px}}
 </style>
 </head>
 <body>
@@ -2139,13 +2152,20 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
  <div class="vs-tx">
   <div class="vs-k">Our vision</div>
   <h2 class="vs-h" id="vs-h">It is not about smoking.<br><span>It is about freedom.</span></h2>
-  <div class="vs-g">
-   <div class="vs-c"><div class="vs-l">For your organisation</div><p class="vs-p">As many smokers and vapers as possible, quitting for good.</p><ul class="vs-pl"><li>Lasting</li><li>Measurable, over 3 years</li><li>Maximum productivity regained</li></ul></div>
-   <div class="vs-c"><div class="vs-l">For your people</div><p class="vs-p">Forget smoking. They rediscover the strength in themselves and, through leadership, feel the freedom to make healthy, positive choices.</p></div>
-  </div>
-  <a class="vs-btn" href="#research">This is how we do it <span aria-hidden="true">↓</span></a>
+  <p class="vs-lead">Forget smoking. They rediscover the strength in themselves and, through leadership, feel the freedom to make healthy, positive choices.</p>
  </div>
  <div class="vs-rp" aria-hidden="true"><div class="vs-ring r4"><b>Their surroundings</b></div><div class="vs-ring r3"><b>At work</b></div><div class="vs-ring r2"><b>Their family</b></div><div class="vs-ring r1"><b>Themselves</b></div><i class="vs-wave"></i><i class="vs-wave w2"></i></div>
+</div>
+<div class="vs-org">
+ <h3 class="vs-h2">It is not about booking sessions.<br><span>It is about results.</span></h3>
+ <p class="vs-lead">Nicotine costs your organisation productivity, every year again. We want that loss to stop, for good.</p>
+ <ul class="vs-four">
+  <li><b>Lasting</b><span>People quit for good, not for a while.</span></li>
+  <li><b>Measurable</b><span>Measured and reported for three years.</span></li>
+  <li><b>Regained</b><span>The yearly productivity loss stops.</span></li>
+  <li><b>Stable</b><span>Less absence. With 20 smokers that is around one full-time person a year.</span></li>
+ </ul>
+ <a class="vs-btn" href="#research">This is how we do it <span aria-hidden="true">↓</span></a>
 </div></section>
 <section class="ap" id="research" aria-label="Research"></section>
 <section class="ap" id="approach" aria-label="Our approach"></section>
@@ -3216,7 +3236,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       place();addEventListener('resize',place);setTimeout(place,600);addEventListener('load',place)})();
     /* pie modes */
     // scores out of 10 per block, our estimate from the research (illustrative): Overtuigingen, Motivatie, Emotieregulatie, Gewoontes, Verslaving, Faalangst, Identiteit, Omgeving, Leiderschap, Schijnvoordelen
-    var SC=[[5,4,3,8,8,5,2,6,2,3],[9,5,2,3,6,4,3,2,2,9],[10,10,10,10,10,10,10,10,10,10]];
+    var SC=[[5,4,3,8,8,5,2,6,2,3],[10,4,2,3,4,4,3,2,2,10],[10,10,10,10,10,10,10,10,10,10]];
     var HALF=[[],[],[]],SETS=[[],[],[]],mode=-1,auto=null,pieEl=document.querySelector('.ap-pie'),md=document.getElementById('ap-md'),mb=document.querySelectorAll('.ap-modes button');
     var curR=[],anR=null;
     function grow(to){var segs=document.querySelectorAll('.ap-seg'),from=curR.length?curR.slice():to.map(function(){return R0+2*RC+4}),t0=performance.now(),D=RMq?1:1100;cancelAnimationFrame(anR);

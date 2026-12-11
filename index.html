@@ -2081,7 +2081,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     <a href="#research" data-s="research">Onderzoek</a>
     <a href="#approach" data-s="approach">Aanpak</a>
     <a href="#nextstep" data-s="nextstep" class="go">Actie</a>
-    <a href="#behind" data-s="behind">Oorsprong</a>
+    <a href="#behind" data-s="behind">Over</a>
   </div>
   <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
   <a class="cta" href="#impact"><svg class="ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg>Je jaarlijkse nicotinekost</a>
@@ -3494,18 +3494,20 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         step=Math.asin(Math.min(.95,(sz*(1+nsc)/2+18)/R))*180/Math.PI;
         if(!open){sz=Math.min(300,H*.34);pcy=nv+(H-nv)*.47;pcx=W-72+sz/2;ccx=pcx+R}}
       st.style.setProperty('--sz',sz+'px');
-      items.forEach(function(el,k){var d=k-cur,sc2=d===0?1:nsc,op=open?(d===0?1:Math.abs(d)===1?.7:0):(d===0?1:0),a;
+      var iv=im.classList.contains('st-intro')?1:0;
+      items.forEach(function(el,k){var d=k-cur+iv,sc2=d===0?1:nsc,op=open?(d===0?1:Math.abs(d)===1?.7:0):(d===0?1:0),a;
         if(m&&open)a=-Math.PI/2+d*step*Math.PI/180;else if(!m&&open&&stepU)a=Math.PI+d*(d<0?stepD:stepU)*Math.PI/180;else a=Math.PI+d*step*Math.PI/180;
         var x=ccx+R*Math.cos(a),y=ccy+R*Math.sin(a);
         if(!im.classList.contains('st-ready'))op=0;
         el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc2+')';el.style.opacity=op;el.style.pointerEvents=op>0?'':'none';
         el.classList.toggle('n',d!==0);el.classList.toggle('a',d===0);el.tabIndex=op>0?0:-1});
+      var bb=document.getElementById('st-bub');if(bb&&!m){if(items[0]&&bb.parentNode!==items[0].parentNode)items[0].parentNode.appendChild(bb);var db=iv?0:-1,ab=open&&stepU?Math.PI+db*(db<0?stepD:stepU)*Math.PI/180:Math.PI+db*step*Math.PI/180;bb.style.transform='translate('+(ccx+R*Math.cos(ab)).toFixed(1)+'px,'+(ccy+R*Math.sin(ab)).toFixed(1)+'px) scale('+(db===0?1:nsc)+')';bb.style.opacity=(open&&iv&&im.classList.contains('st-ready'))?1:0}
       // the scrubber: a fine arc just left of the big photo, one dot per story, the current one white
-      if(!m){var Ra=R+sz/2+40,ds=5.2*Math.PI/180,a0=Math.PI-(cur+.8)*ds,a1=Math.PI+(N-1-cur+.8)*ds;
+      if(!m){var Ra=R+sz/2+40,ds=5.2*Math.PI/180,a0=Math.PI-(cur-iv+.8)*ds,a1=Math.PI+(N-1-cur+iv+.8)*ds;
         var P=function(a){return [ccx+Ra*Math.cos(a),ccy+Ra*Math.sin(a)]},p0=P(a0),p1=P(a1);
         tr.setAttribute('d','M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+Ra+' '+Ra+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1));
         grad.setAttribute('y1',p0[1]);grad.setAttribute('y2',p1[1]);
-        dts.forEach(function(c,k){var p=P(Math.PI+(k-cur)*ds);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',k===cur?5:3.5);c.classList.toggle('on',k===cur);dhs[k].setAttribute('cx',p[0].toFixed(1));dhs[k].setAttribute('cy',p[1].toFixed(1))});sc.style.display=''}
+        dts.forEach(function(c,k){var p=P(Math.PI+(k-cur+iv)*ds);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',k===cur&&!iv?5:3.5);c.classList.toggle('on',k===cur&&!iv);dhs[k].setAttribute('cx',p[0].toFixed(1));dhs[k].setAttribute('cy',p[1].toFixed(1))});sc.style.display=''}
       else sc.style.display='none';
       hint.style.right=(m?18:40)+'px';hint.style.top=(pcy-sz/2-(m?84:104))+'px';hint.classList.remove('lo');
       // 10 dec (Glenn): on desktop the hint sits low, on the line of '2. sleep door de tijd', so the eye goes from 2 to 3; the arrow points up to the photo
@@ -3535,8 +3537,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     // 11 dec (Glenn): entering the stories, first one big line (no photo); after ~2 s it hands over to the first story by itself
     // 11 dec 16u30 (Glenn): the intro sits right inside the photo circle: a bubble in place of the first photo
     var bub=document.getElementById('st-bub');function bubAt(){var it=items[cur];if(!bub||!it)return;var op=bub.offsetParent||im,o=op.getBoundingClientRect(),r=it.getBoundingClientRect();if(!r.width)return;bub.style.left=(r.left-o.left)+'px';bub.style.top=(r.top-o.top)+'px';bub.style.width=r.width+'px';bub.style.height=r.height+'px';bub.style.fontSize=Math.round(r.width*.085)+'px'}
-    var inT=0,afT=0;function intro(){if(M())return;im.classList.add('st-intro');requestAnimationFrame(bubAt);clearTimeout(inT);inT=setTimeout(endIntro,2600)}
-    addEventListener('resize',function(){if(im.classList.contains('st-intro'))bubAt()});
+    var inT=0,afT=0;function intro(){if(M())return;im.classList.add('st-intro');clearTimeout(inT);inT=setTimeout(function(){endIntro();lay();paint()},2600)}
     function endIntro(){clearTimeout(inT);if(!im.classList.contains('st-intro'))return;im.classList.remove('st-intro');im.classList.add('st-after');clearTimeout(afT);afT=setTimeout(function(){im.classList.remove('st-after')},1400)}
     function shut(){setCv(false);endIntro();if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
     function setCv(on){if(cv===on)return;cv=on;im.classList.toggle('cv-on',on);var c=document.getElementById('im-c');if(c)c.setAttribute('aria-hidden',on?'false':'true');paint()}
@@ -4579,11 +4580,12 @@ requestAnimationFrame(tick);
 .impact .st-title{display:none}
 .st-big{position:absolute;left:8%;right:8%;top:calc(var(--nav,64px) + 20px);bottom:calc(var(--nb,60px) + 90px);margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:700 clamp(40px,calc(5*var(--vu)),78px)/1.06 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7;text-wrap:balance;pointer-events:none;opacity:0;transform:scale(.985);transition:opacity .25s ease,transform .4s ease}
 .impact.st-on.st-intro .st-big{opacity:1;transform:none;transition:opacity .6s ease .35s,transform 1s cubic-bezier(.2,.8,.2,1) .35s}
-.impact.st-intro .st-i,.impact.st-intro .st-sc,.impact.st-intro .st-q,.impact.st-intro .st-tx{opacity:0!important;transition:opacity .25s ease!important}
+/* 11 dec 18u37 (Glenn): the bubble is the first item of the same animation; the five photos after it stay in their places */
+.impact.st-intro .st-q,.impact.st-intro .st-tx{opacity:0!important;transition:opacity .25s ease!important}
 .st-big{display:none!important}
-.st-bub{position:absolute;z-index:2;box-sizing:border-box;padding:0 9%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transform:scale(.94);transition:opacity .25s ease,transform .6s ease;background:radial-gradient(80% 80% at 30% 20%,rgba(85,199,199,.3) 0%,rgba(85,199,199,0) 60%),linear-gradient(140deg,#16404a 0%,#1c2b38 100%);border:1px solid rgba(85,199,199,.28);box-shadow:0 30px 80px rgba(0,0,0,.45);font-family:Outfit,sans-serif;letter-spacing:-.03em;line-height:1.08}
+.st-bub{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);font-size:calc(var(--sz)*.085);z-index:2;box-sizing:border-box;padding:0 9%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease;will-change:transform;background:radial-gradient(80% 80% at 30% 20%,rgba(85,199,199,.3) 0%,rgba(85,199,199,0) 60%),linear-gradient(140deg,#16404a 0%,#1c2b38 100%);border:1px solid rgba(85,199,199,.28);box-shadow:0 30px 80px rgba(0,0,0,.45);font-family:Outfit,sans-serif;letter-spacing:-.03em;line-height:1.08}
 .st-bub b{font-weight:700;color:#f5f5f7}.st-bub span{font-weight:700;color:#55C7C7}
-.impact.st-on.st-intro .st-bub{opacity:1;transform:none;transition:opacity .6s ease .35s,transform 1s cubic-bezier(.2,.8,.2,1) .35s}
+.impact:not(.st-ready) .st-bub{transition:none}
 @media (max-width:760px){.st-bub{display:none}}
 .impact.st-after .st-i{transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease .3s!important}
 .impact.st-after .st-sc{transition:opacity .7s ease .3s!important}

@@ -4436,20 +4436,24 @@ requestAnimationFrame(tick);
  .impact.vb.v3 .ol-t{margin-top:4px}
 }
 
-/* 11 dec (Glenn): variant D — question bigger on the left with the time line right under it; right: the amount, then the four metrics together as one 2x2 block (no grey sub-lines); no kicker */
+/* 11 dec (Glenn): variant D — question bigger on the left with the time line right under it; right: the amount, then the four metrics as four squares in one row (no grey sub-lines); no kicker */
 @media (min-width:761px){
- .impact.vb.v4 .org{max-width:1320px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"q big" "q per" "q loss" "tl loss" "tk cta";grid-template-rows:auto auto 1fr auto auto;column-gap:clamp(40px,5vw,88px);row-gap:0;align-items:start}
+ .impact.vb.v4 .org{max-width:1360px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"q big" "q per" "q loss" "tl loss" "tk cta";grid-template-rows:auto auto 1fr auto auto;column-gap:clamp(40px,5vw,88px);row-gap:0;align-items:start}
  .impact.vb.v4 .org .q{--h:clamp(40px,calc(5.4*var(--vu)),78px);align-self:center;margin:0}
  .impact.vb.v4 .org-kick{display:none}
- .impact.vb.v4 .org-chart{grid-area:tl;align-self:end;margin:clamp(56px,8vh,88px) 0 0!important;height:clamp(40px,6vh,60px)}
- .impact.vb.v4 .org-ticks{grid-area:tk;align-self:start;margin-top:10px}
+ .impact.vb.v4 .org-chart{grid-area:tl;max-width:var(--qw,100%);align-self:end;margin:clamp(56px,8vh,88px) 0 0!important;height:clamp(40px,6vh,60px)}
+ .impact.vb.v4 .org-ticks{grid-area:tk;align-self:end;margin-top:10px;max-width:var(--qw,100%)}
  .impact.vb.v4 .org-hint{display:none}
- .impact.vb.v4 .org-cta{align-self:start;margin:clamp(14px,2.2vh,22px) 0 0!important}
- .impact.vb.v4 .org-loss{grid-area:loss;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,12px);margin-top:clamp(16px,2.8vh,28px);align-self:start}
+ .impact.vb.v4 .org-cta{align-self:end;margin:clamp(14px,2.2vh,22px) 0 0!important}
+ .impact.vb.v4 .org-loss{grid-area:loss;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,12px);margin-top:clamp(16px,2.8vh,28px);align-self:start}
  .impact.vb.v4 .ol-n{font:700 clamp(18px,calc(1.6*var(--vu)),24px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7;margin:0 0 clamp(4px,.8vh,8px)}
- .impact.vb.v4 .ol-r{padding:clamp(12px,2vh,20px) clamp(14px,1.4vw,20px)}
- .impact.vb.v4 .ol-r b{font-size:clamp(28px,calc(3*var(--vu)),46px)}
- .impact.vb.v4 .ol-t{margin-top:clamp(4px,.8vh,8px)}
+ .impact.vb.v4 .ol-r{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:clamp(12px,1.2vw,18px)}
+ .impact.vb.v4 .ol-r b{font-size:clamp(24px,calc(2.5*var(--vu)),40px)}
+ .impact.vb.v4 .ol-r,.impact.vb.v4 .ol-r b,.impact.vb.v4 .ol-t{text-align:left!important;justify-content:space-between;align-items:flex-start!important}
+ .impact.vb.v4 .ol-r b{display:block;width:100%}
+ .impact.vb.v4 .ol-r b small{font-size:max(13px,.42em);margin-left:4px}
+ .impact.vb.v4 .ol-t{margin-top:0}
+ .impact.vb.v4 .ol-t strong{font-size:clamp(14px,calc(1.15*var(--vu)),17px);line-height:1.25;text-wrap:balance}
  .impact.vb.v4 .ol-t span{display:none}
 }
 
@@ -4672,6 +4676,11 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
 <script>
 /* 11 dec (Glenn): a click anywhere on a pill acts like a click on its label */
 document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.hl-ctrl .grp');if(!g||e.target.closest('button'))return;var l=g.querySelector('.gl');if(l)l.click()});
+</script>
+<script>
+/* 11 dec (Glenn): variant D — the time line is never wider than the question above it */
+(function(){var q=document.getElementById('impact-t');if(!q)return;var o=q.closest('.org');function m(){var r=document.createRange();r.selectNodeContents(q);var w=0,L=q.getBoundingClientRect().left;[].forEach.call(r.getClientRects(),function(x){w=Math.max(w,x.right-L)});if(w)o.style.setProperty('--qw',Math.ceil(w)+'px')}
+ m();addEventListener('resize',m);if(document.fonts)document.fonts.ready.then(m);if(window.ResizeObserver)new ResizeObserver(m).observe(q);document.addEventListener('input',function(e){if(e.target.id==='n')setTimeout(m,30)});document.addEventListener('click',function(e){if(e.target.closest('.step'))setTimeout(m,30)})})();
 </script>
 </body>
 </html>

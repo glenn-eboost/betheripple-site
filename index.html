@@ -3020,9 +3020,9 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       if(k==='plan')return '<div class="hu-art plan" aria-hidden="true"><i class="p1"><svg viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="4"/><path d="M12 16h24"/></svg></i><i class="p2"><svg viewBox="0 0 48 48"><rect x="17" y="14" width="14" height="28" rx="3"/><path d="M20 14v-4h8v4M24 3c3 3 3 5 0 7-3-2-3-4 0-7z"/></svg></i><i class="p3"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path class="hand" d="M24 24V12"/><path d="M24 24l7 5"/></svg></i></div>';
       return '<div class="hu-art breath" aria-hidden="true"><svg viewBox="0 0 320 120" preserveAspectRatio="none"><path class="w0" d="M0 60 Q20 40 40 60 T80 60 T120 60 T160 60 T200 60 T240 60 T280 60 T320 60"/><path class="w1" d="M0 60 C40 10 80 10 120 60 S200 110 240 60 S300 10 320 40"/></svg></div>'}
     var h='<h2 class="hu-h">'+T.h+'</h2><div class="hu-row" id="hu-row" tabindex="0" role="region" aria-label="'+T.h.replace(/<br[^>]*>/g,' ').replace(/<[^>]+>/g,'')+'">';
-    T.tiles.forEach(function(c){
+    T.tiles.forEach(function(c,ti){
       var pic=c.art?art(c.art):'<div class="hu-ph"><img src="/'+c.img+'.jpg" alt="" loading="lazy" decoding="async"'+(c.pos?' style="object-position:'+c.pos+'"':'')+'></div>';
-      h+='<article class="hu-t">'+pic+'<div class="hu-b"><div class="hu-n'+(c.big?' w':'')+'">'+c.n+'</div><p class="hu-l"><b>'+c.t+'</b> '+c.m+'</p><p class="hu-s">'+ICO+'<span><b>'+c.src[0]+'</b> '+c.src[1]+'</span></p></div></article>'});
+      h+='<article class="hu-t">'+pic+'<div class="hu-b"><div class="hu-n'+(c.big?' w':'')+'">'+c.n+'</div><p class="hu-l"><b>'+c.t+'</b> '+c.m+'</p><button type="button" class="hu-src" data-i="'+ti+'" aria-label="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'" title="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'">'+ICO+'</button></div></article>'});
     h+='<div class="hu-pad" aria-hidden="true"></div></div>';
     h+='<div class="hu-nav"><button type="button" class="hu-a" data-d="-1" aria-label="'+T.prev+'">‹</button><button type="button" class="hu-a" data-d="1" aria-label="'+T.next+'">›</button></div>';
     var dots='';for(var i=0;i<100;i++)dots+='<i class="'+(i<2?'w k':i<39?'w':'')+'" style="--d:'+((i%10)*.025+Math.floor(i/10)*.045).toFixed(3)+'s"></i>';
@@ -4548,6 +4548,20 @@ requestAnimationFrame(tick);
 .impact.st-after .st-sc{transition:opacity .7s ease .3s!important}
 @media (max-width:760px){.st-big{display:none}}
 .st-big .sbi span{color:#55c7c7}
+/* 11 dec (Glenn): sources on a tile become one round hat button; the explanation and sources open in a sheet */
+.hu-src{margin:auto 0 0;align-self:flex-start;width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(85,199,199,.35);background:rgba(85,199,199,.08);cursor:pointer;transition:background-color .2s,transform .2s}
+.hu-b>.hu-src{margin-top:auto}
+.hu-b>.hu-l{margin-bottom:18px}
+.hu-src svg{width:18px;height:18px;fill:#55c7c7}
+.hu-src:hover{background:rgba(85,199,199,.18);transform:translateY(-1px)}
+.hux .ozs-in{width:min(640px,100%);left:50%;padding:40px 44px 34px}
+.hux h3{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:700 clamp(22px,2.2vw,28px)/1.15 Outfit,sans-serif;color:#f5f5f7}.hux h3 svg{width:24px;height:24px;fill:#55c7c7;flex:none}
+.hux-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.hux-l li{position:relative;padding-left:22px;font:500 16px/1.5 Manrope,sans-serif;color:#dfe4ea}
+.hux-l li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:#55c7c7}
+.hux-s{display:flex;gap:10px;align-items:flex-start;margin-top:26px;padding-top:18px;border-top:1px solid rgba(245,245,247,.1);font:500 13px/1.5 Manrope,sans-serif;color:#9aa5b2}
+.hux-s svg{width:16px;height:16px;fill:#55c7c7;flex:none;margin-top:2px}
+.hux-s b{display:block;color:#f5f5f7;font-weight:800;margin-bottom:2px}.hux-s span{display:block}
 /* 11 dec (Glenn): the label of a story sits at the bottom inside the photo */
 .impact .st-tx{justify-content:flex-end}
 .impact .st-top{padding:0 0 9%}
@@ -4767,6 +4781,38 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
  im.addEventListener('click',function(e){if(e.target.closest('.q .step'))t()});
  ch.addEventListener('pointerdown',function(){if(im.classList.contains('touched'))im.classList.add('dragged')});
  ch.addEventListener('input',function(){if(im.classList.contains('touched'))im.classList.add('dragged')})})();
+</script>
+<script>
+/* 11 dec (Glenn): each human-impact tile has a hat button; it opens a short explanation with the sources at the bottom */
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
+ var X=NL?[
+  {h:'± €520 bruto per maand',p:['Een gemiddelde roker rookt ± 14 sigaretten per dag (13,9).','Aan Belgische pakjesprijzen is dat ± €235 netto per maand.','Om €235 netto over te houden, heeft een gemiddelde Belgische werknemer ± €520 bruto nodig.','Zo verdwijnt elke maand een loonsverhoging van ± €520 bruto. Aan de prijzen van vandaag.'],s:['Sciensano, Gezondheidsenquête 2023-24 (sigaretten per dag)','Belgische pakjesprijzen, 2026']},
+  {h:'14 jaar van hun leven',p:['Rokers verliezen gemiddeld ± 14 jaar levensverwachting.','Tot de helft van wie blijft roken, sterft aan de gevolgen.'],s:['Europese Commissie, volksgezondheid']},
+  {h:'Voelt als rust, is de onrust',p:['Wie stopt, heeft na verloop van tijd minder angst, depressieve gevoelens en stress, en een betere stemming.','Het effect is even groot als dat van antidepressiva.','Het rustige gevoel bij een sigaret is vooral het wegnemen van de onrust die de vorige sigaret achterliet.'],s:['Taylor e.a., BMJ 2014 (meta-analyse van 26 studies)']},
+  {h:'Altijd plannen',p:['Na ongeveer 2 uur is de helft van de nicotine in het bloed weg.','Zakt het niveau, dan komt de drang terug. Zo draait de dag rond de volgende sigaret: pakje, aansteker, pauze.'],s:['Benowitz e.a., Handbook of Experimental Pharmacology 2009']},
+  {h:'Focus hapert',p:['Concentratieproblemen zijn een erkend ontwenningsverschijnsel.','Ze komen op wanneer de nicotine zakt, ook tussen twee sigaretten door.','Na het stoppen verdwijnen ze meestal binnen enkele weken.'],s:['Hughes, Nicotine &amp; Tobacco Research 2007']},
+  {h:'4× vaker niet uitgerust',p:['Rokers melden 4 keer vaker dan niet-rokers dat ze niet uitgerust wakker worden.','Ze slapen lichter en onrustiger. Ontwenning tijdens de nacht speelt mee.'],s:['Zhang e.a., American Journal of Epidemiology 2006']},
+  {h:'Smaak en geur',p:['48 uur na de laatste sigaret beginnen smaak en geur te herstellen.'],s:['NHS, voordelen van stoppen met roken']},
+  {h:'+50% kans op erectieproblemen',p:['Mannen die roken hebben ongeveer anderhalve keer meer kans op erectieproblemen.','Dat blijkt uit een meta-analyse van meerdere studies. Stoppen helpt.'],s:['Cao e.a., PLOS ONE 2013 (meta-analyse)']},
+  {h:'Adem en energie',p:['1 tot 12 maanden na het stoppen: minder hoesten en minder kortademig.'],s:['American Cancer Society']}]
+ :[
+  {h:'± €520 gross a month',p:['An average smoker smokes about 14 cigarettes a day (13.9).','At Belgian pack prices that is about €235 net a month.','To keep €235 net, an average Belgian employee needs about €520 gross.','So a pay rise of about €520 gross disappears every month. At today’s prices.'],s:['Sciensano, Health Interview Survey 2023-24 (cigarettes a day)','Belgian pack prices, 2026']},
+  {h:'14 years of their life',p:['Smokers lose about 14 years of life expectancy on average.','Up to half of those who keep smoking die from it.'],s:['European Commission, Public Health']},
+  {h:'Feels like calm, is the unrest',p:['People who quit have, over time, less anxiety, depression and stress, and a better mood.','The effect is as large as that of antidepressants.','The calm of a cigarette is mostly relief from the unrest the previous one left behind.'],s:['Taylor et al., BMJ 2014 (meta-analysis of 26 studies)']},
+  {h:'Always planning',p:['After about 2 hours half of the nicotine in the blood is gone.','When the level drops, the urge returns. So the day turns around the next cigarette: pack, lighter, break.'],s:['Benowitz et al., Handbook of Experimental Pharmacology 2009']},
+  {h:'Focus falters',p:['Trouble concentrating is a recognised withdrawal symptom.','It comes up when nicotine drops, also between two cigarettes.','After quitting it usually fades within a few weeks.'],s:['Hughes, Nicotine &amp; Tobacco Research 2007']},
+  {h:'4× more often unrested',p:['Smokers report 4 times more often than non-smokers that they wake up unrested.','They sleep more lightly and restlessly. Withdrawal during the night plays a part.'],s:['Zhang et al., American Journal of Epidemiology 2006']},
+  {h:'Taste and smell',p:['48 hours after the last cigarette, taste and smell start to recover.'],s:['NHS, benefits of quitting smoking']},
+  {h:'+50% risk of erectile problems',p:['Men who smoke are about one and a half times as likely to have erectile problems.','This comes from a meta-analysis of several studies. Quitting helps.'],s:['Cao et al., PLOS ONE 2013 (meta-analysis)']},
+  {h:'Breath and energy',p:['1 to 12 months after quitting: less coughing and less shortness of breath.'],s:['American Cancer Society']}];
+ var d=null;function build(){d=document.createElement('div');d.className='ozs hux';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="ozs-bg"></div><div class="ozs-in"><i class="ozs-grip"></i><button type="button" class="ozs-x" aria-label="'+(NL?'Sluiten':'Close')+'">×</button><div class="hux-c"></div></div>';document.body.appendChild(d);
+  var cls=function(){d.classList.remove('on');document.documentElement.style.overflow=''};d.querySelector('.ozs-x').onclick=cls;d.querySelector('.ozs-bg').onclick=cls;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))cls()})}
+ function open(i){var x=X[i];if(!x)return;if(!d)build();
+  d.querySelector('.hux-c').innerHTML='<h3>'+HAT+x.h+'</h3><ul class="hux-l">'+x.p.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><div class="hux-s">'+HAT+'<div><b>'+(x.s.length>1?(NL?'Bronnen':'Sources'):(NL?'Bron':'Source'))+'</b>'+x.s.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>';
+  void d.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});document.documentElement.style.overflow='hidden';try{d.querySelector('.ozs-x').focus({preventScroll:true})}catch(e){}}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hu-src');if(b){e.preventDefault();e.stopPropagation();open(+b.dataset.i)}},true)})();
 </script>
 </body>
 </html>

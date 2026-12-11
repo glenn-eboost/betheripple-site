@@ -2057,7 +2057,10 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.documentElement.lang),mk=function(c,l,d){var b=document.createElement('button');b.type='button';b.className='hl-ar '+c;b.setAttribute('aria-label',l);
   b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';return b};
  var a=mk('prv',NL?'Vorige':'Previous','M14.5 6 8.5 12l6 6'),b=mk('nxt',NL?'Volgende':'Next','M9.5 6l6 6-6 6');
- if(mid){mid.parentNode.insertBefore(a,mid);mid.parentNode.insertBefore(b,mid.nextSibling)}else{var w=document.createElement('div');w.className='hl-arw';w.appendChild(a);w.appendChild(b);ctl.appendChild(w)}
+ // 11 dec (Glenn): the cluster has one fixed place (right edge of the control row), so it never moves when a pill opens or closes
+ var w=document.createElement('div');w.className='hl-fx'+(mid?'':' hl-arw');
+ if(mid){mid.parentNode.insertBefore(w,mid);w.appendChild(a);w.appendChild(mid);w.appendChild(b)}else{w.appendChild(a);w.appendChild(b);ctl.appendChild(w)}
+ if(ctl&&ctl!==w.parentNode&&w.parentNode!==ctl)ctl.appendChild(w);ctl&&ctl.classList.add('has-fx');
  a.addEventListener('click',function(e){e.stopPropagation();onPrev()});b.addEventListener('click',function(e){e.stopPropagation();onNext()});
  return function(p,n){a.disabled=!p;b.disabled=!n}};
 </script>
@@ -3010,7 +3013,8 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       ],
       few:[['39','op 100','wil stoppen binnen het jaar.'],['1 à 2','op 100','houdt het op eigen kracht een jaar vol.']],fewsub:'Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.',fewsrc:['Bronnen:','Sciensano, Gezondheidsenquête 2023-24 · Hughes e.a., Addiction 2004'],
       lg:['wil stoppen','houdt het alleen vol'],
-      turn:['Niet omdat ze zwak zijn.','Maar omdat een product <span>ontworpen is om hen vast te houden.</span>'],cta:'Dit is de uitdaging'
+      turn:['Niet omdat ze zwak zijn.','Maar omdat een product <span>ontworpen is om hen vast te houden.</span>'],cta:'Dit is de uitdaging',
+      h2:'Dit doet het met hen.<br><span>Daar kiest niemand voor.</span>',turn2:['Zonder hulp lukt het zelden.','Ze hebben <span>hulp nodig.</span>'],cta2:'Maar dit is de uitdaging in Vlaanderen'
     }:{
       h:'But there is also<br><span>the impact on your people.</span>',
       hint:'Swipe sideways',prev:'Previous',next:'Next',
@@ -3027,7 +3031,8 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       ],
       few:[['39','in 100','want to quit within the year.'],['1 to 2','in 100','make it a year on their own.']],fewsub:'A quit attempt without help succeeds only 3 to 5 times in 100.',fewsrc:['Sources:','Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004'],
       lg:['want to quit','make it alone'],
-      turn:['Not because they are weak.','But because a product <span>was designed to hold on to them.</span>'],cta:'This is the challenge'
+      turn:['Not because they are weak.','But because a product <span>was designed to hold on to them.</span>'],cta:'This is the challenge',
+      h2:'This is what it does to them.<br><span>Nobody chooses that.</span>',turn2:['Without help it rarely works.','They <span>need help.</span>'],cta2:'But this is the challenge in Flanders'
     };
     function art(k){
       if(k==='plan')return '<div class="hu-art plan" aria-hidden="true"><i class="p1"><svg viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="4"/><path d="M12 16h24"/></svg></i><i class="p2"><svg viewBox="0 0 48 48"><rect x="17" y="14" width="14" height="28" rx="3"/><path d="M20 14v-4h8v4M24 3c3 3 3 5 0 7-3-2-3-4 0-7z"/></svg></i><i class="p3"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path class="hand" d="M24 24V12"/><path d="M24 24l7 5"/></svg></i></div>';
@@ -3043,6 +3048,9 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     h+='<div class="hu-few" id="hu-few"><div class="hu-dots" aria-hidden="true">'+dots+'</div><div class="hu-ft"><div class="hu-st">'+T.few.map(function(f,k){return '<div class="hu-b'+k+'"><div class="hu-fn">'+f[0]+'<small> '+f[1]+'</small></div><p class="hu-fl"><i class="hu-dot '+(k?'k':'w')+'"></i>'+f[2]+'</p></div>'}).join('')+'</div><button type="button" class="hu-sb hu-sbf" data-i="9" aria-label="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'">'+ICO+'</button></div>'+
       '<div class="hu-turn in-few"><p><span class="m">'+T.turn[0]+'</span> '+T.turn[1]+'</p><a class="hu-cta" href="#challenge">'+T.cta+' <i aria-hidden="true">↓</i></a></div></div>';
     root.innerHTML=h;
+    // 11 dec (Glenn): in variants B-D the people story starts earlier (hiring, addiction), so the heading and the turn here change; A keeps the original
+    window.btrHuText=function(v){var n=v&&v!=='a',hh=root.querySelector('.hu-h'),tp=root.querySelector('.hu-turn p'),ca=root.querySelector('.hu-cta');var tu=n?T.turn2:T.turn;
+      if(hh)hh.innerHTML=n?T.h2:T.h;if(tp)tp.innerHTML='<span class="m">'+tu[0]+'</span> '+tu[1];if(ca)ca.innerHTML=(n?T.cta2:T.cta)+' <i aria-hidden="true">↓</i>'};
     var row=document.getElementById('hu-row');
     [].forEach.call(root.querySelectorAll('.hu-a'),function(b){b.addEventListener('click',function(){var t=row.querySelector('.hu-t');row.scrollBy({left:(+b.dataset.d)*(innerWidth>760?row.clientWidth-2*parseFloat(getComputedStyle(row).paddingLeft)+20:((t?t.offsetWidth:360)+20)),behavior:'smooth'})})});
     function edge(){var a=root.querySelectorAll('.hu-a');a[0].disabled=row.scrollLeft<8;a[1].disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-8}
@@ -3445,8 +3453,8 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         m:NL?'Verteld aan Glenn Jones in december 2026. Zijn naam laten we weg; de woorden zijn van hem.':'Told to Glenn Jones in December 2026. We leave out his name; the words are his.'}};
     // one real story for now, repeated for this test; each new story gets its own object (type 'told', or 'post' with shot and LinkedIn urn)
     var S=[base,base,base,base,base,base],N=S.length;
-    var T=NL?{em:'',big:'Zo uit de kost van nicotine zich<br><span>op de werkvloer.</span>',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Bereken wat nicotine <span>jullie</span> organisatie <span>elk jaar kost.</span>',cb:'Start de berekening',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
-      :{em:'',big:'This is how the cost of nicotine<br><span>shows up at work.</span>',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',org:'Your organisation',ck:'These were averages.',ch:'Calculate what nicotine costs <span>your</span> organisation <span>every year.</span>',cb:'Start the calculation',cr:'Your nicotine impact report',cs:'Tailored to your numbers',ca:'be the ripple AI assistant',of:' of ',open:'View the original post',x:'Close'};
+    var T=NL?{em:'',big:'Zo uit de kost van nicotine zich<br><span>op de werkvloer.</span>',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Weet je wat nicotine <span>jullie</span> organisatie <span>elk jaar kost?</span>',cb:'Start de berekening',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
+      :{em:'',big:'This is how the cost of nicotine<br><span>shows up at work.</span>',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',org:'Your organisation',ck:'These were averages.',ch:'Do you know what nicotine costs <span>your</span> organisation <span>every year?</span>',cb:'Start the calculation',cr:'Your nicotine impact report',cs:'Tailored to your numbers',ca:'be the ripple AI assistant',of:' of ',open:'View the original post',x:'Close'};
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>';
     var HATI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
@@ -4597,6 +4605,10 @@ requestAnimationFrame(tick);
  .hu-few{margin-top:clamp(48px,12vh,96px)}
 }
 /* 11 dec (Glenn): previous / next cluster — fixed, to the right of the pills, same size and colour as play/pause */
+.hl-ctrl.has-fx:not(.st-nav){position:relative}
+.hl-fx{display:flex;align-items:center;gap:8px}
+@media (min-width:761px){.hl-ctrl.has-fx>.hl-fx{position:absolute;right:var(--pad,6vw);top:50%;transform:translateY(-50%);margin:0}
+ .impact .st-nav.has-fx{left:0;right:0;transform:none;justify-content:center;pointer-events:none}.impact .st-nav.has-fx>*{pointer-events:auto}}
 .hl-ar{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(245,245,247,.12);color:#F5F5F7;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .2s,opacity .2s}
 .hl-ar svg{width:20px;height:20px}
 .hl-ar:hover:not(:disabled){background:rgba(245,245,247,.22)}
@@ -4644,7 +4656,7 @@ requestAnimationFrame(tick);
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var SEL='#challenge,#vision,#human,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
+  var SEL='#challenge,#vision,#hire .hr-s,#human,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){userAt=performance.now()},{passive:true})});
   function target(){var vh=innerHeight,best=null,bd=1e9;[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.height)return;
       var t=r.height<vh*.92?r.top-(vh-r.height)/2:r.top;if(r.height>=vh*.92&&el.id!=='impact'&&el.id!=='challenge'&&el.id!=='behind'&&el.id!=='usp'&&el.id!=='ap-j')t=r.top;var d=Math.abs(t);if(d<bd){bd=d;best=t}});
@@ -4656,6 +4668,182 @@ requestAnimationFrame(tick);
     var t=target(),dir=scrollY-lastY;lastY=scrollY;if(t===null||!dir||(t>0)!==(dir>0))return;busy=true;scrollBy({top:t,behavior:'smooth'});setTimeout(function(){busy=false;lastY=scrollY},700)},180)},{passive:true});
 })();
 </script>
+<!--SV-->
+<style>
+/* 11 dec (Glenn): the people story after slide 2 in variants (A = as it was) + the people's recovery before "You invest in results" */
+.hr{position:relative;background:radial-gradient(60% 50% at 15% 0%,rgba(85,199,199,.06) 0%,rgba(85,199,199,0) 70%),var(--navy,#1b232e);color:#f5f5f7;overflow:hidden}
+html[data-hu="a"] #hire{display:none}
+.hr-v{display:none}html[data-hu="b"] .hr-b,html[data-hu="c"] .hr-c,html[data-hu="d"] .hr-d{display:flex}
+.hr-s{min-height:100svh;box-sizing:border-box;padding:calc(var(--nav,64px) + clamp(40px,8vh,96px)) var(--pad,6vw) clamp(48px,12vh,96px);flex-direction:column;justify-content:center}
+.hr-why{display:flex}
+.hr .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.hr-s.on .rv{opacity:1;transform:none}
+.hr-h{margin:0;font:700 clamp(34px,calc(4.6*var(--vu)),60px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;max-width:16em;text-wrap:balance}
+.hr-h span{color:#55c7c7}
+.hr-h em{display:block;font-style:normal;font-size:.42em;font-weight:600;letter-spacing:-.01em;color:#9aa5b2;margin-bottom:.55em}
+.hr-p{margin:22px 0 0;font:600 clamp(18px,calc(1.6*var(--vu)),22px)/1.45 Manrope,sans-serif;color:#9aa5b2;max-width:34em}
+.hr-p b{color:#f5f5f7}
+.hr .hu-sb{margin:0}
+.hr-foot{display:flex;align-items:center;gap:18px;margin-top:clamp(28px,5vh,48px)}
+/* B · three points */
+.hr-pts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(32px,6vh,56px);max-width:1180px}
+.hr-pt{border-radius:24px;padding:28px 28px 30px;background:linear-gradient(160deg,rgba(245,245,247,.07),rgba(245,245,247,.02));border:1px solid rgba(245,245,247,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hr-pt i{display:flex;width:48px;height:48px;border-radius:50%;align-items:center;justify-content:center;background:rgba(85,199,199,.12);margin-bottom:22px}
+.hr-pt svg{width:24px;height:24px;fill:none;stroke:#55c7c7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hr-pt p{margin:0;font:700 clamp(19px,calc(1.7*var(--vu)),24px)/1.3 Outfit,sans-serif;letter-spacing:-.01em}
+.hr-end{margin:clamp(28px,5vh,48px) 0 0;font:700 clamp(22px,calc(2.4*var(--vu)),32px)/1.25 Outfit,sans-serif;letter-spacing:-.02em;color:#c9d0d8;max-width:26em;text-wrap:balance}
+.hr-end b{color:#f5f5f7}.hr-end span{color:#55c7c7}
+/* C · the chain */
+.hr-ch{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:clamp(40px,8vh,72px);max-width:1280px}
+.hr-ch:before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:27px;height:2px;background:rgba(245,245,247,.12)}
+.hr-ch:after{content:"";position:absolute;left:calc(100%/12);top:27px;height:2px;width:0;background:linear-gradient(90deg,#9aa5b2,#55c7c7 45%,#8AD26B);transition:width 3.2s cubic-bezier(.4,0,.2,1) .4s}
+.hr-s.on .hr-ch:after{width:calc(100% - 100%/6)}
+.hr-n{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.hr-n i{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#232d39;border:2px solid rgba(245,245,247,.18);font:800 18px Outfit,sans-serif;color:#9aa5b2;transition:border-color .5s,background-color .5s,color .5s,box-shadow .5s;transition-delay:var(--d)}
+.hr-s.on .hr-n i{border-color:var(--c);color:#f5f5f7;box-shadow:0 0 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.hr-n b{display:block;margin-top:18px;font:700 clamp(16px,calc(1.35*var(--vu)),20px)/1.3 Outfit,sans-serif;letter-spacing:-.01em;opacity:0;transform:translateY(8px);transition:opacity .6s ease var(--d),transform .6s ease var(--d)}
+.hr-n small{display:block;margin-top:6px;font:600 12px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c);opacity:0;transition:opacity .6s ease var(--d)}
+.hr-s.on .hr-n b,.hr-s.on .hr-n small{opacity:1;transform:none}
+/* D · win-win */
+.hr-ww{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;margin-top:clamp(36px,7vh,64px);max-width:1180px}
+.hr-wc{border-radius:26px;padding:30px 32px 32px;background:#232d39;border:1px solid rgba(245,245,247,.08)}
+.hr-wc.me{background:radial-gradient(90% 120% at 100% 0%,rgba(85,199,199,.18),rgba(85,199,199,0) 60%),#1f2b36;border-color:rgba(85,199,199,.22)}
+.hr-wc h3{margin:0 0 20px;font:600 15px Manrope,sans-serif;color:#9aa5b2}
+.hr-wc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.hr-wc li{display:flex;align-items:center;gap:14px;font:700 clamp(22px,calc(2.2*var(--vu)),30px)/1.15 Outfit,sans-serif;letter-spacing:-.02em}
+.hr-wc li i{width:12px;height:12px;border-radius:50%;background:#f5f5f7;flex:none}.hr-wc.me li i{background:#55c7c7;box-shadow:0 0 10px rgba(85,199,199,.5)}
+.hr-wm{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:180px;text-align:center;font:700 15px/1.35 Manrope,sans-serif;color:#f5f5f7}
+.hr-wm i{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F1714D;color:#fff;font:800 28px/1 Outfit,sans-serif;box-shadow:0 0 30px rgba(241,113,77,.35)}
+.hr-fn{margin:clamp(24px,4vh,36px) 0 0;font:600 16px/1.5 Manrope,sans-serif;color:#8a95a3;max-width:40em}
+/* the loop: why it is not willpower */
+.hr-why .hr-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center;max-width:1280px}
+.hr-why .hr-p{font:700 clamp(24px,calc(2.8*var(--vu)),38px)/1.2 Outfit,sans-serif;letter-spacing:-.02em;color:#c9d0d8;max-width:20em;margin-top:26px}
+.hr-why .hr-p span{color:#F1714D}
+.hr-lp{position:relative;width:min(420px,34vw);aspect-ratio:1;justify-self:center}
+.hr-lp svg.rg{position:absolute;inset:12%;width:76%;height:76%;overflow:visible}
+.hr-lp .ring{fill:none;stroke:rgba(245,245,247,.12);stroke-width:2}
+.hr-lp .hr-run{fill:none;stroke:#F1714D;stroke-width:3;stroke-linecap:round;stroke-dasharray:34 280.16;animation:hrRun 8s linear infinite}
+.hr-lp .lb{position:absolute;transform:translate(-50%,-50%);padding:10px 16px;border-radius:99px;background:#232d39;border:1px solid rgba(245,245,247,.1);font:700 15px Manrope,sans-serif;color:#9aa5b2;white-space:nowrap;animation:hrLb 8s linear infinite;animation-delay:var(--d)}
+.hr-lp .ct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:800 clamp(28px,calc(3*var(--vu)),40px)/1 Outfit,sans-serif;letter-spacing:-.03em}
+.hr-lp .ct small{display:block;margin-top:8px;font:600 13px Manrope,sans-serif;letter-spacing:0;color:#9aa5b2}
+@keyframes hrRun{from{stroke-dashoffset:34}to{stroke-dashoffset:-280.16}}
+@keyframes hrLb{0%,2%{color:#f5f5f7;border-color:rgba(241,113,77,.7);box-shadow:0 0 18px rgba(241,113,77,.3)}22%,100%{color:#9aa5b2;border-color:rgba(245,245,247,.1);box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.hr-lp .hr-run,.hr-lp .lb{animation:none}}
+@media (max-width:900px){.hr-pts{grid-template-columns:1fr}.hr-ch{grid-template-columns:1fr 1fr 1fr;row-gap:32px}.hr-ch:before,.hr-ch:after{display:none}.hr-ww{grid-template-columns:1fr}.hr-wm{flex-direction:row;max-width:none}.hr-why .hr-in{grid-template-columns:1fr}.hr-lp{width:min(340px,80vw)}.hr-s{min-height:0;padding-top:96px;padding-bottom:72px}}
+
+/* the people's recovery (before "You invest in results") */
+html[data-rs="a"] .rs-ppl{display:none}
+.rs-v{display:none}html[data-rs="b"] .rs-b,html[data-rs="c"] .rs-c{display:block}
+.rs-ppl{position:relative;margin-top:110px}
+.ap-res,.rs-ppl{position:relative}
+.ap-res .vab,.rs-ppl .vab{position:absolute;top:0;right:0}
+.rs-ppl .ap-h2{max-width:16em}
+.rs-ppl .rs-org{display:none}
+/* B · the timeline that plays */
+.rs-tl{margin-top:clamp(36px,6vh,56px)}
+.rs-big{display:grid;grid-template-columns:minmax(240px,auto) 1fr;gap:clamp(24px,4vw,56px);align-items:center;min-height:clamp(150px,20vh,190px)}
+.rs-bn{font:800 clamp(64px,calc(8*var(--vu)),112px)/1 Outfit,sans-serif;letter-spacing:-.045em;color:#55c7c7;transition:opacity .35s ease}
+.rs-bn small{font-size:.32em;letter-spacing:0;color:#c9d0d8;font-weight:700;margin-left:.15em}
+.rs-bt{margin:0;font:700 clamp(22px,calc(2.4*var(--vu)),32px)/1.25 Outfit,sans-serif;letter-spacing:-.02em;max-width:18em;transition:opacity .35s ease}
+.rs-big.sw .rs-bn,.rs-big.sw .rs-bt{opacity:0}
+.rs-rail{position:relative;display:grid;grid-template-columns:repeat(9,1fr);margin-top:clamp(28px,5vh,44px)}
+.rs-rail:before{content:"";position:absolute;left:calc(100%/18);right:calc(100%/18);top:9px;height:2px;background:rgba(245,245,247,.12)}
+.rs-fill{position:absolute;left:calc(100%/18);top:9px;height:2px;width:0;background:linear-gradient(90deg,#55c7c7,#8AD26B,#E8C62E,#F3A23C);transition:width .9s cubic-bezier(.4,0,.2,1)}
+.rs-rail button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;color:#8a95a3;font:700 13px Manrope,sans-serif}
+.rs-rail button i{width:20px;height:20px;border-radius:50%;background:#232d39;border:2px solid rgba(245,245,247,.25);transition:background-color .4s,border-color .4s,box-shadow .4s,transform .4s}
+.rs-rail button.done i{background:#55c7c7;border-color:#55c7c7}
+.rs-rail button.cur i{transform:scale(1.35);box-shadow:0 0 18px rgba(85,199,199,.7)}
+.rs-rail button.cur{color:#f5f5f7}
+.rs-rail button:hover{color:#f5f5f7}
+/* C · what your employee wins back */
+.rs-cw{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:clamp(36px,6vh,56px);align-items:start}
+.rs-li{position:relative;margin:0;padding:0 0 0 34px;list-style:none;display:flex;flex-direction:column;gap:14px}
+.rs-li:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:rgba(245,245,247,.1)}
+.rs-li:after{content:"";position:absolute;left:8px;top:8px;width:2px;height:0;background:linear-gradient(#55c7c7,#8AD26B,#F3A23C);transition:height 3s cubic-bezier(.4,0,.2,1) .3s}
+.rs-c.on .rs-li:after{height:calc(100% - 16px)}
+.rs-li li{position:relative;display:grid;grid-template-columns:92px 1fr;gap:14px;font:600 16px/1.4 Manrope,sans-serif;color:#9aa5b2;opacity:0;transform:translateX(-8px);transition:opacity .5s ease var(--d),transform .5s ease var(--d)}
+.rs-c.on .rs-li li{opacity:1;transform:none}
+.rs-li li:before{content:"";position:absolute;z-index:1;left:-32px;top:4px;width:12px;height:12px;border-radius:50%;background:#1b232e;border:2px solid #55c7c7}
+.rs-li li b{font:800 17px Outfit,sans-serif;color:#f5f5f7}
+.rs-cards{display:flex;flex-direction:column;gap:14px}
+.rs-cd{border-radius:24px;padding:24px 28px;background:#232d39;border:1px solid rgba(245,245,247,.08);opacity:0;transform:translateY(14px);transition:opacity .7s ease var(--d),transform .7s ease var(--d)}
+.rs-c.on .rs-cd{opacity:1;transform:none}
+.rs-cd span{font:600 14px Manrope,sans-serif;color:#55c7c7}
+.rs-cd b{display:block;margin-top:8px;font:800 clamp(28px,calc(3*var(--vu)),40px)/1.05 Outfit,sans-serif;letter-spacing:-.03em}
+.rs-cd p{margin:8px 0 0;font:600 15px/1.45 Manrope,sans-serif;color:#9aa5b2}
+.rs-hat{display:flex;align-items:center;gap:14px;margin-top:22px;font:600 13px Manrope,sans-serif;color:#8a95a3}
+.rs-ppl .hu-sb{margin:0}
+.rs-next{margin:clamp(48px,8vh,80px) 0 0;font:700 clamp(22px,calc(2.4*var(--vu)),32px)/1.2 Outfit,sans-serif;letter-spacing:-.02em;color:#9aa5b2}
+.rs-next span{color:#f5f5f7}
+@media (max-width:900px){.rs-big{grid-template-columns:1fr;gap:10px}.rs-rail{grid-template-columns:repeat(9,1fr)}.rs-rail button{font-size:0}.rs-cw{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang),H=document.documentElement;
+ var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
+ function hat(i){return '<button type="button" class="hu-sb" data-i="'+i+'" aria-label="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'" title="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'">'+HAT+'</button>'}
+ var ICO={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',shield:'<path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3z"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/>'};
+ var T=NL?{
+  b:{h:'<em>Na deze cijfers denk je misschien:</em>Dan maar geen rokers meer aanwerven?<br><span>Zo eenvoudig is het niet.</span>',pts:[['search','Goeie mensen vinden is al moeilijk genoeg.'],['shield','Naar roken vraag je in principe niet eens.'],['star','En je wil geen sterke kracht laten liggen.']],end:'De betere keuze: <b>een kleine extra investering,</b> zodat die medewerker <span>optimaal kan presteren.</span>'},
+  c:{h:'<em>Goeie mensen vind je niet zomaar.</em>Laat ze niet liggen<br><span>omdat ze roken.</span>',sub:'Je investeert al in aanwerven en inwerken. Met een kleine extra investering haal je er alles uit, voor je medewerker én voor je organisatie.',
+     ch:[['1','Aanwerven en inwerken','Investering','#9aa5b2'],['+','Een kleine extra investering','Investering','#F1714D'],['♥','Gezondheid, energie en budget','Je medewerker','#55c7c7'],['↑','Optimaal presteren','Je organisatie','#8AD26B'],['∞','Loyaliteit','Je organisatie','#8AD26B'],['≡','Stabiliteit','Je organisatie','#B9DD37']]},
+  d:{h:'<em>Je investeert al in elke nieuwe medewerker.</em>Haal er <span>alles uit.</span>',mid:'Een kleine extra investering',l:['Voor je organisatie',['Optimaal presteren','Loyaliteit','Stabiliteit']],r:['Voor je medewerker',['Gezondheid','Energie','Budget']],fn:'Rokers weigeren is geen oplossing: naar roken vraag je in principe niet, en je mist er sterke mensen mee.'},
+  why:{h:'<em>En je huidige medewerkers?</em>Stoppen is geen kwestie<br>van wilskracht.',p:'Het is een verslaving. Aan een product dat <span>ontworpen is om hen vast te houden.</span>',lp:['Sigaret','Voelt als rust','Nicotine zakt','Onrust en drang'],ct:['± 2 uur','en het begint opnieuw']},
+  r:{h:'<em>Eerst je mensen.</em>Na de laatste sigaret<br><span>begint het herstel meteen.</span>',
+     tl:[['20','min.','Hartslag en bloeddruk dalen.'],['12','uur','Het koolmonoxidegehalte in het bloed is weer normaal.'],['48','uur','Smaak en geur beginnen te herstellen.'],['2-12','weken','Betere bloedsomloop. De longen werken beter.'],['1-9','mnd.','Minder hoesten, minder kortademig.'],['1','jaar','Het risico op hart- en vaatziekten is ongeveer gehalveerd.'],['5-15','jaar','Het risico op een beroerte is dat van een niet-roker.'],['10','jaar','Het risico op longkanker is ongeveer gehalveerd.'],['15','jaar','Het risico op hart- en vaatziekten is dat van een niet-roker.']],
+     cards:[['Gezondheid','1 jaar','en het risico op hart- en vaatziekten is ongeveer gehalveerd.',11],['Energie','2-12 weken','en adem en conditie gaan merkbaar vooruit.',11],['Budget','± €235','per maand blijft in hun eigen zak. Wat een gemiddelde roker nu aan sigaretten uitgeeft.',0]],
+     src:'Bronnen: WHO, NHS',next:'<span>En voor je organisatie?</span>'}
+ }:{
+  b:{h:'<em>After these numbers you might think:</em>Then we just stop hiring smokers?<br><span>It is not that simple.</span>',pts:[['search','Good people are hard enough to find.'],['shield','In principle you do not even ask about smoking.'],['star','And you do not want to pass on a strong hire.']],end:'The better choice: <b>a small extra investment,</b> so that employee <span>can perform at their best.</span>'},
+  c:{h:'<em>Good people are hard to find.</em>Do not pass on them<br><span>because they smoke.</span>',sub:'You already invest in hiring and onboarding. With a small extra investment you get everything out of it, for your employee and for your organisation.',
+     ch:[['1','Hiring and onboarding','Investment','#9aa5b2'],['+','A small extra investment','Investment','#F1714D'],['♥','Health, energy and budget','Your employee','#55c7c7'],['↑','Performing at their best','Your organisation','#8AD26B'],['∞','Loyalty','Your organisation','#8AD26B'],['≡','Stability','Your organisation','#B9DD37']]},
+  d:{h:'<em>You already invest in every new hire.</em>Get <span>everything out of it.</span>',mid:'A small extra investment',l:['For your organisation',['Top performance','Loyalty','Stability']],r:['For your employee',['Health','Energy','Budget']],fn:'Turning smokers away is no solution: in principle you do not ask about smoking, and you would miss strong people.'},
+  why:{h:'<em>And your current employees?</em>Quitting is not a matter<br>of willpower.',p:'It is an addiction. To a product that <span>was designed to hold on to them.</span>',lp:['Cigarette','Feels like calm','Nicotine drops','Unrest and urge'],ct:['± 2 hours','and it starts again']},
+  r:{h:'<em>Your people first.</em>After the last cigarette<br><span>recovery starts right away.</span>',
+     tl:[['20','min','Heart rate and blood pressure drop.'],['12','hours','Carbon monoxide in the blood is back to normal.'],['48','hours','Taste and smell start to recover.'],['2-12','weeks','Better circulation. The lungs work better.'],['1-9','months','Less coughing, less short of breath.'],['1','year','The risk of heart disease is about half.'],['5-15','years','The risk of stroke is that of a non-smoker.'],['10','years','The risk of lung cancer is about half.'],['15','years','The risk of heart disease is that of a non-smoker.']],
+     cards:[['Health','1 year','and the risk of heart disease is about half.',11],['Energy','2-12 weeks','and breath and fitness clearly improve.',11],['Budget','± €235','a month stays in their own pocket. What an average smoker now spends on cigarettes.',0]],
+     src:'Sources: WHO, NHS',next:'<span>And for your organisation?</span>'}};
+ var VAB=function(id,ks,cur){return '<div class="vab" data-k="'+id+'" role="group" aria-label="Variant">'+ks.map(function(k){return '<button type="button" data-v="'+k+'"'+(k===cur?' class="on"':'')+'>'+k.toUpperCase()+'</button>'}).join('')+'</div>'};
+ function pick(k,ks,def){var v=def;try{v=(location.search.match(new RegExp('[?&]'+k+'=('+ks.join('|')+')'))||[])[1]||localStorage.getItem('btr-'+k)||def}catch(e){}return ks.indexOf(v)<0?def:v}
+ // 1 · hiring + why it is not willpower, before the impact tiles
+ var hu=document.getElementById('human');if(!hu)return;
+ var hr=document.createElement('section');hr.className='hr';hr.id='hire';hr.setAttribute('aria-label',NL?'Aanwerven':'Hiring');
+ var h='';
+ h+='<div class="hr-s hr-v hr-b"><h2 class="hr-h rv">'+T.b.h+'</h2><div class="hr-pts">'+T.b.pts.map(function(p,i){return '<div class="hr-pt rv" style="--d:'+(.25+i*.15)+'s"><i><svg viewBox="0 0 24 24">'+ICO[p[0]]+'</svg></i><p>'+p[1]+'</p></div>'}).join('')+'</div><p class="hr-end rv" style="--d:.8s">'+T.b.end+'</p><div class="hr-foot rv" style="--d:1s">'+hat(10)+'</div></div>';
+ h+='<div class="hr-s hr-v hr-c"><h2 class="hr-h rv">'+T.c.h+'</h2><p class="hr-p rv" style="--d:.2s">'+T.c.sub+'</p><div class="hr-ch">'+T.c.ch.map(function(n,i){return '<div class="hr-n" style="--c:'+n[3]+';--d:'+(.5+i*.5)+'s"><i>'+n[0]+'</i><b>'+n[1]+'</b><small>'+n[2]+'</small></div>'}).join('')+'</div><div class="hr-foot rv" style="--d:3.6s">'+hat(10)+'</div></div>';
+ h+='<div class="hr-s hr-v hr-d"><h2 class="hr-h rv">'+T.d.h+'</h2><div class="hr-ww"><div class="hr-wc rv" style="--d:.5s"><h3>'+T.d.l[0]+'</h3><ul>'+T.d.l[1].map(function(x){return '<li><i></i>'+x+'</li>'}).join('')+'</ul></div><div class="hr-wm rv" style="--d:.25s"><i>+</i>'+T.d.mid+'</div><div class="hr-wc me rv" style="--d:.7s"><h3>'+T.d.r[0]+'</h3><ul>'+T.d.r[1].map(function(x){return '<li><i></i>'+x+'</li>'}).join('')+'</ul></div></div><div class="hr-foot rv" style="--d:1s">'+hat(10)+'<p class="hr-fn" style="margin:0">'+T.d.fn+'</p></div></div>';
+ var pos=[[50,0],[100,50],[50,100],[0,50]];
+ h+='<div class="hr-s hr-why"><div class="hr-in"><div><h2 class="hr-h rv">'+T.why.h+'</h2><p class="hr-p rv" style="--d:.3s">'+T.why.p+'</p><div class="hr-foot rv" style="--d:.6s">'+hat(12)+'</div></div><div class="hr-lp rv" style="--d:.4s" aria-hidden="true"><svg class="rg" viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="50"/><circle class="hr-run" cx="50" cy="50" r="50" transform="rotate(-90 50 50)"/></svg>'+T.why.lp.map(function(l,i){return '<span class="lb" style="left:'+(12+pos[i][0]*.76)+'%;top:'+(12+pos[i][1]*.76)+'%;--d:'+(i*2)+'s">'+l+'</span>'}).join('')+'<div class="ct">'+T.why.ct[0]+'<small>'+T.why.ct[1]+'</small></div></div></div></div>';
+ hr.innerHTML=VAB('hu',['a','b','c','d'],'')+h;
+ hu.parentNode.insertBefore(hr,hu);
+ hu.insertAdjacentHTML('afterbegin',VAB('hu',['a','b','c','d'],''));
+ function setHU(v){H.dataset.hu=v;[].forEach.call(document.querySelectorAll('.vab[data-k="hu"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});if(window.btrHuText)btrHuText(v);try{localStorage.setItem('btr-hu',v)}catch(e){}}
+ setHU(pick('hu',['a','b','c','d'],'b'));
+ // 2 · the people's recovery, before "You invest in results"
+ var res=document.querySelector('.ap-res');
+ if(res){var R=T.r,p=document.createElement('div');p.className='rs-ppl';
+  var tl='<div class="rs-v rs-b"><h2 class="ap-h2">'+R.h+'</h2><div class="rs-tl"><div class="rs-big" aria-live="polite"><div class="rs-bn"></div><p class="rs-bt"></p></div><div class="rs-rail"><span class="rs-fill"></span>'+R.tl.map(function(t,i){return '<button type="button" data-i="'+i+'" aria-label="'+t[0]+' '+t[1]+'"><i></i>'+t[0]+' '+t[1]+'</button>'}).join('')+'</div><div class="rs-hat">'+hat(11)+'<span>'+R.src+'</span></div></div><p class="rs-next">'+R.next+'</p></div>';
+  var cw='<div class="rs-v rs-c"><h2 class="ap-h2">'+R.h+'</h2><div class="rs-cw"><ul class="rs-li">'+R.tl.map(function(t,i){return '<li style="--d:'+(.3+i*.3)+'s"><b>'+t[0]+' '+t[1]+'</b><span>'+t[2]+'</span></li>'}).join('')+'</ul><div class="rs-cards">'+R.cards.map(function(c,i){return '<div class="rs-cd" style="--d:'+(.6+i*.5)+'s"><span>'+c[0]+'</span><b>'+c[1]+'</b><p>'+c[2]+'</p></div>'}).join('')+'<div class="rs-hat">'+hat(11)+hat(0)+'<span>'+R.src+', Sciensano</span></div></div></div><p class="rs-next">'+R.next+'</p></div>';
+  p.innerHTML=VAB('rs',['a','b','c'],'')+tl+cw;res.parentNode.insertBefore(p,res);
+  res.insertAdjacentHTML('afterbegin',VAB('rs',['a','b','c'],''));
+  var big=p.querySelector('.rs-big'),bn=p.querySelector('.rs-bn'),bt=p.querySelector('.rs-bt'),fill=p.querySelector('.rs-fill'),bs=p.querySelectorAll('.rs-rail button'),cur=-1,tm=0,play=false;
+  function go(i,inst){cur=i;var t=R.tl[i];[].forEach.call(bs,function(b,k){b.classList.toggle('done',k<=i);b.classList.toggle('cur',k===i)});fill.style.width='calc('+(i/(R.tl.length-1))+' * (100% - 100% / 9))';
+   if(inst){bn.innerHTML=t[0]+'<small>'+t[1]+'</small>';bt.textContent=t[2];return}big.classList.add('sw');setTimeout(function(){bn.innerHTML=t[0]+'<small>'+t[1]+'</small>';bt.textContent=t[2];big.classList.remove('sw')},350)}
+  function tick(){clearTimeout(tm);if(!play||cur>=R.tl.length-1)return;tm=setTimeout(function(){go(cur+1);tick()},2600)}
+  [].forEach.call(bs,function(b){b.addEventListener('click',function(){play=false;clearTimeout(tm);go(+b.dataset.i)})});
+  go(0,true);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&cur===0&&!play){play=true;tick()}})},{threshold:.5}).observe(p.querySelector('.rs-tl'));
+   var cc=p.querySelector('.rs-c');new IntersectionObserver(function(es,o){if(es[0].isIntersecting){cc.classList.add('on');o.disconnect()}},{threshold:.3}).observe(cc)}
+  else p.querySelector('.rs-c').classList.add('on');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){go(R.tl.length-1,true)}
+ }
+ function setRS(v){H.dataset.rs=v;[].forEach.call(document.querySelectorAll('.vab[data-k="rs"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-rs',v)}catch(e){}}
+ setRS(pick('rs',['a','b','c'],'b'));
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vab[data-k] button');if(!b)return;var k=b.parentNode.dataset.k;if(k==='hu')setHU(b.dataset.v);else if(k==='rs')setRS(b.dataset.v)});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(hr.querySelectorAll('.hr-s'),function(s){io.observe(s)})}
+ else [].forEach.call(hr.querySelectorAll('.hr-s'),function(s){s.classList.add('on')});
+})();
+</script>
+<!--/SV-->
 <!--CC-->
 <script>
 /* Analytics without a pop-up (Glenn, 10 dec): no analytics or ad cookies are set. Clarity: anonymous scroll and click behaviour, typed text masked. GA4: consent mode with storage denied, so only cookieless pings. */
@@ -4849,7 +5037,10 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
   {h:'Smaak en geur',p:['48 uur na de laatste sigaret beginnen smaak en geur te herstellen.'],s:['NHS, voordelen van stoppen met roken']},
   {h:'+50% kans op erectieproblemen',p:['Mannen die roken hebben ongeveer anderhalve keer meer kans op erectieproblemen.','Dat blijkt uit een meta-analyse van meerdere studies. Stoppen helpt.'],s:['Cao e.a., PLOS ONE 2013 (meta-analyse)']},
   {h:'Adem en energie',p:['1 tot 12 maanden na het stoppen: minder hoesten en minder kortademig.'],s:['American Cancer Society']},
-  {h:'Wil stoppen, lukt alleen zelden',p:['39 op 100 dagelijkse rokers in België wil binnen het jaar stoppen.','Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.','Zo houdt maar 1 à 2 op 100 het op eigen kracht een jaar vol.'],s:['Sciensano, Gezondheidsenquête 2023-24','Hughes e.a., Addiction 2004']}]
+  {h:'Wil stoppen, lukt alleen zelden',p:['39 op 100 dagelijkse rokers in België wil binnen het jaar stoppen.','Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.','Zo houdt maar 1 à 2 op 100 het op eigen kracht een jaar vol.'],s:['Sciensano, Gezondheidsenquête 2023-24','Hughes e.a., Addiction 2004']},
+  {h:'Rokers niet meer aanwerven?',p:['Bij een sollicitatie vraag je in principe niet naar het privéleven van een kandidaat, tenzij het relevant is voor de functie. Roken hoort daar meestal niet bij.','Wie rokers uitsluit, sluit ook sterke kandidaten uit. En goeie mensen vinden is al moeilijk genoeg.','Een kleine extra investering na de aanwerving levert meer op: een medewerker die gezonder, energieker en loyaler is.'],s:['Cao nr. 38 over werving en selectie, Nationale Arbeidsraad','Dit is geen juridisch advies.']},
+  {h:'Na de laatste sigaret',p:['20 minuten: hartslag en bloeddruk dalen.','12 uur: het koolmonoxidegehalte in het bloed is weer normaal.','48 uur: smaak en geur beginnen te herstellen.','2 tot 12 weken: betere bloedsomloop, de longen werken beter.','1 tot 9 maanden: minder hoesten en minder kortademig.','1 jaar: het risico op hart- en vaatziekten is ongeveer gehalveerd.','5 tot 15 jaar: het risico op een beroerte is dat van een niet-roker.','10 jaar: het risico op longkanker is ongeveer gehalveerd.','15 jaar: het risico op hart- en vaatziekten is dat van een niet-roker.'],s:['Wereldgezondheidsorganisatie (WHO), gezondheidsvoordelen van stoppen','NHS, voordelen van stoppen met roken (smaak en geur)']},
+  {h:'De cirkel van nicotine',p:['Na ongeveer 2 uur is de helft van de nicotine in het bloed weg.','Zakt het niveau, dan komen onrust en drang. De volgende sigaret neemt die weg, en dat voelt als rust.','Zo houdt het product zichzelf in stand. Met wilskracht alleen doorbreek je die cirkel zelden.'],s:['Benowitz e.a., Handbook of Experimental Pharmacology 2009','Taylor e.a., BMJ 2014']}]
  :[
   {h:'± €520 gross a month',p:['An average smoker smokes about 14 cigarettes a day (13.9).','At Belgian pack prices that is about €235 net a month.','To keep €235 net, an average Belgian employee needs about €520 gross.','So a pay rise of about €520 gross disappears every month. At today’s prices.'],s:['Sciensano, Health Interview Survey 2023-24 (cigarettes a day)','Belgian pack prices, 2026']},
   {h:'14 years of their life',p:['Smokers lose about 14 years of life expectancy on average.','Up to half of those who keep smoking die from it.'],s:['European Commission, Public Health']},
@@ -4860,7 +5051,10 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
   {h:'Taste and smell',p:['48 hours after the last cigarette, taste and smell start to recover.'],s:['NHS, benefits of quitting smoking']},
   {h:'+50% risk of erectile problems',p:['Men who smoke are about one and a half times as likely to have erectile problems.','This comes from a meta-analysis of several studies. Quitting helps.'],s:['Cao et al., PLOS ONE 2013 (meta-analysis)']},
   {h:'Breath and energy',p:['1 to 12 months after quitting: less coughing and less shortness of breath.'],s:['American Cancer Society']},
-  {h:'Wanting to quit, rarely making it alone',p:['39 in 100 daily smokers in Belgium want to quit within the year.','A quit attempt without help succeeds only 3 to 5 times in 100.','So only 1 to 2 in 100 make it a year on their own.'],s:['Sciensano, Health Interview Survey 2023-24','Hughes et al., Addiction 2004']}];
+  {h:'Wanting to quit, rarely making it alone',p:['39 in 100 daily smokers in Belgium want to quit within the year.','A quit attempt without help succeeds only 3 to 5 times in 100.','So only 1 to 2 in 100 make it a year on their own.'],s:['Sciensano, Health Interview Survey 2023-24','Hughes et al., Addiction 2004']},
+  {h:'Stop hiring smokers?',p:['In a job interview you do not, in principle, ask about a candidate’s private life unless it matters for the job. Smoking usually does not.','Excluding smokers also excludes strong candidates. And good people are hard enough to find.','A small extra investment after hiring brings more: an employee who is healthier, has more energy and stays loyal.'],s:['Collective agreement no. 38 on recruitment and selection, National Labour Council (Belgium)','This is not legal advice.']},
+  {h:'After the last cigarette',p:['20 minutes: heart rate and blood pressure drop.','12 hours: carbon monoxide in the blood is back to normal.','48 hours: taste and smell start to recover.','2 to 12 weeks: circulation improves, the lungs work better.','1 to 9 months: less coughing and less short of breath.','1 year: the risk of heart disease is about half.','5 to 15 years: the risk of stroke is that of a non-smoker.','10 years: the risk of lung cancer is about half.','15 years: the risk of heart disease is that of a non-smoker.'],s:['World Health Organization (WHO), health benefits of quitting','NHS, benefits of quitting smoking (taste and smell)']},
+  {h:'The nicotine loop',p:['After about 2 hours half of the nicotine in the blood is gone.','When the level drops, unrest and urge come. The next cigarette takes them away, and that feels like calm.','That is how the product keeps itself going. Willpower alone rarely breaks the loop.'],s:['Benowitz et al., Handbook of Experimental Pharmacology 2009','Taylor et al., BMJ 2014']}];
  var d=null;function build(){d=document.createElement('div');d.className='ozs hux';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   d.innerHTML='<div class="ozs-bg"></div><div class="ozs-in"><i class="ozs-grip"></i><button type="button" class="ozs-x" aria-label="'+(NL?'Sluiten':'Close')+'">×</button><div class="hux-c"></div></div>';document.body.appendChild(d);
   var cls=function(){d.classList.remove('on');document.documentElement.style.overflow=''};d.querySelector('.ozs-x').onclick=cls;d.querySelector('.ozs-bg').onclick=cls;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))cls()})}

@@ -2080,7 +2080,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 </section>
 
 <div class="iscene" id="iscene">
-<p class="grip-s"><span class="g1"><b>Nicotine</b> heeft meer grip op jouw organisatie dan je denkt.</span><span class="g2">Onzichtbaar. Maar jij betaalt de rekening.</span></p><section class="slide impact snap vb v2" id="impact" aria-labelledby="impact-t"><div class="vab" id="vab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b" class="on">B</button></div>
+<p class="grip-s"><span class="g1"><b>Nicotine</b> heeft meer grip op jouw organisatie dan je denkt.</span><span class="g2">Onzichtbaar. Maar jij betaalt de rekening.</span></p><section class="slide impact snap vb v2" id="impact" aria-labelledby="impact-t"><div class="vab" id="vab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c" class="on">C</button></div>
  <div class="imx" id="imx">
  <div class="im-a" id="im-a">
  
@@ -4410,6 +4410,23 @@ requestAnimationFrame(tick);
 .tk-l:not(.hi-off) .tk-av{opacity:0;transform:translateY(-6px);pointer-events:none}
 .tk-av img{box-shadow:0 0 0 2px #55c7c7,0 0 0 7px rgba(27,35,46,.9),0 0 0 8px rgba(85,199,199,.18)!important}
 .tk-av .tk-ai i{width:9px;height:9px;box-shadow:0 0 0 5px rgba(27,35,46,.9),0 0 0 6px rgba(85,199,199,.25)}
+
+/* 11 dec (Glenn): variant C — four tiles, no job titles; 'How we calculate' under the tiles; the left is just the question */
+@media (min-width:761px){
+ .impact.vb.v3 .org{grid-template-areas:"q kick" "q big" "q per" "q loss" "q cta" "chart chart" "ticks ticks" "hint hint"}
+ .impact.vb.v3 .org-cta{align-self:start;margin-top:clamp(14px,2.4vh,24px)!important}
+ .impact.vb.v3 .org-loss{border-top:0;padding-top:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,14px)}
+ .impact.vb.v3 .ol-n{grid-column:1/-1;margin:0 0 2px}
+ .impact.vb.v3 .ol-r{display:block;padding:clamp(14px,2.2vh,22px) clamp(16px,1.6vw,22px);border-radius:20px;background:rgba(245,245,247,.05);border:1px solid rgba(245,245,247,.07)}
+ .impact.vb.v3 .ol-r b{display:block;font-size:clamp(30px,calc(3.2*var(--vu)),50px)}
+ .impact.vb.v3 .ol-t{margin-top:clamp(8px,1.2vh,12px)}
+ .impact.vb.v3 .ol-w{display:none}
+}
+@media (min-width:761px) and (max-height:820px){
+ .impact.vb.v3 .ol-r{padding:10px 14px}
+ .impact.vb.v3 .ol-r b{font-size:clamp(26px,calc(2.6*var(--vu)),38px)}
+ .impact.vb.v3 .ol-t{margin-top:4px}
+}
 </style>
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
@@ -4442,8 +4459,8 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
 <script>
 // 11 dec (Glenn): slide 2 variant A (3 small tiles) / B (an invisible loss, what doing nothing means). B by default; ?v=a to compare
 (function(){var im=document.getElementById('impact'),w=document.getElementById('vab');if(!im||!w)return;
-  function set(v){im.classList.toggle('v2',v==='b');[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-v2',v)}catch(e){}}
-  var v='b';try{v=(location.search.match(/[?&]v=(a|b)/)||[])[1]||localStorage.getItem('btr-v2')||'b'}catch(e){}set(v);
+  function set(v){im.classList.toggle('v2',v==='b'||v==='c');im.classList.toggle('v3',v==='c');[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-v3',v)}catch(e){}}
+  var v='c';try{v=(location.search.match(/[?&]v=(a|b|c)/)||[])[1]||localStorage.getItem('btr-v3')||'c'}catch(e){}set(v);
   w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)})})();
 </script>
 </body>

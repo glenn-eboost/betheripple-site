@@ -3494,20 +3494,21 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     // in the stories you scroll on down the page as usual; scroll up at the top of the stories -> back to the numbers. Stories are stepped by hand (dots, arrows), not by scrolling
     // 11 dec (Glenn), round 2: two pages with a hard stop. Scrolling into the numbers stops there (background and bottom nav stay put);
     // a new, deliberate scroll gesture (with some slack) brings in the stories; then the page scrolls on. Upwards the same in reverse.
-    var held=0,top0=function(){return scrollY+im.getBoundingClientRect().top},hold=function(){scrollTo({top:top0(),behavior:'smooth'})};
+    var busy=0,settle=function(){busy=Date.now()+1100},top0=function(){return scrollY+im.getBoundingClientRect().top},hold=function(){scrollTo({top:top0(),behavior:'smooth'})};
     addEventListener('wheel',function(e){if(M()||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
       var d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,r=im.getBoundingClientRect();
       if(r.top>innerHeight||r.bottom<0){acc=0;return}
       clearTimeout(quiet);quiet=setTimeout(function(){lock=false},260);
+      if(Date.now()<busy){e.preventDefault();return}                 // wait until the page is fully there
       if(lock){if(Math.abs(r.top)<6||(d>0&&r.top>0&&r.top-d<2)||(d<0&&r.top<0&&r.top-d>-2)){e.preventDefault()}return}
       var at=Math.abs(r.top)<6;
       if(d>0){ // down
-        if(!at&&r.top>0&&r.top-d<2){e.preventDefault();lock=true;acc=0;hold();return}          // arriving from above: stop at the page
-        if(!open&&at){e.preventDefault();acc+=d;if(acc>140){acc=0;lock=true;go(0)}return}      // numbers -> stories after a deliberate push
+        if(!at&&r.top>0&&r.top-d<2){e.preventDefault();lock=true;acc=0;hold();settle();return}          // arriving from above: stop at the page
+        if(!open&&at){e.preventDefault();acc+=d;if(acc>140){acc=0;lock=true;go(0);settle()}return}      // numbers -> stories after a deliberate push
         acc=0;return}                                                                        // stories: the page scrolls on
       if(d<0){ // up
-        if(!at&&r.top<0&&r.top-d>-2){e.preventDefault();lock=true;acc=0;hold();return}         // coming back from below: stop at the page
-        if(open&&at){e.preventDefault();acc+=d;if(acc<-140){acc=0;lock=true;shut()}return}     // stories -> numbers
+        if(!at&&r.top<0&&r.top-d>-2){e.preventDefault();lock=true;acc=0;hold();settle();return}         // coming back from below: stop at the page
+        if(open&&at){e.preventDefault();acc+=d;if(acc<-140){acc=0;lock=true;shut();settle()}return}     // stories -> numbers
         acc=0}},{passive:false});
     // touch: swipe left opens the stories and goes on, swipe right goes back
     var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});

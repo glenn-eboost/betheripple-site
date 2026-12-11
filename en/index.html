@@ -3432,8 +3432,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
         m:NL?'Verteld aan Glenn Jones in december 2026. Zijn naam laten we weg; de woorden zijn van hem.':'Told to Glenn Jones in December 2026. We leave out his name; the words are his.'}};
     // one real story for now, repeated for this test; each new story gets its own object (type 'told', or 'post' with shot and LinkedIn urn)
     var S=[base,base,base,base,base,base],N=S.length;
-    var T=NL?{em:'Zo uit zich dit in organisaties.',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Bereken wat nicotine <span>jullie</span> organisatie elk jaar kost.',cb:'Start de berekening',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
-      :{em:'This is how it shows up in organisations.',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',org:'Your organisation',ck:'These were averages.',ch:'Calculate what nicotine costs <span>your</span> organisation every year.',cb:'Start the calculation',cr:'Your nicotine impact report',cs:'Tailored to your numbers',ca:'be the ripple AI assistant',of:' of ',open:'View the original post',x:'Close'};
+    var T=NL?{em:'Zo uit zich dit in organisaties.',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Bereken wat nicotine <span>jullie</span> organisatie <span>elk jaar kost.</span>',cb:'Start de berekening',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
+      :{em:'This is how it shows up in organisations.',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',org:'Your organisation',ck:'These were averages.',ch:'Calculate what nicotine costs <span>your</span> organisation <span>every year.</span>',cb:'Start the calculation',cr:'Your nicotine impact report',cs:'Tailored to your numbers',ca:'be the ripple AI assistant',of:' of ',open:'View the original post',x:'Close'};
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>';
     var HATI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
@@ -3521,8 +3521,9 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       if(holdB!==null&&absS&&Date.now()-absT<220){if((absS>0&&y>holdB+1)||(absS<0&&y<holdB-1)){scrollTo(0,B0()+holdB);lastY=scrollY;return}}   // smooth wheel animations may still be running: hold the page
       if(y<-innerHeight*.6||y>2*H+innerHeight*.9){return}
       var c=cs();
-      if(y>=2*H-1){if(c!==2)toStage(2)}else if(y<=1){if(c!==0)toStage(0)}   // outside the runway the position decides
-      else if(!auto){if(dn&&c<2&&y>c*H+H*.3)toStage(c+1);else if(!dn&&c>0&&y<c*H-H*.3)toStage(c-1)}
+      if(auto){}   // a click on the navigation scrolls the page: the clicked page stays (Glenn, 11 dec: no second click needed)
+      else if(y>=2*H-1){if(c!==2)toStage(2)}else if(y<=1){if(c!==0)toStage(0)}   // outside the runway the position decides
+      else{if(dn&&c<2&&y>c*H+H*.3)toStage(c+1);else if(!dn&&c>0&&y<c*H-H*.3)toStage(c-1)}
       clearTimeout(setl);setl=setTimeout(function(){auto=false;var y2=scrollY-B0();if(y2>2&&y2<2*H-2&&Math.abs(y2-H)>2)toAnchor(cs())},170)},{passive:true});
     addEventListener('wheel',function(e){if(!pin()||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
       var d=e.deltaY,sg=d>0?1:d<0?-1:0,now=Date.now(),ad=Math.abs(d);if(!sg)return;
@@ -4441,46 +4442,55 @@ requestAnimationFrame(tick);
  .impact.vb.v4 .org{max-width:1360px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"q big" "q per" "q loss" "tl loss" "tk cta";grid-template-rows:auto auto 1fr auto auto;column-gap:clamp(40px,5vw,88px);row-gap:0;align-items:start}
  .impact.vb.v4 .org .q{--h:clamp(40px,calc(5.4*var(--vu)),78px);align-self:center;margin:0}
  .impact.vb.v4 .org-kick{display:none}
- .impact.vb.v4 .org-chart{grid-area:tl;max-width:var(--qw,100%);align-self:end;margin:clamp(56px,8vh,88px) 0 0!important;height:clamp(40px,6vh,60px)}
+ .impact.vb.v4 .org-chart{grid-area:tl;max-width:var(--qw,100%);align-self:end;margin:clamp(64px,13vh,150px) 0 0!important;height:clamp(40px,6vh,60px)}
  .impact.vb.v4 .org-ticks{grid-area:tk;align-self:end;margin-top:10px;max-width:var(--qw,100%)}
  .impact.vb.v4 .org-hint{display:none}
- .impact.vb.v4 .org-cta{align-self:end;margin:clamp(14px,2.2vh,22px) 0 0!important}
- .impact.vb.v4 .org-loss{grid-area:loss;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,12px);margin-top:clamp(16px,2.8vh,28px);align-self:start}
+ .impact.vb.v4 .org-cta{align-self:end;margin:clamp(16px,3vh,32px) 0 0!important}
+ .impact.vb.v4 .org-loss{grid-area:loss;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,12px);margin-top:clamp(20px,4.5vh,48px);align-self:start}
  .impact.vb.v4 .ol-n{font:700 clamp(18px,calc(1.6*var(--vu)),24px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7;margin:0 0 clamp(4px,.8vh,8px)}
- .impact.vb.v4 .ol-r{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:clamp(12px,1.2vw,18px)}
- .impact.vb.v4 .ol-r b{font-size:clamp(24px,calc(2.5*var(--vu)),40px)}
+ .impact.vb.v4 .ol-r{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:clamp(6px,1vh,10px);padding:clamp(14px,2vh,22px) clamp(14px,1.3vw,20px)}
+ .impact.vb.v4 .ol-r b{font-size:clamp(30px,calc(3.3*var(--vu)),52px)}
+ .impact.vb.v4 .org-big{font-size:clamp(72px,calc(10.5*var(--vu)),156px)}
+ .impact.vb.v4 .org-per{font-size:clamp(17px,calc(1.5*var(--vu)),22px)}
  .impact.vb.v4 .ol-r,.impact.vb.v4 .ol-r b,.impact.vb.v4 .ol-t{text-align:left!important;justify-content:space-between;align-items:flex-start!important}
  .impact.vb.v4 .ol-r b{display:block;width:100%}
  .impact.vb.v4 .ol-r b small{font-size:max(13px,.42em);margin-left:4px}
  .impact.vb.v4 .ol-t{margin-top:0}
- .impact.vb.v4 .ol-t strong{font-size:clamp(14px,calc(1.15*var(--vu)),17px);line-height:1.25;text-wrap:balance}
+ .impact.vb.v4 .ol-t strong{font-size:clamp(15px,calc(1.3*var(--vu)),19px);line-height:1.25;text-wrap:balance}
  .impact.vb.v4 .ol-t span{display:none}
 }
 
 /* 11 dec (Glenn): every pill navigation — dots only inside the active pill; the whole pill is clickable and lights up on hover */
-.hl-ctrl .grp:not(.on) .gd{display:none}
+.hl-ctrl .grp{transition:background-color .3s,padding .55s cubic-bezier(.2,.8,.2,1)}
+.hl-ctrl .grp .gd{max-width:260px;opacity:1;overflow:hidden;transition:max-width .6s cubic-bezier(.2,.8,.2,1),opacity .35s ease .2s,margin .6s cubic-bezier(.2,.8,.2,1)}
+.hl-ctrl .grp:not(.on) .gd{display:flex;max-width:0;opacity:0;margin-left:-12px;transition:max-width .45s cubic-bezier(.2,.8,.2,1),opacity .15s ease,margin .45s cubic-bezier(.2,.8,.2,1)}
 .hl-ctrl .grp:not(.on){padding-right:18px;cursor:pointer}
 .hl-ctrl .grp:not(.on):hover{background:rgba(245,245,247,.15)}
 .hl-ctrl .grp:not(.on):hover .gl{color:#F5F5F7}
 .hl-ctrl .grp .gl:focus-visible{outline:none}
 .hl-ctrl .grp:has(.gl:focus-visible){box-shadow:0 0 0 2px #55c7c7}
-@media (max-width:760px){.hl-ctrl .grp:not(.on){padding-right:12px}}
+@media (max-width:760px){.hl-ctrl .grp:not(.on){padding-right:12px}.hl-ctrl .grp:not(.on) .gd{margin-left:-6px}}
 
+/* 11 dec (Glenn): the light glides, it never jumps — the position is animated between scroll steps */
+@property --gx{syntax:'<percentage>';inherits:true;initial-value:71%}
+@property --gy{syntax:'<percentage>';inherits:true;initial-value:44%}
 /* 11 dec (Glenn): variant C and D — the light sits behind the numbers, also under the slogan (one shared background layer) */
 @media (min-width:761px){
- .iscene:has(.impact.v3)::before{background:radial-gradient(min(1100px,70vw) min(680px,80vh) at var(--gx,71%) var(--gy,44%),#334259 0%,rgba(51,66,89,.6) 40%,rgba(27,35,46,0) 72%),var(--navy)}
+ .iscene:has(.impact.v3)::before{background:radial-gradient(min(1100px,70vw) min(680px,80vh) at var(--gx,71%) var(--gy,44%),#2b374b 0%,rgba(43,55,75,.45) 42%,rgba(27,35,46,0) 72%),var(--navy)}
+ .iscene{transition:--gx 1.1s cubic-bezier(.25,.1,.25,1),--gy 1.1s cubic-bezier(.25,.1,.25,1)}
 }
 
 /* 11 dec (Glenn): third page on slide 2 — your organisation: one question, one button to the chat, one visual */
 @media (min-width:761px){.im-run{height:200vh;height:200svh}}
 .im-c{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,120px);padding:calc(var(--nav,64px) + 24px) max(var(--pad,6vw),calc((100vw - 1320px)/2)) calc(var(--nb,60px) + 80px);box-sizing:border-box;opacity:0;transform:translateX(8vw);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.impact.cv-on .im-c{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
+.impact.cv-on .im-c{opacity:1;transform:none;pointer-events:none;transition-delay:.15s}
+.impact.cv-on .im-c>*{pointer-events:auto}
 .impact.cv-on .st-w,.impact.cv-on .st-sc,.impact.cv-on .st-title,.impact.cv-on .st-q,.impact.cv-on .st-tx{opacity:0!important;transform:translateX(-6vw);pointer-events:none!important;transition:opacity .5s ease,transform .7s ease}
 .imc-k{margin:0;font:600 clamp(16px,calc(1.3*var(--vu)),20px)/1.3 Manrope,sans-serif;color:#9aa5b2}
 .imc-h{margin:12px 0 0;font:700 clamp(36px,calc(4.4*var(--vu)),68px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7;max-width:11em;text-wrap:balance}
 .imc-h span{color:#55c7c7}
-.imc-btn{margin-top:clamp(28px,4.4vh,44px);display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 17px Manrope,sans-serif;cursor:pointer;box-shadow:0 14px 40px rgba(241,113,77,.28);transition:transform .2s,box-shadow .2s}
-.imc-btn:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(241,113,77,.36)}
+.imc-btn{margin-top:clamp(28px,4.4vh,44px);display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 17px Manrope,sans-serif;cursor:pointer;box-shadow:none;transition:transform .2s,background-color .2s}
+.imc-btn:hover{transform:translateY(-2px);background:#f4825f}
 .imc-btn i{font-style:normal}
 .imc-av{width:40px;height:40px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(27,35,46,.25)}.imc-av img{width:100%;height:100%;object-fit:cover;display:block}
 .imc-v{position:relative;height:min(64vh,520px);display:flex;align-items:center;justify-content:center}

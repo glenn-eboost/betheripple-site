@@ -4495,6 +4495,112 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
 document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var t=document.getElementById(id.slice(1));if(!t)return;
   e.preventDefault();var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});try{history.replaceState(null,'',id)}catch(x){}});
 </script>
+<!--RSB-->
+<style>
+/* 11 dec (Glenn): Research, variant B — Apple-style. Title and background stay; one research at a time with a strong visual; scroll to the next */
+#research .rsb{display:none}
+#research.rb .rsb{display:block}
+#research.rb .ap-in>.ap-h,#research.rb .ap-in>.ap-rs,#research.rb .ap-flow{display:none!important}
+.rsb{position:relative;height:400vh;height:400svh;margin:0 calc(-1*var(--pad,6vw))}
+.rsb-st{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav,64px) + clamp(20px,4vh,48px)) var(--pad,6vw) clamp(48px,12vh,96px);box-sizing:border-box;overflow:hidden}
+.rsb-st::before{content:"";position:absolute;inset:0;background:radial-gradient(min(1000px,70vw) min(640px,80vh) at var(--rx,72%) 58%,rgba(85,199,199,.10) 0%,rgba(85,199,199,0) 70%);transition:background .9s ease;pointer-events:none}
+.rsb-h{position:relative;margin:0;font:700 clamp(34px,calc(4.6*var(--vu)),72px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7}
+.rsb-h span{color:#55c7c7}
+.rsb-stage{position:relative;flex:1;min-height:0;margin-top:clamp(16px,3vh,40px)}
+.rsb-s{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(32px,5vw,96px);opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.rsb-s.on{opacity:1;transform:none;pointer-events:auto}
+.rsb-s.past{transform:translateY(-24px)}
+.rsb-k{font:700 13px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.rsb-tx h3{margin:14px 0 0;font:700 clamp(28px,calc(3.2*var(--vu)),50px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;max-width:11em;text-wrap:balance}
+.rsb-tx p{margin:16px 0 0;font:500 clamp(16px,calc(1.3*var(--vu)),20px)/1.5 Manrope,sans-serif;color:#aab3be;max-width:24em}
+.rsb-v{position:relative;height:min(100%,460px);display:flex;align-items:center;justify-content:center}
+.rsb-v svg{width:100%;height:100%;overflow:visible}
+.rsb-nav{position:relative;display:flex;justify-content:center;gap:10px;margin-top:clamp(12px,2vh,20px)}
+.rsb-nav button{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 8px;border:0;border-radius:99px;background:rgba(245,245,247,.06);color:#8a95a3;font:600 15px Manrope,sans-serif;cursor:pointer;transition:background-color .3s,color .3s}
+.rsb-nav button i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Outfit,sans-serif;font-style:normal;background:rgba(245,245,247,.08);color:#c9d0d8;transition:background-color .3s,color .3s}
+.rsb-nav button.on{background:rgba(245,245,247,.12);color:#f5f5f7}
+.rsb-nav button.on i,.rsb-nav button.done i{background:var(--c);color:#1b232e}
+.rsb-ab{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(48px,12vh,96px);z-index:3;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(245,245,247,.08);border:1px solid rgba(245,245,247,.12)}
+.rsb-ab button{width:34px;height:28px;border:0;border-radius:99px;background:none;color:#8a95a3;font:700 13px Manrope,sans-serif;cursor:pointer}.rsb-ab button.on{background:#f5f5f7;color:#1b232e}
+#research:not(.rb) .rsb-ab{display:none}
+.rsb-abA{position:absolute;right:clamp(16px,3vw,40px);top:calc(var(--nav,64px) + 14px);z-index:3}
+#research.rb .rsb-abA{display:none}
+/* visuals: minimal motion, once per step */
+.rsb-s .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.3,0,.2,1) .35s}
+.rsb-s.on .dr{stroke-dashoffset:0}
+.rsb-s .pp{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.rsb-s.on .pp{opacity:1;transform:none}
+.rsb-s .fd{opacity:0;transition:opacity .6s ease}
+.rsb-s.on .fd{opacity:1}
+@media (max-width:760px){
+ .rsb{height:auto;margin:0}
+ .rsb-st{position:relative;height:auto;padding:24px 0 0;overflow:visible}
+ .rsb-stage{flex:none}
+ .rsb-s{position:relative;inset:auto;grid-template-columns:1fr;opacity:1;transform:none;margin-top:48px;pointer-events:auto}
+ .rsb-v{height:300px}
+ .rsb-nav,.rsb-ab{display:none}
+ .rsb-s .pp,.rsb-s .fd{opacity:1;transform:none}.rsb-s .dr{stroke-dashoffset:0}
+}
+@media (prefers-reduced-motion:reduce){.rsb-s,.rsb-s .dr,.rsb-s .pp,.rsb-s .fd{transition:none}}
+</style>
+<script>
+(function(){var rs=document.getElementById('research');if(!rs)return;var NL=/^nl/.test(document.documentElement.lang);
+ function build(){var inn=rs.querySelector('.ap-in');if(!inn||rs.querySelector('.rsb'))return !!inn;
+  var C=['#55C7C7','#8AD26B','#B9DD37','#E8C62E','#F3A23C','#F1714D','#DC4C63','#AE3F74','#7E5B93','#3D5D72'];
+  var T=NL?{h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',n:['Mensen','Methodes','Hun leven','Data'],
+    s:[['Onderzoek 1 · mensen','Wat doen wie duurzaam stopten anders?','Geen extra wilskracht, wel een proces van maanden of jaren. Wij brengen het samen in één dag.'],
+       ['Onderzoek 2 · stopmethodes','Wat werkt, en waarom?','De patronen achter de beste methodes werden tien bouwstenen.'],
+       ['Onderzoek 3 · hun leven','Een dag uit het leven van een roker.','Hun ritme, hun stress, hun momenten. Daar sluit ons programma op aan.'],
+       ['Onderzoek 4 · data','Elke deelnemer maakt het programma beter.','We volgen alle rokers, niet enkel wie slaagt. Zo zien we wat nog tegenhoudt.']],
+    v1:['psychologisch proces','nicotine'],b:['Overtuigingen','Motivatie','Emotieregulatie','Gewoontes','Verslaving','Faalangst','Identiteit','Omgeving','Leiderschap','Schijnvoordelen'],
+    day:[['07:30','koffie'],['10:00','stress'],['12:45','na het eten'],['15:30','pauze'],['17:30','file'],['21:00','ontspannen']],
+    d:['alle rokers','gestopt','nog niet','patronen','programma wordt beter']}
+   :{h:'Three years of research.<br><span>One new approach.</span>',n:['People','Methods','Their life','Data'],
+    s:[['Research 1 · people','What do people who quit for good do differently?','Not more willpower, but a process of months or years. We bring it together in one day.'],
+       ['Research 2 · quit methods','What works, and why?','The patterns behind the best methods became ten building blocks.'],
+       ['Research 3 · their life','A day in the life of a smoker.','Their rhythm, their stress, their moments. Our programme fits around them.'],
+       ['Research 4 · data','Every participant makes the programme better.','We follow all smokers, not only those who succeed. So we see what still holds people back.']],
+    v1:['psychological process','nicotine'],b:['Beliefs','Motivation','Emotion regulation','Habits','Addiction','Fear of failure','Identity','Surroundings','Leadership','False benefits'],
+    day:[['07:30','coffee'],['10:00','stress'],['12:45','after lunch'],['15:30','break'],['17:30','traffic'],['21:00','unwinding']],
+    d:['all smokers','quit','not yet','patterns','programme improves']};
+  var COL=['#55C7C7','#B9DD37','#F0C82F','#F1714D'];
+  function v1(){var r=150,cx=240,cy=210,L=2*Math.PI*r;return '<svg viewBox="0 0 480 420" aria-hidden="true"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="rgba(245,245,247,.10)" stroke-width="34"/>'+
+    '<circle class="dr" pathLength="1" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#55C7C7" stroke-width="34" stroke-linecap="butt" transform="rotate(-54 '+cx+' '+cy+')" style="stroke-dasharray:.9 1;filter:drop-shadow(0 0 18px rgba(85,199,199,.35))"/>'+
+    '<text class="fd" x="'+cx+'" y="'+(cy+8)+'" text-anchor="middle" style="font:800 92px Outfit,sans-serif;letter-spacing:-.04em" fill="#f5f5f7">90%</text><text class="fd" x="'+cx+'" y="'+(cy+46)+'" text-anchor="middle" style="font:600 18px Manrope,sans-serif" fill="#aab3be">'+T.v1[0]+'</text>'+
+    '<text class="fd" x="'+(cx+r*0.62)+'" y="'+(cy-r-36)+'" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#8a95a3">10% '+T.v1[1]+'</text></svg>'}
+  function v2(){var h='<svg viewBox="0 0 520 380" aria-hidden="true">';T.b.forEach(function(t,i){var x=(i%5)*104,y=Math.floor(i/5)*150+40;
+     h+='<g class="pp" style="transition-delay:'+(.15+i*.06).toFixed(2)+'s"><rect x="'+(x+6)+'" y="'+y+'" width="92" height="92" rx="24" fill="'+C[i]+'"/><text x="'+(x+52)+'" y="'+(y+60)+'" text-anchor="middle" style="font:800 30px Outfit,sans-serif" fill="#1b232e">'+(i+1)+'</text><text x="'+(x+52)+'" y="'+(y+120)+'" text-anchor="middle" style="font:600 13px Manrope,sans-serif" fill="#c9d0d8">'+t+'</text></g>'});return h+'</svg>'}
+  function v3(){var x0=20,x1=500,y=230,hx=function(t){var p=t.split(':');return x0+(x1-x0)*((+p[0]+p[1]/60)-6)/18};
+    var h='<svg viewBox="0 0 520 380" aria-hidden="true"><line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="rgba(245,245,247,.18)" stroke-width="2"/><line class="dr" pathLength="1" x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#F0C82F" stroke-width="3"/>';
+    ['06u','12u','18u','24u'].forEach(function(t,i){var x=x0+(x1-x0)*i/3;h+='<text class="fd" x="'+x+'" y="'+(y+40)+'" text-anchor="middle" style="font:600 13px Manrope,sans-serif" fill="#6f7a88">'+t+'</text>'});
+    T.day.forEach(function(d,i){var x=hx(d[0]),up=i%2?-1:1,ty=y-(up>0?70:126);h+='<g class="pp" style="transition-delay:'+(.5+i*.18).toFixed(2)+'s"><line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(ty+14)+'" stroke="rgba(240,200,47,.35)" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="9" fill="#F0C82F" style="filter:drop-shadow(0 0 10px rgba(240,200,47,.55))"/><text x="'+x+'" y="'+ty+'" text-anchor="middle" style="font:700 15px Manrope,sans-serif" fill="#f5f5f7">'+d[1]+'</text><text x="'+x+'" y="'+(ty-20)+'" text-anchor="middle" style="font:600 12px Manrope,sans-serif" fill="#8a95a3">'+d[0]+'</text></g>'});return h+'</svg>'}
+  function v4(){var h='<svg viewBox="0 0 520 380" aria-hidden="true">',seed=7,rnd=function(){seed=(seed*9301+49297)%233280;return seed/233280};
+    for(var i=0;i<30;i++){var x=30+(i%6)*30,y=70+Math.floor(i/6)*42;h+='<circle class="pp" style="transition-delay:'+(.1+i*.015).toFixed(3)+'s" cx="'+x+'" cy="'+y+'" r="9" fill="rgba(245,245,247,.55)"/>'}
+    h+='<text class="fd" x="105" y="40" text-anchor="middle" style="font:700 14px Manrope,sans-serif" fill="#aab3be">'+T.d[0]+'</text>';
+    h+='<path class="dr" pathLength="1" d="M215 190 C 250 190, 262 120, 300 120" fill="none" stroke="#8AD26B" stroke-width="2.5"/><path class="dr" pathLength="1" d="M215 190 C 250 190, 262 260, 300 260" fill="none" stroke="#F1714D" stroke-width="2.5"/>';
+    for(var j=0;j<10;j++){h+='<circle class="pp" style="transition-delay:'+(1+j*.05).toFixed(2)+'s" cx="'+(326+(j%5)*30)+'" cy="'+(100+Math.floor(j/5)*34)+'" r="9" fill="#8AD26B"/>';h+='<circle class="pp" style="transition-delay:'+(1.2+j*.05).toFixed(2)+'s" cx="'+(326+(j%5)*30)+'" cy="'+(244+Math.floor(j/5)*34)+'" r="9" fill="#F1714D"/>'}
+    h+='<text class="fd" x="386" y="78" text-anchor="middle" style="font:700 14px Manrope,sans-serif" fill="#8AD26B">'+T.d[1]+'</text><text class="fd" x="386" y="314" text-anchor="middle" style="font:700 14px Manrope,sans-serif" fill="#F1714D">'+T.d[2]+'</text>';
+    h+='<path class="dr" pathLength="1" d="M386 330 C 386 372, 105 372, 105 300" fill="none" stroke="#55C7C7" stroke-width="2.5" stroke-dasharray="1"/><path class="fd" d="M97 308 L105 296 L113 308" fill="none" stroke="#55C7C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text class="fd" x="245" y="376" text-anchor="middle" style="font:700 14px Manrope,sans-serif" fill="#55C7C7">'+T.d[4]+'</text>';
+    return h+'</svg>'}
+  var V=[v1,v2,v3,v4];
+  var d=document.createElement('div');d.className='rsb';
+  d.innerHTML='<div class="rsb-st"><h2 class="rsb-h">'+T.h+'</h2><div class="rsb-stage">'+T.s.map(function(s,i){return '<article class="rsb-s'+(i?'':' on')+'" style="--c:'+COL[i]+'"><div class="rsb-tx"><div class="rsb-k">'+s[0]+'</div><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div><div class="rsb-v">'+V[i]()+'</div></article>'}).join('')+'</div>'+
+   '<div class="rsb-nav" role="tablist">'+T.n.map(function(n,i){return '<button type="button" role="tab" style="--c:'+COL[i]+'"'+(i?'':' class="on"')+'><i>'+(i+1)+'</i>'+n+'</button>'}).join('')+'</div>'+
+   '<div class="rsb-ab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b" class="on">B</button></div></div>';
+  inn.insertBefore(d,inn.querySelector('.ap-b'));
+  var ab=document.createElement('div');ab.className='rsb-ab rsb-abA';ab.innerHTML='<button type="button" data-v="a" class="on">A</button><button type="button" data-v="b">B</button>';rs.appendChild(ab);
+  var S=[].slice.call(d.querySelectorAll('.rsb-s')),N=[].slice.call(d.querySelectorAll('.rsb-nav button')),cur=0;
+  function show(i){if(i===cur)return;cur=i;S.forEach(function(s,k){s.classList.toggle('on',k===i);s.classList.toggle('past',k<i)});N.forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});d.querySelector('.rsb-st').style.setProperty('--rx',['72%','66%','62%','70%'][i])}
+  var tk=0;function up(){tk=0;if(!rs.classList.contains('rb')||innerWidth<761)return;var r=d.getBoundingClientRect(),run=r.height-innerHeight;if(run<=0)return;var p=Math.max(0,Math.min(.999,-r.top/run));show(Math.floor(p*4))}
+  addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);
+  N.forEach(function(b,i){b.addEventListener('click',function(){var r=d.getBoundingClientRect(),run=r.height-innerHeight;scrollTo({top:scrollY+r.top+run*(i+.5)/4,behavior:'smooth'})})});
+  function setV(v){rs.classList.toggle('rb',v==='b');[].forEach.call(rs.querySelectorAll('.rsb-ab button'),function(x){x.classList.toggle('on',x.dataset.v===v)});try{localStorage.setItem('btr-rs',v)}catch(e){}up()}
+  rs.addEventListener('click',function(e){var b=e.target.closest('.rsb-ab button');if(b)setV(b.dataset.v)});
+  var v='b';try{v=(location.search.match(/[?&]rs=(a|b)/)||[])[1]||localStorage.getItem('btr-rs')||'b'}catch(e){}setV(v);return true}
+ if(!build()){var n=0,t=setInterval(function(){if(build()||++n>40)clearInterval(t)},150)}
+})();
+</script>
+<!--/RSB-->
 
 <style id="kp-live"></style>
 <style>

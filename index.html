@@ -2030,6 +2030,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 .vs-four span{font:500 15px/1.5 Manrope,sans-serif;color:rgba(255,255,255,.88)}
 .vs-org .vs-btn{margin-top:clamp(40px,7vh,64px)}
 @media (max-width:860px){.vs-org{margin-top:96px;padding-top:40px}.vs-four{grid-template-columns:1fr 1fr;gap:24px 18px}}
+
+.org-lp{display:none;font-style:normal}.org-per.yr .org-lp{display:inline}.org-per.yr>span,.org-per.yr>#o-per{display:none}.org-per.yr .org-ever{margin-left:0}
 </style>
 </head>
 <body>
@@ -2081,7 +2083,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     </span>
     <span class="who" id="who" aria-live="polite">medewerker.</span></span></h2>
   <div class="org-big" id="o-cost" aria-live="polite"></div>
-  <div class="org-per"><span>productiviteitsverlies na</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · elk jaar opnieuw</em></div>
+  <div class="org-per"><i class="org-lp">productiviteitsverlies</i><span>productiviteitsverlies na</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · elk jaar opnieuw</em></div>
   <div class="org-tiles">
    <button type="button" class="org-t infobtn" data-k="fte" aria-haspopup="dialog"><b><em id="o-fte"></em> <small>FTE</small></b><span>extra aanwerving</span></button>
    <button type="button" class="org-t infobtn" data-k="sick" aria-haspopup="dialog"><b><em id="o-sick"></em> <small>dagen</small></b><span>extra ziekteverzuim</span></button>
@@ -2768,6 +2770,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     return m<12?m+(m===1?' month':' months'):(m%12?Math.floor(m/12)+(m<24?' year ':' years ')+(m%12)+' mo':(m/12)+(m===12?' year':' years'))}
   function orgDraw(){var c=$('o-cost');if(!c)return;var n=S.n,m=S.m,fte=RK.hours()*n/1672;
     c.textContent=eur(RK.per()*n*m/12);$('o-per').textContent=perTxt(m);var oe=$('o-ever');if(oe)oe.hidden=m!==12;
+    // 11 dec (Glenn): at 1 year 'after 1 year' goes — 'every year again' already says it
+    var opw=document.querySelector('.org-per');if(opw)opw.classList.toggle('yr',m===12);
     $('o-fte').textContent=fte>=10?Math.round(fte)+'':nf(Math.round(Math.round(fte*100)/10)/10,1);
     $('o-sick').textContent=nf(Math.round(RK.sd*n*m/12));$('o-hrs').textContent=nf(Math.round(RK.nb*RK.mn/60*220*n*m/12));
     [].forEach.call($('o-bars').children,function(x,i){x.classList.toggle('on',i<m)});

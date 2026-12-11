@@ -1932,6 +1932,24 @@ button svg,button i,button img{pointer-events:none}
 .topnav .links{gap:clamp(14px,1.7vw,28px)}.topnav .links a{white-space:nowrap}
 @media (max-width:1140px) and (min-width:761px){.topnav .cta{font-size:0;gap:0;padding:0;width:44px;justify-content:center}.topnav .cta svg{margin:0}}
 @media (max-width:1000px) and (min-width:761px){.topnav .logo.full,.logo.full.lw{display:none}.topnav .logo.icon{display:block;height:34px}.topnav .links{font-size:13px}}
+
+/* 11 dec (Glenn): no slogan before the numbers */
+.impact .grip-t{display:none!important}
+
+/* 11 dec (Glenn): phone navigation — chapter name in the bar, tap opens the menu (Apple-style) */
+.mnav{display:none}
+@media (max-width:760px){
+ .topnav .cta{display:none}
+ .topnav .lang{display:inline-flex;margin-left:0}
+ .mnav{display:inline-flex;align-items:center;gap:8px;margin:0 auto;height:40px;padding:0 18px;border:0;border-radius:99px;background:rgba(245,245,247,.08);color:#f5f5f7;font:600 15px/1 Manrope,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .mnav svg{width:12px;height:8px;opacity:.7;transition:transform .3s ease}
+ .topnav.open .mnav svg{transform:rotate(180deg)}
+ .topnav .links{display:flex;position:fixed;top:var(--nav);left:0;right:0;margin:0;flex-direction:column;gap:0;padding:6px 24px 22px;background:rgba(27,35,46,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,245,247,.08);font:600 22px/1.2 Outfit,sans-serif;opacity:0;transform:translateY(-10px);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s linear .35s}
+ .topnav.open .links{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+ .topnav .links a{padding:15px 2px;border-bottom:1px solid rgba(245,245,247,.08);color:#aab3bf}
+ .topnav .links a:last-child{border-bottom:0}
+ .topnav .links a.on{color:#fff}
+}
 </style>
 </head>
 <body>
@@ -1940,7 +1958,8 @@ button svg,button i,button img{pointer-events:none}
 <nav class="topnav" aria-label="Pagina">
   <div class="prog" aria-hidden="true"></div>
   <a class="brand" href="#top" aria-label="Be the Ripple, terug naar boven"><span class="logo full lw"><img src="/logo-icon.svg" alt="" width="34" height="31"><span><b>be</b> the ripple</span></span><img class="logo icon" src="/logo-icon-white.svg" alt="" width="41" height="38"></a>
-  <div class="links">
+  <button type="button" class="mnav" id="mnav" aria-expanded="false" aria-controls="mlinks"><span id="mnav-t">Menu</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="links" id="mlinks">
     <a href="#impact" data-s="impact">De impact</a>
     <a href="#challenge" data-s="challenge">De uitdaging</a>
     <a href="#vision" data-s="vision">Visie</a>
@@ -2745,9 +2764,16 @@ button svg,button i,button img{pointer-events:none}
 
   // navigation: the link of the part you are reading lights up
   (function(){var v=$('vision');if(!v)return;if(!('IntersectionObserver' in window)){v.classList.add('in');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){v.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(v)})();
+  // 11 dec (Glenn): on a phone the top bar shows the chapter you are in; a tap opens the menu
+  (function(){var b=$('mnav'),nv=document.querySelector('.topnav');if(!b||!nv)return;function set(o){nv.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+    b.addEventListener('click',function(e){e.stopPropagation();set(!nv.classList.contains('open'))});
+    $('mlinks').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+    document.addEventListener('click',function(e){if(nv.classList.contains('open')&&!e.target.closest('.topnav'))set(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+    var ly=scrollY;window.addEventListener('scroll',function(){if(Math.abs(scrollY-ly)>40&&nv.classList.contains('open'))set(false);if(!nv.classList.contains('open'))ly=scrollY},{passive:true})})();
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'Menu'}})},{rootMargin:'-45% 0px -50% 0px'});
     ['top','impact','calc','people','why','human','challenge','vision','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
   }
 
@@ -2828,6 +2854,8 @@ button svg,button i,button img{pointer-events:none}
         w.style.opacity=(.16+.84*a).toFixed(3);w.style.transform='none';w.style.filter='none'});
       if(r.top<=0){var z=cl((k-.3)/.14);if(k>=.42&&!im.classList.contains('build'))build();t.style.transform='scale('+(1+.04*z).toFixed(4)+')';t.style.opacity=(1-z).toFixed(3);if(k>=.97)finish(true)}else t.style.transform=''}
     function on(){if(!q)q=requestAnimationFrame(f)}
+    // 11 dec (Glenn): the slogan animation before the numbers is gone — the numbers come straight away
+    im.classList.add('built');finish(false);return;
     size();window.addEventListener('resize',function(){size();on()});
     if(matchMedia('(prefers-reduced-motion: reduce)').matches||/rapport=/.test(location.hash)||sc.getBoundingClientRect().top<-20){im.classList.add('built');finish(false);return}
     document.addEventListener('click',function(e){if(e.target.closest('a[href="#impact"],#o-how,.topnav .cta,.topnav .links a,.hu-cta,.oz-btn'))finish(false)},true);

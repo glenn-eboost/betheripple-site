@@ -2039,6 +2039,13 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 
 /* 11 dec (Glenn): cleaner — the 'drag through time' hint is hidden */
 .impact .org-hint{display:none!important}
+
+/* 11 dec (Glenn): the 'every number is backed' hint glows up once so people notice it */
+:is(#org-st,#sam-st).hint .oz-hint{animation:ozHintG 4.2s ease .2s both}
+@keyframes ozHintG{0%{opacity:0;transform:translateY(6px);color:#55c7c7;filter:none}10%{opacity:1;transform:none;color:#a6f0f0;filter:drop-shadow(0 0 10px rgba(85,199,199,.9)) drop-shadow(0 0 22px rgba(85,199,199,.55))}35%{color:#7fdede;filter:drop-shadow(0 0 6px rgba(85,199,199,.5))}85%{opacity:1;color:#55c7c7;filter:none}100%{opacity:0}}
+:is(#org-st,#sam-st).hint .oz-hat{animation:ozHatG 1.6s ease .5s 2}
+@keyframes ozHatG{0%,100%{box-shadow:0 0 0 0 rgba(85,199,199,0)}40%{box-shadow:0 0 0 6px rgba(85,199,199,.28),0 0 26px rgba(85,199,199,.55)}}
+@media (prefers-reduced-motion:reduce){:is(#org-st,#sam-st).hint .oz-hat{animation:none}}
 </style>
 </head>
 <body>
@@ -3578,7 +3585,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     var NL=/^nl/.test(document.documentElement.lang),TUR='#55c7c7',GREEN='#A8C355',CORAL='#F1714D',root=null,canvas=null,mtxt=null,cur=-2;
     var COL=[TUR,'#7fd0c3',GREEN,'#E8C547',CORAL];
     var L=NL?{
-      open:['Rookstopbegeleiding aanbieden is een <b class="hlw">sterke stap</b>.','Maar mogelijk herken je <b class="hlw">volgende uitdagingen</b>.',''],
+      open:['Je mensen helpen stoppen is een <b class="hlw">sterke stap</b>.','Maar dit zijn de <b class="hlw">uitdagingen</b> waar je voor staat.',''],
       kick:'Jouw organisatie',per:'Per 100 rokers',
       lv:['rokers','willen stoppen','nemen deel','maken de reeks af','gestopt na de reeks','nog gestopt na een jaar'],
       hint:'Alle cijfers zijn wetenschappelijk onderbouwd. Meer weten?',
@@ -3614,7 +3621,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       ov:[['39','willen stoppen','Dagelijkse rokers in België die het komende jaar willen stoppen.','Sciensano, Gezondheidsenquête 2023-2024'],['12','nemen deel','Deelname aan gratis rookstopprogramma’s op het werk, over twee jaar. Verschilt sterk per bedrijf.','American Journal of Public Health'],['7','maken de reeks af','58% volgt de meeste sessies van een groepsprogramma van 8 sessies. Een infosessie vooraf, waarna vaak de helft afhaakt, tellen we niet mee.','Groepsprogramma op het werk en in ziekenhuizen, VS (2012)'],['3','gestopt na de reeks','Van wie de begeleiding afrondt, is ± 45% gestopt aan het einde. Belgische cijfers.','Tabakstop, integratierapport 2011 (43%) · Tabakstop, coachingrapport (48%)'],['2','nog gestopt na een jaar','± 17% van wie startte. Belgische studies: 16 tot 19%. Internationaal 8 tot 24%.','Tabakstop, integratierapport 2011 (16%) · CHU Liège, Revue Médicale de Liège 2024 (19%) · Addiction 2005 (15%) · Cochrane 2017 (± 9%) · Spanish Journal of Psychology 2013 (24%)']],
       ovf:'<b>Bronnen:</b> drempels en uitval · 2 op 10 rokers is klaar om nu te stoppen (Prochaska &amp; Velicer 1997) · 1 op 3 opent een interne mail niet (PoliteMail 2025) · nachtshifts en piekuren remmen deelname (Poole e.a. 2023) · van wie gestopt is, hervalt meer dan de helft binnen het jaar, de meesten in de eerste maanden (Tabakstop 2011: van 43% naar 16%; Addiction 2005) · een reeks volgt op zolang deelnemers komen; na een eendaagse sessie is er geen opvolging. Cijfers verschillen per organisatie. We tonen voorzichtige gemiddelden uit meerdere studies, per 100 rokers.'
     }:{
-      open:['Offering quit support is a <b class="hlw">strong step</b>.','But you may recognise the <b class="hlw">following challenges</b>.',''],
+      open:['Helping your people quit is a <b class="hlw">strong step</b>.','But these are the <b class="hlw">challenges</b> you face.',''],
       kick:'Your organisation',per:'Per 100 smokers',
       lv:['smokers','want to quit','take part','finish the series','quit after the series','still quit after a year'],
       hint:'Every number is scientifically backed. Want to know more?',

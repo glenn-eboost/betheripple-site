@@ -5048,6 +5048,42 @@ html[data-fw="b"] #hu-few,html[data-fw="c"] #hu-few{display:none}
  else [].forEach.call(row.querySelectorAll('.hu-fw'),function(t){t.classList.add('on')});
 })();
 </script>
+<style>
+/* 11 dec 17u05 (Glenn): The challenge breathes more (B: smaller cards, more space; C: the title sits left of the first card and slides away with it) */
+#challenge>.vab,#vision>.vab{position:absolute;top:calc(var(--nav,64px) + 14px);right:clamp(16px,3vw,40px);z-index:8}
+html[data-ch="b"] #challenge .hl-card,html[data-ch="c"] #challenge .hl-card{flex-basis:min(calc((100vw - 2 * var(--pad)) * .78),calc((100svh - var(--nav) - 380px) / .85 * 2.06))}
+html[data-ch="b"] #challenge .hl-h{margin-bottom:clamp(32px,5.5vh,60px)}
+html[data-ch="b"] #challenge .hl-ctrl,html[data-ch="c"] #challenge .hl-ctrl{margin-top:clamp(28px,4.5vh,48px)}
+html[data-ch="c"] #challenge .hl-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0}
+#fl-track{position:relative}
+.hl-tt{display:none;position:absolute;top:0;bottom:0;flex-direction:column;justify-content:center;font:700 clamp(32px,calc(3.6*var(--vu)),54px)/1.04 Outfit,sans-serif;letter-spacing:-.025em;color:#f5f5f7;pointer-events:none}
+.hl-tt span{display:block;color:#55c7c7}
+.hl-tt small{display:block;margin-top:14px;font:600 clamp(15px,calc(1.2*var(--vu)),18px)/1.45 Manrope,sans-serif;letter-spacing:0;color:#9aa5b2;max-width:14em}
+html[data-ch="c"] .hl-tt{display:flex}
+/* Vision: the second line in see-through white, so the colour behind shows in it */
+html[data-vs="b"] .vs-h span{color:rgba(255,255,255,.5)}
+html[data-vs="c"] .vs-h span{color:rgba(255,255,255,.72)}
+#vision>.vab{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.25)}#vision>.vab button{color:rgba(255,255,255,.85)}#vision>.vab button.on{background:#fff;color:#8E2F68}
+@media (max-width:760px){html[data-ch="c"] #challenge .hl-h{position:static;width:auto;height:auto;clip:auto;margin:0 0 20px;padding:0 var(--pad)}html[data-ch="c"] .hl-tt{display:none}#challenge>.vab,#vision>.vab{display:none}}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang),H=document.documentElement;
+ function vab(k,ks,on){return '<div class="vab" data-k="'+k+'" role="group" aria-label="Variant">'+ks.map(function(x){return '<button type="button" data-v="'+x+'"'+(x===on?' class="on"':'')+'>'+x.toUpperCase()+'</button>'}).join('')+'</div>'}
+ function pick(k,ks,def){var v=def;try{v=(location.search.match(new RegExp('[?&]'+k+'=('+ks.join('|')+')'))||[])[1]||localStorage.getItem('btr-'+k)||def}catch(e){}return ks.indexOf(v)<0?def:v}
+ var ch=document.getElementById('challenge'),tr=document.getElementById('fl-track'),vs=document.getElementById('vision');
+ if(ch&&tr){ch.insertAdjacentHTML('afterbegin',vab('ch',['a','b','c'],''));
+  var tt=document.createElement('div');tt.className='hl-tt';tt.setAttribute('aria-hidden','true');tt.innerHTML=NL?'De<span>uitdaging.</span><small>Wat er in Vlaanderen en in jouw organisatie speelt.</small>':'The<span>challenge.</span><small>What is going on in Flanders and in your organisation.</small>';tr.insertBefore(tt,tr.firstChild);
+  // the title fills the space left of the first card and moves with the track
+  function place(){var c=tr.querySelector('.hl-card');if(!c)return;var vp=tr.parentNode,pad=parseFloat(getComputedStyle(tr).paddingLeft)||0,gap=(vp.clientWidth-c.offsetWidth)/2,pg=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad'))||Math.max(24,innerWidth*.06);
+   tt.style.left=(pad-gap+pg)+'px';tt.style.width=Math.max(120,gap-pg-28)+'px'}
+  addEventListener('resize',place);if(document.fonts)document.fonts.ready.then(place);setTimeout(place,400)
+  window.btrChPlace=place}
+ if(vs)vs.insertAdjacentHTML('afterbegin',vab('vs',['a','b','c'],''));
+ function set(k,v){H.dataset[k]=v;[].forEach.call(document.querySelectorAll('.vab[data-k="'+k+'"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-'+k,v)}catch(e){}if(k==='ch'){dispatchEvent(new Event('resize'));setTimeout(function(){dispatchEvent(new Event('resize'))},60)}}
+ set('ch',pick('ch',['a','b','c'],'b'));set('vs',pick('vs',['a','b','c'],'b'));
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vab[data-k="ch"] button,.vab[data-k="vs"] button');if(b)set(b.parentNode.dataset.k,b.dataset.v)});
+})();
+</script>
 <!--/SV-->
 <!--CC-->
 <script>

@@ -2072,6 +2072,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   <button type="button" class="mnav" id="mnav" aria-expanded="false" aria-controls="mlinks"><span id="mnav-t">menu</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="links" id="mlinks">
     <a href="#impact" data-s="impact">The impact</a>
+    <a href="#hire" data-s="hire">On your people</a>
     <a href="#challenge" data-s="challenge">The challenge</a>
     <a href="#vision" data-s="vision">Vision</a>
     <a href="#research" data-s="research">Research</a>
@@ -2170,6 +2171,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
  </div>
 </section>
 
+<section class="hr" id="hire" aria-label="On your people"></section>
 <section class="hu" id="human" aria-label="The human cost"></section>
 <section class="hl" id="challenge" aria-labelledby="fl-kick"><div class="hl-amb" id="fl-amb" aria-hidden="true"></div>
   <h2 class="hl-h" id="fl-kick">The challenge.</h2>
@@ -2905,8 +2907,8 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   // 11 dec (Glenn): variant B chosen; the A/B switch is gone
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'menu'}})},{rootMargin:'-45% 0px -50% 0px'});
-    ['top','impact','calc','people','why','human','challenge','vision','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'hire',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'menu'}})},{rootMargin:'-45% 0px -50% 0px'});
+    ['top','impact','calc','people','why','hire','human','challenge','vision','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
   }
 
 
@@ -3038,9 +3040,11 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       if(k==='plan')return '<div class="hu-art plan" aria-hidden="true"><i class="p1"><svg viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="4"/><path d="M12 16h24"/></svg></i><i class="p2"><svg viewBox="0 0 48 48"><rect x="17" y="14" width="14" height="28" rx="3"/><path d="M20 14v-4h8v4M24 3c3 3 3 5 0 7-3-2-3-4 0-7z"/></svg></i><i class="p3"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path class="hand" d="M24 24V12"/><path d="M24 24l7 5"/></svg></i></div>';
       return '<div class="hu-art breath" aria-hidden="true"><svg viewBox="0 0 320 120" preserveAspectRatio="none"><path class="w0" d="M0 60 Q20 40 40 60 T80 60 T120 60 T160 60 T200 60 T240 60 T280 60 T320 60"/><path class="w1" d="M0 60 C40 10 80 10 120 60 S200 110 240 60 S300 10 320 40"/></svg></div>'}
     var h='<h2 class="hu-h">'+T.h+'</h2><div class="hu-row" id="hu-row" tabindex="0" role="region" aria-label="'+T.h.replace(/<br[^>]*>/g,' ').replace(/<[^>]+>/g,'')+'">';
+    // 11 dec 16u54 (Glenn): 'Feels like calm', '48 hours' and 'Breath' are gone; each tile keeps its own explanation
+    T.tiles.forEach(function(c,ti){c.x=ti});T.tiles=T.tiles.filter(function(c){return [2,6,8].indexOf(c.x)<0});
     T.tiles.forEach(function(c,ti){
       var pic=c.art?art(c.art):'<div class="hu-ph"><img src="/'+c.img+'.jpg" alt="" loading="lazy" decoding="async"'+(c.pos?' style="object-position:'+c.pos+'"':'')+'></div>';
-      h+='<article class="hu-t">'+pic+'<div class="hu-b"><div class="hu-n'+(c.big?' w':'')+'">'+c.n+'</div><p class="hu-l"><b>'+c.t+'</b> '+c.m+'</p><button type="button" class="hu-sb" data-i="'+ti+'" aria-label="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'" title="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'">'+ICO+'</button></div></article>'});
+      h+='<article class="hu-t">'+pic+'<div class="hu-b"><div class="hu-n'+(c.big?' w':'')+'">'+c.n+'</div><p class="hu-l"><b>'+c.t+'</b> '+c.m+'</p><button type="button" class="hu-sb" data-i="'+c.x+'" aria-label="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'" title="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'">'+ICO+'</button></div></article>'});
     h+='<div class="hu-pad" aria-hidden="true"></div></div>';
     h+='<div class="hu-nav"><button type="button" class="hu-a" data-d="-1" aria-label="'+T.prev+'">‹</button><button type="button" class="hu-a" data-d="1" aria-label="'+T.next+'">›</button></div>';
     var dots='';for(var i=0;i<100;i++)dots+='<i class="'+(i<2?'w k':i<39?'w':'')+'" style="--d:'+((i%10)*.025+Math.floor(i/10)*.045).toFixed(3)+'s"></i>';
@@ -3453,7 +3457,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         m:NL?'Verteld aan Glenn Jones in december 2026. Zijn naam laten we weg; de woorden zijn van hem.':'Told to Glenn Jones in December 2026. We leave out his name; the words are his.'}};
     // one real story for now, repeated for this test; each new story gets its own object (type 'told', or 'post' with shot and LinkedIn urn)
     var S=[base,base,base,base,base,base],N=S.length;
-    var T=NL?{em:'',big:'Zo uit de kost van nicotine zich<br><span>op de werkvloer.</span>',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Weet je wat nicotine <span>jullie organisatie elk jaar kost?</span>',cb:'Bereken het hier',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
+    var T=NL?{em:'',big:'Zo uit de kost van nicotine zich<br><span>op de werkvloer.</span>',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Weet jij wat nicotine <span>jullie organisatie elk jaar kost?</span>',cb:'Bereken het hier',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
       :{em:'',big:'This is how the cost of nicotine<br><span>shows up at work.</span>',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',org:'Your organisation',ck:'These were averages.',ch:'Do you know what nicotine costs <span>your organisation every year?</span>',cb:'Calculate it here',cr:'Your nicotine impact report',cs:'Tailored to your numbers',ca:'be the ripple AI assistant',of:' of ',open:'View the original post',x:'Close'};
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>';
     var HATI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
@@ -4664,7 +4668,7 @@ requestAnimationFrame(tick);
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var SEL='#challenge,#vision,#hire .hr-s,#human,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
+  var SEL='#challenge,#vision,#hire .hr-s,#wy,#human,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){userAt=performance.now()},{passive:true})});
   function target(){var vh=innerHeight,best=null,bd=1e9;[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.height)return;
       var t=r.height<vh*.92?r.top-(vh-r.height)/2:r.top;if(r.height>=vh*.92&&el.id!=='impact'&&el.id!=='challenge'&&el.id!=='behind'&&el.id!=='usp'&&el.id!=='ap-j')t=r.top;var d=Math.abs(t);if(d<bd){bd=d;best=t}});
@@ -4678,67 +4682,147 @@ requestAnimationFrame(tick);
 </script>
 <!--SV-->
 <style>
-/* 11 dec (Glenn): the people story after slide 2 in variants (A = as it was) + the people's recovery before "You invest in results" */
-.hr{position:relative;background:radial-gradient(60% 50% at 15% 0%,rgba(85,199,199,.06) 0%,rgba(85,199,199,0) 70%),var(--navy,#1b232e);color:#f5f5f7;overflow:hidden}
-html[data-hu="a"] #hire{display:none}
-.hr-v{display:none}html[data-hu="b"] .hr-b,html[data-hu="c"] .hr-c,html[data-hu="d"] .hr-d{display:flex}
-.hr-s{min-height:100svh;box-sizing:border-box;padding:calc(var(--nav,64px) + clamp(40px,8vh,96px)) var(--pad,6vw) clamp(48px,12vh,96px);flex-direction:column;justify-content:center}
-.hr-why{display:flex}
-.hr .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
-.hr-s.on .rv{opacity:1;transform:none}
-.hr-h{margin:0;font:700 clamp(34px,calc(4.6*var(--vu)),60px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;max-width:16em;text-wrap:balance}
+/* 11 dec 16u55 (Glenn): chapter "On your people" — a clear break from The impact, hiring (variants on C) and why it is not willpower (variants) */
+#hire,#human{background:radial-gradient(70% 45% at 85% 0%,rgba(85,199,199,.13) 0%,rgba(85,199,199,0) 70%),radial-gradient(60% 40% at 0% 100%,rgba(85,199,199,.08) 0%,rgba(85,199,199,0) 70%),#0f2329}
+#hire{position:relative;color:#f5f5f7;overflow:hidden;border-top:1px solid rgba(85,199,199,.28)}
+#hire:before{content:"";position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(180deg,rgba(85,199,199,.10),rgba(85,199,199,0));pointer-events:none}
+.hr-chap{position:absolute;left:var(--pad,6vw);top:calc(var(--nav,64px) + 22px);display:flex;align-items:center;gap:10px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#55c7c7}
+.hr-chap i{width:22px;height:2px;background:#55c7c7;border-radius:2px}
+#hire .vab{position:absolute;top:calc(var(--nav,64px) + 14px);right:clamp(16px,3vw,40px);z-index:8}
+.hr-s{min-height:100svh;box-sizing:border-box;padding:calc(var(--nav,64px) + clamp(56px,10vh,110px)) var(--pad,6vw) clamp(48px,12vh,96px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.hr-v{display:none}html[data-hr="a"] .hr-a,html[data-hr="b"] .hr-b,html[data-hr="c"] .hr-c{display:flex}
+#hire .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+#hire .on .rv,#hire .rv.on{opacity:1;transform:none}
+.hr-h{margin:0;font:700 clamp(34px,calc(4.4*var(--vu)),58px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;max-width:16em;text-wrap:balance}
 .hr-h span{color:#55c7c7}
 .hr-h em{display:block;font-style:normal;font-size:.42em;font-weight:600;letter-spacing:-.01em;color:#9aa5b2;margin-bottom:.55em}
-.hr-p{margin:22px 0 0;font:600 clamp(18px,calc(1.6*var(--vu)),22px)/1.45 Manrope,sans-serif;color:#9aa5b2;max-width:34em}
-.hr-p b{color:#f5f5f7}
-.hr .hu-sb{margin:0}
-.hr-foot{display:flex;align-items:center;gap:18px;margin-top:clamp(28px,5vh,48px)}
-/* B · three points */
-.hr-pts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(32px,6vh,56px);max-width:1180px}
-.hr-pt{border-radius:24px;padding:28px 28px 30px;background:linear-gradient(160deg,rgba(245,245,247,.07),rgba(245,245,247,.02));border:1px solid rgba(245,245,247,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.hr-pt i{display:flex;width:48px;height:48px;border-radius:50%;align-items:center;justify-content:center;background:rgba(85,199,199,.12);margin-bottom:22px}
-.hr-pt svg{width:24px;height:24px;fill:none;stroke:#55c7c7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hr-pt p{margin:0;font:700 clamp(19px,calc(1.7*var(--vu)),24px)/1.3 Outfit,sans-serif;letter-spacing:-.01em}
-.hr-end{margin:clamp(28px,5vh,48px) 0 0;font:700 clamp(22px,calc(2.4*var(--vu)),32px)/1.25 Outfit,sans-serif;letter-spacing:-.02em;color:#c9d0d8;max-width:26em;text-wrap:balance}
-.hr-end b{color:#f5f5f7}.hr-end span{color:#55c7c7}
-/* C · the chain */
-.hr-ch{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:clamp(40px,8vh,72px);max-width:1280px}
+.hr-p{margin:22px 0 0;font:600 clamp(17px,calc(1.5*var(--vu)),21px)/1.45 Manrope,sans-serif;color:#9aa5b2;max-width:34em}
+#hire .hu-sb{margin:0}
+.hr-foot{display:flex;align-items:center;gap:14px;margin-top:clamp(24px,4vh,40px);font:600 13px Manrope,sans-serif;color:#7d8896}
+/* A · the chain, horizontal */
+.hr-ch{position:relative;display:grid;grid-template-columns:repeat(6,1fr);margin-top:clamp(36px,7vh,64px);max-width:1280px}
 .hr-ch:before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:27px;height:2px;background:rgba(245,245,247,.12)}
-.hr-ch:after{content:"";position:absolute;left:calc(100%/12);top:27px;height:2px;width:0;background:linear-gradient(90deg,#9aa5b2,#55c7c7 45%,#8AD26B);transition:width 3.2s cubic-bezier(.4,0,.2,1) .4s}
-.hr-s.on .hr-ch:after{width:calc(100% - 100%/6)}
+.hr-ch:after{content:"";position:absolute;left:calc(100%/12);top:27px;height:2px;width:0;background:linear-gradient(90deg,#F1714D 0%,#F1714D 30%,#55c7c7 45%,#8AD26B 75%,#B9DD37);transition:width 3.2s cubic-bezier(.4,0,.2,1) .4s}
+.on .hr-ch:after{width:calc(100% - 100%/6)}
 .hr-n{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
-.hr-n i{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#232d39;border:2px solid rgba(245,245,247,.18);font:800 18px Outfit,sans-serif;color:#9aa5b2;transition:border-color .5s,background-color .5s,color .5s,box-shadow .5s;transition-delay:var(--d)}
-.hr-s.on .hr-n i{border-color:var(--c);color:#f5f5f7;box-shadow:0 0 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.hr-n i{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#16323a;border:2px solid rgba(245,245,247,.18);font:800 18px/1 Outfit,sans-serif;font-style:normal;color:#9aa5b2;transition:border-color .5s,color .5s,box-shadow .5s;transition-delay:var(--d)}
+.on .hr-n i{border-color:var(--c);color:#f5f5f7;box-shadow:0 0 24px color-mix(in srgb,var(--c) 40%,transparent)}
 .hr-n b{display:block;margin-top:18px;font:700 clamp(16px,calc(1.35*var(--vu)),20px)/1.3 Outfit,sans-serif;letter-spacing:-.01em;opacity:0;transform:translateY(8px);transition:opacity .6s ease var(--d),transform .6s ease var(--d)}
-.hr-n small{display:block;margin-top:6px;font:600 12px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c);opacity:0;transition:opacity .6s ease var(--d)}
-.hr-s.on .hr-n b,.hr-s.on .hr-n small{opacity:1;transform:none}
-/* D · win-win */
-.hr-ww{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;margin-top:clamp(36px,7vh,64px);max-width:1180px}
-.hr-wc{border-radius:26px;padding:30px 32px 32px;background:#232d39;border:1px solid rgba(245,245,247,.08)}
-.hr-wc.me{background:radial-gradient(90% 120% at 100% 0%,rgba(85,199,199,.18),rgba(85,199,199,0) 60%),#1f2b36;border-color:rgba(85,199,199,.22)}
-.hr-wc h3{margin:0 0 20px;font:600 15px Manrope,sans-serif;color:#9aa5b2}
-.hr-wc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
-.hr-wc li{display:flex;align-items:center;gap:14px;font:700 clamp(22px,calc(2.2*var(--vu)),30px)/1.15 Outfit,sans-serif;letter-spacing:-.02em}
-.hr-wc li i{width:12px;height:12px;border-radius:50%;background:#f5f5f7;flex:none}.hr-wc.me li i{background:#55c7c7;box-shadow:0 0 10px rgba(85,199,199,.5)}
-.hr-wm{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:180px;text-align:center;font:700 15px/1.35 Manrope,sans-serif;color:#f5f5f7}
-.hr-wm i{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F1714D;color:#fff;font:800 28px/1 Outfit,sans-serif;box-shadow:0 0 30px rgba(241,113,77,.35)}
-.hr-fn{margin:clamp(24px,4vh,36px) 0 0;font:600 16px/1.5 Manrope,sans-serif;color:#8a95a3;max-width:40em}
-/* the loop: why it is not willpower */
-.hr-why .hr-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,96px);align-items:center;max-width:1280px}
-.hr-why .hr-p{font:700 clamp(24px,calc(2.8*var(--vu)),38px)/1.2 Outfit,sans-serif;letter-spacing:-.02em;color:#c9d0d8;max-width:20em;margin-top:26px}
-.hr-why .hr-p span{color:#F1714D}
-.hr-lp{position:relative;width:min(420px,34vw);aspect-ratio:1;justify-self:center}
-.hr-lp svg.rg{position:absolute;inset:12%;width:76%;height:76%;overflow:visible}
-.hr-lp .ring{fill:none;stroke:rgba(245,245,247,.12);stroke-width:2}
-.hr-lp .hr-run{fill:none;stroke:#F1714D;stroke-width:3;stroke-linecap:round;stroke-dasharray:34 280.16;animation:hrRun 8s linear infinite}
-.hr-lp .lb{position:absolute;transform:translate(-50%,-50%);padding:10px 16px;border-radius:99px;background:#232d39;border:1px solid rgba(245,245,247,.1);font:700 15px Manrope,sans-serif;color:#9aa5b2;white-space:nowrap;animation:hrLb 8s linear infinite;animation-delay:var(--d)}
-.hr-lp .ct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font:800 clamp(28px,calc(3*var(--vu)),40px)/1 Outfit,sans-serif;letter-spacing:-.03em}
-.hr-lp .ct small{display:block;margin-top:8px;font:600 13px Manrope,sans-serif;letter-spacing:0;color:#9aa5b2}
+.hr-n small{display:block;margin-top:6px;font:700 11.5px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c);opacity:0;transition:opacity .6s ease var(--d)}
+.on .hr-n b,.on .hr-n small{opacity:1;transform:none}
+/* B · one investment, two winners */
+.hr-fk{display:grid;grid-template-columns:minmax(220px,.8fr) 90px 1.6fr;align-items:center;margin-top:clamp(32px,6vh,56px);max-width:1220px}
+.hr-inv{display:flex;flex-direction:column;gap:14px}
+.hr-iv{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;background:rgba(241,113,77,.10);border:1px solid rgba(241,113,77,.35);font:700 clamp(16px,calc(1.35*var(--vu)),19px)/1.25 Outfit,sans-serif}
+.hr-iv i{flex:none;width:40px;height:40px;border-radius:50%;background:#F1714D;color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px/1 Outfit,sans-serif;font-style:normal}
+.hr-inv small{font:700 11.5px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F1714D;margin-top:2px}
+.hr-fork{width:100%;height:260px;overflow:visible}
+.hr-fork path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) .6s}
+.on .hr-fork path{stroke-dashoffset:0}
+.hr-out{display:flex;flex-direction:column;gap:16px}
+.hr-oc{border-radius:24px;padding:22px 26px 24px;background:#16323a;border:1px solid rgba(245,245,247,.08)}
+.hr-oc.me{background:radial-gradient(90% 140% at 100% 0%,rgba(85,199,199,.2),rgba(85,199,199,0) 60%),#163038;border-color:rgba(85,199,199,.3)}
+.hr-oc.or{border-color:rgba(138,210,107,.3)}
+.hr-oc h3{margin:0 0 14px;font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#55c7c7}.hr-oc.or h3{color:#8AD26B}
+.hr-chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hr-chips b{padding:10px 16px;border-radius:99px;background:rgba(245,245,247,.07);font:700 clamp(17px,calc(1.5*var(--vu)),21px)/1 Outfit,sans-serif;letter-spacing:-.01em}
+.hr-chips em{font-style:normal;color:#8AD26B;font:700 18px/1 Manrope,sans-serif}
+/* C · text left, the chain going up on the right */
+.hr-two{display:grid;grid-template-columns:1fr minmax(320px,.85fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1280px}
+.hr-vl{position:relative;margin:0;padding:0;list-style:none;display:flex;flex-direction:column-reverse;gap:14px}
+.hr-vl:before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:rgba(245,245,247,.12)}
+.hr-vl:after{content:"";position:absolute;left:27px;bottom:28px;width:2px;height:0;background:linear-gradient(0deg,#F1714D 0%,#F1714D 30%,#55c7c7 45%,#8AD26B 80%,#B9DD37);transition:height 3s cubic-bezier(.4,0,.2,1) .4s}
+.on .hr-vl:after{height:calc(100% - 56px)}
+.hr-vl li{position:relative;z-index:1;display:flex;align-items:center;gap:18px}
+.hr-vl li i{flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#16323a;border:2px solid rgba(245,245,247,.18);font:800 18px/1 Outfit,sans-serif;font-style:normal;color:#9aa5b2;transition:border-color .5s,color .5s,box-shadow .5s;transition-delay:var(--d)}
+.on .hr-vl li i{border-color:var(--c);color:#f5f5f7;box-shadow:0 0 22px color-mix(in srgb,var(--c) 40%,transparent)}
+.hr-vl li div{opacity:0;transform:translateX(-8px);transition:opacity .6s ease var(--d),transform .6s ease var(--d)}
+.on .hr-vl li div{opacity:1;transform:none}
+.hr-vl li b{display:block;font:700 clamp(17px,calc(1.45*var(--vu)),21px)/1.25 Outfit,sans-serif;letter-spacing:-.01em}
+.hr-vl li small{display:block;margin-top:3px;font:700 11px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+
+/* why it is not willpower: a story in steps (circle + chart) */
+.wy{min-height:100svh;box-sizing:border-box;padding:calc(var(--nav,64px) + clamp(40px,8vh,96px)) var(--pad,6vw) clamp(48px,12vh,96px);display:flex;flex-direction:column;position:relative}
+.wy .vab{top:calc(var(--nav,64px) + 14px)}
+.wy-v{display:none;flex:1;min-height:0}html[data-wy="a"] .wy-a,html[data-wy="b"] .wy-b,html[data-wy="c"] .wy-c{display:grid}
+.wy-h{margin:0;font:700 clamp(30px,calc(3.8*var(--vu)),52px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;max-width:17em;text-wrap:balance}
+.wy-h em{display:block;font-style:normal;font-size:.42em;font-weight:600;letter-spacing:-.01em;color:#9aa5b2;margin-bottom:.55em}
+.wy-p{margin:14px 0 0;font:700 clamp(19px,calc(1.9*var(--vu)),27px)/1.25 Outfit,sans-serif;letter-spacing:-.015em;color:#c9d0d8;max-width:24em}
+.wy-p span{color:#F1714D}
+.wy-cap{min-height:3.2em;margin:0;font:600 clamp(16px,calc(1.35*var(--vu)),19px)/1.45 Manrope,sans-serif;color:#dfe4ea;max-width:30em;transition:opacity .25s ease}
+.wy-cap.sw{opacity:0}
+.wy-cap b{color:#55c7c7}
+.wy-foot{display:flex;align-items:center;gap:12px;margin-top:14px;font:600 12px Manrope,sans-serif;color:#7d8896}
+/* the circle */
+.wy-lp{position:relative;aspect-ratio:1;width:100%;max-width:400px;justify-self:center;align-self:center}
+.wy-lp svg.rg{position:absolute;inset:14%;width:72%;height:72%;overflow:visible}
+.wy .ring{fill:none;stroke:rgba(245,245,247,.12);stroke-width:2}
+.wy .run{fill:none;stroke:#F1714D;stroke-width:3;stroke-linecap:round;stroke-dasharray:34 280.16;animation:hrRun var(--cd,8s) linear infinite;opacity:0;transition:opacity .5s}
+.wy.s1 .wy-lp .run,.wy.s2 .wy-lp .run,.wy.s3 .wy-lp .run,.wy.s4 .wy .run{opacity:1}
+.wy-lp .lb{position:absolute;transform:translate(-50%,-50%);padding:9px 14px;border-radius:99px;background:#16323a;border:1px solid rgba(245,245,247,.1);font:700 14px Manrope,sans-serif;color:#9aa5b2;white-space:nowrap}
+.wy:not(.s0) .wy-lp .lb{animation:hrLb var(--cd,8s) linear infinite}
+.wy-lp .ct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:62%}
+.wy-hrs{display:block;font:800 clamp(28px,calc(3*var(--vu)),42px)/1 Outfit,sans-serif;letter-spacing:-.03em;transition:opacity .25s}
+.wy-hrs.sw{opacity:0}
+.wy-ag{display:block;margin-top:8px;font:600 13px Manrope,sans-serif;color:#9aa5b2}
+.wy-life{display:block;margin-top:8px;font:800 clamp(18px,calc(1.7*var(--vu)),24px)/1 Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7;opacity:0;transform:translateY(6px);transition:opacity .6s ease .6s,transform .6s ease .6s}
+.wy.s4 .wy-life{opacity:1;transform:none}
+.wy.s0 .wy-hrs,.wy.s0 .wy-ag{opacity:.35}
 @keyframes hrRun{from{stroke-dashoffset:34}to{stroke-dashoffset:-280.16}}
 @keyframes hrLb{0%,2%{color:#f5f5f7;border-color:rgba(241,113,77,.7);box-shadow:0 0 18px rgba(241,113,77,.3)}22%,100%{color:#9aa5b2;border-color:rgba(245,245,247,.1);box-shadow:none}}
-@media (prefers-reduced-motion:reduce){.hr-lp .hr-run,.hr-lp .lb{animation:none}}
-@media (max-width:900px){.hr-pts{grid-template-columns:1fr}.hr-ch{grid-template-columns:1fr 1fr 1fr;row-gap:32px}.hr-ch:before,.hr-ch:after{display:none}.hr-ww{grid-template-columns:1fr}.hr-wm{flex-direction:row;max-width:none}.hr-why .hr-in{grid-template-columns:1fr}.hr-lp{width:min(340px,80vw)}.hr-s{min-height:0;padding-top:96px;padding-bottom:72px}}
-
+/* the chart */
+.wy-ch{position:relative;width:100%}
+.wy-ch svg{display:block;width:100%;height:auto;overflow:visible}
+.wy-ch .ax{stroke:rgba(245,245,247,.14);stroke-width:1.5}
+.wy-ch .nr{stroke:#c9d0d8;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+.wy-ch .zone{fill:rgba(241,113,77,.14);opacity:0;transition:opacity 1s ease 1.6s}
+.wy.s4 .wy-ch .zone{opacity:1}
+.wy-ch .sg{fill:none;stroke:#F1714D;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 2.6s cubic-bezier(.45,0,.3,1),opacity .15s}
+.wy-ch .sg.on{opacity:1}
+.wy-ch .sg.on,.wy-ch .nr.on{stroke-dashoffset:0}
+.wy-ch .ck{fill:#F1714D;opacity:0;transition:opacity .4s}
+.wy-ch .ck.on{opacity:1}
+.wy-ch text{font:700 13px Manrope,sans-serif;fill:#9aa5b2}
+.wy-ch text.tn{fill:#c9d0d8}.wy-ch text.tr{fill:#F1714D;opacity:0;transition:opacity .6s}.wy-ch text.tr.on{opacity:1}
+.wy-ch text.hl{fill:#7d8896;font-size:12px;opacity:0;transition:opacity .5s}.wy-ch text.hl.on{opacity:1}
+.wy-ch .pk{fill:none;stroke:#55c7c7;stroke-width:1.5;stroke-dasharray:4 4;opacity:0;transition:opacity .6s}
+.wy.s2 .wy-ch .pk,.wy.s3 .wy-ch .pk{opacity:1}
+.wy-ch .il{position:absolute;right:0;top:-6px;font:700 11px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7d8896}
+html[data-wy="b"] .wy-hd,html[data-wy="b"] .wy-hd2{display:none}
+.wy-hd2{position:absolute;left:var(--pad,6vw);bottom:clamp(48px,12vh,96px);height:52px;display:flex;align-items:center}.wy-hd2 .wy-foot{margin:0}
+/* A · side by side */
+.wy-a{grid-template-columns:minmax(260px,.75fr) 1.6fr;grid-template-rows:auto 1fr auto;column-gap:clamp(28px,4vw,64px);row-gap:clamp(16px,3vh,28px);margin-top:clamp(18px,3vh,32px);align-items:center}
+.wy-a .wy-lp{grid-row:1/3;max-width:min(380px,calc(100svh - 440px))}
+.wy-a .wy-cap{grid-column:2}
+/* B · the chart inside the circle */
+.wy-b{grid-template-columns:1fr minmax(320px,.95fr);column-gap:clamp(28px,5vw,80px);align-items:center;margin-top:0}
+.wy-b .wy-txt{display:flex;flex-direction:column;gap:22px}
+.wy-b .wy-cir{position:relative;width:min(100%,calc(100svh - var(--nav,64px) - 260px),520px);aspect-ratio:1;justify-self:center}
+.wy-b .wy-in{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:radial-gradient(80% 80% at 30% 20%,rgba(85,199,199,.16),rgba(85,199,199,0) 60%),#13303a;border:1px solid rgba(85,199,199,.2);display:flex;align-items:center;justify-content:center}
+.wy-b .wy-in .wy-ch{width:84%;margin-top:2%}
+.wy-b .wy-in .wy-ch text{font-size:26px}.wy-b .wy-in .wy-ch text.hl{display:none}.wy-b .wy-in .il{top:-28px;right:auto;left:50%;transform:translateX(-50%)}.wy-b .wy-in .wy-ch .sg{stroke-width:5}.wy-b .wy-in .wy-ch .nr{stroke-width:4}
+.wy-b .wy-cir>svg.rg{position:absolute;inset:9%;width:82%;height:82%;overflow:visible}
+.wy-b .lb{position:absolute;transform:translate(-50%,-50%);padding:8px 13px;border-radius:99px;background:#16323a;border:1px solid rgba(245,245,247,.1);font:700 13px Manrope,sans-serif;color:#9aa5b2;white-space:nowrap;z-index:2}
+.wy-b:not(.s0) .lb{animation:hrLb var(--cd,8s) linear infinite}
+.wy-b .wy-out{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.wy-b .wy-out .wy-hrs{font-size:clamp(30px,calc(3.2*var(--vu)),44px)}
+.wy-b .wy-out .wy-ag,.wy-b .wy-out .wy-life{margin:0;display:inline-block}
+/* C · the chart in the middle, a small circle as a badge */
+.wy-c{grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;column-gap:32px;row-gap:clamp(12px,2.5vh,24px);margin-top:clamp(14px,2.5vh,28px);align-items:center}
+.wy-c .wy-ch{grid-column:1/3}.wy-c .wy-ch svg{width:100%;height:clamp(150px,calc(100svh - 620px),420px)}
+.wy-c .wy-mini{position:relative;width:132px;height:132px}
+.wy-c .wy-mini svg.rg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wy-c .wy-mini .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.wy-c .wy-mini .wy-hrs{font-size:28px}.wy-c .wy-mini .wy-ag{font-size:11px;margin-top:4px}.wy-c .wy-mini .wy-life{font-size:15px;margin-top:4px}
+/* controls */
+.wy-ctl{margin-top:clamp(20px,3.5vh,36px);justify-content:center}
+.wy-ctl .s-segs button{position:relative}
+.wy-pp{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:rgba(245,245,247,.12);color:#F5F5F7;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .2s}
+.wy-pp:hover{background:rgba(245,245,247,.22)}.wy-pp svg{width:18px;height:18px;fill:currentColor}
+@media (max-height:780px) and (min-width:901px){.wy-h{font-size:clamp(26px,2.8vw,38px)}.wy-p{font-size:18px;margin-top:8px}.wy{padding-top:calc(var(--nav,64px) + 28px)}}
+.wy-pp .i-pl{display:none}.wy.paused .wy-pp .i-pl{display:block}.wy.paused .wy-pp .i-pa{display:none}
+@media (max-width:900px){.hr-ch{grid-template-columns:1fr 1fr 1fr;row-gap:32px}.hr-ch:before,.hr-ch:after{display:none}.hr-fk{grid-template-columns:1fr}.hr-fork{display:none}.hr-two{grid-template-columns:1fr}.hr-s{min-height:0;padding-top:110px;padding-bottom:72px}
+ .wy{min-height:0;padding-top:96px}.wy-a,.wy-b,.wy-c{grid-template-columns:1fr}.wy-a .wy-lp{grid-row:auto;max-width:300px}.wy-a .wy-cap{grid-column:auto}.wy-b .wy-cir{width:min(100%,420px)}.wy-c .wy-mini{display:none}.wy-c .wy-ch{grid-column:auto}.hr-chap{top:72px}}
 /* the people's recovery (before "You invest in results") */
 html[data-rs="a"] .rs-ppl{display:none}
 .rs-v{display:none}html[data-rs="b"] .rs-b,html[data-rs="c"] .rs-c{display:block}
@@ -4791,41 +4875,93 @@ html[data-rs="a"] .rs-ppl{display:none}
  function hat(i){return '<button type="button" class="hu-sb" data-i="'+i+'" aria-label="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'" title="'+(NL?'Uitleg en bronnen':'Explanation and sources')+'">'+HAT+'</button>'}
  var ICO={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',shield:'<path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3z"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z"/>'};
  var T=NL?{
-  b:{h:'<em>Na deze cijfers denk je misschien:</em>Dan maar geen rokers meer aanwerven?<br><span>Zo eenvoudig is het niet.</span>',pts:[['search','Goeie mensen vinden is al moeilijk genoeg.'],['shield','Naar roken vraag je in principe niet eens.'],['star','En je wil geen sterke kracht laten liggen.']],end:'De betere keuze: <b>een kleine extra investering,</b> zodat die medewerker <span>optimaal kan presteren.</span>'},
-  c:{h:'<em>Goeie mensen vind je niet zomaar.</em>Laat ze niet liggen<br><span>omdat ze roken.</span>',sub:'Je investeert al in aanwerven en inwerken. Met een kleine extra investering haal je er alles uit, voor je medewerker én voor je organisatie.',
-     ch:[['1','Aanwerven en inwerken','Investering','#9aa5b2'],['+','Een kleine extra investering','Investering','#F1714D'],['♥','Gezondheid, energie en budget','Je medewerker','#55c7c7'],['↑','Optimaal presteren','Je organisatie','#8AD26B'],['∞','Loyaliteit','Je organisatie','#8AD26B'],['≡','Stabiliteit','Je organisatie','#B9DD37']]},
-  d:{h:'<em>Je investeert al in elke nieuwe medewerker.</em>Haal er <span>alles uit.</span>',mid:'Een kleine extra investering',l:['Voor je organisatie',['Optimaal presteren','Loyaliteit','Stabiliteit']],r:['Voor je medewerker',['Gezondheid','Energie','Budget']],fn:'Rokers weigeren is geen oplossing: naar roken vraag je in principe niet, en je mist er sterke mensen mee.'},
-  why:{h:'<em>En je huidige medewerkers?</em>Stoppen is geen kwestie<br>van wilskracht.',p:'Het is een verslaving. Aan een product dat <span>ontworpen is om hen vast te houden.</span>',lp:['Sigaret','Voelt als rust','Nicotine zakt','Onrust en drang'],ct:['± 2 uur','en het begint opnieuw']},
+  hr:{h:'<em>Goeie mensen vind je niet zomaar.</em>Laat ze niet links liggen<br><span>omdat ze roken.</span>',sub:'Je investeert al in aanwerven en inwerken. Met een kleine extra investering help je hen om op hun best te zijn: gezonder, met meer energie en meer budget. Dat voel je ook in je organisatie.',
+     ch:[['1','Aanwerven en inwerken','Investering','#F1714D'],['+','Een kleine extra investering','Investering','#F1714D'],['♥','Gezondheid, energie en budget','Je medewerker','#55c7c7'],['↑','Optimaal presteren','Je organisatie','#8AD26B'],['∞','Loyaliteit','Je organisatie','#8AD26B'],['≡','Stabiliteit','Je organisatie','#B9DD37']],
+     inv:'Jij investeert',me:['Je medewerker',['Gezondheid','Energie','Budget']],or:['Je organisatie',['Optimaal presteren','Loyaliteit','Stabiliteit']],chap:'Op je mensen'},
+  wy:{h:'<em>En je huidige medewerkers?</em>Stoppen is geen kwestie van wilskracht.',p:'Het is een verslaving. Aan een product dat <span>ontworpen is om hen vast te houden.</span>',
+     lp:['Sigaret','Voelt als rust','Nicotine zakt','Onrust en drang'],ag:'en het begint opnieuw',life:'levenslang.',hrs:['','8 uur','6 uur','5 uur','±\u00a02 uur'],
+     ax:'Rust en focus',nr:'Niet-roker',rk:'Roker',il:'Vereenvoudigd',
+     cap:['Bij een niet-roker blijven <b>rust en focus</b> op een normaal niveau.','De eerste sigaret geeft een kleine kick. Dan zakt de nicotine, en rust en focus zakken mee: <b>onder normaal.</b>','Elke volgende sigaret brengt je alleen <b>terug naar normaal.</b> Roken en vapen geeft je het gevoel van een niet-roker.','Zoals te krappe schoenen: ’s ochtends aan, ’s avonds uit. Dat uitdoen voelt goed. <b>Maar het is geen rust.</b>','Hoe langer je rookt, hoe sneller het terugkomt: van 8 uur naar <b>±&nbsp;2 uur.</b> En je raakt niet meer tot normaal. Dus rook je meer.'],
+     src:'Bronnen: Parrott 1999, DiFranza 2006',play:'Afspelen',pause:'Pauzeren',step:'Stap'},
   r:{h:'<em>Eerst je mensen.</em>Na de laatste sigaret<br><span>begint het herstel meteen.</span>',
      tl:[['20','min.','Hartslag en bloeddruk dalen.'],['12','uur','Het koolmonoxidegehalte in het bloed is weer normaal.'],['48','uur','Smaak en geur beginnen te herstellen.'],['2-12','weken','Betere bloedsomloop. De longen werken beter.'],['1-9','mnd.','Minder hoesten, minder kortademig.'],['1','jaar','Het risico op hart- en vaatziekten is ongeveer gehalveerd.'],['5-15','jaar','Het risico op een beroerte is dat van een niet-roker.'],['10','jaar','Het risico op longkanker is ongeveer gehalveerd.'],['15','jaar','Het risico op hart- en vaatziekten is dat van een niet-roker.']],
      cards:[['Gezondheid','1 jaar','en het risico op hart- en vaatziekten is ongeveer gehalveerd.',11],['Energie','2-12 weken','en adem en conditie gaan merkbaar vooruit.',11],['Budget','± €235','per maand blijft in hun eigen zak. Wat een gemiddelde roker nu aan sigaretten uitgeeft.',0]],
      src:'Bronnen: WHO, NHS',next:'<span>En voor je organisatie?</span>'}
  }:{
-  b:{h:'<em>After these numbers you might think:</em>Then we just stop hiring smokers?<br><span>It is not that simple.</span>',pts:[['search','Good people are hard enough to find.'],['shield','In principle you do not even ask about smoking.'],['star','And you do not want to pass on a strong hire.']],end:'The better choice: <b>a small extra investment,</b> so that employee <span>can perform at their best.</span>'},
-  c:{h:'<em>Good people are hard to find.</em>Do not pass on them<br><span>because they smoke.</span>',sub:'You already invest in hiring and onboarding. With a small extra investment you get everything out of it, for your employee and for your organisation.',
-     ch:[['1','Hiring and onboarding','Investment','#9aa5b2'],['+','A small extra investment','Investment','#F1714D'],['♥','Health, energy and budget','Your employee','#55c7c7'],['↑','Performing at their best','Your organisation','#8AD26B'],['∞','Loyalty','Your organisation','#8AD26B'],['≡','Stability','Your organisation','#B9DD37']]},
-  d:{h:'<em>You already invest in every new hire.</em>Get <span>everything out of it.</span>',mid:'A small extra investment',l:['For your organisation',['Top performance','Loyalty','Stability']],r:['For your employee',['Health','Energy','Budget']],fn:'Turning smokers away is no solution: in principle you do not ask about smoking, and you would miss strong people.'},
-  why:{h:'<em>And your current employees?</em>Quitting is not a matter<br>of willpower.',p:'It is an addiction. To a product that <span>was designed to hold on to them.</span>',lp:['Cigarette','Feels like calm','Nicotine drops','Unrest and urge'],ct:['± 2 hours','and it starts again']},
+  hr:{h:'<em>Good people are hard to find.</em>Do not pass them over<br><span>because they smoke.</span>',sub:'You already invest in hiring and onboarding. With a small extra investment you help them be at their best: healthier, with more energy and more money left. Your organisation feels it too.',
+     ch:[['1','Hiring and onboarding','Investment','#F1714D'],['+','A small extra investment','Investment','#F1714D'],['♥','Health, energy and budget','Your employee','#55c7c7'],['↑','Performing at their best','Your organisation','#8AD26B'],['∞','Loyalty','Your organisation','#8AD26B'],['≡','Stability','Your organisation','#B9DD37']],
+     inv:'You invest',me:['Your employee',['Health','Energy','Budget']],or:['Your organisation',['Top performance','Loyalty','Stability']],chap:'On your people'},
+  wy:{h:'<em>And your current employees?</em>Quitting is not a matter of willpower.',p:'It is an addiction. To a product that <span>was designed to hold on to them.</span>',
+     lp:['Cigarette','Feels like calm','Nicotine drops','Unrest and urge'],ag:'and it starts again',life:'for life.',hrs:['','8 hours','6 hours','5 hours','±\u00a02 hours'],
+     ax:'Calm and focus',nr:'Non-smoker',rk:'Smoker',il:'Simplified',
+     cap:['For a non-smoker, <b>calm and focus</b> stay at a normal level.','The first cigarette gives a small kick. Then nicotine drops, and calm and focus drop with it: <b>below normal.</b>','Every next cigarette only brings you <b>back to normal.</b> Smoking and vaping give you the feeling of a non-smoker.','Like shoes that are too tight: on in the morning, off at night. Taking them off feels good. <b>But it is not calm.</b>','The longer you smoke, the faster it comes back: from 8 hours to <b>±&nbsp;2 hours.</b> And you no longer reach normal. So you smoke more.'],
+     src:'Sources: Parrott 1999, DiFranza 2006',play:'Play',pause:'Pause',step:'Step'},
   r:{h:'<em>Your people first.</em>After the last cigarette<br><span>recovery starts right away.</span>',
      tl:[['20','min','Heart rate and blood pressure drop.'],['12','hours','Carbon monoxide in the blood is back to normal.'],['48','hours','Taste and smell start to recover.'],['2-12','weeks','Better circulation. The lungs work better.'],['1-9','months','Less coughing, less short of breath.'],['1','year','The risk of heart disease is about half.'],['5-15','years','The risk of stroke is that of a non-smoker.'],['10','years','The risk of lung cancer is about half.'],['15','years','The risk of heart disease is that of a non-smoker.']],
      cards:[['Health','1 year','and the risk of heart disease is about half.',11],['Energy','2-12 weeks','and breath and fitness clearly improve.',11],['Budget','± €235','a month stays in their own pocket. What an average smoker now spends on cigarettes.',0]],
      src:'Sources: WHO, NHS',next:'<span>And for your organisation?</span>'}};
  var VAB=function(id,ks,cur){return '<div class="vab" data-k="'+id+'" role="group" aria-label="Variant">'+ks.map(function(k){return '<button type="button" data-v="'+k+'"'+(k===cur?' class="on"':'')+'>'+k.toUpperCase()+'</button>'}).join('')+'</div>'};
  function pick(k,ks,def){var v=def;try{v=(location.search.match(new RegExp('[?&]'+k+'=('+ks.join('|')+')'))||[])[1]||localStorage.getItem('btr-'+k)||def}catch(e){}return ks.indexOf(v)<0?def:v}
- // 1 · hiring + why it is not willpower, before the impact tiles
- var hu=document.getElementById('human');if(!hu)return;
- var hr=document.createElement('section');hr.className='hr';hr.id='hire';hr.setAttribute('aria-label',NL?'Aanwerven':'Hiring');
- var h='';
- h+='<div class="hr-s hr-v hr-b"><h2 class="hr-h rv">'+T.b.h+'</h2><div class="hr-pts">'+T.b.pts.map(function(p,i){return '<div class="hr-pt rv" style="--d:'+(.25+i*.15)+'s"><i><svg viewBox="0 0 24 24">'+ICO[p[0]]+'</svg></i><p>'+p[1]+'</p></div>'}).join('')+'</div><p class="hr-end rv" style="--d:.8s">'+T.b.end+'</p><div class="hr-foot rv" style="--d:1s">'+hat(10)+'</div></div>';
- h+='<div class="hr-s hr-v hr-c"><h2 class="hr-h rv">'+T.c.h+'</h2><p class="hr-p rv" style="--d:.2s">'+T.c.sub+'</p><div class="hr-ch">'+T.c.ch.map(function(n,i){return '<div class="hr-n" style="--c:'+n[3]+';--d:'+(.5+i*.5)+'s"><i>'+n[0]+'</i><b>'+n[1]+'</b><small>'+n[2]+'</small></div>'}).join('')+'</div><div class="hr-foot rv" style="--d:3.6s">'+hat(10)+'</div></div>';
- h+='<div class="hr-s hr-v hr-d"><h2 class="hr-h rv">'+T.d.h+'</h2><div class="hr-ww"><div class="hr-wc rv" style="--d:.5s"><h3>'+T.d.l[0]+'</h3><ul>'+T.d.l[1].map(function(x){return '<li><i></i>'+x+'</li>'}).join('')+'</ul></div><div class="hr-wm rv" style="--d:.25s"><i>+</i>'+T.d.mid+'</div><div class="hr-wc me rv" style="--d:.7s"><h3>'+T.d.r[0]+'</h3><ul>'+T.d.r[1].map(function(x){return '<li><i></i>'+x+'</li>'}).join('')+'</ul></div></div><div class="hr-foot rv" style="--d:1s">'+hat(10)+'<p class="hr-fn" style="margin:0">'+T.d.fn+'</p></div></div>';
- var pos=[[50,0],[100,50],[50,100],[0,50]];
- h+='<div class="hr-s hr-why"><div class="hr-in"><div><h2 class="hr-h rv">'+T.why.h+'</h2><p class="hr-p rv" style="--d:.3s">'+T.why.p+'</p><div class="hr-foot rv" style="--d:.6s">'+hat(12)+'</div></div><div class="hr-lp rv" style="--d:.4s" aria-hidden="true"><svg class="rg" viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="50"/><circle class="hr-run" cx="50" cy="50" r="50" transform="rotate(-90 50 50)"/></svg>'+T.why.lp.map(function(l,i){return '<span class="lb" style="left:'+(12+pos[i][0]*.76)+'%;top:'+(12+pos[i][1]*.76)+'%;--d:'+(i*2)+'s">'+l+'</span>'}).join('')+'<div class="ct">'+T.why.ct[0]+'<small>'+T.why.ct[1]+'</small></div></div></div></div>';
- hr.innerHTML=VAB('hu',['a','b','c','d'],'')+h;
- hu.parentNode.insertBefore(hr,hu);
- hu.insertAdjacentHTML('afterbegin',VAB('hu',['a','b','c','d'],''));
- function setHU(v){H.dataset.hu=v;[].forEach.call(document.querySelectorAll('.vab[data-k="hu"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});if(window.btrHuText)btrHuText(v);try{localStorage.setItem('btr-hu',v)}catch(e){}}
- setHU(pick('hu',['a','b','c','d'],'b'));
+ // 1 · chapter "On your people": hiring (variants on C) + why it is not willpower (variants), before the impact tiles
+ var hu=document.getElementById('human'),hr=document.getElementById('hire');if(!hu||!hr)return;
+ var HR=T.hr,W=T.wy,h='';
+ h+='<div class="hr-chap" aria-hidden="true"><i></i>'+HR.chap+'</div>'+VAB('hr',['a','b','c'],'');
+ var head='<h2 class="hr-h rv">'+HR.h+'</h2><p class="hr-p rv" style="--d:.2s">'+HR.sub+'</p>';
+ h+='<div class="hr-s hr-v hr-a">'+head+'<div class="hr-ch">'+HR.ch.map(function(n,i){return '<div class="hr-n" style="--c:'+n[3]+';--d:'+(.5+i*.5)+'s"><i>'+n[0]+'</i><b>'+n[1]+'</b><small>'+n[2]+'</small></div>'}).join('')+'</div><div class="hr-foot rv" style="--d:3.4s">'+hat(10)+'</div></div>';
+ h+='<div class="hr-s hr-v hr-b">'+head+'<div class="hr-fk"><div class="hr-inv rv" style="--d:.4s"><small>'+HR.inv+'</small>'+HR.ch.slice(0,2).map(function(n){return '<div class="hr-iv"><i>'+n[0]+'</i>'+n[1]+'</div>'}).join('')+'</div>'+
+   '<svg class="hr-fork" viewBox="0 0 90 260" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 130 C45 130 45 60 90 60" stroke="#55c7c7"/><path pathLength="1" d="M0 130 C45 130 45 200 90 200" stroke="#8AD26B"/></svg>'+
+   '<div class="hr-out"><div class="hr-oc me rv" style="--d:1.4s"><h3>'+HR.me[0]+'</h3><div class="hr-chips">'+HR.me[1].map(function(x){return '<b>'+x+'</b>'}).join('')+'</div></div><div class="hr-oc or rv" style="--d:2s"><h3>'+HR.or[0]+'</h3><div class="hr-chips">'+HR.or[1].map(function(x,i){return (i?'<em>→</em>':'')+'<b>'+x+'</b>'}).join('')+'</div></div></div></div><div class="hr-foot rv" style="--d:2.4s">'+hat(10)+'</div></div>';
+ h+='<div class="hr-s hr-v hr-c"><div class="hr-two"><div>'+head+'<div class="hr-foot rv" style="--d:.6s">'+hat(10)+'</div></div><ul class="hr-vl">'+HR.ch.map(function(n,i){return '<li style="--c:'+n[3]+';--d:'+(.5+i*.45)+'s"><i>'+n[0]+'</i><div><b>'+n[1]+'</b><small>'+n[2]+'</small></div></li>'}).join('')+'</ul></div></div>';
+ // the chart: non-smoker flat, smoker in cycles that come back faster and lower (simplified, after Parrott 1999 and DiFranza 2006)
+ var CY=[[120,72,130],[90,90,136],[75,90,142],[60,98,147],[45,106,152],[30,112,157],[30,118,161],[30,123,165],[30,127,169]],HL=['8u','6u','5u','4u','3u','2u','2u','2u','2u'];
+ if(!NL)HL=['8h','6h','5h','4h','3h','2h','2h','2h','2h'];
+ var NY=90,x=70,y=NY,segs=[[],[],[],[]],stg=[1,2,2,4,4,4,4,4,4],cks='',hls='',pks='';
+ CY.forEach(function(c,k){var w=c[0],xp=x+Math.max(10,w*.14),xd=x+w;var d='M'+x+' '+y+' C'+(x+(xp-x)*.5)+' '+y+' '+(xp-(xp-x)*.35)+' '+c[1]+' '+xp+' '+c[1]+' C'+(xp+(xd-xp)*.3)+' '+c[1]+' '+(xd-(xd-xp)*.45)+' '+c[2]+' '+xd+' '+c[2];
+   segs[stg[k]-1].push({d:d,k:k});cks+='<circle class="ck" data-s="'+stg[k]+'" cx="'+x+'" cy="'+y+'" r="4"/>';hls+='<text class="hl" data-s="'+stg[k]+'" x="'+(x+w/2)+'" y="236" text-anchor="middle">'+HL[k]+'</text>';
+   if(k===1||k===2)pks+='<circle class="pk" cx="'+xp+'" cy="'+c[1]+'" r="9"/>';x=xd;y=c[2]});
+ var ZD='M70 '+NY+segs.map(function(g){return g.map(function(sg){return sg.d.replace(/^M[^C]*/,' ')}).join('')}).join('')+' L'+x+' '+NY+' Z';
+ function chart(){var o='<div class="wy-ch"><span class="il">'+W.il+'</span><svg viewBox="0 0 680 250" aria-hidden="true"><line class="ax" x1="40" y1="20" x2="40" y2="215"/><line class="ax" x1="40" y1="215" x2="660" y2="215"/>'+
+   '<text x="30" y="118" transform="rotate(-90 30 118)" text-anchor="middle">'+W.ax+'</text><path class="zone" d="'+ZD+'"/>'+
+   '<line class="nr" pathLength="1" x1="70" y1="'+NY+'" x2="660" y2="'+NY+'"/><text class="tn" x="660" y="'+(NY-10)+'" text-anchor="end">'+W.nr+'</text>'+
+   '<path class="sg" data-s="1" pathLength="1" d="M48 '+NY+' H70"/>'+segs.map(function(g,gi){return g.map(function(sg){return '<path class="sg" data-s="'+(gi+1)+'" pathLength="1" d="'+sg.d+'"/>'}).join('')}).join('')+cks+pks+hls+
+   '<text class="tr" data-s="4" x="'+(x+6)+'" y="'+(y+4)+'">'+W.rk+'</text></svg></div>';return o}
+ var RG='<svg class="rg" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="50"/><circle class="run" cx="50" cy="50" r="50" transform="rotate(-90 50 50)"/></svg>';
+ var CT='<span class="wy-hrs"></span><span class="wy-ag">'+W.ag+'</span><span class="wy-life">'+W.life+'</span>';
+ function lbs(ins){return W.lp.map(function(l,i){var a=(45+90*i)*Math.PI/180,px=50+50*Math.sin(a),py=50-50*Math.cos(a);return '<span class="lb" style="left:'+(ins+px*(100-2*ins)/100).toFixed(1)+'%;top:'+(ins+py*(100-2*ins)/100).toFixed(1)+'%;animation-delay:calc(var(--cd,8s) * '+(i/4+.125)+')">'+l+'</span>'}).join('')}
+ var cap='<p class="wy-cap" aria-live="polite"></p>',foot='<div class="wy-foot">'+hat(12)+'<span>'+W.src+'</span></div>';
+ var wyA='<div class="wy-v wy-a"><div class="wy-lp">'+RG+lbs(14)+'<div class="ct">'+CT+'</div></div>'+chart()+cap+'</div>';
+ var wyB='<div class="wy-v wy-b"><div class="wy-txt"><div><h2 class="wy-h">'+W.h+'</h2><p class="wy-p">'+W.p+'</p></div>'+cap+'<div class="wy-out">'+CT+'</div>'+foot+'</div><div class="wy-cir">'+RG+lbs(8)+'<div class="wy-in">'+chart()+'</div></div></div>';
+ var wyC='<div class="wy-v wy-c">'+cap+'<div class="wy-mini">'+RG+'<div class="ct">'+CT+'</div></div>'+chart()+'</div>';
+ var STEPS=W.cap.length;
+ h+='<div class="wy" id="wy">'+VAB('wy',['a','b','c'],'')+'<div class="wy-hd"><h2 class="wy-h">'+W.h+'</h2><p class="wy-p">'+W.p+'</p></div>'+wyA+wyB+wyC+
+   '<div class="wy-hd2">'+foot+'</div><div class="hl-ctrl wy-ctl"><div class="s-segs" role="tablist" aria-label="'+W.step+'">'+W.cap.map(function(c,i){return '<button type="button" role="tab" aria-label="'+W.step+' '+(i+1)+'" data-i="'+i+'"></button>'}).join('')+'</div>'+
+   '<button type="button" class="wy-pp" aria-label="'+W.pause+'"><svg class="i-pa" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="i-pl" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg></button></div></div>';
+ hr.innerHTML=h;
+ // the story engine
+ var wy=document.getElementById('wy'),seg=wy.querySelectorAll('.wy-ctl .s-segs button'),pp=wy.querySelector('.wy-pp'),st=-1,t0=0,raf=0,playing=true,started=false,DUR=[4200,5200,5200,5600,6400],CD=[8,8,6,5,2.6];
+ function setStep(n,fromUser){n=Math.max(0,Math.min(STEPS-1,n));var prev=st;st=n;
+   for(var k=0;k<STEPS;k++)wy.classList.toggle('s'+k,k===n);
+   wy.style.setProperty('--cd',CD[n]+'s');
+   [].forEach.call(wy.querySelectorAll('.sg,.ck,.hl,.tr'),function(e){e.classList.toggle('on',+e.dataset.s<=n&&n>0)});
+   [].forEach.call(wy.querySelectorAll('.nr'),function(e){e.classList.add('on')});
+   [].forEach.call(seg,function(b,k){b.setAttribute('aria-selected',k===n?'true':'false');b.classList.toggle('done',k<n);b.style.setProperty('--p',k<n?1:0)});
+   [].forEach.call(wy.querySelectorAll('.wy-cap,.wy-hrs'),function(e){e.classList.add('sw')});
+   setTimeout(function(){[].forEach.call(wy.querySelectorAll('.wy-cap'),function(e){e.innerHTML=W.cap[n];e.classList.remove('sw')});[].forEach.call(wy.querySelectorAll('.wy-hrs'),function(e){e.textContent=W.hrs[n]||'';e.classList.remove('sw')})},prev<0?0:330);
+   t0=performance.now();if(arw)arw(n>0,n<STEPS-1)}
+ function loop(now){raf=0;if(!playing)return;var p=Math.min(1,(now-t0)/DUR[st]);if(seg[st])seg[st].style.setProperty('--p',p.toFixed(3));
+   if(p>=1){if(st<STEPS-1){setStep(st+1)}else{setPlay(false);return}}raf=requestAnimationFrame(loop)}
+ function setPlay(v){playing=v;wy.classList.toggle('paused',!v);pp.setAttribute('aria-label',v?W.pause:W.play);if(v){if(st>=STEPS-1&&performance.now()-t0>DUR[st])setStep(0);t0=performance.now()-(parseFloat(seg[st]&&seg[st].style.getPropertyValue('--p'))||0)*DUR[st];if(!raf)raf=requestAnimationFrame(loop)}}
+ var arw=window.btrArrows?btrArrows(wy.querySelector('.wy-ctl'),pp,function(){setStep(st-1);if(playing){t0=performance.now()}},function(){setStep(st+1);if(playing){t0=performance.now()}}):null;
+ pp.addEventListener('click',function(){setPlay(!playing)});
+ [].forEach.call(seg,function(b){b.addEventListener('click',function(){setStep(+b.dataset.i);t0=performance.now();if(playing&&!raf)raf=requestAnimationFrame(loop)})});
+ setStep(0);wy.classList.add('paused');playing=false;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){setStep(STEPS-1)}
+ else if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;setStep(0);setPlay(true)}})},{threshold:.5}).observe(wy)}
+ hu.querySelectorAll('.vab').forEach&&[].forEach.call(hu.querySelectorAll('.vab'),function(v){v.remove()});
+ if(window.btrHuText)btrHuText('n');
+ function setHR(v){H.dataset.hr=v;[].forEach.call(document.querySelectorAll('.vab[data-k="hr"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-hr',v)}catch(e){}}
+ function setWY(v){H.dataset.wy=v;[].forEach.call(document.querySelectorAll('.vab[data-k="wy"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-wy',v)}catch(e){}}
+ setHR(pick('hr',['a','b','c'],'a'));setWY(pick('wy',['a','b','c'],'a'));
  // 2 · the people's recovery, before "You invest in results"
  var res=document.querySelector('.ap-res');
  if(res){var R=T.r,p=document.createElement('div');p.className='rs-ppl';
@@ -4846,9 +4982,69 @@ html[data-rs="a"] .rs-ppl{display:none}
  }
  function setRS(v){H.dataset.rs=v;[].forEach.call(document.querySelectorAll('.vab[data-k="rs"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-rs',v)}catch(e){}}
  setRS(pick('rs',['a','b','c'],'b'));
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vab[data-k] button');if(!b)return;var k=b.parentNode.dataset.k;if(k==='hu')setHU(b.dataset.v);else if(k==='rs')setRS(b.dataset.v)});
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vab[data-k] button');if(!b)return;var k=b.parentNode.dataset.k;if(k==='hr')setHR(b.dataset.v);else if(k==='wy')setWY(b.dataset.v);else if(k==='rs')setRS(b.dataset.v)});
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.35});[].forEach.call(hr.querySelectorAll('.hr-s'),function(s){io.observe(s)})}
  else [].forEach.call(hr.querySelectorAll('.hr-s'),function(s){s.classList.add('on')});
+})();
+</script>
+<style>
+/* 11 dec 17u (Glenn): the "39 in 100" block as the first, wider tile of the row (saves a page); filled dots that are dimmed instead of rings; in % */
+#human{position:relative}
+#human>.vab{position:absolute;top:calc(var(--nav,64px) + 14px);right:clamp(16px,3vw,40px);z-index:8}
+.hu-fw{display:none}
+html[data-fw="b"] .hu-fw.fb,html[data-fw="c"] .hu-fw.fc{display:flex}
+html[data-fw="b"] #hu-few,html[data-fw="c"] #hu-few{display:none}
+.hu-t.hu-fw{flex-basis:clamp(420px,38vw,560px);background:radial-gradient(90% 120% at 0% 100%,rgba(85,199,199,.18) 0%,rgba(85,199,199,0) 60%),linear-gradient(135deg,#123a44 0%,#152c38 60%,#18232f 100%);border-color:rgba(85,199,199,.2)}
+.fw-top{height:var(--hph,210px);display:flex;align-items:center;justify-content:center;padding:18px 26px 0;box-sizing:border-box}
+.fw-dots{display:grid;grid-template-columns:repeat(20,1fr);gap:min(6px,.8vh);width:100%;max-width:460px}
+.fw-dots i{aspect-ratio:1;border-radius:50%;background:rgba(245,245,247,.10);transition:background .6s ease,box-shadow .6s ease,transform .6s ease;transition-delay:var(--d)}
+.hu-fw.on .fw-dots i.w{background:rgba(245,245,247,.42)}
+.hu-fw.on .fw-dots i.k{background:#55c7c7;box-shadow:0 0 12px rgba(85,199,199,.7);transform:scale(1.15)}
+.fw-nums{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fw-n b{display:block;font:800 calc(44*var(--ux,1px))/1.05 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7}
+.fw-n.k b{color:#55c7c7}
+.fw-n p{margin:10px 0 0;display:flex;gap:9px;align-items:flex-start;font:600 15px/1.4 Manrope,sans-serif;color:#c9d0d8}
+.fw-n p i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:4px;background:rgba(245,245,247,.42)}
+.fw-n.k p i{background:#55c7c7;box-shadow:0 0 10px rgba(85,199,199,.6)}
+.fw-o{margin-top:10px;font:600 13px/1.4 Manrope,sans-serif;color:#8a95a3;display:flex;gap:9px;align-items:center}
+.fw-o i{width:10px;height:10px;border-radius:50%;background:rgba(245,245,247,.10);flex:none}
+/* C · two bars instead of dots */
+.fw-bars{width:100%;display:flex;flex-direction:column;gap:22px}
+.fw-bar span{display:block;font:700 13px Manrope,sans-serif;color:#9aa5b2;margin-bottom:8px}
+.fw-bar div{position:relative;height:22px;border-radius:99px;background:rgba(245,245,247,.08);overflow:hidden}
+.fw-bar div i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:rgba(245,245,247,.55);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.fw-bar.k div i{background:#55c7c7;box-shadow:0 0 14px rgba(85,199,199,.7);transition-delay:1.6s}
+.hu-fw.on .fw-bar div i{width:var(--w)}
+.fw-bar.k div i{min-width:0}
+.hu-fw.on .fw-bar.k div i{min-width:10px}
+/* the turn moves to the arrow row */
+.hu-nav .hu-turn.in-nav{border:0;flex:1;display:flex;align-items:center;justify-content:flex-end;gap:24px;padding:0;margin-left:24px;opacity:1;transform:none}
+.hu-nav .hu-turn.in-nav p{font-size:clamp(20px,calc(2*var(--vu)),28px);max-width:none}
+.hu-nav .hu-turn.in-nav .hu-cta{flex:none}
+@media (max-width:760px){.hu-t.hu-fw{flex-basis:86vw}.hu-nav .hu-turn.in-nav{flex-direction:column;align-items:flex-start;margin:16px 0 0}.hu-nav{flex-wrap:wrap}}
+</style>
+<script>
+(function(){var hu=document.getElementById('human'),row=document.getElementById('hu-row'),few=document.getElementById('hu-few');if(!hu||!row||!few)return;
+ var NL=/^nl/.test(document.documentElement.lang),H=document.documentElement;
+ var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
+ var T=NL?{a:['39%','wil stoppen binnen het jaar.'],b:['1 à 2%','houdt het op eigen kracht een jaar vol.'],o:'wil niet binnen het jaar stoppen',bar:['Wil stoppen binnen het jaar','Houdt het alleen een jaar vol'],hat:'Uitleg en bronnen'}
+  :{a:['39%','want to quit within the year.'],b:['1 to 2%','make it a year on their own.'],o:'do not plan to quit within the year',bar:['Want to quit within the year','Make it a year alone'],hat:'Explanation and sources'};
+ // dots: 2 that make it (turquoise), 37 more that want to quit (dimmed white), 61 that do not (dark); filled, no rings
+ var d='';for(var i=0;i<100;i++){var c=i<2?'k':i<39?'w':'';d+='<i class="'+c+'" style="--d:'+((i%20)*.02+Math.floor(i/20)*.06).toFixed(2)+'s"></i>'}
+ var hat='<button type="button" class="hu-sb" data-i="9" aria-label="'+T.hat+'" title="'+T.hat+'">'+HAT+'</button>';
+ var nums='<div class="fw-nums"><div class="fw-n"><b>'+T.a[0]+'</b><p><i></i>'+T.a[1]+'</p></div><div class="fw-n k"><b>'+T.b[0]+'</b><p><i></i>'+T.b[1]+'</p></div></div>';
+ var fb='<article class="hu-t hu-fw fb"><div class="fw-top"><div class="fw-dots" aria-hidden="true">'+d+'</div></div><div class="hu-b">'+nums+'<div class="fw-o"><i></i>'+T.o+'</div>'+hat+'</div></article>';
+ var fc='<article class="hu-t hu-fw fc"><div class="fw-top"><div class="fw-bars" aria-hidden="true"><div class="fw-bar"><span>'+T.bar[0]+'</span><div><i style="--w:39%"></i></div></div><div class="fw-bar k"><span>'+T.bar[1]+'</span><div><i style="--w:1.5%"></i></div></div></div></div><div class="hu-b">'+nums+hat+'</div></article>';
+ row.insertAdjacentHTML('afterbegin',fb+fc);
+ hu.insertAdjacentHTML('afterbegin','<div class="vab" data-k="fw" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button></div>');
+ var turn=few.querySelector('.hu-turn'),nav=hu.querySelector('.hu-nav');
+ function setFW(v){H.dataset.fw=v;[].forEach.call(hu.querySelectorAll('.vab[data-k="fw"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});
+  if(turn&&nav){if(v==='a'){few.appendChild(turn);turn.classList.remove('in-nav')}else{nav.appendChild(turn);turn.classList.add('in-nav','on')}}
+  row.scrollLeft=0;try{localStorage.setItem('btr-fw',v)}catch(e){}window.dispatchEvent(new Event('resize'))}
+ var v='b';try{v=(location.search.match(/[?&]fw=(a|b|c)/)||[])[1]||localStorage.getItem('btr-fw')||'b'}catch(e){}setFW(v);
+ hu.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vab[data-k="fw"] button');if(b)setFW(b.dataset.v)});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.4});[].forEach.call(row.querySelectorAll('.hu-fw'),function(t){io.observe(t)})}
+ else [].forEach.call(row.querySelectorAll('.hu-fw'),function(t){t.classList.add('on')});
 })();
 </script>
 <!--/SV-->
@@ -5048,7 +5244,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
   {h:'Wil stoppen, lukt alleen zelden',p:['39 op 100 dagelijkse rokers in België wil binnen het jaar stoppen.','Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.','Zo houdt maar 1 à 2 op 100 het op eigen kracht een jaar vol.'],s:['Sciensano, Gezondheidsenquête 2023-24','Hughes e.a., Addiction 2004']},
   {h:'Rokers niet meer aanwerven?',p:['Bij een sollicitatie vraag je in principe niet naar het privéleven van een kandidaat, tenzij het relevant is voor de functie. Roken hoort daar meestal niet bij.','Wie rokers uitsluit, sluit ook sterke kandidaten uit. En goeie mensen vinden is al moeilijk genoeg.','Een kleine extra investering na de aanwerving levert meer op: een medewerker die gezonder, energieker en loyaler is.'],s:['Cao nr. 38 over werving en selectie, Nationale Arbeidsraad','Dit is geen juridisch advies.']},
   {h:'Na de laatste sigaret',p:['20 minuten: hartslag en bloeddruk dalen.','12 uur: het koolmonoxidegehalte in het bloed is weer normaal.','48 uur: smaak en geur beginnen te herstellen.','2 tot 12 weken: betere bloedsomloop, de longen werken beter.','1 tot 9 maanden: minder hoesten en minder kortademig.','1 jaar: het risico op hart- en vaatziekten is ongeveer gehalveerd.','5 tot 15 jaar: het risico op een beroerte is dat van een niet-roker.','10 jaar: het risico op longkanker is ongeveer gehalveerd.','15 jaar: het risico op hart- en vaatziekten is dat van een niet-roker.'],s:['Wereldgezondheidsorganisatie (WHO), gezondheidsvoordelen van stoppen','NHS, voordelen van stoppen met roken (smaak en geur)']},
-  {h:'De cirkel van nicotine',p:['Na ongeveer 2 uur is de helft van de nicotine in het bloed weg.','Zakt het niveau, dan komen onrust en drang. De volgende sigaret neemt die weg, en dat voelt als rust.','Zo houdt het product zichzelf in stand. Met wilskracht alleen doorbreek je die cirkel zelden.'],s:['Benowitz e.a., Handbook of Experimental Pharmacology 2009','Taylor e.a., BMJ 2014']}]
+  {h:'Waarom roken geen rust geeft',p:['Tussen twee sigaretten zakt de nicotine. Spanning en prikkelbaarheid nemen toe. Na ongeveer 2 uur is de helft van de nicotine in het bloed weg.','De volgende sigaret neemt die onrust weg. Wat voelt als rust, is terugkeren naar het normale gevoel van een niet-roker.','Wie verslaafd is, heeft nicotine nodig om zich normaal te voelen. Rokers melden gemiddeld meer stress dan niet-rokers.','Hoe langer en vaker iemand rookt, hoe sneller de ontwenning terugkomt: bij beginners na dagen, bij dagelijkse rokers na ongeveer 2 uur.','De grafiek is een vereenvoudigde weergave van dit mechanisme, geen meting van één persoon.'],s:['Parrott, American Psychologist 1999 (Does cigarette smoking cause stress?)','DiFranza e.a., Psychopharmacology 2006 (latentie tot ontwenning)','Benowitz e.a., Handbook of Experimental Pharmacology 2009']}]
  :[
   {h:'± €520 gross a month',p:['An average smoker smokes about 14 cigarettes a day (13.9).','At Belgian pack prices that is about €235 net a month.','To keep €235 net, an average Belgian employee needs about €520 gross.','So a pay rise of about €520 gross disappears every month. At today’s prices.'],s:['Sciensano, Health Interview Survey 2023-24 (cigarettes a day)','Belgian pack prices, 2026']},
   {h:'14 years of their life',p:['Smokers lose about 14 years of life expectancy on average.','Up to half of those who keep smoking die from it.'],s:['European Commission, Public Health']},
@@ -5062,7 +5258,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
   {h:'Wanting to quit, rarely making it alone',p:['39 in 100 daily smokers in Belgium want to quit within the year.','A quit attempt without help succeeds only 3 to 5 times in 100.','So only 1 to 2 in 100 make it a year on their own.'],s:['Sciensano, Health Interview Survey 2023-24','Hughes et al., Addiction 2004']},
   {h:'Stop hiring smokers?',p:['In a job interview you do not, in principle, ask about a candidate’s private life unless it matters for the job. Smoking usually does not.','Excluding smokers also excludes strong candidates. And good people are hard enough to find.','A small extra investment after hiring brings more: an employee who is healthier, has more energy and stays loyal.'],s:['Collective agreement no. 38 on recruitment and selection, National Labour Council (Belgium)','This is not legal advice.']},
   {h:'After the last cigarette',p:['20 minutes: heart rate and blood pressure drop.','12 hours: carbon monoxide in the blood is back to normal.','48 hours: taste and smell start to recover.','2 to 12 weeks: circulation improves, the lungs work better.','1 to 9 months: less coughing and less short of breath.','1 year: the risk of heart disease is about half.','5 to 15 years: the risk of stroke is that of a non-smoker.','10 years: the risk of lung cancer is about half.','15 years: the risk of heart disease is that of a non-smoker.'],s:['World Health Organization (WHO), health benefits of quitting','NHS, benefits of quitting smoking (taste and smell)']},
-  {h:'The nicotine loop',p:['After about 2 hours half of the nicotine in the blood is gone.','When the level drops, unrest and urge come. The next cigarette takes them away, and that feels like calm.','That is how the product keeps itself going. Willpower alone rarely breaks the loop.'],s:['Benowitz et al., Handbook of Experimental Pharmacology 2009','Taylor et al., BMJ 2014']}];
+  {h:'Why smoking does not bring calm',p:['Between two cigarettes nicotine drops. Tension and irritability rise. After about 2 hours half of the nicotine in the blood is gone.','The next cigarette takes that unrest away. What feels like calm is a return to the normal feeling of a non-smoker.','Dependent smokers need nicotine to feel normal. Smokers report more stress on average than non-smokers.','The longer and more often someone smokes, the sooner withdrawal returns: after days for beginners, after about 2 hours for daily smokers.','The chart is a simplified picture of this mechanism, not a measurement of one person.'],s:['Parrott, American Psychologist 1999 (Does cigarette smoking cause stress?)','DiFranza et al., Psychopharmacology 2006 (latency to withdrawal)','Benowitz et al., Handbook of Experimental Pharmacology 2009']}];
  var d=null;function build(){d=document.createElement('div');d.className='ozs hux';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   d.innerHTML='<div class="ozs-bg"></div><div class="ozs-in"><i class="ozs-grip"></i><button type="button" class="ozs-x" aria-label="'+(NL?'Sluiten':'Close')+'">×</button><div class="hux-c"></div></div>';document.body.appendChild(d);
   var cls=function(){d.classList.remove('on');document.documentElement.style.overflow=''};d.querySelector('.ozs-x').onclick=cls;d.querySelector('.ozs-bg').onclick=cls;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))cls()})}

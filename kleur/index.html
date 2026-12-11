@@ -1998,6 +1998,26 @@ button svg,button i,button img{pointer-events:none}
  .topnav .links .mcta svg rect:first-child{fill:#1b232e}
  .topnav .links{overscroll-behavior:contain}
 }
+
+/* 11 dec (Glenn): variant B round 2 — title bigger on three lines left; cost with its three numbers as one whole right; the time strip lower; no photo until you open the stories */
+@media (min-width:761px){
+ .impact.vb .org{grid-template-areas:"q big" "q per" "q tiles" "q cta" "chart chart" "ticks ticks" "hint hint";align-items:start}
+ .impact.vb .org .q{align-self:center;--h:clamp(44px,calc(5*var(--vu)),74px)}
+ .impact.vb .org{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .impact.vb .org .q{min-width:0}
+ .impact.vb .org .q .r1{display:block!important;max-width:6.4em;white-space:normal!important}
+ .impact.vb .org .q .w1{display:none}
+ .impact.vb .org .q .r2{white-space:nowrap}
+ .impact.vb .org-tiles{margin-top:clamp(22px,3.5vh,34px)!important;max-width:none}
+ .impact.vb .org-cta{margin-top:clamp(18px,3vh,28px)!important}
+ .impact.vb .org-chart{height:clamp(34px,5vh,48px);margin-top:clamp(56px,10vh,110px)}
+ .impact.vb:not(.st-on) .st-i{opacity:0!important;pointer-events:none!important}
+}
+html[lang^="nl"] .impact.vb .org .q .r1::after{content:" bij"}
+html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
+@media (max-width:760px){.impact.vb .org .q .w1{display:inline}.impact.vb .org .q .r1::after{content:none!important}}
+/* menu details */
+@media (max-width:760px){.mnav svg{margin-top:3px}.topnav .links .mcta{align-self:center;width:min(100%,360px)}}
 </style>
 </head>
 <body>
@@ -2126,7 +2146,7 @@ button svg,button i,button img{pointer-events:none}
   </div>
   <a class="vs-btn" href="#research">Dit is hoe we het doen <span aria-hidden="true">↓</span></a>
  </div>
- <div class="vs-rp" aria-hidden="true"><div class="vs-ring r4"><b>Hun omgeving</b></div><div class="vs-ring r3"><b>Hun gezin</b></div><div class="vs-ring r2"><b>Op het werk</b></div><div class="vs-ring r1"><b>Zichzelf</b></div><i class="vs-wave"></i><i class="vs-wave w2"></i></div>
+ <div class="vs-rp" aria-hidden="true"><div class="vs-ring r4"><b>Hun omgeving</b></div><div class="vs-ring r3"><b>Op het werk</b></div><div class="vs-ring r2"><b>Hun gezin</b></div><div class="vs-ring r1"><b>Zichzelf</b></div><i class="vs-wave"></i><i class="vs-wave w2"></i></div>
 </div></section>
 <section class="ap" id="research" aria-label="Onderzoek"></section>
 <section class="ap" id="approach" aria-label="Onze aanpak"></section>
@@ -2823,7 +2843,7 @@ button svg,button i,button img{pointer-events:none}
     var ly=scrollY;window.addEventListener('scroll',function(){if(Math.abs(scrollY-ly)>40&&nv.classList.contains('open'))set(false);if(!nv.classList.contains('open'))ly=scrollY},{passive:true})})();
   // 11 dec: A/B switch for slide 2 (remembered on this device; ?v=b also works)
   (function(){var im=$('impact'),w=document.querySelector('.vab');if(!im||!w)return;var v='a';try{v=localStorage.getItem('btr-v2')||'a'}catch(e){}if(/[?&]v=b/.test(location.search))v='b';if(/[?&]v=a/.test(location.search))v='a';
-    function set(x){v=x;im.classList.toggle('vb',x==='b');[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===x)});try{localStorage.setItem('btr-v2',x)}catch(e){}}
+    function set(x){v=x;im.classList.toggle('vb',x==='b');setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},30);[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===x)});try{localStorage.setItem('btr-v2',x)}catch(e){}}
     w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});set(v)})();
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
@@ -3411,6 +3431,8 @@ button svg,button i,button img{pointer-events:none}
       hint.style.right=(m?18:40)+'px';hint.style.top=(pcy-sz/2-(m?84:104))+'px';hint.classList.remove('lo');
       // 10 dec (Glenn): on desktop the hint sits low, on the line of '2. sleep door de tijd', so the eye goes from 2 to 3; the arrow points up to the photo
       if(!m){var oh=im.querySelector('.org-hint'),ir=im.getBoundingClientRect(),hr=oh&&oh.getBoundingClientRect();var ty=hr&&hr.height?hr.top-ir.top-6:H-170;hint.classList.add('lo');hint.style.top=Math.max(pcy+sz/2*.2,ty+30)+'px'}
+      // 11 dec (Glenn, variant B): the hint sits right above 'Verhalen' and points down to it
+      if(!m&&im.classList.contains('vb')){var gv=nav.querySelector('.grp.ver'),ir2=im.getBoundingClientRect(),vr=gv&&gv.getBoundingClientRect();if(vr&&vr.width){hint.classList.remove('lo');hint.style.right=Math.max(16,Math.round(ir2.right-vr.right))+'px';hint.style.top=Math.round(vr.top-ir2.top-hint.offsetHeight-6)+'px'}}
       if(m){ttl.style.top=(nv+14)+'px';tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px';sq.style.cssText='left:20px;right:20px;top:'+(pcy+sz/2+18)+'px'}
       else{var lx=Math.round(W*.06);ttl.style.left=lx+'px';ttl.style.top=(nv+Math.round((H-nv)*.12))+'px';ttl.style.maxWidth=Math.max(280,pcx-sz/2-lx-64)+'px';
         tx.style.cssText='left:'+(pcx-sz/2)+'px;top:'+(pcy-sz/2)+'px;width:'+sz+'px;height:'+sz+'px';

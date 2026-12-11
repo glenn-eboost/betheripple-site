@@ -2031,6 +2031,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 .vs-four span{font:500 15px/1.5 Manrope,sans-serif;color:rgba(255,255,255,.88)}
 .vs-org .vs-btn{margin-top:clamp(40px,7vh,64px)}
 @media (max-width:860px){.vs-org{margin-top:96px;padding-top:40px}.vs-four{grid-template-columns:1fr 1fr;gap:24px 18px}}
+
+.org-lp{display:none;font-style:normal}.org-per.yr .org-lp{display:inline}.org-per.yr>span,.org-per.yr>#o-per{display:none}.org-per.yr .org-ever{margin-left:0}
 </style>
 </head>
 <body>
@@ -2064,9 +2066,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 </section>
 
 <div class="iscene" id="iscene">
-<p class="grip-s"><span class="g1"><b>Nicotine</b> heeft meer grip op jouw organisatie dan je denkt.</span><span class="g2">Onzichtbaar. Maar jij betaalt de rekening.</span></p><section class="slide impact snap" id="impact" aria-labelledby="impact-t">
+<p class="grip-s"><span class="g1"><b>Nicotine</b> heeft meer grip op jouw organisatie dan je denkt.</span><span class="g2">Onzichtbaar. Maar jij betaalt de rekening.</span></p><section class="slide impact snap vb" id="impact" aria-labelledby="impact-t">
  <div class="imx" id="imx">
- <div class="vab" role="group" aria-label="Layout variant"><button type="button" data-v="a" class="on">A</button><button type="button" data-v="b">B</button></div>
  <div class="im-a" id="im-a">
  
  <div class="org">
@@ -2082,7 +2083,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     </span>
     <span class="who" id="who" aria-live="polite">medewerker.</span></span></h2>
   <div class="org-big" id="o-cost" aria-live="polite"></div>
-  <div class="org-per"><span>productiviteitsverlies na</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · elk jaar opnieuw</em></div>
+  <div class="org-per"><i class="org-lp">productiviteitsverlies</i><span>productiviteitsverlies na</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · elk jaar opnieuw</em></div>
   <div class="org-tiles">
    <button type="button" class="org-t infobtn" data-k="fte" aria-haspopup="dialog"><b><em id="o-fte"></em> <small>FTE</small></b><span>extra aanwerving</span></button>
    <button type="button" class="org-t infobtn" data-k="sick" aria-haspopup="dialog"><b><em id="o-sick"></em> <small>dagen</small></b><span>extra ziekteverzuim</span></button>
@@ -2769,6 +2770,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     return m<12?m+(m===1?' month':' months'):(m%12?Math.floor(m/12)+(m<24?' year ':' years ')+(m%12)+' mo':(m/12)+(m===12?' year':' years'))}
   function orgDraw(){var c=$('o-cost');if(!c)return;var n=S.n,m=S.m,fte=RK.hours()*n/1672;
     c.textContent=eur(RK.per()*n*m/12);$('o-per').textContent=perTxt(m);var oe=$('o-ever');if(oe)oe.hidden=m!==12;
+    // 11 dec (Glenn): at 1 year 'after 1 year' goes — 'every year again' already says it
+    var opw=document.querySelector('.org-per');if(opw)opw.classList.toggle('yr',m===12);
     $('o-fte').textContent=fte>=10?Math.round(fte)+'':nf(Math.round(Math.round(fte*100)/10)/10,1);
     $('o-sick').textContent=nf(Math.round(RK.sd*n*m/12));$('o-hrs').textContent=nf(Math.round(RK.nb*RK.mn/60*220*n*m/12));
     [].forEach.call($('o-bars').children,function(x,i){x.classList.toggle('on',i<m)});
@@ -2861,10 +2864,7 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     document.addEventListener('click',function(e){if(nv.classList.contains('open')&&!e.target.closest('.topnav'))set(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
     var ly=scrollY;window.addEventListener('scroll',function(){if(Math.abs(scrollY-ly)>40&&nv.classList.contains('open'))set(false);if(!nv.classList.contains('open'))ly=scrollY},{passive:true})})();
-  // 11 dec: A/B switch for slide 2 (remembered on this device; ?v=b also works)
-  (function(){var im=$('impact'),w=document.querySelector('.vab');if(!im||!w)return;var v='a';try{v=localStorage.getItem('btr-v2')||'a'}catch(e){}if(/[?&]v=b/.test(location.search))v='b';if(/[?&]v=a/.test(location.search))v='a';
-    function set(x){v=x;im.classList.toggle('vb',x==='b');setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},30);[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===x)});try{localStorage.setItem('btr-v2',x)}catch(e){}}
-    w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});set(v)})();
+  // 11 dec (Glenn): variant B chosen; the A/B switch is gone
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'menu'}})},{rootMargin:'-45% 0px -50% 0px'});

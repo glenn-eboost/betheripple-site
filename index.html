@@ -4437,6 +4437,11 @@ requestAnimationFrame(tick);
  .impact.vb.v4 .org-hint{display:none}
  .impact.vb.v4 .org-cta{align-self:start}
 }
+
+/* 11 dec (Glenn): variant C and D — the light sits behind the numbers, also under the slogan (one shared background layer) */
+@media (min-width:761px){
+ .iscene:has(.impact.v3)::before{background:radial-gradient(min(1100px,70vw) min(680px,80vh) at var(--gx,71%) var(--gy,44%),#334259 0%,rgba(51,66,89,.6) 40%,rgba(27,35,46,0) 72%),var(--navy)}
+}
 </style>
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
@@ -4472,6 +4477,16 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
   function set(v){im.classList.toggle('v2',v!=='a');im.classList.toggle('v3',v==='c'||v==='d');im.classList.toggle('v4',v==='d');[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-v4',v)}catch(e){}}
   var v='d';try{v=(location.search.match(/[?&]v=(a|b|c|d)/)||[])[1]||localStorage.getItem('btr-v4')||'d'}catch(e){}set(v);
   w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)})})();
+</script>
+
+<script>
+// 11 dec (Glenn): in C and D the light starts centred behind the slogan and glides to behind the numbers as you scroll on
+(function(){var sc=document.getElementById('iscene'),im=document.getElementById('impact'),g=document.querySelector('.grip-s');if(!sc||!im||!g)return;var tk=0;
+  function up(){tk=0;if(innerWidth<761)return;var gr=g.getBoundingClientRect(),vh=innerHeight,a=gr.top+gr.height/2-vh/2,b=im.getBoundingClientRect().top;
+    // 0 while the slogan is centred, 1 once the numbers page has arrived
+    var span=Math.max(1,a-b),p=Math.max(0,Math.min(1,-a/span));if(b<=0)p=1;p=p*p*(3-2*p);
+    sc.style.setProperty('--gx',(50+21*p).toFixed(2)+'%');sc.style.setProperty('--gy',(50-6*p).toFixed(2)+'%')}
+  addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
 </script>
 </body>
 </html>

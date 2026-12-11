@@ -3433,8 +3433,8 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
         m:NL?'Verteld aan Glenn Jones in december 2026. Zijn naam laten we weg; de woorden zijn van hem.':'Told to Glenn Jones in December 2026. We leave out his name; the words are his.'}};
     // one real story for now, repeated for this test; each new story gets its own object (type 'told', or 'post' with shot and LinkedIn urn)
     var S=[base,base,base,base,base,base],N=S.length;
-    var T=NL?{em:'Zo uit zich dit in organisaties.',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
-      :{em:'This is how it shows up in organisations.',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',of:' of ',open:'View the original post',x:'Close'};
+    var T=NL?{em:'Zo uit zich dit in organisaties.',t:'',hint:'3. Niet elk verlies staat in cijfers.',real:'Bron',rk:'Het echte verhaal',cij:'De cijfers',ver:'Echte verhalen',org:'Jullie organisatie',ck:'Dit waren gemiddelden.',ch:'Wat kost nicotine <span>jullie</span> organisatie?',cb:'Bereken het met Glenn',cr:'Jullie nicotine-impactrapport',cs:'Op maat van jullie cijfers',ca:'AI-assistent van be the ripple',of:' van ',open:'Bekijk het originele bericht',x:'Sluiten'}
+      :{em:'This is how it shows up in organisations.',t:'',hint:'3. Not every loss shows up in numbers.',real:'Source',rk:'The real story',cij:'The numbers',ver:'Real stories',org:'Your organisation',ck:'These were averages.',ch:'What does nicotine cost <span>your</span> organisation?',cb:'Work it out with Glenn',cr:'Your nicotine impact report',cs:'Tailored to your numbers',ca:'be the ripple AI assistant',of:' of ',open:'View the original post',x:'Close'};
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>';
     var HATI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
     var GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
@@ -3446,11 +3446,13 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       '<div class="st-hint"><span>'+T.hint+'</span>'+arrow+'</div>'+
       '<h3 class="st-title"><em>'+T.em+'</em>'+T.t+'</h3>'+
       '<div class="st-tx" id="st-tx" aria-live="polite"></div><div class="st-q" id="st-q"></div>'+
-      '<div class="hl-ctrl st-nav" id="st-nav"><div class="s-segs gs" role="tablist" aria-label="'+T.t+'"><div class="grp cij on"><button type="button" class="gl" data-g="0">'+T.cij+'</button><span class="gd"></span></div><div class="grp ver"><button type="button" class="gl" data-g="1">'+T.ver+'</button><span class="gd">'+S.map(function(o,k){return '<button type="button" data-k="'+k+'" role="tab" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"></button>'}).join('')+'</span></div></div></div>';
+      '<div class="hl-ctrl st-nav" id="st-nav"><div class="s-segs gs" role="tablist" aria-label="'+T.t+'"><div class="grp cij on"><button type="button" class="gl" data-g="0">'+T.cij+'</button><span class="gd"></span></div><div class="grp ver"><button type="button" class="gl" data-g="1">'+T.ver+'</button><span class="gd">'+S.map(function(o,k){return '<button type="button" data-k="'+k+'" role="tab" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"></button>'}).join('')+'</span></div><div class="grp orga"><button type="button" class="gl" data-g="2">'+T.org+'</button><span class="gd"></span></div></div></div>'+
+      '<div class="im-c" id="im-c" aria-hidden="true"><div class="imc-l"><p class="imc-k">'+T.ck+'</p><h3 class="imc-h">'+T.ch+'</h3><button type="button" class="imc-btn" id="imc-btn"><span class="imc-av"><img src="/glenn-avatar.jpg" alt="" width="36" height="36"></span>'+T.cb+' <i aria-hidden="true">→</i></button></div>'+
+      '<div class="imc-v" aria-hidden="true"><div class="imc-card"><div class="imc-ct">'+T.cr+'</div><div class="imc-cs">'+T.cs+'</div><div class="imc-big"><i></i></div><div class="imc-row"><i></i><i></i><i></i></div><div class="imc-bars">'+[22,30,38,47,55,64,72,80,88,96].map(function(h,k){return '<b style="height:'+h+'%;--d:'+(k*.05).toFixed(2)+'s"></b>'}).join('')+'</div></div><div class="imc-chip"><img src="/glenn-avatar.jpg" alt="" width="40" height="40"><div><b>Glenn Jones</b><span><i></i>'+T.ca+'</span></div></div></div></div>';
     im.appendChild(st);
     var nav=document.getElementById('st-nav');
     var items=[].slice.call(st.querySelectorAll('.st-i')),sc=st.querySelector('.st-sc'),tr=sc.querySelector('.tr'),grad=sc.querySelector('#stTr'),dts=[].slice.call(sc.querySelectorAll('.dt')),dhs=[].slice.call(sc.querySelectorAll('.dh')),
-      hint=st.querySelector('.st-hint'),ttl=st.querySelector('.st-title'),tx=document.getElementById('st-tx'),sq=document.getElementById('st-q'),dots=[].slice.call(nav.querySelectorAll('.gd button')),gC=nav.querySelector('.grp.cij'),gV=nav.querySelector('.grp.ver');
+      hint=st.querySelector('.st-hint'),ttl=st.querySelector('.st-title'),tx=document.getElementById('st-tx'),sq=document.getElementById('st-q'),dots=[].slice.call(nav.querySelectorAll('.gd button')),gC=nav.querySelector('.grp.cij'),gV=nav.querySelector('.grp.ver'),gO=nav.querySelector('.grp.orga'),cv=false;
     var cur=0,open=false,y0=0;
     function M(){return innerWidth<=760}
     function lay(){var W=im.clientWidth,H=im.clientHeight,m=M(),nv=56;
@@ -3491,14 +3493,17 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
       sq.innerHTML='<p class="st-line">“'+o.line+'”</p><p class="st-who2">'+o.who+'</p><button type="button" class="st-real st-src" id="st-real" aria-label="'+T.real+'"><i>'+GLOBE+'</i><span>'+T.real+'</span></button>';
       tx.classList.remove('in');sq.classList.remove('in');void tx.offsetWidth;tx.classList.add('in');sq.classList.add('in');
       document.getElementById('st-real').addEventListener('click',function(e){e.stopPropagation();real(S[cur])})}
-    function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open);
-      dots.forEach(function(b,k){var on=open&&k===cur;b.setAttribute('aria-selected',on?'true':'false');b.style.setProperty('--p',on?1:0)})}
-    function go(k){if(k<0||k>=N)return false;if(open&&k===cur)return false;cur=k;if(!open){open=true;y0=scrollY;im.classList.add('st-on')}lay();text();paint();return true}
-    function shut(){if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
+    function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open&&!cv);if(gO)gO.classList.toggle('on',cv);
+      dots.forEach(function(b,k){var on=open&&!cv&&k===cur;b.setAttribute('aria-selected',on?'true':'false');b.style.setProperty('--p',on?1:0)})}
+    function go(k){if(k<0||k>=N)return false;if(cv&&open&&k===cur){setCv(false);return true}if(open&&k===cur)return false;if(cv)setCv(false);cur=k;if(!open){open=true;y0=scrollY;im.classList.add('st-on')}lay();text();paint();return true}
+    function shut(){setCv(false);if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
+    function setCv(on){if(cv===on)return;cv=on;im.classList.toggle('cv-on',on);var c=document.getElementById('im-c');if(c)c.setAttribute('aria-hidden',on?'false':'true');paint()}
+    function toStage(n){if(n===0)shut();else if(n===1){setCv(false);if(!open)go(cur<0?0:cur)}else{if(!open)go(cur<0?0:cur);setCv(true)}}
     items.forEach(function(el){el.addEventListener('click',function(){var k=+el.dataset.k;if(!open||k!==cur)go(k)})});
     dots.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.k);toAnchor(1)})});
     dts.concat(dhs).forEach(function(c){c.addEventListener('click',function(){go(+c.getAttribute('data-k'))})});
-    nav.querySelector('.cij .gl').addEventListener('click',function(){shut();toAnchor(0)});nav.querySelector('.ver .gl').addEventListener('click',function(){go(open?cur:0);toAnchor(1)});
+    nav.querySelector('.cij .gl').addEventListener('click',function(){shut();toAnchor(0)});nav.querySelector('.ver .gl').addEventListener('click',function(){toStage(1);toAnchor(1)});if(gO)gO.querySelector('.gl').addEventListener('click',function(){toStage(2);toAnchor(2)});
+    document.addEventListener('click',function(e){var b=e.target.closest('#imc-btn');if(b){e.preventDefault();if(window.btrTake)btrTake(b,'rep')}});
     document.getElementById('im-a').addEventListener('click',function(e){if(open){e.preventDefault();e.stopPropagation();shut();toAnchor(0)}},true);
     // wheel and trackpad: one story per gesture (momentum is ignored until the gesture stops); past the last story the page scrolls on, before the first we go back to the numbers
     var acc=0,lock=false,quiet=0;
@@ -3510,20 +3515,23 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
     // the rest of a gesture is absorbed at each page (numbers, stories), a new gesture or a change of direction goes on at once.
     var run=document.getElementById('im-run'),B0=function(){return run.getBoundingClientRect().top+scrollY-im.offsetHeight},RH=function(){return run.offsetHeight},
         pin=function(){return !M()&&run&&run.offsetHeight>0},lastY=scrollY,absS=0,absT=0,abs0=0,absPk=0,absMin=0,holdB=null,setl=0,auto=false;
-    function toAnchor(k,sm){if(!pin())return;var t=B0()+(k?RH():0);if(Math.abs(scrollY-t)<2)return;auto=true;scrollTo({top:t,behavior:sm===false?'auto':'smooth'});clearTimeout(setl);setl=setTimeout(function(){auto=false},900)}
-    addEventListener('scroll',function(){if(!pin())return;var y=scrollY-B0(),H=RH(),dn=scrollY>lastY;lastY=scrollY;
+    function toAnchor(k,sm){if(!pin())return;var t=B0()+k*RH()/2;if(Math.abs(scrollY-t)<2)return;auto=true;scrollTo({top:t,behavior:sm===false?'auto':'smooth'});clearTimeout(setl);setl=setTimeout(function(){auto=false},900)}
+    // 11 dec (Glenn): three pages on one pinned scene — the numbers, real stories, your organisation
+    function cs(){return cv?2:open?1:0}
+    addEventListener('scroll',function(){if(!pin())return;var y=scrollY-B0(),H=RH()/2,dn=scrollY>lastY;lastY=scrollY;
       if(holdB!==null&&absS&&Date.now()-absT<220){if((absS>0&&y>holdB+1)||(absS<0&&y<holdB-1)){scrollTo(0,B0()+holdB);lastY=scrollY;return}}   // smooth wheel animations may still be running: hold the page
-      if(y<-innerHeight*.6||y>H+innerHeight*.9){return}
-      if(y>=H-1&&!open)go(cur<0?0:cur);else if(y<=1&&open)shut();   // outside the runway the position decides
-      else if(!auto){if(dn&&!open&&y>H*.3)go(cur<0?0:cur);else if(!dn&&open&&y<H*.7&&y<H)shut()}
-      clearTimeout(setl);setl=setTimeout(function(){auto=false;var y2=scrollY-B0();if(y2>2&&y2<H-2)toAnchor(open?1:0)},170)},{passive:true});
+      if(y<-innerHeight*.6||y>2*H+innerHeight*.9){return}
+      var c=cs();
+      if(y>=2*H-1){if(c!==2)toStage(2)}else if(y<=1){if(c!==0)toStage(0)}   // outside the runway the position decides
+      else if(!auto){if(dn&&c<2&&y>c*H+H*.3)toStage(c+1);else if(!dn&&c>0&&y<c*H-H*.3)toStage(c-1)}
+      clearTimeout(setl);setl=setTimeout(function(){auto=false;var y2=scrollY-B0();if(y2>2&&y2<2*H-2&&Math.abs(y2-H)>2)toAnchor(cs())},170)},{passive:true});
     addEventListener('wheel',function(e){if(!pin()||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
       var d=e.deltaY,sg=d>0?1:d<0?-1:0,now=Date.now(),ad=Math.abs(d);if(!sg)return;
       // the momentum tail of the gesture that reached a page is absorbed; it only gets weaker. A new swipe (stronger than the tail),
-      // a pause, a change of direction or 0.6 s end it, so a deliberate next move always goes through (Glenn, 11 dec round 4)
+      // a pause, a change of direction or 1.5 s end it, so a deliberate next move always goes through (Glenn, 11 dec round 4)
       if(absS&&sg===absS&&now-absT<160&&now-abs0<1500&&!(absMin<absPk*.7&&ad>absMin*1.6+2)){absT=now;absPk=Math.max(absPk,ad);absMin=Math.min(absMin,ad);e.preventDefault();return}
-      absS=0;holdB=null;var y=scrollY-B0(),H=RH();
-      [0,H].forEach(function(b){if(absS)return;if((y<b-.5&&y+d>=b-.5)||(y>b+.5&&y+d<=b+.5)){e.preventDefault();scrollTo(0,B0()+b);absS=sg;absT=abs0=now;absPk=absMin=ad;holdB=b}})},{passive:false});
+      absS=0;holdB=null;var y=scrollY-B0(),H=RH()/2;
+      [0,H,2*H].forEach(function(b){if(absS)return;if((y<b-.5&&y+d>=b-.5)||(y>b+.5&&y+d<=b+.5)){e.preventDefault();scrollTo(0,B0()+b);absS=sg;absT=abs0=now;absPk=absMin=ad;holdB=b}})},{passive:false});
     // touch: swipe left opens the stories and goes on, swipe right goes back
     var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});
     im.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
@@ -4443,6 +4451,34 @@ requestAnimationFrame(tick);
 @media (min-width:761px){
  .iscene:has(.impact.v3)::before{background:radial-gradient(min(1100px,70vw) min(680px,80vh) at var(--gx,71%) var(--gy,44%),#334259 0%,rgba(51,66,89,.6) 40%,rgba(27,35,46,0) 72%),var(--navy)}
 }
+
+/* 11 dec (Glenn): third page on slide 2 — your organisation: one question, one button to the chat, one visual */
+@media (min-width:761px){.im-run{height:200vh;height:200svh}}
+.im-c{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,120px);padding:calc(var(--nav,64px) + 24px) max(var(--pad,6vw),calc((100vw - 1320px)/2)) calc(var(--nb,60px) + 80px);box-sizing:border-box;opacity:0;transform:translateX(8vw);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.impact.cv-on .im-c{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
+.impact.cv-on .st-w,.impact.cv-on .st-sc,.impact.cv-on .st-title,.impact.cv-on .st-q,.impact.cv-on .st-tx{opacity:0!important;transform:translateX(-6vw);pointer-events:none!important;transition:opacity .5s ease,transform .7s ease}
+.imc-k{margin:0;font:600 clamp(16px,calc(1.3*var(--vu)),20px)/1.3 Manrope,sans-serif;color:#9aa5b2}
+.imc-h{margin:12px 0 0;font:700 clamp(36px,calc(4.4*var(--vu)),68px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7;max-width:9.5em;text-wrap:balance}
+.imc-h span{color:#55c7c7}
+.imc-btn{margin-top:clamp(28px,4.4vh,44px);display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 26px 0 10px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 17px Manrope,sans-serif;cursor:pointer;box-shadow:0 14px 40px rgba(241,113,77,.28);transition:transform .2s,box-shadow .2s}
+.imc-btn:hover{transform:translateY(-2px);box-shadow:0 18px 48px rgba(241,113,77,.36)}
+.imc-btn i{font-style:normal}
+.imc-av{width:40px;height:40px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(27,35,46,.25)}.imc-av img{width:100%;height:100%;object-fit:cover;display:block}
+.imc-v{position:relative;height:min(64vh,520px);display:flex;align-items:center;justify-content:center}
+.imc-card{position:relative;width:min(100%,440px);padding:30px;border-radius:28px;background:linear-gradient(160deg,rgba(245,245,247,.09),rgba(245,245,247,.03));border:1px solid rgba(245,245,247,.1);box-shadow:0 40px 100px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.imc-ct{font:700 20px/1.2 Outfit,sans-serif;color:#f5f5f7}.imc-cs{margin-top:4px;font:500 14px Manrope,sans-serif;color:#9aa5b2}
+.imc-big{margin-top:24px;height:58px;width:62%;border-radius:14px;background:linear-gradient(90deg,rgba(241,113,77,.5),rgba(241,113,77,.2));position:relative;overflow:hidden}
+.imc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.imc-row i{height:46px;border-radius:12px;background:rgba(245,245,247,.08)}
+.imc-bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:22px}.imc-bars b{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#55c7c7,rgba(85,199,199,.25));transform:scaleY(0);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.impact.cv-on .imc-bars b{transform:none;transition-delay:calc(.6s + var(--d))}
+.imc-chip{position:absolute;left:max(0px,calc(50% - 260px));bottom:6%;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:99px;background:rgba(27,35,46,.92);border:1px solid rgba(245,245,247,.1);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.imc-chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #55c7c7}
+.imc-chip b{display:block;font:700 15px Outfit,sans-serif;color:#f5f5f7}.imc-chip span{display:flex;align-items:center;gap:6px;font:600 12px Manrope,sans-serif;color:#9aa5b2}.imc-chip span i{width:7px;height:7px;border-radius:50%;background:#55c7c7}
+@media (max-width:760px){.im-c,.st-nav .grp.orga{display:none!important}}
+
+.im-c,.imc-card{text-align:left}
+.st-nav .grp.orga .gd{display:none}
+.st-nav .s-segs .grp.orga{padding-right:16px}
 </style>
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */

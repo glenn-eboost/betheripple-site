@@ -1895,6 +1895,42 @@ button svg,button i,button img{pointer-events:none}
 .org-hd::after{width:16px;height:16px;margin-left:-8px;bottom:-8px;box-shadow:0 0 0 5px rgba(245,245,247,.12)}
 .org-hd i{display:none}
 .hu-few .hu-fl{align-items:flex-start}.hu-few .hu-fl .hu-dot{margin-top:.32em}
+
+/* 10 dec (Glenn): Vision — after the challenge, before the research. Orange/purple, one ripple */
+.vs{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav,64px) + var(--navgap,64px)) var(--pad,6vw) clamp(64px,10vh,110px);color:#fff;background:linear-gradient(120deg,#8E2F68 0%,#AE3F74 28%,#D65D75 60%,#F1714D 100%);overflow:hidden;box-sizing:border-box}
+.vs-in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center}
+.vs-k{font:700 15px Manrope,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.8)}
+.vs-h{margin:14px 0 0;font:700 clamp(36px,calc(5*var(--vu)),72px)/1.02 Outfit,sans-serif;letter-spacing:-.035em}
+.vs-h span{color:#FFE3D6}
+.vs-g{margin-top:clamp(28px,5vh,48px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs-c{padding:clamp(20px,3vh,28px);border-radius:24px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.vs-l{font:700 13px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.vs-p{margin:10px 0 0;font:600 clamp(16px,calc(1.25*var(--vu)),19px)/1.45 Manrope,sans-serif;color:#fff}
+.vs-pl{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.vs-pl li{display:flex;align-items:center;gap:10px;font:700 15px Manrope,sans-serif}
+.vs-pl li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#fff}
+.vs-btn{margin-top:clamp(24px,4vh,36px);display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;border:1.5px solid rgba(255,255,255,.85);color:#fff;text-decoration:none;font:700 16px Manrope,sans-serif;transition:background .2s}
+.vs-btn:hover{background:rgba(255,255,255,.14)}
+.vs-rp{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto}
+.vs-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);transform:translate(-50%,-50%) scale(.4);opacity:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity 1s ease}
+.vs-ring.r1{width:30%;height:30%;background:#fff;border:0;box-shadow:0 20px 60px rgba(90,20,50,.35)}
+.vs-ring.r2{width:52%;height:52%;border-color:rgba(255,255,255,.6)}
+.vs-ring.r3{width:74%;height:74%;border-color:rgba(255,255,255,.42)}
+.vs-ring.r4{width:96%;height:96%;border-color:rgba(255,255,255,.28)}
+.vs-ring b{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);font:700 14px Manrope,sans-serif;white-space:nowrap;color:#fff}
+.vs-ring.r1 b{top:50%;background:none;border:0;backdrop-filter:none;color:#AE3F74;font:700 clamp(15px,1.4vw,19px) Outfit,sans-serif}
+.vs.in .vs-ring{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.vs.in .vs-ring.r2{transition-delay:.35s}.vs.in .vs-ring.r3{transition-delay:.7s}.vs.in .vs-ring.r4{transition-delay:1.05s}
+.vs-wave{position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;pointer-events:none}
+.vs.in .vs-wave{animation:vsW 3.2s cubic-bezier(.2,.6,.3,1) 1.8s 1 both}.vs.in .vs-wave.w2{animation-delay:2.5s}
+@keyframes vsW{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.vs-ring{transition:none}.vs.in .vs-wave{animation:none}}
+@media (max-width:860px){.vs{min-height:0;padding:96px 22px 72px}.vs-in{grid-template-columns:1fr}.vs-rp{order:-1;width:min(86vw,360px)}.vs-g{grid-template-columns:1fr}.vs-ring b{font-size:12px;padding:5px 10px}}
+
+/* 10 dec: 7 menu items must stay on one line */
+.topnav .links{gap:clamp(14px,1.7vw,28px)}.topnav .links a{white-space:nowrap}
+@media (max-width:1140px) and (min-width:761px){.topnav .cta{font-size:0;gap:0;padding:0;width:44px;justify-content:center}.topnav .cta svg{margin:0}}
+@media (max-width:1000px) and (min-width:761px){.topnav .logo.full,.logo.full.lw{display:none}.topnav .logo.icon{display:block;height:34px}.topnav .links{font-size:13px}}
 </style>
 </head>
 <body>
@@ -1906,6 +1942,7 @@ button svg,button i,button img{pointer-events:none}
   <div class="links">
     <a href="#impact" data-s="impact">De impact</a>
     <a href="#challenge" data-s="challenge">De uitdaging</a>
+    <a href="#vision" data-s="vision">Visie</a>
     <a href="#research" data-s="research">Onderzoek</a>
     <a href="#approach" data-s="approach">Onze aanpak</a>
     <a href="#nextstep" data-s="nextstep" class="go">Neem actie</a>
@@ -2010,6 +2047,18 @@ button svg,button i,button img{pointer-events:none}
   <div class="hl-ctrl"><div class="s-segs" id="fl-segs" role="tablist" aria-label="Verhaal"></div><div class="hl-ppw"><button type="button" class="pp" id="fl-pp" aria-label="Pauze"></button><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/></svg></div></div>
 </section>
 
+<section class="vs" id="vision" aria-labelledby="vs-h"><div class="vs-in">
+ <div class="vs-tx">
+  <div class="vs-k">Onze visie</div>
+  <h2 class="vs-h" id="vs-h">Het gaat niet over roken.<br><span>Het gaat over vrijheid.</span></h2>
+  <div class="vs-g">
+   <div class="vs-c"><div class="vs-l">Voor je onderneming</div><p class="vs-p">Zoveel mogelijk rokers en vapers die duurzaam stoppen.</p><ul class="vs-pl"><li>Duurzaam</li><li>Meetbaar, op 3 jaar</li><li>Maximaal productiviteit herwinnen</li></ul></div>
+   <div class="vs-c"><div class="vs-l">Voor je medewerker</div><p class="vs-p">Vergeet roken. Ze herontdekken de kracht in zichzelf en ervaren vanuit leiderschap de vrijheid om gezonde, positieve keuzes te maken.</p></div>
+  </div>
+  <a class="vs-btn" href="#research">Dit is hoe we het doen <span aria-hidden="true">↓</span></a>
+ </div>
+ <div class="vs-rp" aria-hidden="true"><div class="vs-ring r4"><b>Hun omgeving</b></div><div class="vs-ring r3"><b>Hun gezin</b></div><div class="vs-ring r2"><b>Op het werk</b></div><div class="vs-ring r1"><b>Zichzelf</b></div><i class="vs-wave"></i><i class="vs-wave w2"></i></div>
+</div></section>
 <section class="ap" id="research" aria-label="Onderzoek"></section>
 <section class="ap" id="approach" aria-label="Onze aanpak"></section>
 <section class="nx" id="nextstep" aria-label="Volgende stap"></section>
@@ -2694,10 +2743,11 @@ button svg,button i,button img{pointer-events:none}
   sheet.addEventListener('touchend',function(){if(y0===null)return;sheet.style.transition='';if(dy>80)close();else sheet.style.transform='';y0=null});
 
   // navigation: the link of the part you are reading lights up
+  (function(){var v=$('vision');if(!v)return;if(!('IntersectionObserver' in window)){v.classList.add('in');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){v.classList.add('in');o.disconnect()}},{threshold:.35});o.observe(v)})();
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'impact',qa:'nextstep',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)})}})},{rootMargin:'-45% 0px -50% 0px'});
-    ['top','impact','calc','people','why','human','challenge','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
+    ['top','impact','calc','people','why','human','challenge','vision','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
   }
 
 
@@ -4104,7 +4154,7 @@ requestAnimationFrame(tick);
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var SEL='#challenge,#human,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
+  var SEL='#challenge,#vision,#human,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){userAt=performance.now()},{passive:true})});
   function target(){var vh=innerHeight,best=null,bd=1e9;[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.height)return;
       var t=r.height<vh*.92?r.top-(vh-r.height)/2:r.top;if(r.height>=vh*.92&&el.id!=='impact'&&el.id!=='challenge'&&el.id!=='behind'&&el.id!=='usp'&&el.id!=='ap-j')t=r.top;var d=Math.abs(t);if(d<bd){bd=d;best=t}});

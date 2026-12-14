@@ -5194,7 +5194,7 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
   st(tg);sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)st(b.dataset.t)});
   /* 14 dec 16u06 (Glenn): a call to action beside 'How do we calculate these numbers?' in every variant */
   var oc=im.querySelector('.org-cta'),how=document.getElementById('o-how');if(oc&&how&&!document.getElementById('o-go')){var NLc=/^nl/.test(document.documentElement.lang),g=document.createElement('button');g.type='button';g.className='org-go';g.id='o-go';
-    g.innerHTML=(NLc?'Ontdek je volledige impact':'See your full impact')+' <i aria-hidden="true">→</i>';oc.insertBefore(g,how);g.addEventListener('click',function(e){e.preventDefault();if(window.btrTake)btrTake(g,'rep')})}})();
+    g.innerHTML=(NLc?'Ontdek je volledige impact':'See your full impact')+' <i aria-hidden="true">→</i>';oc.insertBefore(g,how.nextSibling);/* 16u22 (Glenn): first the sources link, then the call to action */g.addEventListener('click',function(e){e.preventDefault();if(window.btrTake)btrTake(g,'rep')})}})();
 </script>
 
 <script>
@@ -5865,7 +5865,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 <style>
 /* 14 dec 16u04 (Glenn): bigger tiles on The numbers, two variants */
 @media (min-width:761px){
- .impact.vb.v4.tga .org,.impact.vb.v4.tgb .org{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+ /* 14 dec 16u21 (Glenn): the left column keeps its width in A and B, the title must not break */
  .impact.vb.v4.tga .org-loss{gap:clamp(10px,1.2vw,16px)}
  .impact.vb.v4.tga .ol-r{padding:clamp(22px,3.4vh,34px) clamp(18px,1.7vw,26px);min-height:clamp(120px,19vh,170px);justify-content:space-between;border-radius:22px}
  .impact.vb.v4.tgb .org-loss{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}

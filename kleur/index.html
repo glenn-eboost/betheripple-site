@@ -5198,7 +5198,7 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
     var span=Math.max(1,a-b),p=Math.max(0,Math.min(1,-a/span));if(b<=0)p=1;p=p*p*(3-2*p);
     sc.style.setProperty('--gx',(50+21*p).toFixed(2)+'%');sc.style.setProperty('--gy',(50-6*p).toFixed(2)+'%');
     /* strength follows the focus: full while the slogan or the numbers page sits in the middle, faint in between and as the page scrolls away */
-    var fs=1-Math.min(1,Math.abs(a)/(vh*.45)),fn=1-Math.min(1,Math.abs(b)/(vh*.45)),gi=.1+.9*Math.pow(Math.max(fs,fn),1.2);sc.style.setProperty('--gi',gi.toFixed(3))}
+    var fs=1-Math.min(1,Math.abs(a)/(vh*.32)),fn=1-Math.min(1,Math.abs(b)/(vh*.4)),gi=Math.pow(Math.max(fs,fn),1.3);/* 14 dec 16u02: fades out fully in between */sc.style.setProperty('--gi',gi.toFixed(3))}
   /* 14 dec (Glenn): the title starts white; once the 1 is changed it steps back to the colour of the chosen bars and the light lifts the numbers on the right */
   var q=im.querySelector('input.qty');function chk(){if(q&&+q.value!==1){im.classList.add('qchg');sc.classList.add('boost')}}
   if(q){q.addEventListener('input',chk);q.addEventListener('change',chk);im.addEventListener('click',function(e){if(e.target.closest('.step,.stepper'))setTimeout(chk,60)})}

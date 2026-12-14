@@ -6008,6 +6008,57 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 })();
 </script>
 <!--/FWS-->
+<!--ACT-->
+<style>
+/* 14 dec 19u18 (Glenn): Activatie shows how the employee experiences it: personal touchpoints, one hurdle at a time, at their own pace */
+.ap-p[data-p="0"] .ap-chips{display:none!important}
+.act{position:relative;width:min(440px,100%);margin-top:6px}
+.act-k{font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a95a3;margin-bottom:10px}
+.act-f{position:relative;height:clamp(230px,34vh,300px);overflow:hidden;-webkit-mask:linear-gradient(180deg,#000 72%,transparent);mask:linear-gradient(180deg,#000 72%,transparent)}
+.act-c{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(245,245,247,.07);border:1px solid rgba(245,245,247,.08);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(-16px) scale(.97);transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .5s ease}
+.act-c.in{opacity:1}
+.act-c i{grid-row:1/3;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(85,199,199,.16);color:#55c7c7}
+.act-c i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act-c small{font:700 11.5px Manrope,sans-serif;color:#8a95a3;display:flex;justify-content:space-between;gap:8px}
+.act-c small em{font-style:normal;color:#55c7c7}
+.act-c b{font:700 14.5px/1.35 Manrope,sans-serif;color:#f5f5f7}
+.act-t{margin-top:12px;font:600 13px Manrope,sans-serif;color:#8a95a3}
+@media (prefers-reduced-motion:reduce){.act-c{transition:none}}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var IC={mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',poster:'<path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',lung:'<path d="M12 4v8M12 12c-2 0-3 1-3 3v3c0 1.5-1.5 2-3 2s-3-1-3-3c0-5 2-9 5-9 2 0 4 2 4 4ZM12 12c2 0 3 1 3 3v3c0 1.5 1.5 2 3 2s3-1 3-3c0-5-2-9-5-9-2 0-4 2-4 4Z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',social:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M17 8h4M19 6v4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
+ var F=NL?{k:'Wat zij te zien krijgen',t:'Eén drempel tegelijk. Op hun tempo, zonder druk.',c:[
+  ['mail','Mail','Nieuwsgierigheid','“Wat zou stoppen jou opleveren?”'],
+  ['poster','Affiche in de refter','Nieuwsgierigheid','“Scan en ontdek wat het jou kost.”'],
+  ['calc','Persoonlijke webpagina','Nieuwsgierigheid','Zoveel gaf je al uit aan nicotine. En zoveel nog, als je niets verandert.'],
+  ['lung','Simulatie','Angst overwinnen','Zo herstellen je longen, week na week.'],
+  ['book','Uitleg','Angst overwinnen','“Bang voor ontwenning? Zo werkt het echt.”'],
+  ['social','Post van een collega','Geloof in succes','“Een jaar rookvrij. Ik had het nooit gedacht.”'],
+  ['cal','Uitnodiging','Engagement','“Klaar? Kies zelf je moment.”']]}
+ :{k:'What they get to see',t:'One hurdle at a time. At their own pace, without pressure.',c:[
+  ['mail','Email','Curiosity','“What would quitting give you?”'],
+  ['poster','Poster in the canteen','Curiosity','“Scan and see what it costs you.”'],
+  ['calc','Personal web page','Curiosity','This is what you spent on nicotine so far. And what is still to come, if nothing changes.'],
+  ['lung','Simulation','Overcoming fear','How your lungs recover, week by week.'],
+  ['book','Explainer','Overcoming fear','“Afraid of withdrawal? This is how it really works.”'],
+  ['social','A colleague’s post','Belief in success','“One year smoke-free. I never thought I could.”'],
+  ['cal','Invitation','Engagement','“Ready? Choose your own moment.”']]};
+ function build(){var p=document.querySelector('.ap-p[data-p="0"]');if(!p||p.querySelector('.act'))return !!p;var pb=p.querySelector('.ap-pb')||p;
+  var w=document.createElement('div');w.className='act';w.innerHTML='<div class="act-k">'+F.k+'</div><div class="act-f">'+F.c.map(function(c){return '<div class="act-c"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[c[0]]+'</svg></i><small>'+c[1]+'<em>'+c[2]+'</em></small><b>'+c[3]+'</b></div>'}).join('')+'</div><div class="act-t">'+F.t+'</div>';
+  pb.appendChild(w);var cs=[].slice.call(w.querySelectorAll('.act-c')),f=w.querySelector('.act-f'),n=0,tm=0,H=0;
+  /* a new touchpoint arrives on top and pushes the earlier ones down, like notifications on a phone */
+  function lay(){var y=0;for(var k=n-1;k>=0;k--){var c=cs[k];c.classList.add('in');c.style.transform='translateY('+y+'px)';c.style.opacity=k<n-3?0:(k===n-1?1:.55);y+=c.offsetHeight+10}for(var j=n;j<cs.length;j++){cs[j].classList.remove('in');cs[j].style.transform='';cs[j].style.opacity=''}}
+  function tick(){if(!p.classList.contains('on')){clearTimeout(tm);tm=0;return}if(n<cs.length){n++;lay();tm=setTimeout(tick,n===1?1200:2200)}else tm=0}
+  function start(){clearTimeout(tm);n=0;lay();tm=setTimeout(tick,900)}
+  new MutationObserver(function(){if(p.classList.contains('on')){if(!tm)start()}else{clearTimeout(tm);tm=0}}).observe(p,{attributes:true,attributeFilter:['class']});
+  if(p.classList.contains('on'))start();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){n=cs.length;lay()}
+  return true}
+ if(!build()){var k=0,t=setInterval(function(){if(build()||++k>40)clearInterval(t)},250)}
+})();
+</script>
+<!--/ACT-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

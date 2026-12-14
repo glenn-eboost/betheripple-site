@@ -6008,6 +6008,11 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .mxsw.on{opacity:1;pointer-events:auto}
 .mxsw button{border:0;background:none;color:rgba(245,245,247,.6);font:700 13px Manrope,sans-serif;width:34px;height:30px;border-radius:99px;cursor:pointer}
 .mxsw button.on{background:#f5f5f7;color:#1b232e}
+/* 14 dec 18u13 (Glenn): three background colours for the chapter, instead of the green */
+.mxsw i{width:1px;margin:6px 4px;background:rgba(245,245,247,.2)}
+html[data-mbg="1"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(70% 55% at 85% 8%,rgba(190,120,170,.16) 0%,rgba(190,120,170,0) 70%) fixed,radial-gradient(60% 45% at 0% 100%,rgba(241,113,77,.08) 0%,rgba(241,113,77,0) 70%) fixed,#1c1722!important}
+html[data-mbg="2"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(70% 55% at 85% 8%,rgba(110,120,255,.20) 0%,rgba(110,120,255,0) 70%) fixed,radial-gradient(60% 45% at 0% 100%,rgba(150,90,220,.12) 0%,rgba(150,90,220,0) 70%) fixed,#11152b!important}
+html[data-mbg="3"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(60% 50% at 50% 0%,rgba(245,245,247,.07) 0%,rgba(245,245,247,0) 70%) fixed,#0c0d10!important}
 html:not([data-mx="x"]) .mxo{display:none!important}
 html[data-mx="x"] #wy{display:none!important}
 html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
@@ -6160,10 +6165,12 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(H.dataset.mx!=='x')return;if(inView){if(!playing&&!ended&&!wx.dataset.user)play()}else if(playing)pause()},{threshold:.55}).observe(wx);else play()}
 
  /* the switch X / Y for the whole chapter (?mx=x|y) */
- var sw=document.createElement('div');sw.className='mxsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Versie');sw.innerHTML='<button type="button" data-v="x">X</button><button type="button" data-v="y">Y</button>';document.body.appendChild(sw);
+ var sw=document.createElement('div');sw.className='mxsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Versie');sw.innerHTML='<button type="button" data-v="x">X</button><button type="button" data-v="y">Y</button><i></i><button type="button" data-b="1" title="'+(NL?'Achtergrond':'Background')+' 1">1</button><button type="button" data-b="2" title="'+(NL?'Achtergrond':'Background')+' 2">2</button><button type="button" data-b="3" title="'+(NL?'Achtergrond':'Background')+' 3">3</button>';
+ function setBg(b){H.dataset.mbg=b;[].forEach.call(sw.querySelectorAll('[data-b]'),function(x){x.classList.toggle('on',x.dataset.b===b)})}
+ var bg0='1';try{bg0=(location.search.match(/[?&]bg=([123])/)||[])[1]||'1'}catch(e){}setBg(bg0);document.body.appendChild(sw);
  var hrH=hire.querySelector('.hr-s.hr-b .hr-h'),hrH0=hrH&&hrH.innerHTML;
  var ocK=oc&&oc.querySelector('.oc-k'),ocH=oc&&oc.querySelector('.oc-h'),ocK0=ocK&&ocK.innerHTML,ocH0=ocH&&ocH.innerHTML;
- function set(v){H.dataset.mx=v;[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.v===v)});
+ function set(v){H.dataset.mx=v;[].forEach.call(sw.querySelectorAll('[data-v]'),function(b){b.classList.toggle('on',b.dataset.v===v)});
   if(v==='x'){hire.parentNode.insertBefore(sl,hire);hire.parentNode.insertBefore(wx,hire);hire.parentNode.insertBefore(hu,hire);
    var hb=document.querySelector('.vab[data-k="hr"] button[data-v="b"]');if(hb)hb.click();
    if(ocK){ocK.innerHTML=T.oc[0];ocH.innerHTML=T.oc[1]}
@@ -6173,7 +6180,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
    if(hrH)hrH.innerHTML=hrH0}
   onScroll();dispatchEvent(new Event('resize'))}
  var v='x';try{v=(location.search.match(/[?&]mx=(x|y)/)||[])[1]||'x'}catch(e){}set(v);
- sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var top=hire.getBoundingClientRect().top;set(b.dataset.v);var f=document.getElementById(b.dataset.v==='x'?'msl':'hire');if(f)f.scrollIntoView()});
+ sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.b){setBg(b.dataset.b);return}var top=hire.getBoundingClientRect().top;set(b.dataset.v);var f=document.getElementById(b.dataset.v==='x'?'msl':'hire');if(f)f.scrollIntoView()});
  /* the switch shows while the chapter is on screen */
  if('IntersectionObserver' in window){var vis={},io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});sw.classList.toggle('on',Object.keys(vis).some(function(k){return vis[k]}))},{threshold:.2});[sl,wx,hu,hire,oc].forEach(function(el){if(el)io.observe(el)})}
  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){sl.classList.add('in');o.disconnect()}},{threshold:.4}).observe(sl);else sl.classList.add('in');

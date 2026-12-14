@@ -5185,8 +5185,16 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
 // 11 dec (Glenn): slide 2 variant A (3 small tiles) / B (an invisible loss, what doing nothing means). B by default; ?v=a to compare
 (function(){var im=document.getElementById('impact'),w=document.getElementById('vab');if(!im||!w)return;
   function set(v){im.classList.toggle('v2',v!=='a');im.classList.toggle('v3',v==='c'||v==='d');im.classList.toggle('v4',v==='d');[].forEach.call(w.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-v4',v)}catch(e){}}
-  var v='d';try{v=(location.search.match(/[?&]v=(a|b|c|d)/)||[])[1]||localStorage.getItem('btr-v4')||'d'}catch(e){}set(v);
-  w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)})})();
+  /* 14 dec 16u04 (Glenn): variant D is chosen, A to C are gone */
+  set('d');w.style.display='none';
+  /* 14 dec 16u04 (Glenn): the four tiles bigger, two variants to compare: D = as it was, A = more space around the numbers, B = bigger tiles with bigger content. ?tg=d|a|b */
+  var tg='a';try{tg=(location.search.match(/[?&]tg=(a|b|d)/)||[])[1]||localStorage.getItem('btr-tg')||'a'}catch(e){}
+  var sw=document.createElement('div');sw.className='vab tgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Variant');sw.innerHTML='<button type="button" data-t="d">D</button><button type="button" data-t="a">A</button><button type="button" data-t="b">B</button>';w.parentNode.insertBefore(sw,w);
+  function st(t){tg=t;im.classList.toggle('tga',t==='a');im.classList.toggle('tgb',t==='b');[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('btr-tg',t)}catch(e){}}
+  st(tg);sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)st(b.dataset.t)});
+  /* 14 dec 16u06 (Glenn): a call to action beside 'How do we calculate these numbers?' in every variant */
+  var oc=im.querySelector('.org-cta'),how=document.getElementById('o-how');if(oc&&how&&!document.getElementById('o-go')){var NLc=/^nl/.test(document.documentElement.lang),g=document.createElement('button');g.type='button';g.className='org-go';g.id='o-go';
+    g.innerHTML=(NLc?'Ontdek je volledige impact':'See your full impact')+' <i aria-hidden="true">→</i>';oc.insertBefore(g,how);g.addEventListener('click',function(e){e.preventDefault();if(window.btrTake)btrTake(g,'rep')})}})();
 </script>
 
 <script>
@@ -5854,6 +5862,24 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 })();
 </script>
 <!--/OC-->
+<style>
+/* 14 dec 16u04 (Glenn): bigger tiles on The numbers, two variants */
+@media (min-width:761px){
+ .impact.vb.v4.tga .org,.impact.vb.v4.tgb .org{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+ .impact.vb.v4.tga .org-loss{gap:clamp(10px,1.2vw,16px)}
+ .impact.vb.v4.tga .ol-r{padding:clamp(22px,3.4vh,34px) clamp(18px,1.7vw,26px);min-height:clamp(120px,19vh,170px);justify-content:space-between;border-radius:22px}
+ .impact.vb.v4.tgb .org-loss{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+ .impact.vb.v4.tgb .ol-r{padding:clamp(18px,2.8vh,28px) clamp(20px,1.9vw,30px);border-radius:24px;flex-direction:row;align-items:center!important;gap:16px}
+ .impact.vb.v4.tgb .ol-r b{font-size:clamp(40px,calc(4.4*var(--vu)),66px);width:auto;flex:none}
+ .impact.vb.v4.tgb .ol-t strong{font-size:clamp(17px,calc(1.5*var(--vu)),22px)}
+}
+.org-go{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 16px Manrope,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s}
+.org-go:hover{transform:translateY(-2px);background:#f4825f}.org-go i{font-style:normal}
+.impact.vb.v4 .org-cta{gap:12px 14px;align-items:center}
+@media (max-width:760px){.org-go{height:46px;padding:0 20px;font-size:15px}}
+.tgsw{display:none}
+@media (min-width:761px){.impact.vb .tgsw{display:flex}}
+</style>
 <!--SNP--><script>
 /* 14 dec 15u40 (Glenn): page 2 snaps firmly so the overview stays whole. Done in script, not CSS scroll-snap (that crashed Safari 26).
    - Scrolling stops with the page within 40% of a screen from its place: it glides into place.

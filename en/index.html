@@ -6192,6 +6192,70 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 })();
 </script>
 <!--/GBX-->
+<!--IMX-->
+<style>
+/* 14 dec 20u37 (Glenn): Impact/ROI as a story: first the story on the line, then on the right the invisible invoice with the cost blocks */
+.imx{position:absolute;inset:0;z-index:2;display:none;pointer-events:none;overflow:hidden}
+#org-st.imv .imx{display:block}
+#org-st.imv .oz-cv,#org-st.imv .oz-mt,#org-st.imv .oz-mod{visibility:hidden}
+.imx .dlx-w{position:absolute;left:0;top:0;width:1180px;height:560px;transform-origin:0 0}
+.imx .ax{font:600 14px Manrope,sans-serif;fill:#8a95a3}
+.imx .cnt{font:800 40px Outfit,sans-serif;letter-spacing:-.03em;fill:#f5f5f7}
+.imx .ph{position:absolute;left:64px;bottom:22px;display:flex;align-items:center;gap:12px;font:800 30px Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7}
+.imx .ph span{width:36px;height:36px;border-radius:50%;background:#55c7c7;color:#1b232e;display:flex;align-items:center;justify-content:center;font:800 17px Outfit,sans-serif}
+.imx-inv{position:absolute;left:770px;top:210px;width:346px;padding:22px 24px;border-radius:22px;background:rgba(245,245,247,.05);border:1px solid rgba(245,245,247,.1);opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .7s ease}
+.imx-inv.on{opacity:1;transform:none}
+.imx-inv .k{font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a95a3;margin-bottom:14px}
+.imx-r{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-bottom:12px;opacity:0;transition:opacity .5s ease}
+.imx-r.on{opacity:1}
+.imx-r span{font:600 14px Manrope,sans-serif;color:#c9d0d8}.imx-r em{font:700 13px Manrope,sans-serif;font-style:normal;color:#f5f5f7}
+.imx-r i{grid-column:1/-1;display:block;height:12px;border-radius:6px;background:#F1714D;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.imx-r.on i{transform:scaleX(1)}
+.imx-r.hid i{height:48px;background:rgba(241,113,77,.22);border:1.5px dashed #F1714D}
+.imx-sep{font:700 11px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F1714D;margin:16px 0 10px;opacity:0;transition:opacity .5s}
+.imx-sep.on{opacity:1}
+.imx-r.roi i{background:none;height:auto;transform:none}
+.imx-r.roi em{color:#55c7c7;font-size:20px;font-family:Outfit,sans-serif}
+.imx .il{font:700 10px Manrope,sans-serif;letter-spacing:.1em;fill:#6f7a88}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var T=NL?{h:['Het hele traject…','…van <b>100 rokers naar 2</b> die na een jaar gestopt zijn.','Dat traject heeft <b>een prijs</b>. Een deel staat op de factuur.','Het grootste deel <b>zie je niet</b>: de uren tijdens het werk.','En het rendement? <b>Dat meet bijna niemand.</b>','Meet de ROI op minstens 1 jaar, liefst op 3. <em>Samen maken we het zichtbaar.</em>'],
+   ax:['Uitnodiging','Start','Einde reeks','+12 mnd'],ph:'Impact',inv:'De factuur',r:[['Begeleiding','zichtbaar'],['HR en organisatie','zichtbaar']],sep:'Niet op de factuur',hid:['Uren tijdens het werk','± 16 u per deelnemer'],roi:['Rendement','?'],il:'ILLUSTRATIEF'}
+  :{h:['The whole journey…','…from <b>100 smokers to 2</b> who have quit after a year.','That journey has <b>a price</b>. Part of it is on the invoice.','The biggest part <b>you do not see</b>: the hours during work.','And the return? <b>Hardly anyone measures it.</b>','Measure the ROI over at least 1 year, ideally 3. <em>Together we make it visible.</em>'],
+   ax:['Invitation','Start','End of series','+12 mo'],ph:'Impact',inv:'The invoice',r:[['Support','visible'],['HR and organisation','visible']],sep:'Not on the invoice',hid:['Hours during work','± 16 h per participant'],roi:['Return','?'],il:'ILLUSTRATIVE'};
+ var SEG=[[80,130,100,100,'b'],[130,220,100,39,'b'],[220,260,39,39,'b'],[260,340,39,12,'b'],[340,380,12,12,'b'],[380,470,12,3,'b'],[470,520,3,3,'b'],[520,640,3,2,'b'],[640,690,2,2,'e']];
+ var Y=function(v){return 440-v*2.1},sm=function(t){return t*t*(3-2*t)};
+ function vAt(x){for(var i=0;i<SEG.length;i++){var s=SEG[i];if(x<=s[1]){var t=(x-s[0])/(s[1]-s[0]);return s[2]+(s[3]-s[2])*sm(Math.max(0,Math.min(1,t)))}}return 2}
+ function xAt(t){var a=80,b=690,u=Math.max(0,Math.min(1,(t-.3)/3.6));return a+(b-a)*u}
+ var BEAT=[[0,0],[2.4,1],[5.2,2],[8.6,3],[11.6,4],[14.2,5]];
+ function build(){var st=document.getElementById('org-st');if(!st||st.querySelector('.imx'))return !!st;
+  var d=document.createElement('div');d.className='imx';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dlx-w"><div class="dlx-h" style="width:1000px">'+T.h.map(function(h){return '<p>'+h+'</p>'}).join('')+'</div>'+
+   '<svg viewBox="0 0 1180 560" style="position:absolute;left:0;top:0;width:1180px;height:560px;overflow:visible"><line x1="64" y1="448" x2="710" y2="448" stroke="rgba(245,245,247,.12)"/>'+[[80,0],[360,1],[500,2],[665,3]].map(function(a){return '<text class="ax" x="'+a[0]+'" y="474" text-anchor="middle">'+T.ax[a[1]]+'</text>'}).join('')+
+   '<path class="pl" d="" fill="none" stroke="rgba(245,245,247,.7)" stroke-width="3" stroke-linecap="round"/><circle class="tip" r="7" fill="#f5f5f7"/><text class="cnt">100</text><text class="il" x="1116" y="196" text-anchor="end">'+T.il+'</text></svg>'+
+   '<div class="imx-inv"><div class="k">'+T.inv+'</div>'+T.r.map(function(r,i){return '<div class="imx-r v'+i+'"><span>'+r[0]+'</span><em></em><i style="width:'+(i?38:62)+'%"></i></div>'}).join('')+
+   '<div class="imx-sep">'+T.sep+'</div><div class="imx-r hid"><span>'+T.hid[0]+'</span><em>'+T.hid[1]+'</em><i></i></div><div class="imx-r roi"><span>'+T.roi[0]+'</span><em>'+T.roi[1]+'</em></div></div>'+
+   '<div class="ph"><span>5</span>'+T.ph+'</div></div>';
+  st.appendChild(d);
+  var w=d.querySelector('.dlx-w'),pl=d.querySelector('.pl'),tip=d.querySelector('.tip'),cnt=d.querySelector('.cnt'),hs=[].slice.call(d.querySelectorAll('.dlx-h p')),inv=d.querySelector('.imx-inv'),v0=d.querySelector('.imx-r.v0'),v1=d.querySelector('.imx-r.v1'),sep=d.querySelector('.imx-sep'),hid=d.querySelector('.imx-r.hid'),roi=d.querySelector('.imx-r.roi');
+  function fit(){var sw=st.clientWidth,sh=st.clientHeight||560,k=Math.min(sw/1180,sh/560);w.style.transform='translate('+((sw-1180*k)/2).toFixed(1)+'px,'+((sh-560*k)/2).toFixed(1)+'px) scale('+k.toFixed(4)+')'}
+  fit();addEventListener('resize',fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(st);
+  var raf=0,t0=0,cur=-1;
+  function draw(t){var X=xAt(t),s='';for(var x=80;x<=X;x+=4)s+=(s?' L':'M')+x+' '+Y(vAt(x)).toFixed(1);s+=' L'+X.toFixed(1)+' '+Y(vAt(X)).toFixed(1);pl.setAttribute('d',s);
+   var v=vAt(X),y=Y(v);tip.setAttribute('cx',X.toFixed(1));tip.setAttribute('cy',y.toFixed(1));tip.setAttribute('fill',X>=690?'#55c7c7':'#f5f5f7');cnt.textContent=Math.round(v);cnt.setAttribute('x',(X+16).toFixed(1));cnt.setAttribute('y',(y-14).toFixed(1));
+   var b=0;BEAT.forEach(function(q){if(t>=q[0])b=q[1]});if(b!==cur){cur=b;hs.forEach(function(p,k){p.classList.toggle('on',k===b)})}
+   inv.classList.toggle('on',t>=5.4);v0.classList.toggle('on',t>=6.0);v1.classList.toggle('on',t>=6.8);sep.classList.toggle('on',t>=8.8);hid.classList.toggle('on',t>=9.2);roi.classList.toggle('on',t>=11.8)}
+  function loop(now){var t=(now-t0)/1000;draw(t);raf=t<17?requestAnimationFrame(loop):0}
+  function start(){cancelAnimationFrame(raf);cur=-1;fit();if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(20);return}t0=performance.now()+300;raf=requestAnimationFrame(loop)}
+  var segs=document.getElementById('fl-segs'),was=false;function idx(){var bs=segs?segs.querySelectorAll('button[role=tab]'):[];for(var i=0;i<bs.length;i++)if(bs[i].getAttribute('aria-selected')==='true')return i;return -1}
+  function chk(){var on=idx()===9&&!/[?&]im=a/.test(location.search);st.classList.toggle('imv',on);if(on&&!was)start();if(!on)cancelAnimationFrame(raf);was=on}
+  if(segs)new MutationObserver(chk).observe(segs,{subtree:true,attributes:true,attributeFilter:['aria-selected']});chk();
+  return true}
+ if(!build()){var k=0,tm=setInterval(function(){if(build()||++k>60)clearInterval(tm)},250)}
+})();
+</script>
+<!--/IMX-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

@@ -3585,19 +3585,30 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     // 11 dec (Glenn): scrolling over a photo steps photo to photo, one step per gesture; scrolling anywhere else scrolls the page.
     // One gesture = one step: the momentum tail of a trackpad or a free-spinning wheel is swallowed. A pause (180 ms), a stronger new swipe
     // or a change of direction starts a new gesture. At the first or last photo the same gesture moves to the page before or after.
-    var phA=0,phLock=0,phT=0,phPk=0,phMin=0,phS=0;
-    im.addEventListener('wheel',function(e){if(!open||cv||!e.target.closest||!e.target.closest('.st-i')||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
-      e.preventDefault();e.stopPropagation();
-      var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=innerHeight;
-      var now=Date.now(),ad=Math.abs(d),sg=d>0?1:d<0?-1:0;if(!sg)return;
-      var gap=now-phT;phT=now;
-      if(phLock){var fresh=gap>180||sg!==phS||(now-phLock>450&&phMin<phPk*.7&&ad>phMin*1.6+2);
-        if(!fresh){phPk=Math.max(phPk,ad);phMin=Math.min(phMin,ad);return}
-        phLock=0;phA=0}
-      if(gap>180||sg!==phS)phA=0;phS=sg;phA+=d;
-      if(Math.abs(phA)<24)return;
-      phLock=now;phPk=phMin=ad;phA=0;
-      var k=cur+sg;if(k>=0&&k<N){go(k)}else if(k<0){toStage(0);toAnchor(0)}else{toStage(2);toAnchor(2)}},{passive:false});
+    /* 14 dec 15u38 (Glenn): scrolling must feel instinctive. One gesture has one owner, decided at its start, and keeps it until it ends:
+       - sideways swipe (trackpad, shift+wheel) anywhere on the stories = next / previous story;
+       - vertical scroll that starts on the photo while the scene is at least half in view = story by story (the page snaps into place); at the first or last story it is the page's;
+       - everything else is the page's: a scroll that started elsewhere and drifts over the photo keeps scrolling the page.
+       One gesture = one story: the momentum tail is swallowed; a pause (180 ms), a change of direction or a clearly new swipe starts a new gesture. */
+    var gw={own:0,t:0,s:0,acc:0,pk:0,mn:0,done:0};
+    function inPlace(){var r=im.getBoundingClientRect();return r.top>-innerHeight*.5&&r.top<innerHeight*.5}
+    addEventListener('wheel',function(e){
+      if(!open||cv||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
+      var dx=e.deltaX,dy=e.deltaY,k=e.deltaMode===1?33:e.deltaMode===2?innerHeight:1;dx*=k;dy*=k;
+      var hz=Math.abs(dx)>Math.abs(dy)*1.2||(e.shiftKey&&!dx&&dy),d=hz?(dx||dy):dy,now=Date.now(),ad=Math.abs(d),sg=d>0?1:d<0?-1:0;if(!sg)return;
+      var gap=now-gw.t;gw.t=now;
+      var fresh=gap>180||sg!==gw.s||(gw.done&&now-gw.done>450&&gw.mn<gw.pk*.7&&ad>gw.mn*1.6+2);
+      if(fresh){gw.s=sg;gw.acc=0;gw.pk=gw.mn=ad;gw.done=0;
+        var onScene=e.target.closest&&e.target.closest('#impact'),onPhoto=e.target.closest&&e.target.closest('.st-i');
+        if(hz&&onScene)gw.own=2;
+        else if(!hz&&onPhoto&&inPlace()&&cur+sg>=0&&cur+sg<N)gw.own=1;
+        else gw.own=0}
+      else{gw.pk=Math.max(gw.pk,ad);gw.mn=Math.min(gw.mn,ad)}
+      if(!gw.own)return;
+      e.preventDefault();e.stopPropagation();if(fresh&&window.btrSnapIm)btrSnapIm();
+      if(gw.done)return;
+      gw.acc+=d;if(Math.abs(gw.acc)<24)return;
+      gw.done=now;var nk=cur+sg;if(nk>=0&&nk<N)go(nk)},{passive:false,capture:true});
     // touch: swipe left opens the stories and goes on, swipe right goes back
     var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});
     im.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
@@ -5788,6 +5799,22 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 #ap-path:not(.full) .ap-ph{opacity:0}
 </style>
 <!--/APJ-->
+<!--SNP--><script>
+/* 14 dec 15u40 (Glenn): page 2 snaps firmly so the overview stays whole. Done in script, not CSS scroll-snap (that crashed Safari 26).
+   - Scrolling stops with the page within 40% of a screen from its place: it glides into place.
+   - Any interaction inside it (a button, the counter, the slider, a story) snaps it into place first. Desktop only. */
+(function(){var im=document.getElementById('impact');if(!im)return;var D=function(){return innerWidth>760},busy=0,idle=0;
+ function off(){return im.getBoundingClientRect().top}
+ function snap(){if(!D())return;var t=off();if(Math.abs(t)<2)return;busy=Date.now();scrollTo({top:Math.round(scrollY+t),behavior:'smooth'})}
+ window.btrSnapIm=snap;
+ var ly=scrollY,dir=1;
+ addEventListener('scroll',function(){if(!D())return;if(scrollY!==ly){dir=scrollY>ly?1:-1;ly=scrollY}clearTimeout(idle);idle=setTimeout(function(){if(Date.now()-busy<900)return;if(document.querySelector('.st-ov.on')||document.body.classList.contains('jump'))return;
+   /* moving towards the page: it pulls from 40% away; moving away from it: only a small overshoot (15%) is pulled back, so leaving always works */
+   var t=off(),h=innerHeight,tw=dir>0?t>0:t<0;if(Math.abs(t)>2&&Math.abs(t)<(tw?.4:.15)*h)snap()},140)},{passive:true});
+ im.addEventListener('pointerdown',function(e){if(e.button>0)return;snap()},{passive:true});
+ im.addEventListener('focusin',function(){if(D()&&!im.matches(':hover'))snap()});
+})();
+</script><!--/SNP-->
 <!--FIT-->
 <style>
 @media (min-width:761px){.ap-js,.us-js{min-height:0!important}#human.hu{padding-bottom:clamp(36px,7vh,120px)}}

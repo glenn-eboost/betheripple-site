@@ -6129,6 +6129,70 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 })();
 </script>
 <!--/DLX-->
+<!--GBX-->
+<style>
+/* 14 dec 20u (Glenn): Gestopt blijven as a story: zoom in on those who finish (the new 100), the reported number, the relapse curve over the year, then zoom out */
+.gbx{position:absolute;inset:0;z-index:2;display:none;pointer-events:none;overflow:hidden}
+#org-st.gbv .gbx{display:block}
+#org-st.gbv .oz-cv,#org-st.gbv .oz-mt,#org-st.gbv .oz-mod{visibility:hidden}
+.gbx .dlx-w{position:absolute;left:0;top:0;width:1180px;height:560px;transform-origin:0 0}
+.gbx .rp{font:700 14px Manrope,sans-serif;fill:#f5f5f7;opacity:0;transition:opacity .5s}
+.gbx .rp.on{opacity:1}
+.gbx .ax{font:600 14px Manrope,sans-serif;fill:#8a95a3}
+.gbx .cnt{font:800 40px Outfit,sans-serif;letter-spacing:-.03em;fill:#f5f5f7}
+.gbx .ph{position:absolute;left:64px;bottom:22px;display:flex;align-items:center;gap:12px;font:800 30px Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7}
+.gbx .ph span{width:36px;height:36px;border-radius:50%;background:#55c7c7;color:#1b232e;display:flex;align-items:center;justify-content:center;font:800 17px Outfit,sans-serif}
+.gbx .yl{font:700 12px Manrope,sans-serif;letter-spacing:.1em;fill:#8a95a3;text-transform:uppercase}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var T=NL?{h:['Wie de reeks <b>afrondt</b>…','…is aan het einde <b>± 45% gestopt</b>. Dat cijfer wordt gerapporteerd.','Daarna stopt de begeleiding. <b>Niemand volgt hen nog proactief op.</b>','Het meeste herval valt in de eerste maanden. <b>Na een jaar: ± 29.</b>','Op 100 rokers in je organisatie: <b>3 gestopt na de reeks, 2 na een jaar.</b>','Opvolging maakt het verschil. <em>Daar zetten we samen op in.</em>'],
+   l:[['100','ronden de reeks af','rgba(245,245,247,.85)'],['45','gestopt aan het einde','#f5f5f7'],['−16','hervallen binnen het jaar','#F1714D'],['29','nog gestopt na een jaar','#55c7c7']],
+   ax:['Einde reeks','+3 mnd','+6 mnd','+12 mnd'],ph:'Gestopt blijven',rp:'Rapportage',y1:'Per 100 die de reeks afronden',y2:'Per 100 rokers'}
+  :{h:['Of those who <b>finish</b> the series…','…<b>± 45% have quit</b> at the end. That number gets reported.','Then the support stops. <b>Nobody follows up proactively.</b>','Most relapse happens in the first months. <b>After a year: ± 29.</b>','Out of 100 smokers in your organisation: <b>3 quit after the series, 2 after a year.</b>','Follow-up makes the difference. <em>That is where we work together.</em>'],
+   l:[['100','finish the series','rgba(245,245,247,.85)'],['45','quit at the end','#f5f5f7'],['−16','relapse within the year','#F1714D'],['29','still quit after a year','#55c7c7']],
+   ax:['End of series','+3 mo','+6 mo','+12 mo'],ph:'Staying quit',rp:'Reported',y1:'Per 100 who finish the series',y2:'Per 100 smokers'};
+ /* x: 120 = finish (100), 200 = end of series (45, reported), then the relapse over 12 months (steepest early) */
+ var X0=120,XR=200,X1=1060,xm=function(m){return XR+(X1-XR)*m/12};
+ function vAt(x){if(x<=X0+20)return 100;if(x<XR){var t=(x-X0-20)/(XR-X0-20);t=t*t*(3-2*t);return 100+(45-100)*t}var m=(x-XR)/(X1-XR)*12;return 29+16*Math.exp(-m/2.6)-16*Math.exp(-12/2.6)*m/12}
+ var sc=1,Y=function(v){return 440-v*sc*2.35};
+ var KF=[[0,X0],[1.2,X0+20],[2.6,XR],[6.6,XR],[9.8,xm(6)],[11.2,X1]];
+ function xAt(t){if(t<=0)return X0;for(var i=1;i<KF.length;i++){if(t<=KF[i][0]){var a=KF[i-1],b=KF[i],u=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*u}}return X1}
+ var BEAT=[[0,0],[2.2,1],[4.8,2],[7.4,3],[12.4,4],[15.4,5]],LI=[[0.4,0],[2.6,1],[8.4,2],[11.2,3]];
+ function build(){var st=document.getElementById('org-st');if(!st||st.querySelector('.gbx'))return !!st;
+  var d=document.createElement('div');d.className='gbx';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<div class="dlx-w"><div class="dlx-h">'+T.h.map(function(h){return '<p>'+h+'</p>'}).join('')+'</div><ul class="dlx-l">'+T.l.map(function(l,i){return '<li'+(i===3?' class="end"':'')+'><i style="background:'+l[2]+'"></i><b style="color:'+(i===2?l[2]:'')+'">'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')+'</ul>'+
+   '<svg viewBox="0 0 1180 560"><text class="yl" x="64" y="'+(Y(100)-26)+'">'+T.y1+'</text><line x1="64" y1="448" x2="1116" y2="448" stroke="rgba(245,245,247,.12)"/>'+T.ax.map(function(a,i){return '<text class="ax on" x="'+xm([0,3,6,12][i])+'" y="474" text-anchor="middle">'+a+'</text>'}).join('')+
+   '<path class="p0" d="" fill="none" stroke="rgba(245,245,247,.7)" stroke-width="3" stroke-linecap="round"/><path class="p1" d="" fill="none" stroke="#F1714D" stroke-width="4" stroke-linecap="round"/>'+
+   '<g class="rpg"><path d="" class="rpa" fill="none" stroke="#f5f5f7" stroke-width="1.6" stroke-dasharray="3 5"/><text class="rp" text-anchor="middle">'+T.rp+'</text></g><circle class="tip" r="7" fill="#f5f5f7"/><text class="cnt">100</text></svg>'+
+   '<div class="ph"><span>3</span>'+T.ph+'</div></div>';
+  st.appendChild(d);
+  var w=d.querySelector('.dlx-w'),p0=d.querySelector('.p0'),p1=d.querySelector('.p1'),tip=d.querySelector('.tip'),cnt=d.querySelector('.cnt'),rpa=d.querySelector('.rpa'),rp=d.querySelector('.rp'),yl=d.querySelector('.yl'),hs=[].slice.call(d.querySelectorAll('.dlx-h p')),lis=[].slice.call(d.querySelectorAll('.dlx-l li'));
+  function fit(){var sw=st.clientWidth,sh=st.clientHeight||560,k=Math.min(sw/1180,sh/560);w.style.transform='translate('+((sw-1180*k)/2).toFixed(1)+'px,'+((sh-560*k)/2).toFixed(1)+'px) scale('+k.toFixed(4)+')'}
+  fit();addEventListener('resize',fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(st);
+  function path(a,b){var s='';for(var x=a;x<=b;x+=4)s+=(s?' L':'M')+x.toFixed(1)+' '+Y(vAt(x)).toFixed(1);return s+' L'+b.toFixed(1)+' '+Y(vAt(b)).toFixed(1)}
+  var raf=0,t0=0,cur=-1;
+  function draw(t){/* zoom out: the scale goes from per 100 who finish to per 100 smokers (7 of 100 finish) */
+   var z=Math.max(0,Math.min(1,(t-12.6)/1.4));z=z*z*(3-2*z);sc=1-(1-.07)*z;yl.textContent=z>.5?T.y2:T.y1;yl.setAttribute('y',(Y(100)-26).toFixed(1));
+   var X=xAt(t);p0.setAttribute('d',path(X0,Math.min(X,XR)));p1.setAttribute('d',X>XR?path(XR,X):'');
+   var v=vAt(X),y=Y(v);tip.setAttribute('cx',X.toFixed(1));tip.setAttribute('cy',y.toFixed(1));cnt.textContent=Math.round(v*sc);cnt.setAttribute('x',(X+16).toFixed(1));cnt.setAttribute('y',(y-14).toFixed(1));
+   /* the arrow 'Reported' points at the 45 at the end of the series */
+   var ry=Y(45);rpa.setAttribute('d','M'+(XR+92)+' '+(ry-46).toFixed(1)+' L'+(XR+14)+' '+(ry-8).toFixed(1));rp.setAttribute('x',XR+120);rp.setAttribute('y',(ry-54).toFixed(1));var ron=t>=3.2&&t<12.4;rp.classList.toggle('on',ron);rpa.style.opacity=ron?1:0;
+   var b=0;BEAT.forEach(function(q){if(t>=q[0])b=q[1]});if(b!==cur){cur=b;hs.forEach(function(p,k){p.classList.toggle('on',k===b)})}
+   LI.forEach(function(q){lis[q[1]].classList.toggle('on',t>=q[0])});
+   if(z>0){lis[0].querySelector('b').textContent=Math.round(100*sc);lis[1].querySelector('b').textContent=Math.round(45*sc);lis[2].querySelector('b').textContent='−'+Math.max(1,Math.round(16*sc));lis[3].querySelector('b').textContent=Math.round(29*sc)}
+   else{lis[0].querySelector('b').textContent='100';lis[1].querySelector('b').textContent='45';lis[2].querySelector('b').textContent='−16';lis[3].querySelector('b').textContent='29'}}
+  function loop(now){var t=(now-t0)/1000;draw(t);raf=t<18?requestAnimationFrame(loop):0}
+  function start(){cancelAnimationFrame(raf);cur=-1;fit();if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(20);return}t0=performance.now()+300;raf=requestAnimationFrame(loop)}
+  /* active when the 'staying quit' step of the challenge is selected */
+  var segs=document.getElementById('fl-segs'),was=false;function idx(){var bs=segs?segs.querySelectorAll('button[role=tab]'):[];for(var i=0;i<bs.length;i++)if(bs[i].getAttribute('aria-selected')==='true')return i;return -1}
+  function chk(){var on=idx()===7&&!/[?&]gb=a/.test(location.search);st.classList.toggle('gbv',on);if(on&&!was)start();if(!on)cancelAnimationFrame(raf);was=on}
+  if(segs)new MutationObserver(chk).observe(segs,{subtree:true,attributes:true,attributeFilter:['aria-selected']});chk();
+  return true}
+ if(!build()){var k=0,tm=setInterval(function(){if(build()||++k>60)clearInterval(tm)},250)}
+})();
+</script>
+<!--/GBX-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

@@ -5889,25 +5889,20 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 </style>
 <!--MBG-->
 <style>
-/* 14 dec 16u25 (Glenn): the chapter On your people has one background, Apple style: it stands still and the slides scroll over it */
-@media (min-width:0px){
- #hire,#human,#orgcta{background:transparent!important}
- .mbg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s ease;
-  background:radial-gradient(70% 55% at 85% 8%,rgba(85,199,199,.14) 0%,rgba(85,199,199,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(85,199,199,.09) 0%,rgba(85,199,199,0) 70%),rgb(15,35,41)}
- .mbg.on{opacity:1}
-}
+/* 14 dec 16u25 (Glenn): the chapter On your people has one background, Apple style: it stands still (fixed to the window) and the slides scroll over it */
+#hire,#human,#orgcta{background:radial-gradient(70% 55% at 85% 8%,rgba(85,199,199,.14) 0%,rgba(85,199,199,0) 70%) fixed,radial-gradient(60% 45% at 0% 100%,rgba(85,199,199,.09) 0%,rgba(85,199,199,0) 70%) fixed,rgb(15,35,41)!important}
+#hire::before{display:none}
 </style>
-<script>
-(function(){if(document.querySelector('.mbg'))return;var bg=document.createElement('div');bg.className='mbg';bg.setAttribute('aria-hidden','true');document.body.appendChild(bg);
- var ids=['hire','human','orgcta'],vis={};
- function upd(){bg.classList.toggle('on',ids.some(function(i){return vis[i]}))}
- if(!('IntersectionObserver' in window)){bg.classList.add('on');return}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});upd()},{threshold:0});
- function go(){ids.forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
- if(document.getElementById('orgcta'))go();else setTimeout(go,400);
-})();
-</script>
 <!--/MBG-->
+<!--HAT--><style>
+/* 14 dec 16u28 (Glenn): the sources button (hat) sits bottom right, beside the navigation; where there is no navigation, bottom right as well */
+.hr-s .hr-foot{justify-content:flex-end}
+#wy .wy-foot{display:none!important}
+#wy .wy-ctl .hu-sb.mv{margin:0 4px 0 0;align-self:center;flex:none;width:44px;height:44px}
+</style><script>
+(function(){var w=document.getElementById('wy');if(!w)return;function mv(){var b=w.querySelector('.wy-foot .hu-sb'),c=w.querySelector('.wy-ctl');if(!b||!c)return;var old=c.querySelector('.hu-sb.mv');if(old)old.remove();b.classList.add('mv');var fx=c.querySelector('.hl-fx');if(fx)fx.insertBefore(b,fx.firstChild);else c.appendChild(b)}
+ mv();new MutationObserver(function(){if(w.querySelector('.wy-foot .hu-sb'))mv()}).observe(w,{childList:true,subtree:true})})();
+</script><!--/HAT-->
 <!--SNP--><script>
 /* 14 dec 15u40 (Glenn): page 2 snaps firmly so the overview stays whole. Done in script, not CSS scroll-snap (that crashed Safari 26).
    - Scrolling stops with the page within 40% of a screen from its place: it glides into place.

@@ -2123,7 +2123,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
    <button type="button" class="org-t infobtn" data-k="sick" aria-haspopup="dialog"><b><em id="o-sick"></em> <small>dagen</small></b><span>extra ziekteverzuim</span></button>
    <button type="button" class="org-t infobtn" data-k="out" aria-haspopup="dialog"><b><em id="o-hrs"></em> <small>u</small></b><span>extra pauzes</span></button>
   </div>
-  <div class="org-cta"><button type="button" class="org-how" id="o-how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg><span>Hoe berekenen we deze cijfers?</span><i class="chev" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M3 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></div>
+  <div class="org-cta"><button type="button" class="org-how" id="o-how"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg><span>Zijn deze cijfers onderbouwd?</span><i class="chev" aria-hidden="true"><svg viewBox="0 0 10 16"><path d="M3 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button></div>
  </div>
  <div class="org-r">
   <div class="org-chart" id="o-chart"><div class="org-bars" id="o-bars" aria-hidden="true"></div><div class="org-hd" id="o-hd" aria-hidden="true"><i id="o-hd-t"></i></div><input class="org-in" id="o-in" type="range" min="1" max="60" step="1" value="12" aria-label="Periode in maanden"></div>
@@ -5878,6 +5878,11 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .org-go:hover{transform:translateY(-2px);background:#f4825f}.org-go i{font-style:normal}
 .impact.vb.v4 .org-cta{gap:12px 14px;align-items:center}
 @media (max-width:760px){.org-go{height:46px;padding:0 20px;font-size:15px}}
+/* 14 dec 16u12 (Glenn): the line under the amount and 'Doing nothing means' grow with the tiles */
+@media (min-width:761px){
+ .impact.vb.v4 .org-per{font-size:clamp(20px,calc(1.9*var(--vu)),26px)}
+ .impact.vb.v4 .ol-n{font-size:clamp(22px,calc(2.1*var(--vu)),30px)}
+}
 .tgsw{display:none}
 @media (min-width:761px){.impact.vb .tgsw{display:flex}}
 </style>

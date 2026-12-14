@@ -2811,8 +2811,8 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     $('o-fte').textContent=fte>=10?Math.round(fte)+'':nf(Math.round(Math.round(fte*100)/10)/10,1);
     $('o-sick').textContent=nf(Math.round(RK.sd*n*m/12));$('o-hrs').textContent=nf(Math.round(RK.nb*RK.mn/60*220*n*m/12));
     // 11 dec (Glenn), variant B: an invisible loss that comes back every year; what doing nothing means, per role
-    var ol=$('o-loss');if(ol){var LT=NLo?{k:'Een onzichtbare verliespost',n:'Niks doen betekent',r:[['FTE','extra<br class="b4"> aanwerven','om je normale productiviteit terug te halen','CFO'],['dagen','extra<br class="b4"> ziekteverzuim','minder stabiliteit in je planning','HR · COO'],['u','extra<br class="b4"> pauzes','oneerlijk tegenover collega’s die doorwerken','HR'],['u','<span class="a4">focus op de drang</span><span class="b4">focus verloren<br>aan de drang</span>','in plaats van op het werk: meer stress','CEO']]}
-        :{k:'An invisible loss',n:'Doing nothing means',r:[['FTE','extra<br class="b4"> hiring','to get back to your normal productivity','CFO'],['days','extra<br class="b4"> sick leave','less stability in your planning','HR · COO'],['h','extra<br class="b4"> breaks','unfair to colleagues who keep working','HR'],['h','<span class="a4">focus on cravings</span><span class="b4">focus lost<br>to cravings</span>','instead of on the work: more stress','CEO']]};
+    var ol=$('o-loss');if(ol){var LT=NLo?{k:'Een onzichtbare verliespost',n:'Niks doen betekent',r:[['FTE','extra<br class="b4"> aanwerven','om je normale productiviteit terug te halen','CFO'],['dagen','extra<br class="b4"> ziekteverzuim','minder stabiliteit in je planning','HR · COO'],['u','extra<br class="b4"> pauzes','oneerlijk tegenover collega’s die doorwerken','HR'],['u','<span class="a4">focus op de drang</span><span class="b4">verlies<br>aan focus</span>','in plaats van op het werk: meer stress','CEO']]}
+        :{k:'An invisible loss',n:'Doing nothing means',r:[['FTE','extra<br class="b4"> hiring','to get back to your normal productivity','CFO'],['days','extra<br class="b4"> sick leave','less stability in your planning','HR · COO'],['h','extra<br class="b4"> breaks','unfair to colleagues who keep working','HR'],['h','<span class="a4">focus on cravings</span><span class="b4">focus<br>lost</span>','instead of on the work: more stress','CEO']]};
       var V=[$('o-fte').textContent,$('o-sick').textContent,$('o-hrs').textContent,nf(Math.round(RK.fo/100*1672*n*m/12))];
       $('o-kick').textContent=LT.k;
       ol.innerHTML='<div class="ol-n">'+LT.n+'</div>'+LT.r.map(function(r,i){return '<div class="ol-r"><b>'+V[i]+'<small>'+r[0]+'</small></b><div class="ol-t"><strong>'+r[1]+'</strong><span>'+r[2]+'</span></div><i class="ol-w">'+r[3]+'</i></div>'}).join('')}
@@ -5189,7 +5189,7 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
   /* 14 dec 16u04 (Glenn): variant D is chosen, A to C are gone */
   set('d');w.style.display='none';
   /* 14 dec 16u04 (Glenn): the four tiles bigger, two variants to compare: D = as it was, A = more space around the numbers, B = bigger tiles with bigger content. ?tg=d|a|b */
-  var tg='a';try{tg=(location.search.match(/[?&]tg=(a|b|d)/)||[])[1]||localStorage.getItem('btr-tg')||'a'}catch(e){}
+  var tg='a';try{tg=(location.search.match(/[?&]tg=(a|b|d)/)||[])[1]||'a'}catch(e){}/* 16u48 (Glenn): A is the choice; it is no longer remembered per browser so everyone starts on A */
   var sw=document.createElement('div');sw.className='vab tgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Variant');sw.innerHTML='<button type="button" data-t="d">D</button><button type="button" data-t="a">A</button><button type="button" data-t="b">B</button>';w.parentNode.insertBefore(sw,w);
   function st(t){tg=t;im.classList.toggle('tga',t==='a');im.classList.toggle('tgb',t==='b');[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('btr-tg',t)}catch(e){}}
   st(tg);sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)st(b.dataset.t)});
@@ -5905,6 +5905,19 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 (function(){var w=document.getElementById('wy');if(!w)return;function mv(){var b=w.querySelector('.wy-foot .hu-sb'),c=w.querySelector('.wy-ctl');if(!b||!c)return;var old=c.querySelector('.hu-sb.mv');if(old)old.remove();b.classList.add('mv');var fx=c.querySelector('.hl-fx');if(fx)fx.insertBefore(b,fx.firstChild);else c.appendChild(b)}
  mv();new MutationObserver(function(){if(w.querySelector('.wy-foot .hu-sb'))mv()}).observe(w,{childList:true,subtree:true})})();
 </script><!--/HAT-->
+<!--BTN--><style>
+/* 14 dec 16u48 (Glenn): one button system for the whole site. The call to action is always the biggest thing to press on a screen.
+   1 · call to action (orange, filled): 56px high, 17px text
+   2 · navigation and controls (chapter pills, arrows, play/pause): 44px, 15px text
+   3 · secondary link (outline pill, e.g. sources): 44px, 15px text
+   the menu bar keeps its own small button */
+.org-go,.oc-btn,.imc-btn,#behind .cta,.rk-cta2,.hc-cta{height:56px!important;min-height:56px;font-size:17px!important;padding-left:28px;padding-right:28px;box-sizing:border-box}
+.org-go{padding-right:10px}.org-go .og-ar{width:38px;height:38px}
+.s-segs .gl{font-size:15px!important}
+.u2-pp{width:44px!important;height:44px!important}
+.res-tabs button,.res-nav button{font-size:15px}
+@media (max-width:760px){.org-go,.oc-btn,#behind .cta,.rk-cta2,.hc-cta{height:52px!important;min-height:52px;font-size:16px!important}}
+</style><!--/BTN-->
 <!--SNP--><script>
 /* 14 dec 15u40 (Glenn): page 2 snaps firmly so the overview stays whole. Done in script, not CSS scroll-snap (that crashed Safari 26).
    - Scrolling stops with the page within 40% of a screen from its place: it glides into place.

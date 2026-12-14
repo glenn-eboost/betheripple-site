@@ -4614,6 +4614,8 @@ requestAnimationFrame(tick);
 
 /* 11 dec (Glenn): third page on slide 2 — your organisation: one question, one button to the chat, one visual */
 @media (min-width:761px){.im-run{height:260vh;height:260svh}}
+/* 14 dec 14u20 (Glenn): page 2 no longer holds the scroll. Scrolling simply goes on down; the stories (and your organisation) open only with a click on their button or the arrows. */
+@media (min-width:761px){.im-run{display:none!important}}
 .im-c{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,120px);padding:calc(var(--nav,64px) + 24px) max(var(--pad,6vw),calc((100vw - 1320px)/2)) calc(var(--nb,60px) + 80px);box-sizing:border-box;opacity:0;transform:translateX(8vw);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .impact.cv-on .im-c{opacity:1;transform:none;pointer-events:none;transition-delay:.15s}
 .impact.cv-on .im-c>*{pointer-events:auto}

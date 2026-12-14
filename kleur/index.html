@@ -5195,7 +5195,7 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
   st(tg);sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)st(b.dataset.t)});
   /* 14 dec 16u06 (Glenn): a call to action beside 'How do we calculate these numbers?' in every variant */
   var oc=im.querySelector('.org-cta'),how=document.getElementById('o-how');if(oc&&how&&!document.getElementById('o-go')){var NLc=/^nl/.test(document.documentElement.lang),g=document.createElement('button');g.type='button';g.className='org-go';g.id='o-go';
-    g.innerHTML=(NLc?'Ontdek je volledige impact':'See your full impact')+' <i aria-hidden="true">→</i>';oc.insertBefore(g,how);g.addEventListener('click',function(e){e.preventDefault();if(window.btrTake)btrTake(g,'rep')})}})();
+    g.innerHTML='<svg class="ci og-ci" aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="2" width="15" height="20" rx="3.4" fill="currentColor"/><rect x="7.4" y="4.9" width="9.2" height="4.2" rx="1.1" fill="var(--ck,#F1714D)"/><rect x="7.4" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="11.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="7.4" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="10.75" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/><rect x="14.1" y="15.6" width="2.5" height="2.5" rx=".8" fill="var(--ck,#F1714D)"/></svg>'+(NLc?'Bereken je jaarlijkse kost':'Calculate your yearly cost');/* 16u23 (Glenn): calculator icon on the left, new label */oc.insertBefore(g,how.nextSibling);/* 16u22 (Glenn): first the sources link, then the call to action */g.addEventListener('click',function(e){e.preventDefault();if(window.btrTake)btrTake(g,'rep')})}})();
 </script>
 
 <script>
@@ -5866,7 +5866,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 <style>
 /* 14 dec 16u04 (Glenn): bigger tiles on The numbers, two variants */
 @media (min-width:761px){
- .impact.vb.v4.tga .org,.impact.vb.v4.tgb .org{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+ /* 14 dec 16u21 (Glenn): the left column keeps its width in A and B, the title must not break */
  .impact.vb.v4.tga .org-loss{gap:clamp(10px,1.2vw,16px)}
  .impact.vb.v4.tga .ol-r{padding:clamp(22px,3.4vh,34px) clamp(18px,1.7vw,26px);min-height:clamp(120px,19vh,170px);justify-content:space-between;border-radius:22px}
  .impact.vb.v4.tgb .org-loss{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
@@ -5876,6 +5876,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 }
 .org-go{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 16px Manrope,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s}
 .org-go:hover{transform:translateY(-2px);background:#f4825f}.org-go i{font-style:normal}
+.org-go .og-ci{width:20px;height:20px;flex:none;--ck:#F1714D;color:#1b232e}
 .impact.vb.v4 .org-cta{gap:12px 14px;align-items:center}
 @media (max-width:760px){.org-go{height:46px;padding:0 20px;font-size:15px}}
 /* 14 dec 16u12 (Glenn): the line under the amount and 'Doing nothing means' grow with the tiles */
@@ -5883,6 +5884,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
  .impact.vb.v4 .org-per{font-size:clamp(20px,calc(1.9*var(--vu)),26px)}
  .impact.vb.v4 .ol-n{font-size:clamp(22px,calc(2.1*var(--vu)),30px)}
 }
+#o-how .chev{display:none!important} /* 14 dec 16u20 (Glenn): no arrow on 'Are these numbers backed up?' */
 .tgsw{display:none}
 @media (min-width:761px){.impact.vb .tgsw{display:flex}}
 </style>

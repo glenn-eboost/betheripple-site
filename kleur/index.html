@@ -5283,7 +5283,8 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
     day:[['07:30','coffee'],['10:00','stress'],['12:45','after lunch'],['15:30','break'],['17:30','traffic'],['21:00','unwinding']],
     d:['Participants','Patterns','Learning','Better programme'],gp:['A growth path','months to years','I quit.'],rc:['Method A','Method B','Method X','Together: more people reached'],rp:'Play again',pp:['works for this group','and works for several groups'],
     m:['Method A','Method B','Method X'],np:['New','programme'],all:'strong on all 10 building blocks',ill:'Illustrative'};
-  var COL=['#55C7C7','#9FC46A','#F0C82F','#9B8CFF'];
+  /* 14 dec (Glenn): research 3 uses the transparent white of the 10% in the 90% ring instead of yellow (no yellow on blue) */
+  var COL=['#55C7C7','#9FC46A','rgba(245,245,247,.62)','#9B8CFF'];
   /* 11 dec (Glenn): growth path in 10 pieces = the 10 building blocks, mapped along the path (order is our proposal) */
   var GPO=[1,0,9,5,4,3,2,7,8,6];function gpPt(t){var e=t*t*(3-2*t);return [40+470*t,330-190*e+20*Math.sin(t*Math.PI*7)*(1-.55*t)]}
   /* 11 dec 18u45 (Glenn): no words on the path; it only shows graphically that the path was mapped in separate pieces (10, each in the colour of its building block) */
@@ -5327,9 +5328,9 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
     h+='<text class="fd" style="transition-delay:6.9s;font:700 14px Manrope,sans-serif" x="'+cx+'" y="'+(cy+R+86)+'" text-anchor="middle" fill="#f5f5f7">'+T.pp[1]+'</text>';
     return h+'</svg>'}
   function v3(){var x0=20,x1=500,y=230,hx=function(t){var p=t.split(':');return x0+(x1-x0)*((+p[0]+p[1]/60)-6)/18};
-    var h='<svg viewBox="0 0 520 380" aria-hidden="true"><line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="rgba(245,245,247,.18)" stroke-width="2"/><line class="dr" pathLength="1" x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="#F0C82F" stroke-width="3"/>';
+    var h='<svg viewBox="0 0 520 380" aria-hidden="true"><line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="rgba(245,245,247,.18)" stroke-width="2"/><line class="dr" pathLength="1" x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="rgba(245,245,247,.62)" stroke-width="3"/>';
     ['06u','12u','18u','24u'].forEach(function(t,i){var x=x0+(x1-x0)*i/3;h+='<text class="fd" x="'+x+'" y="'+(y+40)+'" text-anchor="middle" style="font:600 13px Manrope,sans-serif" fill="#6f7a88">'+t+'</text>'});
-    T.day.forEach(function(d,i){var x=hx(d[0]),up=i%2?-1:1,ty=y-(up>0?70:126);h+='<g class="pp" style="transition-delay:'+(.5+i*.18).toFixed(2)+'s"><line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(ty+14)+'" stroke="rgba(240,200,47,.35)" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="9" fill="#F0C82F" style="filter:drop-shadow(0 0 10px rgba(240,200,47,.55))"/><text x="'+x+'" y="'+ty+'" text-anchor="middle" style="font:700 15px Manrope,sans-serif" fill="#f5f5f7">'+d[1]+'</text><text x="'+x+'" y="'+(ty-20)+'" text-anchor="middle" style="font:600 12px Manrope,sans-serif" fill="#8a95a3">'+d[0]+'</text></g>'});return h+'</svg>'}
+    T.day.forEach(function(d,i){var x=hx(d[0]),up=i%2?-1:1,ty=y-(up>0?70:126);h+='<g class="pp" style="transition-delay:'+(.5+i*.18).toFixed(2)+'s"><line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(ty+14)+'" stroke="rgba(245,245,247,.22)" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="9" fill="#f5f5f7" fill-opacity=".62" style="filter:drop-shadow(0 0 10px rgba(245,245,247,.25))"/><text x="'+x+'" y="'+ty+'" text-anchor="middle" style="font:700 15px Manrope,sans-serif" fill="#f5f5f7">'+d[1]+'</text><text x="'+x+'" y="'+(ty-20)+'" text-anchor="middle" style="font:600 12px Manrope,sans-serif" fill="#8a95a3">'+d[0]+'</text></g>'});return h+'</svg>'}
   function v4(){var cx=260,cy=196,R=128,h='<svg viewBox="0 0 520 380" aria-hidden="true">';
     var P=[[cx,cy-R],[cx+R,cy],[cx,cy+R],[cx-R,cy]];
     h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="rgba(155,140,255,.22)" stroke-width="2" stroke-dasharray="4 6"/>';

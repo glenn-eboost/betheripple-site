@@ -5961,6 +5961,45 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 })();
 </script>
 <!--/FWS-->
+<!--NAV-->
+<style>
+/* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */
+.topnav{transition:background-color .4s ease,border-color .4s ease,-webkit-backdrop-filter .4s ease,backdrop-filter .4s ease}
+.topnav.clear{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+@media (min-width:761px){
+ .topnav .links{position:relative}
+ .topnav .links a.on{color:#fff}
+ .nav-ind{position:absolute;left:0;bottom:-9px;height:3px;width:20px;border-radius:3px;background:linear-gradient(90deg,#55c7c7,#8AD26B,#E8C547,#F1714D,#E0457B);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .3s ease}
+ .nav-ind.on{opacity:1}
+}
+@media (max-width:760px){.nav-ind{display:none}}
+/* 14 dec 18u06 (Glenn): page 2: the arrows only with Real stories, and right beside the navigation */
+@media (min-width:761px){
+ .impact .st-nav.has-fx>.hl-fx{position:static!important;transform:none!important;margin-left:4px!important}
+ .impact:not(.st-on) .st-nav .hl-fx{display:none!important}
+}
+/* 14 dec 18u09 (Glenn): the arrows under the people tiles look like every other arrow on the site: 44 px, filled, same chevron */
+.hu-nav .hu-a{flex:none;width:44px;height:44px;padding:0;border:0!important;border-radius:50%;background:rgba(245,245,247,.12)!important;color:#f5f5f7!important;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0;box-shadow:none!important;transition:background-color .2s,opacity .2s}
+.hu-nav .hu-a svg{width:20px;height:20px}
+.hu-nav .hu-a:hover:not(:disabled){background:rgba(245,245,247,.22)!important}
+.hu-nav .hu-a:disabled,.hu-nav .hu-a[aria-disabled="true"]{opacity:.3;cursor:default}
+@media (max-width:760px){.hu-nav .hu-a{width:40px;height:40px}}
+</style>
+<script>
+(function(){var nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links'),top=document.getElementById('top');if(!nav)return;
+ /* clear over the first screen, frosted again once you scroll on */
+ function bg(){var r=top&&top.getBoundingClientRect(),clear=r?r.bottom>nav.offsetHeight+4:scrollY<40;nav.classList.toggle('clear',clear)}
+ bg();addEventListener('scroll',bg,{passive:true});addEventListener('resize',bg);
+ [].forEach.call(document.querySelectorAll('.hu-nav .hu-a'),function(b){b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+(b.dataset.d==='-1'?'M14.5 6 8.5 12l6 6':'M9.5 6l6 6-6 6')+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'});
+ if(!links)return;
+ /* one small bar in the brand colours that glides to the active item */
+ var ind=document.createElement('i');ind.className='nav-ind';ind.setAttribute('aria-hidden','true');links.appendChild(ind);
+ function place(){var a=links.querySelector('a.on');if(!a||a.offsetParent===null){if(ind.classList.contains('on'))ind.classList.remove('on');return}
+  var x=a.offsetLeft+a.offsetWidth/2-10;ind.style.transform='translateX('+x.toFixed(1)+'px)';if(!ind.classList.contains('on'))ind.classList.add('on')}
+ new MutationObserver(function(rs){if(rs.some(function(r){return r.target!==ind}))place()}).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',place);place();
+})();
+</script>
+<!--/NAV-->
 <!--MX-->
 <style>
 /* 14 dec 17u08 (Glenn): the chapter On your people as one Apple-style story, version X (the old one is version Y).
@@ -5983,7 +6022,7 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 
 /* willpower: the story stays on one stage while you scroll; one sentence at a time above the graph */
 .wyx{position:relative;color:#f5f5f7}
-.wyx-st{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--nav,64px) + 2vh) var(--pad,6vw) 4vh;box-sizing:border-box;overflow:hidden}
+.wyx-st{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--nav,64px) + 2vh) var(--pad,6vw) 4vh;box-sizing:border-box;overflow:hidden}
 .wyx-tx{position:relative;width:min(1100px,100%);height:clamp(150px,24vh,230px);display:flex;align-items:flex-end;justify-content:center;text-align:center}
 .wyx-ln{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:20em;font:700 clamp(28px,calc(3.5*var(--vu,1vw)),56px)/1.12 Outfit,sans-serif;letter-spacing:-.03em;color:rgba(245,245,247,.42);text-wrap:balance;opacity:0;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease}
 .wyx-ln.on{opacity:1;transform:none;transition:opacity .5s ease .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
@@ -6000,7 +6039,13 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 .wyx-gw{position:relative}.wyx-il{position:absolute;right:0;top:-8px;font:700 11px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7d8896}
 .wyx .cg{fill:#F1714D;transition:opacity .3s}.wyx .hl{font:700 13px Manrope,sans-serif;fill:#9aa5b2;transition:opacity .4s}.wyx .tr{font:700 13px Manrope,sans-serif;fill:#F1714D;transition:opacity .4s}
 .wyx-ft{display:flex;align-items:center;justify-content:space-between;width:min(1100px,100%);margin-top:clamp(10px,2vh,20px);min-height:44px}
-.wyx-pg{display:flex;gap:6px}.wyx-pg i{width:6px;height:6px;border-radius:50%;background:rgba(245,245,247,.22);transition:background .3s,width .3s}.wyx-pg i.on{width:22px;border-radius:3px;background:#f5f5f7}
+.wyx-ctl{display:flex;align-items:center;gap:8px}
+.wyx-pg{display:flex;align-items:center;gap:2px;height:44px;padding:0 12px;border-radius:99px;background:rgba(245,245,247,.12)}
+.wyx-pg button{border:0;background:none;padding:0 4px;height:44px;display:flex;align-items:center;cursor:pointer}
+.wyx-pg button i{display:block;width:7px;height:7px;border-radius:4px;background:rgba(245,245,247,.3);transition:background .3s,width .4s cubic-bezier(.3,.7,.2,1)}
+.wyx-pg button.on i{width:24px;background:#f5f5f7}.wyx-pg button:hover i{background:rgba(245,245,247,.7)}
+.wyx-pp{width:44px;height:44px;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#f5f5f7;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.wyx-pp:hover{background:rgba(245,245,247,.22)}.wyx-pp svg{width:18px;height:18px;fill:currentColor}
 .wyx-hb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(85,199,199,.35);background:rgba(85,199,199,.08);color:#55c7c7;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .wyx-hb svg{width:20px;height:20px;fill:currentColor}
 .wyx-src{position:absolute;right:var(--pad,6vw);bottom:calc(4vh + 56px);width:min(420px,86vw);padding:20px 22px;border-radius:20px;background:#1b2a31;border:1px solid rgba(245,245,247,.12);box-shadow:0 30px 80px rgba(0,0,0,.45);font:500 14px/1.5 Manrope,sans-serif;color:#c9d0d8;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .3s;z-index:3}
@@ -6079,12 +6124,12 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   '<text class="lb" data-p="2" x="'+CX+'" y="'+(CY+R+24)+'" text-anchor="middle">'+T.cy[2]+'</text><text class="lb" data-p="3" x="'+(CX-R-10)+'" y="'+(CY+4)+'" text-anchor="end">'+T.cy[3]+'</text>'+
   '<circle class="cd" r="9" fill="#F1714D" style="filter:drop-shadow(0 0 10px rgba(241,113,77,.7))"/></svg>';
  var N=T.st.length;
- var wx=document.createElement('section');wx.className='wyx mxo';wx.id='wyx';wx.setAttribute('aria-label',T.st[0][0]);wx.style.height='calc('+(N*85+100)+'vh)';
+ var wx=document.createElement('section');wx.className='wyx mxo';wx.id='wyx';wx.setAttribute('aria-label',T.st[0][0]);
  wx.innerHTML='<div class="wyx-st"><div class="wyx-tx" aria-live="polite">'+T.st.map(function(s,i){return '<p class="wyx-ln t'+i+'">'+s[0]+(s[1]?'<small>'+s[1]+'</small>':'')+'</p>'}).join('')+'</div>'+
   '<div class="wyx-vs"><div class="wyx-cy">'+cyc+'</div><div class="wyx-gr">'+graph+'</div></div>'+
-  '<div class="wyx-ft"><div class="wyx-pg">'+T.st.map(function(){return '<i></i>'}).join('')+'</div><button type="button" class="wyx-hb" aria-label="'+T.src+'" title="'+T.src+'">'+HAT+'</button></div>'+
+  '<div class="wyx-ft"><div class="wyx-ctl"><div class="wyx-pg" role="group">'+T.st.map(function(x,i){return '<button type="button" aria-label="'+(NL?'Stap ':'Step ')+(i+1)+'"><i></i></button>'}).join('')+'</div><button type="button" class="wyx-pp"></button></div><button type="button" class="wyx-hb" aria-label="'+T.src+'" title="'+T.src+'">'+HAT+'</button></div>'+
   '<div class="wyx-src" role="dialog" aria-label="'+T.src+'"><b>'+T.src+'</b><ul>'+T.srcs.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
- var lns=[].slice.call(wx.querySelectorAll('.wyx-ln')),pg=[].slice.call(wx.querySelectorAll('.wyx-pg i')),sm=wx.querySelector('.sm'),tip=wx.querySelector('.tip'),cd=wx.querySelector('.cd'),lbs=[].slice.call(wx.querySelectorAll('.wyx-cy .lb')),cgs=[].slice.call(wx.querySelectorAll('.cg')),hlz=[].slice.call(wx.querySelectorAll('.hl')),zn=wx.querySelector('.zn'),trk=wx.querySelector('.tr');
+ var lns=[].slice.call(wx.querySelectorAll('.wyx-ln')),pg=[].slice.call(wx.querySelectorAll('.wyx-pg button')),sm=wx.querySelector('.sm'),tip=wx.querySelector('.tip'),cd=wx.querySelector('.cd'),lbs=[].slice.call(wx.querySelectorAll('.wyx-cy .lb')),cgs=[].slice.call(wx.querySelectorAll('.cg')),hlz=[].slice.call(wx.querySelectorAll('.hl')),zn=wx.querySelector('.zn'),trk=wx.querySelector('.tr');
  var srcB=wx.querySelector('.wyx-hb'),srcP=wx.querySelector('.wyx-src');srcB.addEventListener('click',function(e){e.stopPropagation();srcP.classList.toggle('on')});document.addEventListener('click',function(e){if(!e.target.closest('.wyx-src'))srcP.classList.remove('on')});
  /* which part of the day each step draws: the line grows only with the story */
  var SPAN=[[X0,X0],[X0,XS[0][1]],[XS[0][1],XS[0][2]],[XS[0][2],XS[2][2]],[XS[2][2],XE],[XE,XE],[XE,XE],[XE,XE]];
@@ -6098,10 +6143,21 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cd.setAttribute('cx',(CX+(up?-1:1)*R*xx).toFixed(1));cd.setAttribute('cy',(CY+R*yy).toFixed(1));
   var ph=up?3:(yv<=NY+4?0:yv<NY+38?1:2);lbs.forEach(function(l){l.classList.toggle('on',+l.dataset.p===ph)});
   cgs.forEach(function(c,i){c.style.opacity=X>=XS[i][0]+.5?1:0});hlz.forEach(function(h,i){h.style.opacity=X>=XS[i][2]-2?1:0});trk.style.opacity=X>=XE-1?1:0}
- function onScroll(){if(!H.dataset.mx||H.dataset.mx!=='x')return;var r=wx.getBoundingClientRect(),tot=wx.offsetHeight-innerHeight;if(tot<=0)return;
-  var q=Math.max(0,Math.min(.9999,-r.top/tot)),sf=q*N,k=Math.floor(sf),t=sf-k,e=Math.max(0,Math.min(1,(t-.12)/.7));e=e*e*(3-2*e);
-  show(k);var s=SPAN[k];draw(s[0]+(s[1]-s[0])*e)}
- var tk=0;addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;onScroll()})}},{passive:true});addEventListener('resize',onScroll);
+ /* 14 dec 18u08 (Glenn): the story no longer holds the scroll: it plays by itself on one screen, with dots and play/pause; scrolling goes on down the page */
+ var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',RE='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>';
+ var ppB=wx.querySelector('.wyx-pp'),DUR=[3800,5200,5200,6200,7200,6000,5600,6000],k=0,t0=0,el=0,playing=false,raf=0,ended=false,inView=false;
+ function frame(now){if(!playing)return;el=now-t0;var D=DUR[k],e=Math.max(0,Math.min(1,(el-600)/(D*.62)));e=e*e*(3-2*e);var sp=SPAN[k];draw(sp[0]+(sp[1]-sp[0])*e);
+  if(el>=D){if(k<N-1){step(k+1,true);return}playing=false;ended=true;btn()}else raf=requestAnimationFrame(frame)}
+ function step(n,go){k=n;show(n);draw(SPAN[n][0]);t0=performance.now();el=0;ended=false;cancelAnimationFrame(raf);if(go){playing=true;raf=requestAnimationFrame(frame)}btn()}
+ function btn(){ppB.innerHTML=ended?RE:playing?PAUSE:PLAY;ppB.setAttribute('aria-label',NL?(ended?'Opnieuw':playing?'Pauzeren':'Afspelen'):(ended?'Replay':playing?'Pause':'Play'))}
+ function play(){if(ended){step(0,true);return}playing=true;t0=performance.now()-el;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);btn()}
+ function pause(){playing=false;cancelAnimationFrame(raf);btn()}
+ ppB.addEventListener('click',function(){playing?pause():play();wx.dataset.user=1});
+ pg.forEach(function(b,i){b.addEventListener('click',function(){step(i,true);wx.dataset.user=1})});
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function onScroll(){}
+ if(RM){step(N-1,false);draw(XE)}else{step(0,false);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(H.dataset.mx!=='x')return;if(inView){if(!playing&&!ended&&!wx.dataset.user)play()}else if(playing)pause()},{threshold:.55}).observe(wx);else play()}
 
  /* the switch X / Y for the whole chapter (?mx=x|y) */
  var sw=document.createElement('div');sw.className='mxsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Versie');sw.innerHTML='<button type="button" data-v="x">X</button><button type="button" data-v="y">Y</button>';document.body.appendChild(sw);
@@ -6119,7 +6175,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var v='x';try{v=(location.search.match(/[?&]mx=(x|y)/)||[])[1]||'x'}catch(e){}set(v);
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var top=hire.getBoundingClientRect().top;set(b.dataset.v);var f=document.getElementById(b.dataset.v==='x'?'msl':'hire');if(f)f.scrollIntoView()});
  /* the switch shows while the chapter is on screen */
- if('IntersectionObserver' in window){var vis={},io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});sw.classList.toggle('on',Object.keys(vis).some(function(k){return vis[k]}))},{threshold:0});[sl,wx,hu,hire,oc].forEach(function(el){if(el)io.observe(el)})}
+ if('IntersectionObserver' in window){var vis={},io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});sw.classList.toggle('on',Object.keys(vis).some(function(k){return vis[k]}))},{threshold:.2});[sl,wx,hu,hire,oc].forEach(function(el){if(el)io.observe(el)})}
  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){sl.classList.add('in');o.disconnect()}},{threshold:.4}).observe(sl);else sl.classList.add('in');
  /* menu: People stays lit in the new screens */
  if('IntersectionObserver' in window){var mio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;[].forEach.call(document.querySelectorAll('.topnav .links a'),function(a){a.classList.toggle('on',a.dataset.s==='hire')});var mt=document.getElementById('mnav-t');if(mt)mt.textContent=NL?'Mensen':'People'})},{rootMargin:'-45% 0px -50% 0px'});mio.observe(sl);mio.observe(wx)}

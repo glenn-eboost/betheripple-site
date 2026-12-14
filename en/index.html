@@ -6196,29 +6196,29 @@ html:not([data-mx="x"]) .hrx{display:none}
 .hrx-l{font:600 clamp(13px,1.05vw,15px)/1.3 Manrope,sans-serif;color:#c9d0d8;margin-top:10px;max-width:11em}
 /* you invest: one big block and one small one */
 .hrx .inv .hrx-k{color:#E8C547}
-.hrx-b{width:clamp(70px,7.4vw,112px);border-radius:14px;background:linear-gradient(180deg,#f0d469,#c9a733);transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.hrx-b.big{height:100%;opacity:.38}
-.hrx-b.sm{height:9%;min-height:20px;box-shadow:0 0 0 0 rgba(232,197,71,0);transition:transform .7s cubic-bezier(.2,.8,.2,1) 1.2s,box-shadow 1s ease 1.6s}
+.hrx-b{width:clamp(70px,7.4vw,112px);border-radius:14px;background:#E8C547;transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.hrx-b.big{height:100%;opacity:.32}
+.hrx-b.sm{height:9%;min-height:20px;transition:transform .7s cubic-bezier(.2,.8,.2,1) 1.2s,box-shadow 1s ease 1.6s}
 .hrx-bw{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
 .hrx-bw .hrx-l{min-height:2.6em}
 /* the flow: from the small block to what it brings */
-.hrx-f{height:var(--h);position:relative;align-self:end}
-.hrx-f svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hrx-f path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}
+.hrx-f{height:var(--h);display:flex;align-items:center;justify-content:center;align-self:end}
+.hrx-f .hrx-ar{width:34px;height:34px;fill:none;stroke:rgba(245,245,247,.45);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-8px);transition:opacity .5s ease 2.1s,transform .6s ease 2.1s}
+.hrx-f .hrx-ar.a2{transition-delay:3.2s}
 /* your employee */
 .hrx .me .hrx-k{color:#55c7c7}
 .hrx-p{height:var(--h);display:flex;align-items:flex-end;justify-content:center;position:relative}
-.hrx-p svg{height:86%;width:auto;fill:#55c7c7;filter:drop-shadow(0 0 40px rgba(85,199,199,.45));transform:scale(.6);opacity:0;transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.8,.2,1) 2.4s,opacity .6s ease 2.4s}
+.hrx-p svg{height:86%;width:auto;fill:#55c7c7;transform:scale(.6);opacity:0;transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.8,.2,1) 2.4s,opacity .6s ease 2.4s}
 .hrx-ch{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px;opacity:0;transition:opacity .6s ease 3s}
 .hrx-ch b{font:700 13px Manrope,sans-serif;color:#f5f5f7;padding:6px 12px;border-radius:99px;background:rgba(85,199,199,.16)}
 /* your organisation: three steps that rise */
 .hrx .or .hrx-k{color:#8AD26B}
-.hrx-st{width:clamp(56px,5.4vw,84px);border-radius:12px;background:linear-gradient(180deg,#a7e28c,#6fae52);transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hrx-st{width:clamp(56px,5.4vw,84px);border-radius:12px;background:#8AD26B;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .hrx-st:nth-child(1){height:52%;transition-delay:3.4s;opacity:.7}.hrx-st:nth-child(2){height:76%;transition-delay:3.7s;opacity:.85}.hrx-st:nth-child(3){height:100%;transition-delay:4s}
 .hrx-sl{display:flex;gap:clamp(10px,1.4vw,18px);justify-content:center}
 .hrx-sl span{width:clamp(56px,5.4vw,84px);font:600 clamp(12px,.95vw,14px)/1.25 Manrope,sans-serif;color:#c9d0d8;margin-top:10px;opacity:0;transition:opacity .6s ease 4.3s}
-.hrx.on .hrx-k{opacity:1}.hrx.on .hrx-b,.hrx.on .hrx-st{transform:none}.hrx.on .hrx-b.sm{box-shadow:0 0 34px 6px rgba(232,197,71,.55)}
-.hrx.on .hrx-f path{stroke-dashoffset:0}.hrx.on .hrx-f path.p1{transition-delay:1.8s}.hrx.on .hrx-f path.p2{transition-delay:2.9s}
+.hrx.on .hrx-k{opacity:1}.hrx.on .hrx-b,.hrx.on .hrx-st{transform:none}.hrx.on .hrx-b.sm{box-shadow:0 0 18px 2px rgba(232,197,71,.45)}
+.hrx.on .hrx-f .hrx-ar{opacity:1;transform:none}
 .hrx.on .hrx-p svg{transform:none;opacity:1}.hrx.on .hrx-ch,.hrx.on .hrx-sl span{opacity:1}
 @media (max-width:760px){.hrx{--h:200px;grid-template-columns:1fr;row-gap:28px}.hrx-f{display:none}}
 @media (prefers-reduced-motion:reduce){.hrx *{transition:none!important}}
@@ -6336,9 +6336,9 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var hrx=document.createElement('div');hrx.className='hrx';hrx.setAttribute('aria-hidden','true');
  hrx.innerHTML='<div class="hrx-c inv"><div class="hrx-v"><div class="hrx-bw"><div class="hrx-b big"></div></div><div class="hrx-bw"><div class="hrx-b sm"></div></div></div>'+
   '<div style="display:flex;gap:clamp(10px,1.4vw,18px)"><span class="hrx-l" style="width:clamp(70px,7.4vw,112px)">'+HX.big+'</span><span class="hrx-l" style="width:clamp(70px,7.4vw,112px);color:#E8C547">'+HX.sm+'</span></div><div class="hrx-k">'+HX.inv+'</div></div>'+
-  '<div class="hrx-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="p1" pathLength="1" d="M0 93 C50 93 50 50 100 50" stroke="#55c7c7"/></svg></div>'+
+  '<div class="hrx-f"><svg class="hrx-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>'+
   '<div class="hrx-c me"><div class="hrx-p">'+MAN+'</div><div class="hrx-ch">'+HX.chips.map(function(c){return '<b>'+c+'</b>'}).join('')+'</div><div class="hrx-k">'+HX.me+'</div></div>'+
-  '<div class="hrx-f"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="p2" pathLength="1" d="M0 50 C50 50 50 30 100 30" stroke="#8AD26B"/></svg></div>'+
+  '<div class="hrx-f"><svg class="hrx-ar a2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>'+
   '<div class="hrx-c or"><div class="hrx-v hrx-stw" style="gap:clamp(10px,1.4vw,18px)"><div class="hrx-st"></div><div class="hrx-st"></div><div class="hrx-st"></div></div><div class="hrx-sl">'+HX.st.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div><div class="hrx-k">'+HX.or+'</div></div>';
  var hrB=hire.querySelector('.hr-s.hr-b'),hrF=hrB&&hrB.querySelector('.hr-fk');if(hrF)hrF.parentNode.insertBefore(hrx,hrF);
  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){hrx.classList.add('on');o.disconnect()}},{threshold:.35}).observe(hrx);else hrx.classList.add('on');

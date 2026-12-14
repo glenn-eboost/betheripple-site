@@ -3529,9 +3529,9 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       document.getElementById('st-real').addEventListener('click',function(e){e.stopPropagation();real(S[cur])})}
     // 11 dec (Glenn): previous / next step through the whole scene: the numbers, every story, your organisation
     function stIdx(){return cv?N+1:open?1+cur:0}
-    function stTo(i){i=Math.max(0,Math.min(N+1,i));if(i===0){shut();toAnchor(0)}else if(i===N+1){toStage(2);toAnchor(2)}else{var k=i-1;if(cv)setCv(false);if(!open||k!==cur)go(k);toAnchor(1)}}
+    function stTo(i){i=Math.max(0,Math.min(N,i));/* 14 dec: your organisation left page 2 */if(i===0){shut();toAnchor(0)}else if(i===N+1){toStage(2);toAnchor(2)}else{var k=i-1;if(cv)setCv(false);if(!open||k!==cur)go(k);toAnchor(1)}}
     var arwS=window.btrArrows?btrArrows(nav,null,function(){stTo(stIdx()-1)},function(){stTo(stIdx()+1)}):null;
-    function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open&&!cv);if(gO)gO.classList.toggle('on',cv);if(arwS)arwS(stIdx()>0,stIdx()<N+1);
+    function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open&&!cv);if(gO)gO.classList.toggle('on',cv);if(arwS)arwS(stIdx()>0,stIdx()<N);
       dots.forEach(function(b,k){var on=open&&!cv&&k===cur;b.setAttribute('aria-selected',on?'true':'false');b.style.setProperty('--p',on?1:0)})}
     function go(k){if(k<0||k>=N)return false;if(cv&&open&&k===cur){setCv(false);return true}if(open&&k===cur)return false;if(cv)setCv(false);cur=k;if(!open){open=true;y0=scrollY;im.classList.add('st-on');intro()}else endIntro();text();lay();paint();return true}
     // 11 dec (Glenn): entering the stories, first one big line (no photo); after ~2 s it hands over to the first story by itself
@@ -4742,7 +4742,7 @@ requestAnimationFrame(tick);
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var SEL='#challenge,#vision,#hire .hr-s,#wy,#human,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#results,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
+  var SEL='#challenge,#vision,#hire .hr-s,#wy,#human,#orgcta,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#results,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){userAt=performance.now()},{passive:true})});
   function target(){var vh=innerHeight,best=null,bd=1e9;[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.height)return;
       var t=r.height<vh*.92?r.top-(vh-r.height)/2:r.top;if(r.height>=vh*.92&&el.id!=='impact'&&el.id!=='challenge'&&el.id!=='behind'&&el.id!=='usp'&&el.id!=='ap-j')t=r.top;var d=Math.abs(t);if(d<bd){bd=d;best=t}});
@@ -5799,6 +5799,49 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 #ap-path:not(.full) .ap-ph{opacity:0}
 </style>
 <!--/APJ-->
+<!--OC-->
+<style>
+/* 14 dec 15u47 (Glenn): the call to action of "Your organisation" moved off page 2: it now closes the chapter On your people, right after its last screen. */
+.oc{position:relative;min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;align-items:center;padding:calc(var(--nav,64px) + clamp(32px,6vh,72px)) var(--pad,6vw) clamp(48px,9vh,110px);color:#f5f5f7;overflow:hidden;
+ background:radial-gradient(55% 60% at 80% 45%,rgba(85,199,199,.16) 0%,rgba(85,199,199,0) 70%),radial-gradient(60% 40% at 0% 100%,rgba(85,199,199,.08) 0%,rgba(85,199,199,0) 70%),rgb(15,35,41)}
+.oc-in{width:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center}
+.oc-k{margin:0;font:600 clamp(16px,calc(1.3*var(--vu,1vw)),20px)/1.3 Manrope,sans-serif;color:#9aa5b2}
+.oc-h{margin:12px 0 0;font:700 clamp(36px,calc(4.4*var(--vu,1vw)),68px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;max-width:11em;text-wrap:balance}
+.oc-h span{color:#55c7c7}
+.oc-btn{margin-top:clamp(28px,4.4vh,44px);display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;border:0;border-radius:99px;background:#F1714D;color:#1b232e;font:700 17px Manrope,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.oc-btn:hover{transform:translateY(-2px);background:#f4825f}.oc-btn i{font-style:normal}
+.oc-v{display:flex;align-items:center;justify-content:center}
+.oc-card{width:min(100%,440px);box-sizing:border-box;padding:30px;border-radius:28px;background:linear-gradient(160deg,rgba(245,245,247,.09),rgba(245,245,247,.03));border:1px solid rgba(245,245,247,.1);box-shadow:0 40px 100px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.oc-ct{font:700 20px/1.2 Outfit,sans-serif}.oc-cs{margin-top:4px;font:500 14px Manrope,sans-serif;color:#9aa5b2}
+.oc-big{margin-top:24px;height:58px;width:62%;border-radius:14px;background:linear-gradient(90deg,rgba(241,113,77,.5),rgba(241,113,77,.2));transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.8,.2,1) .3s}
+.oc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.oc-row i{height:46px;border-radius:12px;background:rgba(245,245,247,.08)}
+.oc-bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:22px}
+.oc-bars b{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#55c7c7,rgba(85,199,199,.25));transform:scaleY(0);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.oc [data-oa]{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.oc.in [data-oa]{opacity:1;transform:none}.oc.in .oc-big{transform:none}.oc.in .oc-bars b{transform:none;transition-delay:calc(.6s + var(--d))}
+.oc.in .oc-card[data-oa]{transform:rotate(-2deg)}
+@media (max-width:760px){.oc{min-height:0;padding:72px 22px}.oc-in{grid-template-columns:1fr}.oc-v{display:none}}
+@media (prefers-reduced-motion:reduce){.oc [data-oa],.oc-big,.oc-bars b{opacity:1;transform:none!important;transition:none}}
+/* page 2 keeps only the numbers and the stories */
+#impact .st-nav .grp.orga,#impact .im-c{display:none!important}
+</style>
+<script>
+(function(){var hu=document.getElementById('human');if(!hu||document.getElementById('orgcta'))return;
+ var NL=/^nl/.test(document.documentElement.lang);
+ var T=NL?{k:'Dit waren gemiddelden.',h:'Weet jij wat nicotine <span>jullie organisatie elk jaar kost?</span>',b:'Bereken het hier',r:'Jullie nicotine-impactrapport',s:'Op maat van jullie cijfers'}
+  :{k:'These were averages.',h:'Do you know what nicotine costs <span>your organisation every year?</span>',b:'Calculate it here',r:'Your nicotine impact report',s:'Tailored to your numbers'};
+ var s=document.createElement('section');s.className='oc';s.id='orgcta';s.setAttribute('aria-labelledby','oc-h');
+ s.innerHTML='<div class="oc-in"><div><p class="oc-k" data-oa>'+T.k+'</p><h2 class="oc-h" id="oc-h" data-oa style="transition-delay:.12s">'+T.h+'</h2><button type="button" class="oc-btn" id="oc-btn" data-oa style="transition-delay:.3s">'+T.b+' <i aria-hidden="true">→</i></button></div>'+
+  '<div class="oc-v" aria-hidden="true"><div class="oc-card" data-oa style="transition-delay:.2s"><div class="oc-ct">'+T.r+'</div><div class="oc-cs">'+T.s+'</div><div class="oc-big"></div><div class="oc-row"><i></i><i></i><i></i></div><div class="oc-bars">'+
+  [22,30,38,47,55,64,72,80,88,96].map(function(h,k){return '<b style="height:'+h+'%;--d:'+(k*.05).toFixed(2)+'s"></b>'}).join('')+'</div></div></div></div>';
+ hu.parentNode.insertBefore(s,hu.nextSibling);
+ s.querySelector('#oc-btn').addEventListener('click',function(e){e.preventDefault();if(window.btrTake)btrTake(this,'rep')});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.35}).observe(s);else s.classList.add('in');
+ /* the menu keeps 'People' lit here, and 'About' on the partner band */
+ if('IntersectionObserver' in window){var mio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var id={orgcta:'hire',partners:'behind'}[en.target.id];[].forEach.call(document.querySelectorAll('.topnav .links a'),function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=document.querySelector('.topnav .links a.on'),mt=document.getElementById('mnav-t');if(mt&&ao)mt.textContent=ao.textContent})},{rootMargin:'-45% 0px -50% 0px'});mio.observe(s);setTimeout(function(){var pt=document.getElementById('partners');if(pt)mio.observe(pt)},500)}
+})();
+</script>
+<!--/OC-->
 <!--SNP--><script>
 /* 14 dec 15u40 (Glenn): page 2 snaps firmly so the overview stays whole. Done in script, not CSS scroll-snap (that crashed Safari 26).
    - Scrolling stops with the page within 40% of a screen from its place: it glides into place.

@@ -3698,7 +3698,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     var NL=/^nl/.test(document.documentElement.lang),TUR='#55c7c7',GREEN='#A8C355',CORAL='#F1714D',root=null,canvas=null,mtxt=null,cur=-2;
     var COL=[TUR,'#7fd0c3',GREEN,'#E8C547',CORAL];
     var L=NL?{
-      open:['Je mensen helpen stoppen is een <b class="hlw">sterke stap</b>.','Maar dit zijn de <b class="hlw">uitdagingen</b> waar je voor staat.',''],
+      open:['Je mensen helpen stoppen is een <b class="hlw">sterke stap</b>.','We hebben fantastische tabakologen. Maar we hebben <b class="hlw">meer nodig</b>.',''],
       kick:'Traditionele stopmethodes',per:'Per 100 rokers',per100:'Per 100 rokers en vapers',ses8:'8 sessies · 14 weken',alone2:'Geen begeleiding meer · hooguit op eigen initiatief',rep1:'Rapport: 45% van wie afrondt, is gestopt',rep2:'Na een jaar: 17% van wie startte',crav:['Meer eetlust, suikerdrang','Prikkelbaar','Slechter slapen','± 4,7 kg erbij na een jaar'],hrs16:'± 16 u per deelnemer, tijdens het werk',
       ax:[[0,{1:.3,5:0},'Uitnodiging'],[1.6,{1:.3},'Info'],[2.4,{1:.3},'Inschrijving'],[3,{1:.3,2:0,3:0,4:0,5:0},'Start'],[5.15,{2:0,3:0,4:0,5:0},'Einde sessies'],[8,{3:0,4:0,5:0},'+12 mnd'],[9.6,{5:0},'+2 j'],[11.2,{5:0},'+3 j']],
       lv:['rokers','willen stoppen','nemen deel','maken de reeks af','gestopt na de reeks','nog gestopt na een jaar'],
@@ -3736,7 +3736,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       ov:[['39','willen stoppen','Dagelijkse rokers in België die het komende jaar willen stoppen.','Sciensano, Gezondheidsenquête 2023-2024'],['12','nemen deel','Deelname aan gratis rookstopprogramma’s op het werk, over twee jaar. Verschilt sterk per bedrijf.','American Journal of Public Health'],['7','maken de reeks af','58% volgt de meeste sessies van een groepsprogramma van 8 sessies. Een infosessie vooraf, waarna vaak de helft afhaakt, tellen we niet mee.','Groepsprogramma op het werk en in ziekenhuizen, VS (2012)'],['3','gestopt na de reeks','Van wie de begeleiding afrondt, is ± 45% gestopt aan het einde. Belgische cijfers.','Tabakstop, integratierapport 2011 (43%) · Tabakstop, coachingrapport (48%)'],['2','nog gestopt na een jaar','± 17% van wie startte. Belgische studies: 16 tot 19%. Internationaal 8 tot 24%.','Tabakstop, integratierapport 2011 (16%) · CHU Liège, Revue Médicale de Liège 2024 (19%) · Addiction 2005 (15%) · Cochrane 2017 (± 9%) · Spanish Journal of Psychology 2013 (24%)']],
       ovf:'<b>Bronnen:</b> drempels en uitval · 2 op 10 rokers is klaar om nu te stoppen (Prochaska &amp; Velicer 1997) · 1 op 3 opent een interne mail niet (PoliteMail 2025) · nachtshifts en piekuren remmen deelname (Poole e.a. 2023) · van wie gestopt is, hervalt meer dan de helft binnen het jaar, de meesten in de eerste maanden (Tabakstop 2011: van 43% naar 16%; Addiction 2005) · een reeks volgt op zolang deelnemers komen; na een eendaagse sessie is er geen opvolging. Cijfers verschillen per organisatie. We tonen voorzichtige gemiddelden uit meerdere studies, per 100 rokers.'
     }:{
-      open:['Helping your people quit is a <b class="hlw">strong step</b>.','But these are the <b class="hlw">challenges</b> you face.',''],
+      open:['Helping your people quit is a <b class="hlw">strong step</b>.','We have great tobacco specialists. But we <b class="hlw">need more</b>.',''],
       kick:'Traditional quit methods',per:'Per 100 smokers',per100:'Per 100 smokers and vapers',ses8:'8 sessions · 14 weeks',alone2:'No more support · at best on their own initiative',rep1:'Report: 45% of those who finish have quit',rep2:'After a year: 17% of those who started',crav:['More appetite, sugar cravings','Irritable','Worse sleep','± 4.7 kg gained after a year'],hrs16:'± 16 h per participant, during work',
       ax:[[0,{1:.3,5:0},'Invitation'],[1.6,{1:.3},'Info'],[2.4,{1:.3},'Enrolment'],[3,{1:.3,2:0,3:0,4:0,5:0},'Start'],[5.15,{2:0,3:0,4:0,5:0},'End of sessions'],[8,{3:0,4:0,5:0},'+12 mo'],[9.6,{5:0},'+2 y'],[11.2,{5:0},'+3 y']],
       lv:['smokers','want to quit','take part','finish the series','quit after the series','still quit after a year'],
@@ -5994,6 +5994,8 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 @media (max-width:760px){.btr-cta{height:52px!important;font-size:16px!important}}
 .oc-sci{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px 6px 8px;border-radius:99px;background:rgba(85,199,199,.14);color:#9fe0e0;font:700 12px Manrope,sans-serif;letter-spacing:.02em}
 .oc-sci svg{width:16px;height:16px;fill:#55c7c7}
+/* 14 dec 18u29 (Glenn): more room between the two sentences of the first challenge screen */
+.oz-open h3.t{margin-top:clamp(28px,6vh,64px)!important}
 </style>
 <script>
 (function(){var nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links'),top=document.getElementById('top');if(!nav)return;

@@ -5695,8 +5695,9 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 </style>
 <script>
 (function(){var im=document.getElementById('impact');if(!im)return;var t=0;
- function ck(){if(im.classList.contains('rv-on'))return;var r=im.getBoundingClientRect(),full=r.top>-8&&r.bottom<innerHeight+8;
-  if(full){if(!t)t=setTimeout(function(){im.classList.add('rv-on')},1000)}else if(t){clearTimeout(t);t=0}}
+ /* 14 dec: the page no longer holds the scroll, so 'fully in view' rarely lasts. The numbers block half in view for 0.5 s is enough; once shown it stays. */
+ function ck(){if(im.classList.contains('rv-on'))return;var bx=im.querySelector('.org')||im,r=bx.getBoundingClientRect(),vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,56))/Math.min(r.height||1,innerHeight),full=vis>=.5;
+  if(full){if(!t)t=setTimeout(function(){im.classList.add('rv-on')},500)}else if(t){clearTimeout(t);t=0}}
  addEventListener('scroll',ck,{passive:true});addEventListener('resize',ck);setTimeout(ck,300)})();
 </script>
 <!--/RV-->

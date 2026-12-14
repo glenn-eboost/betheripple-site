@@ -2180,7 +2180,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   <h2 class="hl-h" id="fl-kick">De uitdaging.</h2>
   <div class="hl-vp"><div class="hl-track" id="fl-track">
     <div class="hl-card fl" data-c="0"><div id="fl-ph"></div><div class="stage"><div class="s-kick">Vlaanderen</div><div id="fl-lines" aria-live="polite"></div></div></div>
-    <div class="hl-card org off" data-c="1"><div class="stage" id="org-st"><div class="s-kick">Jouw organisatie</div></div></div>
+    <div class="hl-card org off" data-c="1"><div class="stage" id="org-st"><div class="s-kick">Traditionele stopmethodes</div></div></div>
     <div class="hl-card org sam off" data-c="2"><div class="stage" id="sam-st"></div></div>
   </div></div>
   <div class="hl-ctrl"><div class="s-segs" id="fl-segs" role="tablist" aria-label="Verhaal"></div><div class="hl-ppw"><button type="button" class="pp" id="fl-pp" aria-label="Pauze"></button><svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/></svg></div></div>
@@ -3687,7 +3687,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     var COL=[TUR,'#7fd0c3',GREEN,'#E8C547',CORAL];
     var L=NL?{
       open:['Je mensen helpen stoppen is een <b class="hlw">sterke stap</b>.','Maar dit zijn de <b class="hlw">uitdagingen</b> waar je voor staat.',''],
-      kick:'Jouw organisatie',per:'Per 100 rokers',per100:'Per 100 rokers en vapers',ses8:'8 sessies · 14 weken',alone2:'Geen begeleiding meer · hooguit op eigen initiatief',rep1:'Rapport: 45% van wie afrondt, is gestopt',rep2:'Na een jaar: 17% van wie startte',crav:['Meer eetlust, suikerdrang','Prikkelbaar','Slechter slapen','± 4,7 kg erbij na een jaar'],hrs16:'± 16 u per deelnemer, tijdens het werk',
+      kick:'Traditionele stopmethodes',per:'Per 100 rokers',per100:'Per 100 rokers en vapers',ses8:'8 sessies · 14 weken',alone2:'Geen begeleiding meer · hooguit op eigen initiatief',rep1:'Rapport: 45% van wie afrondt, is gestopt',rep2:'Na een jaar: 17% van wie startte',crav:['Meer eetlust, suikerdrang','Prikkelbaar','Slechter slapen','± 4,7 kg erbij na een jaar'],hrs16:'± 16 u per deelnemer, tijdens het werk',
       ax:[[0,{1:.3,5:0},'Uitnodiging'],[1.6,{1:.3},'Info'],[2.4,{1:.3},'Inschrijving'],[3,{1:.3,2:0,3:0,4:0,5:0},'Start'],[5.15,{2:0,3:0,4:0,5:0},'Einde sessies'],[8,{3:0,4:0,5:0},'+12 mnd'],[9.6,{5:0},'+2 j'],[11.2,{5:0},'+3 j']],
       lv:['rokers','willen stoppen','nemen deel','maken de reeks af','gestopt na de reeks','nog gestopt na een jaar'],
       hint:'Alle cijfers zijn wetenschappelijk onderbouwd. Meer weten?',
@@ -3725,7 +3725,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       ovf:'<b>Bronnen:</b> drempels en uitval · 2 op 10 rokers is klaar om nu te stoppen (Prochaska &amp; Velicer 1997) · 1 op 3 opent een interne mail niet (PoliteMail 2025) · nachtshifts en piekuren remmen deelname (Poole e.a. 2023) · van wie gestopt is, hervalt meer dan de helft binnen het jaar, de meesten in de eerste maanden (Tabakstop 2011: van 43% naar 16%; Addiction 2005) · een reeks volgt op zolang deelnemers komen; na een eendaagse sessie is er geen opvolging. Cijfers verschillen per organisatie. We tonen voorzichtige gemiddelden uit meerdere studies, per 100 rokers.'
     }:{
       open:['Helping your people quit is a <b class="hlw">strong step</b>.','But these are the <b class="hlw">challenges</b> you face.',''],
-      kick:'Your organisation',per:'Per 100 smokers',per100:'Per 100 smokers and vapers',ses8:'8 sessions · 14 weeks',alone2:'No more support · at best on their own initiative',rep1:'Report: 45% of those who finish have quit',rep2:'After a year: 17% of those who started',crav:['More appetite, sugar cravings','Irritable','Worse sleep','± 4.7 kg gained after a year'],hrs16:'± 16 h per participant, during work',
+      kick:'Traditional quit methods',per:'Per 100 smokers',per100:'Per 100 smokers and vapers',ses8:'8 sessions · 14 weeks',alone2:'No more support · at best on their own initiative',rep1:'Report: 45% of those who finish have quit',rep2:'After a year: 17% of those who started',crav:['More appetite, sugar cravings','Irritable','Worse sleep','± 4.7 kg gained after a year'],hrs16:'± 16 h per participant, during work',
       ax:[[0,{1:.3,5:0},'Invitation'],[1.6,{1:.3},'Info'],[2.4,{1:.3},'Enrolment'],[3,{1:.3,2:0,3:0,4:0,5:0},'Start'],[5.15,{2:0,3:0,4:0,5:0},'End of sessions'],[8,{3:0,4:0,5:0},'+12 mo'],[9.6,{5:0},'+2 y'],[11.2,{5:0},'+3 y']],
       lv:['smokers','want to quit','take part','finish the series','quit after the series','still quit after a year'],
       hint:'Every number is scientifically backed. Want to know more?',
@@ -3976,7 +3976,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     var DUR=lns.map(function(l,k){var lt=l.querySelector(':scope > span.late'),d=rd(wc(l.textContent));return lt?Math.max(d,LATE[k]+1400+wc(lt.textContent)*320+2200):d}).concat(OZC.durs);
     // 11 dec (Glenn): 'Samen' is off the homepage; it stays on the archive page (/archief/...)
     var SAM=/\/archief\//.test(location.pathname);if(!SAM){DUR=DUR.slice(0,NF+6);if(cards[2])cards[2].style.display='none';cards=cards.slice(0,2)}
-    var playMode=function(){var S=window.CHS=story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:DUR,groups:SAM?[NF,NF+6]:[NF],glabels:SAM?(NLc?['Vlaanderen','Jouw organisatie','Samen']:['Flanders','Your organisation','Together']):(NLc?['Vlaanderen','Jouw organisatie']:['Flanders','Your organisation']),
+    var playMode=function(){var S=window.CHS=story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:DUR,groups:SAM?[NF,NF+6]:[NF],glabels:SAM?(NLc?['Vlaanderen','Traditionele stopmethodes','Samen']:['Flanders','Traditional quit methods','Together']):(NLc?['Vlaanderen','Traditionele stopmethodes']:['Flanders','Traditional quit methods']),
       enter:function(k){showCard(k<NF?0:(k<NF+6?1:2));var im=phs[k]&&phs[k].querySelector('img,video');if(im){im.style.setProperty('--kb',(DUR[k]+1600)+'ms');im.style.animation='none';void im.offsetWidth;im.style.animation=''}phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
       paint:function(k,el){var AMB=['#3f7f9e','#3f8e9e','#4a7aa0','#3f9e9e','#3f8e9e',/* 11 dec (Glenn): no yellow light on the blue background */'#3f8e9e','#3f8e9e','#3f8e9e','#3f8e9e','#3f8e9e'],am=document.getElementById('fl-amb');if(am)am.style.backgroundColor=AMB[Math.min(k,AMB.length-1)];phs.forEach(function(p,i){p.classList.toggle('cur',i===k||(k>=NF&&i===NF-1))});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=LATE[i])});
         var o=k-NF; OZC.show(o>=0?o:-1)}});

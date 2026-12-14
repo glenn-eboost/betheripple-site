@@ -6059,6 +6059,76 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 })();
 </script>
 <!--/ACT-->
+<!--DLX-->
+<style>
+/* 14 dec 18u52 (Glenn): Deelnemen as a story. One flowing line over the full width at the bottom, the drops coloured instead of blocks,
+   a counter that follows the line from 100 down, a big sentence that changes with the story, the phase name large under the chart */
+.dlx{position:absolute;inset:0;z-index:2;display:none;pointer-events:none;overflow:hidden}
+#org-st.hint.dlv .dlx{display:block}
+#org-st.hint.dlv .oz-cv,#org-st.hint.dlv .oz-mt,#org-st.hint.dlv .oz-mod{visibility:hidden}
+.dlx-w{position:absolute;left:0;top:0;width:1180px;height:560px;transform-origin:0 0}
+.dlx-h{position:absolute;left:64px;top:46px;width:640px;height:150px}
+.dlx-h p{position:absolute;left:0;top:0;margin:0;font:800 42px/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:rgba(245,245,247,.42);opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease}
+.dlx-h p b{color:#f5f5f7;font-weight:800}.dlx-h p em{font-style:normal;color:#55c7c7}
+.dlx-h p.on{opacity:1;transform:none;transition:opacity .5s ease .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
+.dlx-l{position:absolute;right:64px;top:50px;width:330px;margin:0;padding:0;list-style:none}
+.dlx-l li{display:grid;grid-template-columns:14px 52px 1fr;align-items:center;gap:12px;padding:5px 0;font:600 15px Manrope,sans-serif;color:#c9d0d8;opacity:0;transform:translateX(10px);transition:opacity .5s ease,transform .6s ease}
+.dlx-l li.on{opacity:1;transform:none}
+.dlx-l li i{width:12px;height:12px;border-radius:50%}
+.dlx-l li b{font:800 22px Outfit,sans-serif;letter-spacing:-.02em}
+.dlx-l li.end{margin-top:6px;padding-top:10px;border-top:1px solid rgba(245,245,247,.12)}
+.dlx-l li.end b,.dlx-l li.end span{color:#55c7c7}
+.dlx svg{position:absolute;left:0;top:0;width:1180px;height:560px;overflow:visible}
+.dlx .ax{font:600 14px Manrope,sans-serif;fill:#8a95a3;opacity:0;transition:opacity .5s}
+.dlx .ax.on{opacity:1}
+.dlx .cnt{font:800 40px Outfit,sans-serif;letter-spacing:-.03em;fill:#f5f5f7}
+.dlx .ph{position:absolute;left:64px;bottom:22px;display:flex;align-items:center;gap:12px;font:800 30px Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7}
+.dlx .ph span{width:36px;height:36px;border-radius:50%;background:#55c7c7;color:#1b232e;display:flex;align-items:center;justify-content:center;font:800 17px Outfit,sans-serif}
+@media (prefers-reduced-motion:reduce){.dlx-h p,.dlx-l li{transition:none}}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var T=NL?{h:['Van <b>100 rokers en vapers</b>…','…willen er <b>39 stoppen</b>.','Maar <b>vier drempels</b> houden velen weg.','Vandaag nemen er <b>± 12 deel</b>.','<b>27 mensen</b> willen stoppen maar stappen niet in. <em>Daar ligt het potentieel.</em>'],
+   l:[['39','willen stoppen','rgba(245,245,247,.85)'],['−14','nog niet klaar','#E8907A'],['−7','uitnodiging voorbij gewaaid','#DD6A62'],['−4','voelt als therapie','#C2476B'],['−2','ploegwerk bemoeilijkt deelname','#9A3F86'],['12','nemen deel','#55c7c7']],
+   ax:['Uitnodiging','Infomoment','Inschrijving','Start'],ph:'Deelnemen'}
+  :{h:['Of <b>100 smokers and vapers</b>…','…<b>39 want to quit</b>.','But <b>four hurdles</b> keep many away.','Today <b>± 12 take part</b>.','<b>27 people</b> want to quit but do not join. <em>That is the potential.</em>'],
+   l:[['39','want to quit','rgba(245,245,247,.85)'],['−14','not ready yet','#E8907A'],['−7','invitation blown past','#DD6A62'],['−4','feels like therapy','#C2476B'],['−2','shift work gets in the way','#9A3F86'],['12','take part','#55c7c7']],
+   ax:['Invitation','Info session','Sign-up','Start'],ph:'Taking part'};
+ /* the line: plateaus and smooth drops, x in the 1180 x 560 frame */
+ var SEG=[[80,240,100,100,'b'],[240,360,100,39,'f'],[360,430,39,39,'b'],[430,520,39,25,1],[520,600,25,25,'b'],[600,680,25,18,2],[680,760,18,18,'b'],[760,840,18,14,3],[840,880,14,14,'b'],[880,960,14,12,4],[960,1080,12,12,'e']];
+ var Y=function(v){return 440-v*1.95},sm=function(t){return t*t*(3-2*t)};
+ function vAt(x){for(var i=0;i<SEG.length;i++){var s=SEG[i];if(x<=s[1]){var t=(x-s[0])/(s[1]-s[0]);return s[2]+(s[3]-s[2])*sm(Math.max(0,Math.min(1,t)))}}return 12}
+ var COLS={b:'rgba(245,245,247,.7)',f:'rgba(245,245,247,.3)',e:'#55c7c7',1:T.l[1][2],2:T.l[2][2],3:T.l[3][2],4:T.l[4][2]};
+ var KF=[[0,80],[1.2,240],[3.4,360],[4.8,430],[6.2,520],[6.6,600],[7.8,680],[8.2,760],[9.2,840],[9.5,880],[10.4,960],[11.2,1080]];
+ function xAt(t){if(t<=0)return 80;for(var i=1;i<KF.length;i++){if(t<=KF[i][0]){var a=KF[i-1],b=KF[i],u=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*u}}return 1080}
+ var BEAT=[[0,0],[2.2,1],[4.6,2],[11.4,3],[13.6,4]],LI=[[3.4,0],[5.0,1],[6.8,2],[8.4,3],[9.6,4],[11.4,5]],AX=[[0,0,180],[5.2,1,560],[8.2,2,800],[10.4,3,1000]];
+ function build(){var st=document.getElementById('org-st');if(!st||st.querySelector('.dlx'))return !!st;
+  var d=document.createElement('div');d.className='dlx';d.setAttribute('aria-hidden','true');
+  var paths=SEG.map(function(s,i){return '<path data-i="'+i+'" d="" fill="none" stroke="'+COLS[s[4]]+'" stroke-width="'+(typeof s[4]==='number'||s[4]==='e'?4:3)+'" stroke-linecap="round"/>'}).join('');
+  d.innerHTML='<div class="dlx-w"><div class="dlx-h">'+T.h.map(function(h){return '<p>'+h+'</p>'}).join('')+'</div><ul class="dlx-l">'+T.l.map(function(l,i){return '<li'+(i===5?' class="end"':'')+'><i style="background:'+l[2]+'"></i><b style="color:'+(i&&i<5?l[2]:'')+'">'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')+'</ul>'+
+   '<svg viewBox="0 0 1180 560"><line x1="64" y1="'+(Y(0)+8)+'" x2="1116" y2="'+(Y(0)+8)+'" stroke="rgba(245,245,247,.12)"/>'+AX.map(function(a){return '<text class="ax" x="'+a[2]+'" y="'+(Y(0)+34)+'" text-anchor="middle">'+T.ax[a[1]]+'</text>'}).join('')+paths+'<circle class="tip" r="7" fill="#f5f5f7"/><text class="cnt" text-anchor="start">100</text></svg>'+
+   '<div class="ph"><span>1</span>'+T.ph+'</div></div>';
+  st.appendChild(d);st.classList.add('dlv');
+  var w=d.querySelector('.dlx-w'),ps=[].slice.call(d.querySelectorAll('path')),tip=d.querySelector('.tip'),cnt=d.querySelector('.cnt'),hs=[].slice.call(d.querySelectorAll('.dlx-h p')),lis=[].slice.call(d.querySelectorAll('.dlx-l li')),axs=[].slice.call(d.querySelectorAll('.ax'));
+  function fit(){var sw=st.clientWidth,sh=st.clientHeight||560,k=Math.min(sw/1180,sh/560);w.style.transform='translate('+((sw-1180*k)/2).toFixed(1)+'px,'+((sh-560*k)/2).toFixed(1)+'px) scale('+k.toFixed(4)+')'}
+  fit();addEventListener('resize',fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(st);
+  function seg(i,X){var s=SEG[i];if(X<=s[0]){ps[i].setAttribute('d','');return}var e=Math.min(X,s[1]),dd='';for(var x=s[0];x<=e;x+=4)dd+=(dd?' L':'M')+x.toFixed(1)+' '+Y(vAt(x)).toFixed(1);dd+=' L'+e.toFixed(1)+' '+Y(vAt(e)).toFixed(1);ps[i].setAttribute('d',dd)}
+  var raf=0,t0=0,cur=-1;
+  function draw(t){var X=xAt(t);for(var i=0;i<SEG.length;i++)seg(i,X);var v=vAt(X),y=Y(v);tip.setAttribute('cx',X.toFixed(1));tip.setAttribute('cy',y.toFixed(1));
+   cnt.textContent=Math.round(v);cnt.setAttribute('x',(X+16).toFixed(1));cnt.setAttribute('y',(y-14).toFixed(1));
+   var b=0;BEAT.forEach(function(q){if(t>=q[0])b=q[1]});if(b!==cur){cur=b;hs.forEach(function(p,k){p.classList.toggle('on',k===b)})}
+   LI.forEach(function(q){lis[q[1]].classList.toggle('on',t>=q[0])});AX.forEach(function(q){axs[q[1]].classList.toggle('on',t>=q[0])})}
+  function loop(now){var t=(now-t0)/1000;draw(t);raf=t<14?requestAnimationFrame(loop):0}
+  function start(){cancelAnimationFrame(raf);cur=-1;fit();if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(20);return}t0=performance.now()+300;raf=requestAnimationFrame(loop)}
+  var was=false;new MutationObserver(function(){var on=st.classList.contains('hint');if(on&&!was)start();if(!on)cancelAnimationFrame(raf);was=on}).observe(st,{attributes:true,attributeFilter:['class']});
+  if(st.classList.contains('hint')){was=true;start()}
+  /* ?dl=a shows the previous version */
+  try{if(/[?&]dl=a/.test(location.search))st.classList.remove('dlv')}catch(e){}
+  return true}
+ if(!build()){var k=0,tm=setInterval(function(){if(build()||++k>60)clearInterval(tm)},250)}
+})();
+</script>
+<!--/DLX-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

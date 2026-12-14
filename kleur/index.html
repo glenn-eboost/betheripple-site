@@ -5226,14 +5226,17 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
 #research .rsb{display:none}
 #research.rb .rsb{display:block}
 #research.rb .ap-in>.ap-h,#research.rb .ap-in>.ap-rs,#research.rb .ap-flow{display:none!important}
-.rsb{position:relative;height:400vh;height:400svh;margin:0 calc(-1*var(--pad,6vw))}
-.rsb-st{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav,64px) + clamp(40px,8vh,96px)) var(--pad,6vw) var(--navgap,30px);box-sizing:border-box;overflow:hidden}
+/* 14 dec 18u56 (Glenn): no scroll runway any more: scrolling goes straight on to the next page; the four studies switch by tab or play by themselves */
+.rsb{position:relative;height:100vh;height:100svh;margin:0 calc(-1*var(--pad,6vw))}
+.rsb-st{position:relative;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav,64px) + clamp(40px,8vh,96px)) var(--pad,6vw) var(--navgap,30px);box-sizing:border-box;overflow:hidden}
 .rsb-st::before{content:"";position:absolute;inset:0;background:radial-gradient(min(1000px,70vw) min(640px,80vh) at var(--rx,72%) 58%,rgba(85,199,199,.10) 0%,rgba(85,199,199,0) 70%);transition:background .9s ease;pointer-events:none}
 .rsb-h{position:relative;margin:0;font:700 clamp(30px,calc(3.8*var(--vu)),58px)/1.04 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7}
 .rsb-h span{color:#55c7c7}
 .rsb-stage{position:relative;flex:1;min-height:0;margin-top:clamp(16px,3vh,40px)}
 .rsb-s{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,96px);opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.rsb-s.on{opacity:1;transform:none;pointer-events:auto}
+.rsb-s.on,.rsb-s.pre{opacity:1;transform:none;pointer-events:auto}
+/* 14 dec 18u58 (Glenn): the animation starts a moment later, so the title can be read first */
+.rsb-v{transition:opacity .5s ease}.rsb-s.pre:not(.on) .rsb-v{opacity:0}
 .rsb-s.past{transform:translateY(-24px)}
 .rsb-k{font:700 13px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 .rsb-tx h3{margin:14px 0 0;font:700 clamp(26px,calc(2.8*var(--vu)),46px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;max-width:15em;text-wrap:balance}
@@ -5244,7 +5247,9 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
 .rsb-nav{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;margin-top:clamp(20px,3.5vh,36px)}
 .rsb-nav button{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 8px;border:0;border-radius:99px;background:rgba(245,245,247,.06);color:#8a95a3;font:600 15px Manrope,sans-serif;cursor:pointer;transition:background-color .3s,color .3s}
 .rsb-nav button i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Outfit,sans-serif;font-style:normal;background:rgba(245,245,247,.08);color:#c9d0d8;transition:background-color .3s,color .3s}
-.rsb-nav .rsb-rp{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;background:rgba(245,245,247,.1);color:#f5f5f7}.rsb-nav .rsb-rp svg{width:20px;height:20px}
+/* 14 dec 18u59 (Glenn): replay sits right beside the tabs, after a thin vertical line */
+.rsb-nav .rsb-div{align-self:center;width:1px;height:28px;margin:0 6px;background:rgba(245,245,247,.2)}
+.rsb-nav .rsb-rp{position:static;align-self:center;flex:none;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;background:rgba(245,245,247,.1);color:#f5f5f7}.rsb-nav .rsb-rp svg{width:20px;height:20px}
 .rsb-nav button.on{background:rgba(245,245,247,.12);color:#f5f5f7}
 .rsb-nav button.on i{background:var(--c);color:#1b232e}
 .rsb-ab{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(48px,12vh,96px);z-index:3;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(245,245,247,.08);border:1px solid rgba(245,245,247,.12)}
@@ -5302,7 +5307,7 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
  function build(){var inn=rs.querySelector('.ap-in');if(!inn||rs.querySelector('.rsb'))return !!inn;
   var C=['#55C7C7','#8AD26B','#B9DD37','#E8C62E','#F3A23C','#F1714D','#DC4C63','#AE3F74','#7E5B93','#3D5D72'];
   var T=NL?{h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',n:['Mensen','Methodes','Hun leven','Data'],
-    s:[['Onderzoek 1 · mensen','Wat doet wie duurzaam stopt anders?','We brachten het bewuste en onbewuste proces in kaart waar zij doorheen gingen. Zo vonden we tien bouwstenen.'],
+    s:[['Onderzoek 1 · mensen','Wat doen mensen die blijvend stoppen anders?','We brachten hun bewuste en onbewuste proces in kaart. Zo vonden we tien bouwstenen.'],
        ['Onderzoek 2 · stopmethodes','<i class="l1" style="font-style:normal">Het beste uit elke methode.</i><br><span>Eén nieuw programma.</span>',['We onderzochten de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes.','We zochten de patronen die tot succes leiden.','We brachten ze samen in één nieuw programma.'],['Elke methode werkt goed voor een bepaalde groep mensen. Nooit voor iedereen.','Elke methode spreekt ook andere mensen aan.','Samen in één programma bereiken we meer mensen.'],['We onderzochten de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes.','Elke methode is sterk op enkele bouwstenen en spreekt een eigen groep mensen aan.','Samen in één programma: sterk op alle tien, voor meer mensen.']],
        ['Onderzoek 3 · hun leven','Een dag uit het leven van een roker.','Hun ritme, hun stress, hun momenten. Daar sluit ons programma op aan.'],
        ['Onderzoek 4 · data','Elke deelnemer maakt het programma beter.',['We volgen alle deelnemers, niet enkel wie slaagt.','We zoeken patronen tussen groepen: waar lopen ze vast?','Wat we leren, maakt het programma beter. Telkens opnieuw.']]],
@@ -5311,7 +5316,7 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
     d:['Deelnemers','Patronen','Leren','Beter programma'],gp:['Een groeipad','maanden tot jaren','Ik stop.'],rc:['Methode A','Methode B','Methode X','Samen: meer mensen bereikt'],rp:'Opnieuw afspelen',pp:['werkt voor deze groep','en werkt voor meerdere groepen'],
     m:['Methode A','Methode B','Methode X'],np:['Nieuw','programma'],all:'sterk op alle 10 bouwstenen',ill:'Illustratief'}
    :{h:'Three years of research.<br><span>One new approach.</span>',n:['People','Methods','Their life','Data'],
-    s:[['Research 1 · people','What do people who quit for good do differently?','We mapped the conscious and unconscious process they went through. That gave us ten building blocks.'],
+    s:[['Research 1 · people','What do people who quit for good do differently?','We mapped their conscious and unconscious process. That gave us ten building blocks.'],
        ['Research 2 · quit methods','<i class="l1" style="font-style:normal">The best of every method.</i><br><span>One new programme.</span>',['We studied the most effective, scientifically backed quit methods.','We looked for the patterns that lead to success.','We brought them together in one new programme.'],['Every method works well for a certain group of people. Never for everyone.','Each method also appeals to different people.','Together in one programme we reach more people.'],['We studied the most effective, scientifically backed quit methods.','Each method is strong on a few building blocks and appeals to its own group of people.','Together in one programme: strong on all ten, for more people.']],
        ['Research 3 · their life','A day in the life of a smoker.','Their rhythm, their stress, their moments. Our programme fits around them.'],
        ['Research 4 · data','Every participant makes the programme better.',['We follow all participants, not only those who succeed.','We look for patterns between groups: where do they get stuck?','What we learn makes the programme better. Again and again.']]],
@@ -5325,13 +5330,14 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
   var GPO=[1,0,9,5,4,3,2,7,8,6];function gpPt(t){var e=t*t*(3-2*t);return [40+470*t,330-190*e+20*Math.sin(t*Math.PI*7)*(1-.55*t)]}
   /* 11 dec 18u45 (Glenn): no words on the path; it only shows graphically that the path was mapped in separate pieces (10, each in the colour of its building block) */
   /* 11 dec 18u55 (Glenn): the pieces follow our gradient in order, like the health gains in the folder (teal, green, lime, yellow, orange, coral, magenta) */
-  var GPC=['#2E7D86','#3FA3A0','#5DC3AE','#9ACD5E','#C9D93A','#F2C230','#F39A33','#E8604A','#D2445F','#A2447A'];
+  /* 14 dec 18u57 (Glenn): not the colours of the 10 building blocks (confusing): the teal range of the 90% ring */
+  var GPC=['#2B5F69','#2F6E78','#337D87','#3A8D96','#4299A3','#4AA6AF','#55B5BC','#5FC1C6','#7ACFD2','#9FDDDF'];
   function gpK(){return GPO.map(function(bi,k){var a=k/10+.012,b=(k+1)/10-.012,pts=[];for(var j=0;j<=12;j++){var q=gpPt(a+(b-a)*j/12);pts.push(q[0].toFixed(1)+' '+q[1].toFixed(1))}
     return '<path class="gk" style="--d:'+(k*180)+'ms" d="M'+pts.join(' L')+'" fill="none" stroke="'+GPC[k]+'" stroke-width="12" stroke-linecap="round"/>'}).join('')}
   function v1(){var r=150,cx=280,cy=210,L=2*Math.PI*r;return '<svg viewBox="0 0 560 420" aria-hidden="true"><circle class="gp-o" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="rgba(245,245,247,.10)" stroke-width="34"/>'+
     '<circle class="dr gp-o" pathLength="1" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#55C7C7" stroke-width="34" stroke-linecap="butt" transform="rotate(-54 '+cx+' '+cy+')" style="stroke-dasharray:.9 1;filter:drop-shadow(0 0 18px rgba(85,199,199,.35))"/><path class="gp-m" d="" fill="none" stroke="#55C7C7" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 18px rgba(85,199,199,.35))"/>'+
     '<g class="gp-o"><text class="fd" x="'+cx+'" y="'+(cy+8)+'" text-anchor="middle" style="font:800 92px Outfit,sans-serif;letter-spacing:-.04em" fill="#f5f5f7">90%</text><text class="fd" x="'+cx+'" y="'+(cy+46)+'" text-anchor="middle" style="font:600 18px Manrope,sans-serif" fill="#aab3be">'+T.v1[0]+'</text></g>'+
-    '<g class="gp-l"><text x="40" y="60" style="font:800 30px Outfit,sans-serif;letter-spacing:-.02em" fill="#f5f5f7">'+T.gp[0]+'</text><line x1="40" y1="396" x2="530" y2="396" stroke="rgba(245,245,247,.16)" stroke-width="1.5"/><text x="40" y="416" style="font:600 13px Manrope,sans-serif" fill="#8a95a3">'+T.gp[1]+' →</text><circle cx="510" cy="140" r="9" fill="#A2447A"/><text x="554" y="102" text-anchor="end" style="font:800 22px Outfit,sans-serif" fill="#f5f5f7">'+T.gp[2]+'</text></g><g class="gp-k">'+gpK()+'</g>'+
+    '<g class="gp-l"><text x="40" y="60" style="font:800 30px Outfit,sans-serif;letter-spacing:-.02em" fill="#f5f5f7">'+T.gp[0]+'</text><line x1="40" y1="396" x2="530" y2="396" stroke="rgba(245,245,247,.16)" stroke-width="1.5"/><text x="40" y="416" style="font:600 13px Manrope,sans-serif" fill="#8a95a3">'+T.gp[1]+' →</text><circle cx="510" cy="140" r="9" fill="#9FDDDF"/><text x="554" y="102" text-anchor="end" style="font:800 22px Outfit,sans-serif" fill="#f5f5f7">'+T.gp[2]+'</text></g><g class="gp-k">'+gpK()+'</g>'+
     '<text class="fd gp-o" x="'+(cx+r*0.62)+'" y="'+(cy-r-36)+'" text-anchor="middle" style="font:700 17px Manrope,sans-serif" fill="#8a95a3">10% '+T.v1[1]+'</text></svg>'}
   /* 11 dec (Glenn): the best of every method becomes one new programme. Sources appear, then their strongest blocks travel one source at a time into one full ring. Strong = score 7+ in our estimate per method (same as the wheel); the rest comes from research 1 */
   function v2(){var S=[[1,3,4],[0,9],[2,5,6,7,8]],RY=[70,190,310],cx=414,cy=190,R=82,h='<svg viewBox="0 0 520 380" aria-hidden="true">',tv='';
@@ -5395,8 +5401,8 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
     return h+'</svg>'}
   var V=[v1,v2,v3,v4];
   var d=document.createElement('div');d.className='rsb';
-  d.innerHTML='<div class="rsb-st"><h2 class="rsb-h">'+T.h+'</h2><div class="rsb-stage">'+T.s.map(function(s,i){return '<article class="rsb-s'+(i?'':' on')+'" style="--c:'+COL[i]+'"><div class="rsb-tx"><div class="rsb-k">'+s[0]+'</div><h3>'+s[1]+'</h3>'+(i===1?'<ul class="mt-v mt-c">'+s[4].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':(typeof s[2]==='string'?'<p>'+s[2]+'</p>':'<ul>'+s[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'))+'</div><div class="rsb-v">'+(i===1?'<div class="mt-v mt-c">'+v2c()+'</div>':V[i]())+'</div></article>'}).join('')+'</div>'+
-   '<div class="rsb-nav" role="tablist">'+T.n.map(function(n,i){return '<button type="button" role="tab" style="--c:'+COL[i]+'"'+(i?'':' class="on"')+'><i>'+(i+1)+'</i>'+n+'</button>'}).join('')+'<button type="button" class="rsb-rp" aria-label="'+T.rp+'" title="'+T.rp+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z" fill="currentColor"/></svg></button></div>'+
+  d.innerHTML='<div class="rsb-st"><h2 class="rsb-h">'+T.h+'</h2><div class="rsb-stage">'+T.s.map(function(s,i){return '<article class="rsb-s'+(i?'':' pre')+'" style="--c:'+COL[i]+'"><div class="rsb-tx"><div class="rsb-k">'+s[0]+'</div><h3>'+s[1]+'</h3>'+(i===1?'<ul class="mt-v mt-c">'+s[4].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':(typeof s[2]==='string'?'<p>'+s[2]+'</p>':'<ul>'+s[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'))+'</div><div class="rsb-v">'+(i===1?'<div class="mt-v mt-c">'+v2c()+'</div>':V[i]())+'</div></article>'}).join('')+'</div>'+
+   '<div class="rsb-nav" role="tablist">'+T.n.map(function(n,i){return '<button type="button" role="tab" style="--c:'+COL[i]+'"'+(i?'':' class="on"')+'><i>'+(i+1)+'</i>'+n+'</button>'}).join('')+'<i class="rsb-div" aria-hidden="true"></i><button type="button" class="rsb-rp" aria-label="'+T.rp+'" title="'+T.rp+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z" fill="currentColor"/></svg></button></div>'+
    '<div class="rsb-ab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b" class="on">B</button></div></div>';
   inn.insertBefore(d,inn.querySelector('.ap-b'));
   var ab=document.createElement('div');ab.className='rsb-ab rsb-abA';ab.innerHTML='<button type="button" data-v="a" class="on">A</button><button type="button" data-v="b">B</button>';rs.appendChild(ab);
@@ -5411,19 +5417,22 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
      if(u<1&&art.classList.contains('on'))requestAnimationFrame(step);else if(u>=1)art.classList.add('gpk')})(t0)},2600)}
   function rcRun(art){rcT.forEach(clearTimeout);rcT=[];['p1','p2','p3','p4'].forEach(function(c){art.classList.remove(c)});
    [700,2200,3700,5200].forEach(function(t,k){rcT.push(setTimeout(function(){['p1','p2','p3','p4'].forEach(function(c){art.classList.remove(c)});art.classList.add('p'+(k+1))},t))})}
-  function show(i){if(i===cur)return;cur=i;if(i===0)gpRun(S[0]);if(i===1)rcRun(S[1]);S.forEach(function(s,k){s.classList.toggle('on',k===i);s.classList.toggle('past',k<i)});N.forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});d.querySelector('.rsb-st').style.setProperty('--rx',['72%','66%','62%','70%'][i])}
+  var onT=0;function show(i){if(i===cur)return;cur=i;clearTimeout(onT);S.forEach(function(s,k){s.classList.remove('on');s.classList.toggle('pre',k===i);s.classList.toggle('past',k<i)});onT=setTimeout(function(){S[i].classList.add('on');if(i===0)gpRun(S[0]);if(i===1)rcRun(S[1])},1100);N.forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});d.querySelector('.rsb-st').style.setProperty('--rx',['72%','66%','62%','70%'][i])}
   /* 11 dec 18u53 (Glenn): every animation can be played again */
-  d.querySelector('.rsb-rp').addEventListener('click',function(){var a=S[cur];if(cur===0){gpRun(a);return}a.classList.remove('on');void a.offsetWidth;requestAnimationFrame(function(){a.classList.add('on');if(cur===1)rcRun(a)})});
+  d.querySelector('.rsb-rp').addEventListener('click',function(){apUser=true;var a=S[cur];clearTimeout(onT);a.classList.remove('on','gp','gpk');a.classList.add('pre');void a.offsetWidth;onT=setTimeout(function(){a.classList.add('on');if(cur===0)gpRun(a);if(cur===1)rcRun(a)},350)});
   var tk=0;function up(){tk=0;if(!rs.classList.contains('rb')||innerWidth<761)return;var r=d.getBoundingClientRect(),run=r.height-innerHeight;if(run<=0)return;var p=Math.max(0,Math.min(.999,-r.top/run));show(Math.floor(p*4))}
   addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);
-  N.forEach(function(b,i){b.addEventListener('click',function(){var r=d.getBoundingClientRect(),run=r.height-innerHeight;scrollTo({top:scrollY+r.top+run*(i+.5)/4,behavior:'smooth'})})});
+  N.forEach(function(b,i){b.addEventListener('click',function(){apUser=true;show(i)})});
+  /* the four studies play by themselves while in view; a click on a tab hands control to the visitor */
+  var apUser=false,apVis=false,apT=0,DW=[11000,12000,9000,9000];function apNext(){clearTimeout(apT);if(apUser||!apVis)return;apT=setTimeout(function(){if(apUser||!apVis)return;if(cur<3){show(cur+1);apNext()}},DW[cur])}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){apVis=es[0].isIntersecting;if(apVis)apNext();else clearTimeout(apT)},{threshold:.6}).observe(d.querySelector('.rsb-st'));
   function setV(v){rs.classList.toggle('rb',v==='b');[].forEach.call(rs.querySelectorAll('.rsb-ab button'),function(x){x.classList.toggle('on',x.dataset.v===v)});try{localStorage.setItem('btr-rs',v)}catch(e){}up()}
   rs.addEventListener('click',function(e){var b=e.target.closest('.rsb-ab button');if(b)setV(b.dataset.v)});
   setV('b');/* 11 dec 17u38 (Glenn): version A is gone, B stays */
   function setMT(m){rs.dataset.mt=m;[].forEach.call(rs.querySelectorAll('.rsb-mt button'),function(x){x.classList.toggle('on',x.dataset.v===m)});try{localStorage.setItem('btr-mt',m)}catch(e){}if(m==='b')rcRun(S[1]);if(S[1].classList.contains('on')){S[1].classList.remove('on');void S[1].offsetWidth;S[1].classList.add('on')}}
   rs.addEventListener('click',function(e){var b=e.target.closest('.rsb-mt button');if(b)setMT(b.dataset.v)});
   rs.dataset.mt='c';/* 11 dec 18u53 (Glenn): methods variants A and B are gone, C stays */
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&cur===0){gpRun(S[0]);o.disconnect()}},{threshold:.4}).observe(d.querySelector('.rsb-st'))}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&cur===0){o.disconnect();setTimeout(function(){S[0].classList.add('on');gpRun(S[0])},1100)}},{threshold:.4}).observe(d.querySelector('.rsb-st'))}else S[0].classList.add('on');
   return true}
  if(!build()){var n=0,t=setInterval(function(){if(build()||++n>40)clearInterval(t)},150)}
 })();

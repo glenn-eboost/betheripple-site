@@ -5191,8 +5191,8 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
   set('d');w.style.display='none';
   /* 14 dec 16u04 (Glenn): the four tiles bigger, two variants to compare: D = as it was, A = more space around the numbers, B = bigger tiles with bigger content. ?tg=d|a|b */
   var tg='a';try{tg=(location.search.match(/[?&]tg=(a|b|d)/)||[])[1]||'a'}catch(e){}/* 16u48 (Glenn): A is the choice; it is no longer remembered per browser so everyone starts on A */
-  var sw=document.createElement('div');sw.className='vab tgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Variant');sw.innerHTML='<button type="button" data-t="d">D</button><button type="button" data-t="a">A</button><button type="button" data-t="b">B</button>';w.parentNode.insertBefore(sw,w);
-  function st(t){tg=t;im.classList.toggle('tga',t==='a');im.classList.toggle('tgb',t==='b');[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('btr-tg',t)}catch(e){}}
+  var sw=document.createElement('div');sw.className='vab tgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Variant');sw.innerHTML='<button type="button" data-t="d">D</button><button type="button" data-t="a">A</button><button type="button" data-t="b">B</button><button type="button" data-t="c">C</button>';w.parentNode.insertBefore(sw,w);
+  function st(t){tg=t;im.classList.toggle('tga',t==='a');im.classList.toggle('tgb',t==='b');im.classList.toggle('tgc',t==='c');[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('btr-tg',t)}catch(e){}}
   st(tg);sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)st(b.dataset.t)});
   /* 14 dec 16u06 (Glenn): a call to action beside 'How do we calculate these numbers?' in every variant */
   var oc=im.querySelector('.org-cta'),how=document.getElementById('o-how');if(oc&&how&&!document.getElementById('o-go')){var NLc=/^nl/.test(document.documentElement.lang),g=document.createElement('button');g.type='button';g.className='org-go';g.id='o-go';
@@ -6094,6 +6094,13 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .oz-open h3.t{margin-top:clamp(28px,6vh,64px)!important}
 /* 14 dec 18u55 (Glenn): no more cream yellow text: the transparent white instead */
 .vs-h span,.vs-h2 span,.vs-ratio span:nth-of-type(2) b{color:rgba(255,255,255,.62)!important}
+/* 14 dec 19u29 (Glenn): numbers variant C: the four numbers in one horizontal block, thin vertical lines between them; the heading stays above the block */
+.impact.tgc .org-loss{gap:0!important}
+.impact.tgc .ol-r{background:rgba(245,245,247,.05)!important;border:1px solid rgba(245,245,247,.08)!important;border-left:0!important;border-right:0!important;border-radius:0!important;padding:clamp(18px,3vh,28px) clamp(18px,1.8vw,28px)!important;min-height:0!important;position:relative}
+.impact.tgc .ol-n+.ol-r{border-left:1px solid rgba(245,245,247,.08)!important;border-radius:24px 0 0 24px!important}
+.impact.tgc .ol-r:last-child{border-right:1px solid rgba(245,245,247,.08)!important;border-radius:0 24px 24px 0!important}
+.impact.tgc .ol-r+.ol-r::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:rgba(245,245,247,.16)}
+.impact.tgc .ol-n{margin-bottom:14px}
 </style>
 <script>
 (function(){var nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links'),top=document.getElementById('top');if(!nav)return;

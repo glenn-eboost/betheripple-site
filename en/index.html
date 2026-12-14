@@ -5921,6 +5921,46 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .res-tabs button,.res-nav button{font-size:15px}
 @media (max-width:760px){.org-go,.oc-btn,#behind .cta,.rk-cta2,.hc-cta{height:52px!important;min-height:52px;font-size:16px!important}}
 </style><!--/BTN-->
+<!--FWS-->
+<style>
+/* 14 dec 18u01 (Glenn): the 39% card as a story: one sentence on top, the other at the bottom, bigger men (10 x 10) */
+.hu-fw.fb{position:relative}
+.hu-fw.fb .fw-top,.hu-fw.fb>.hu-b{display:none}
+.fws{flex:1;display:flex;flex-direction:column;padding:clamp(22px,2.6vw,34px);gap:clamp(14px,2.2vh,22px);min-height:0}
+.fws-s{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);padding-right:52px}
+.fws-s b{font:800 clamp(34px,calc(3.6*var(--vu,1vw)),52px)/1 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7}
+.fws-s span{font:600 clamp(16px,calc(1.35*var(--vu,1vw)),20px)/1.35 Manrope,sans-serif;color:#c9d0d8;flex:1;min-width:10em}
+.fws-s.k b{color:#55c7c7}
+.fws-s.k{padding-right:0}
+.fws-d{flex:1;min-height:60px;display:flex;align-items:center;justify-content:center}
+.fws-d .fw-dots{max-width:none}
+.hu-fw.fb.t1 .fws-s.a,.hu-fw.fb.t2 .fws-s.k{opacity:1;transform:none}
+.hu-fw.fb.t1 .fw-dots i.w,.hu-fw.fb.t1 .fw-dots i.k{background:rgba(245,245,247,.85)}
+.hu-fw.fb.t2 .fw-dots i.w{background:rgba(245,245,247,.32);transition-delay:0s}
+.hu-fw.fb.t2 .fw-dots i.k{background:#55c7c7;transform:scale(1.2);transition-delay:.4s}
+.hu-fw.fb .hu-sb{position:absolute;top:clamp(18px,2vw,26px);right:clamp(18px,2vw,26px)}
+@media (prefers-reduced-motion:reduce){.fws-s{opacity:1;transform:none}}
+</style>
+<script>
+(function(){var c=document.querySelector('.hu-fw.fb');if(!c)return;var NL=/^nl/.test(document.documentElement.lang);
+ var A=NL?['39%','wil stoppen binnen het jaar.']:['39%','want to quit within the year.'],B=NL?['1 à 2%','houdt het op eigen kracht een jaar vol.']:['1 to 2%','make it a year on their own.'];
+ var dots=c.querySelector('.fw-dots'),hat=c.querySelector('.hu-sb');
+ /* the men fill row by row in the 10 x 10 grid */
+ [].forEach.call(dots.children,function(d,i){d.style.setProperty('--d',((i%10)*.02+Math.floor(i/10)*.05).toFixed(2)+'s')});
+ var w=document.createElement('div');w.className='fws';
+ w.innerHTML='<p class="fws-s a"><b>'+A[0]+'</b><span>'+A[1]+'</span></p><div class="fws-d"></div><p class="fws-s k"><b>'+B[0]+'</b><span>'+B[1]+'</span></p>';
+ w.querySelector('.fws-d').appendChild(dots);c.appendChild(w);if(hat)c.appendChild(hat);
+ /* the men as big as the room allows: pick the grid (10, 20 or 25 wide) that gives the biggest man */
+ var box=w.querySelector('.fws-d');function fit(){var W=box.clientWidth,Hh=box.clientHeight;if(!W||!Hh)return;var best=0,bc=10;[10,20,25].forEach(function(n){var c=Math.min(W/n,Hh/(100/n));if(c>best){best=c;bc=n}});
+  best=Math.min(best,40);dots.style.gridTemplateColumns='repeat('+bc+','+(best*.82).toFixed(1)+'px)';dots.style.gap=(best*.18).toFixed(1)+'px';dots.style.width='auto'}
+ fit();addEventListener('resize',fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(box);
+ /* the story: first sentence with the 39 men, then the second with the 1 or 2 who make it */
+ function run(){c.classList.add('t1');setTimeout(function(){c.classList.add('t2')},2600)}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){c.classList.add('t1','t2')}
+ else new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();run()}},{threshold:.5}).observe(c);
+})();
+</script>
+<!--/FWS-->
 <!--MX-->
 <style>
 /* 14 dec 17u08 (Glenn): the chapter On your people as one Apple-style story, version X (the old one is version Y).
@@ -5957,6 +5997,8 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 .wyx .lb{font:700 13px Manrope,sans-serif;fill:rgba(245,245,247,.55)}
 .wyx .lb.on{fill:#f5f5f7}
 .wyx-gr .ax{font:600 12px Manrope,sans-serif;fill:#6f7a88}
+.wyx-gw{position:relative}.wyx-il{position:absolute;right:0;top:-8px;font:700 11px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7d8896}
+.wyx .cg{fill:#F1714D;transition:opacity .3s}.wyx .hl{font:700 13px Manrope,sans-serif;fill:#9aa5b2;transition:opacity .4s}.wyx .tr{font:700 13px Manrope,sans-serif;fill:#F1714D;transition:opacity .4s}
 .wyx-ft{display:flex;align-items:center;justify-content:space-between;width:min(1100px,100%);margin-top:clamp(10px,2vh,20px);min-height:44px}
 .wyx-pg{display:flex;gap:6px}.wyx-pg i{width:6px;height:6px;border-radius:50%;background:rgba(245,245,247,.22);transition:background .3s,width .3s}.wyx-pg i.on{width:22px;border-radius:3px;background:#f5f5f7}
 .wyx-hb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(85,199,199,.35);background:rgba(85,199,199,.08);color:#55c7c7;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -6012,24 +6054,25 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  sl.innerHTML='<div><h2 data-m>'+T.sl[0]+'<span>'+T.sl[1]+'</span></h2><p data-m style="transition-delay:.5s">'+T.ss+'</p></div>';
 
  /* the willpower story: a graph of one day, built from the same function as the cycle beside it */
- var CIG=[7.5,10,12.75,15.5,17.5,21],X0=7,X1=23,W=760,GH=300,BY=70,PK=84,TR=232,RISE=.25,TAU=1.6;
- function lvl(t){/* y position of the smoker line at time t (hours) */
-  var last=-1;for(var i=0;i<CIG.length;i++)if(t>=CIG[i])last=i;
-  if(last<0){return TR-6}
-  var c=CIG[last],u=t-c,start=last===0?TR-6:yAt(c);
-  if(u<=RISE){var k=u/RISE,e=k*k*(3-2*k);return start+(PK-start)*e}
-  var d=u-RISE;return TR-(TR-PK)*Math.exp(-d/TAU)}
- var memo={};function yAt(c){if(memo[c]!=null)return memo[c];var i=CIG.indexOf(c),prev=CIG[i-1];var v=TR-(TR-PK)*Math.exp(-(c-prev-RISE)/TAU);memo[c]=v;return v}
- function rising(t){for(var i=0;i<CIG.length;i++)if(t>=CIG[i]&&t<CIG[i]+RISE)return true;return t<CIG[0]?false:false}
- function gx(t){return 40+(W-60)*(t-X0)/(X1-X0)}
- function path(T1){var d='',n=Math.max(2,Math.round((T1-X0)*24));for(var j=0;j<=n;j++){var t=X0+(T1-X0)*j/n;d+=(j?'L':'M')+gx(t).toFixed(1)+' '+lvl(t).toFixed(1)}return d}
- var ticks=['08u','12u','16u','20u'].map(function(l,i){var t=[8,12,16,20][i];return '<text class="ax" x="'+gx(t)+'" y="'+(GH-6)+'" text-anchor="middle">'+l+'</text>'}).join('');
- var cigs=CIG.map(function(c,i){return '<circle class="cg" data-c="'+i+'" cx="'+gx(c)+'" cy="'+(GH-30)+'" r="3.5" fill="rgba(241,113,77,.0)"/>'}).join('');
- var graph='<svg viewBox="0 0 '+W+' '+GH+'" role="img" aria-label="'+T.ry+'"><line x1="40" y1="'+(GH-22)+'" x2="'+(W-20)+'" y2="'+(GH-22)+'" stroke="rgba(245,245,247,.14)"/>'+ticks+
-  '<line x1="40" y1="'+BY+'" x2="'+(W-20)+'" y2="'+BY+'" stroke="rgba(245,245,247,.75)" stroke-width="2"/><text class="lb" x="'+(W-20)+'" y="'+(BY-12)+'" text-anchor="end">'+T.nr+'</text>'+
-  '<text class="ax" x="40" y="'+(BY-12)+'" text-anchor="start">↑ '+T.ry+'</text>'+
-  '<path class="sm" d="" fill="none" stroke="#F1714D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+cigs+
-  '<circle class="tip" r="7" fill="#F1714D" style="filter:drop-shadow(0 0 10px rgba(241,113,77,.7))"/></svg>';
+ /* the model of the earlier version: a non-smoker stays at normal; the first cigarette gives a small kick above it, then drops below;
+    every next one only brings you back to normal; the cycles get shorter (8 h to 2 h) and no longer reach normal (simplified, after Parrott 1999 and DiFranza 2006) */
+ var CYC=[[120,72,130],[90,90,136],[75,90,142],[60,98,147],[45,106,152],[30,112,157],[30,118,161],[30,123,165],[30,127,169]],HL=NL?['8u','6u','5u','4u','3u','2u','2u','2u','2u']:['8h','6h','5h','4h','3h','2h','2h','2h','2h'];
+ var NY=90,X0=70,TOP=72,BOT=169,P=[],XS=[],x=X0,y=NY,hls='',cks='';
+ function bz(a,b,c,d,t){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d}
+ CYC.forEach(function(c,k){var w=c[0],xp=x+Math.max(10,w*.14),xd=x+w;XS.push([x,xp,xd]);
+  var A=[[x,y],[x+(xp-x)*.5,y],[xp-(xp-x)*.35,c[1]],[xp,c[1]]],B=[[xp,c[1]],[xp+(xd-xp)*.3,c[1]],[xd-(xd-xp)*.45,c[2]],[xd,c[2]]];
+  for(var j=1;j<=16;j++){var t=j/16;P.push([bz(A[0][0],A[1][0],A[2][0],A[3][0],t),bz(A[0][1],A[1][1],A[2][1],A[3][1],t),1])}
+  for(j=1;j<=40;j++){t=j/40;P.push([bz(B[0][0],B[1][0],B[2][0],B[3][0],t),bz(B[0][1],B[1][1],B[2][1],B[3][1],t),0])}
+  cks+='<circle class="cg" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.5"/>';hls+='<text class="hl" x="'+(x+w/2).toFixed(1)+'" y="236" text-anchor="middle">'+HL[k]+'</text>';x=xd;y=c[2]});
+ var XE=x;P.unshift([X0,NY,0]);
+ function upto(X){var o=[];for(var i=0;i<P.length&&P[i][0]<=X;i++)o.push(P[i]);var n=P[i];if(n&&o.length){var a=o[o.length-1],f=(X-a[0])/((n[0]-a[0])||1);o.push([X,a[1]+(n[1]-a[1])*f,n[2]])}return o}
+ var graph='<div class="wyx-gw"><span class="wyx-il">'+(NL?'Vereenvoudigd':'Simplified')+'</span><svg viewBox="0 0 680 250" role="img" aria-label="'+T.ry+'"><line x1="40" y1="20" x2="40" y2="215" stroke="rgba(245,245,247,.2)"/><line x1="40" y1="215" x2="660" y2="215" stroke="rgba(245,245,247,.2)"/>'+
+  '<text class="ax" x="30" y="118" transform="rotate(-90 30 118)" text-anchor="middle">'+T.ry+'</text>'+
+  '<path class="zn" d="" fill="rgba(241,113,77,.14)"/>'+
+  '<line x1="'+X0+'" y1="'+NY+'" x2="660" y2="'+NY+'" stroke="#c9d0d8" stroke-width="2.5"/><text class="lb on" x="660" y="'+(NY-10)+'" text-anchor="end">'+T.nr+'</text>'+
+  '<path d="M48 '+NY+' H'+X0+'" stroke="#F1714D" stroke-width="3" fill="none"/><path class="sm" d="" fill="none" stroke="#F1714D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+cks+hls+
+  '<text class="tr" x="'+(XE+8)+'" y="'+(y+4)+'">'+(NL?'Roker':'Smoker')+'</text>'+
+  '<circle class="tip" r="6" fill="#F1714D" style="filter:drop-shadow(0 0 8px rgba(241,113,77,.7))"/></svg></div>';
  var R=82,CX=110,CY=110;
  var cyc='<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="rgba(245,245,247,.16)" stroke-width="2"/>'+
   '<text class="lb" data-p="0" x="'+CX+'" y="'+(CY-R-14)+'" text-anchor="middle">'+T.cy[0]+'</text><text class="lb" data-p="1" x="'+(CX+R+10)+'" y="'+(CY+4)+'" text-anchor="start">'+T.cy[1]+'</text>'+
@@ -6041,17 +6084,20 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   '<div class="wyx-vs"><div class="wyx-cy">'+cyc+'</div><div class="wyx-gr">'+graph+'</div></div>'+
   '<div class="wyx-ft"><div class="wyx-pg">'+T.st.map(function(){return '<i></i>'}).join('')+'</div><button type="button" class="wyx-hb" aria-label="'+T.src+'" title="'+T.src+'">'+HAT+'</button></div>'+
   '<div class="wyx-src" role="dialog" aria-label="'+T.src+'"><b>'+T.src+'</b><ul>'+T.srcs.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
- var lns=[].slice.call(wx.querySelectorAll('.wyx-ln')),pg=[].slice.call(wx.querySelectorAll('.wyx-pg i')),sm=wx.querySelector('.sm'),tip=wx.querySelector('.tip'),cd=wx.querySelector('.cd'),lbs=[].slice.call(wx.querySelectorAll('.wyx-cy .lb')),cgs=[].slice.call(wx.querySelectorAll('.cg'));
+ var lns=[].slice.call(wx.querySelectorAll('.wyx-ln')),pg=[].slice.call(wx.querySelectorAll('.wyx-pg i')),sm=wx.querySelector('.sm'),tip=wx.querySelector('.tip'),cd=wx.querySelector('.cd'),lbs=[].slice.call(wx.querySelectorAll('.wyx-cy .lb')),cgs=[].slice.call(wx.querySelectorAll('.cg')),hlz=[].slice.call(wx.querySelectorAll('.hl')),zn=wx.querySelector('.zn'),trk=wx.querySelector('.tr');
  var srcB=wx.querySelector('.wyx-hb'),srcP=wx.querySelector('.wyx-src');srcB.addEventListener('click',function(e){e.stopPropagation();srcP.classList.toggle('on')});document.addEventListener('click',function(e){if(!e.target.closest('.wyx-src'))srcP.classList.remove('on')});
  /* which part of the day each step draws: the line grows only with the story */
- var SPAN=[[X0,X0],[X0,7.95],[7.95,10],[10,12.75],[12.75,X1],[X1,X1],[X1,X1],[X1,X1]];
+ var SPAN=[[X0,X0],[X0,XS[0][1]],[XS[0][1],XS[0][2]],[XS[0][2],XS[2][2]],[XS[2][2],XE],[XE,XE],[XE,XE],[XE,XE]];
  var cur=-1;function show(k){if(k===cur)return;cur=k;lns.forEach(function(l,i){l.classList.toggle('on',i===k)});pg.forEach(function(p,i){p.classList.toggle('on',i===k)})}
- function draw(Tn){sm.setAttribute('d',path(Math.max(X0+.01,Tn)));var y=lvl(Tn);tip.setAttribute('cx',gx(Tn));tip.setAttribute('cy',y);
-  /* the dot on the cycle follows the height of the line exactly: high = calm, low = craving; up on the left (cigarette), down on the right */
-  var L=Math.max(0,Math.min(1,(TR-y)/(TR-PK))),yy=1-2*L,xx=Math.sqrt(Math.max(0,1-yy*yy)),up=false;for(var i=0;i<CIG.length;i++)if(Tn>=CIG[i]&&Tn<CIG[i]+RISE)up=true;
+ function draw(X){var pts=upto(X);if(pts.length<2)pts=[[X0,NY,0],[X0+.01,NY,0]];
+  var d=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('');sm.setAttribute('d',d);
+  zn.setAttribute('d','M'+X0+' '+NY+d.replace(/^M/,' L')+' L'+pts[pts.length-1][0].toFixed(1)+' '+NY+' Z');
+  var e=pts[pts.length-1],yv=e[1],up=!!e[2]&&X>X0+.5;tip.setAttribute('cx',e[0]);tip.setAttribute('cy',yv);
+  /* the dot on the cycle follows the height of the line exactly: top = above normal, bottom = deepest; up on the left (cigarette), down on the right */
+  var Lv=Math.max(0,Math.min(1,(BOT-yv)/(BOT-TOP))),yy=1-2*Lv,xx=Math.sqrt(Math.max(0,1-yy*yy));
   cd.setAttribute('cx',(CX+(up?-1:1)*R*xx).toFixed(1));cd.setAttribute('cy',(CY+R*yy).toFixed(1));
-  var ph=up?3:(L>.8?0:L<.2?2:1);lbs.forEach(function(l){l.classList.toggle('on',+l.dataset.p===ph)});
-  cgs.forEach(function(c,i){c.setAttribute('fill',Tn>=CIG[i]?'rgba(241,113,77,.9)':'rgba(241,113,77,0)')})}
+  var ph=up?3:(yv<=NY+4?0:yv<NY+38?1:2);lbs.forEach(function(l){l.classList.toggle('on',+l.dataset.p===ph)});
+  cgs.forEach(function(c,i){c.style.opacity=X>=XS[i][0]+.5?1:0});hlz.forEach(function(h,i){h.style.opacity=X>=XS[i][2]-2?1:0});trk.style.opacity=X>=XE-1?1:0}
  function onScroll(){if(!H.dataset.mx||H.dataset.mx!=='x')return;var r=wx.getBoundingClientRect(),tot=wx.offsetHeight-innerHeight;if(tot<=0)return;
   var q=Math.max(0,Math.min(.9999,-r.top/tot)),sf=q*N,k=Math.floor(sf),t=sf-k,e=Math.max(0,Math.min(1,(t-.12)/.7));e=e*e*(3-2*e);
   show(k);var s=SPAN[k];draw(s[0]+(s[1]-s[0])*e)}

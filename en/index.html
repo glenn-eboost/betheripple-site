@@ -404,8 +404,7 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){.br .card2 img.on{transform:scaleX(-1) scale(1)}}
 
-/* normal scroll everywhere; only full-screen picture slides hold for a moment when you come close */
-html{scroll-snap-type:y proximity}.hero,.slide.story2{scroll-snap-align:start;scroll-snap-stop:normal;scroll-margin-top:0}
+/* 14 dec: no scroll snap on the page itself. Safari 26 (macOS) crashed the tab: its snap animation (ScrollAnimationMomentum) hits a null pointer when the window size changes mid-snap. Crash reports in Glenn's DiagnosticReports, 13:23 and 13:28. */
 
 /* menu jumps: a quick fade through navy instead of a hard cut */
 main,footer{transition:opacity .26s ease}

@@ -5908,10 +5908,13 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 /* 14 dec 16u48 (Glenn): one button system for the whole site. The call to action is always the biggest thing to press on a screen.
    1 · call to action (orange, filled): 56px high, 17px text
    2 · navigation and controls (chapter pills, arrows, play/pause): 44px, 15px text
-   3 · secondary link (outline pill, e.g. sources): 44px, 15px text
+   3 · secondary button (outline pill, e.g. sources): 56px like the call to action, 16px text (17u11)
    the menu bar keeps its own small button */
 .org-go,.oc-btn,.imc-btn,#behind .cta,.rk-cta2,.hc-cta{height:56px!important;min-height:56px;font-size:17px!important;padding-left:28px;padding-right:28px;box-sizing:border-box}
 .org-go{padding-right:10px}.org-go .og-ar{width:38px;height:38px}
+/* 17u11 (Glenn): buttons side by side are equally big: an outline button next to a call to action takes the 56px size too */
+#o-how,.hu-cta,.vs-btn{height:56px!important;min-height:56px;font-size:16px!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box;border-radius:99px}
+@media (max-width:760px){#o-how,.hu-cta,.vs-btn{height:52px!important;min-height:52px}}
 .s-segs .gl{font-size:15px!important}
 .u2-pp{width:44px!important;height:44px!important}
 .res-tabs button,.res-nav button{font-size:15px}

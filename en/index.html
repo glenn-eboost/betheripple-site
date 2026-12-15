@@ -6256,6 +6256,86 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 })();
 </script>
 <!--/IMX-->
+<!--USD-->
+<style>
+/* 15 dec (Glenn): 'How we solve them', variant D: classic and be the ripple as two lines above each other on one timeline;
+   the five step buttons are the labels of the timeline; per step a clear conclusion */
+html[data-usv="d"] #usp .u2-tile,html[data-usv="d"] #usp .u2-ctl{display:none!important}
+html:not([data-usv="d"]) .usd{display:none}
+#usp>.vab.usv{position:absolute;top:calc(var(--nav,64px) + 14px);right:var(--pad,6vw);z-index:5}
+.usd{width:min(1180px,100%);margin:clamp(18px,3vh,30px) auto 0}
+.usd-p{position:relative}
+.usd-p svg{display:block;width:100%;height:auto;overflow:visible}
+.usd-k{display:block;margin:0 0 6px;font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.usd-k.c{color:#8a95a3}.usd-k.w{color:#55c7c7}
+.usd .ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.usd .ln0{fill:none;stroke-width:2;stroke-linecap:round;opacity:.18}
+.usd .band{fill:rgba(245,245,247,.05);transition:x .6s cubic-bezier(.3,.7,.2,1)}
+#usp .usd text.uv{font:800 30px Outfit,sans-serif;letter-spacing:-.02em}#usp .usd text.uv.sm{font:700 13px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.usd .note{font:700 10px Manrope,sans-serif;letter-spacing:.1em;fill:#6f7a88}
+.usd-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+.usd-nav button{height:48px;border-radius:99px;border:0;background:rgba(245,245,247,.08);color:#c9d0d8;font:700 15px Manrope,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background-color .3s,color .3s}
+.usd-nav button b{width:24px;height:24px;border-radius:50%;background:rgba(245,245,247,.14);display:inline-flex;align-items:center;justify-content:center;font:800 12px Outfit,sans-serif}
+.usd-nav button.on{background:#f5f5f7;color:#1b232e}.usd-nav button.on b{background:#55c7c7;color:#1b232e}
+.usd-nav button:hover:not(.on){background:rgba(245,245,247,.16)}
+.usd-c{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:clamp(20px,3.4vh,32px);min-height:110px}
+.usd-c div{opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease}
+.usd-c.on div{opacity:1;transform:none;transition:opacity .5s ease .3s,transform .6s ease .3s}
+.usd-c small{display:block;font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.usd-c .c small{color:#8a95a3}.usd-c .w small{color:#55c7c7}
+.usd-c .c p{margin:0;font:600 clamp(17px,1.5vw,21px)/1.4 Manrope,sans-serif;color:rgba(245,245,247,.55)}
+.usd-c .w p{margin:0;font:800 clamp(24px,2.3vw,34px)/1.15 Outfit,sans-serif;letter-spacing:-.02em;color:#f5f5f7}
+.usd-ctl{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.usd-ctl button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#f5f5f7;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.usd-ctl svg{width:18px;height:18px;fill:currentColor}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang),H=document.documentElement;
+ var S=NL?[
+  ['Deelnemen','± 12 op 100 nemen deel.','Tot 80% bereiken. Iedereen stapt in wanneer hij er klaar voor is.'],
+  ['Voorbereiden','Daarna krijgt iedereen hetzelfde traject.','Een reis op maat van elke deelnemer.'],
+  ['Stoppen','Sessies over 14 weken. Wie nog rookt, staat er alleen voor.','Op één dag, op alle tien bouwstenen. Ze zeggen zelf stop.'],
+  ['Vrij blijven','Na een jaar is nog ± 2 op 100 gestopt. Wie hervalt, verdwijnt uit beeld.','Drie jaar naast hen, 24/7. Wie hervalt, laten we niet los.'],
+  ['Impact','Rendement? Dat meet bijna niemand.','Een gegarandeerde minimum-ROI, in onze overeenkomst.']]
+ :[
+  ['Taking part','± 12 in 100 take part.','Up to 80% reached. Everyone joins when they are ready.'],
+  ['Preparing','Then everyone gets the same programme.','A journey tailored to every participant.'],
+  ['Quitting','Sessions over 14 weeks. Whoever still smokes is on their own.','In one day, on all ten building blocks. They say stop themselves.'],
+  ['Staying free','After a year ± 2 in 100 have quit. Whoever relapses disappears from view.','Three years beside them, 24/7. Whoever relapses, we do not let go.'],
+  ['Impact','The return? Hardly anyone measures it.','A guaranteed minimum ROI, in our agreement.']];
+ var L=NL?{c:'Klassiek',w:'be the ripple',note:'ILLUSTRATIEF · ONZE LIJN IS EEN DOEL, OP BASIS VAN ONDERZOEK',per:'per 100 rokers',goal:'doel'}:{c:'Classic',w:'be the ripple',note:'ILLUSTRATIVE · OUR LINE IS A GOAL, BASED ON RESEARCH',per:'per 100 smokers',goal:'goal'};
+ /* five equal columns, 220 wide each, 1100 in total; classic and our line per column (start, end) */
+ var CL=[[100,12],[12,12],[12,3],[3,2],[2,2]],OW=[[100,80],[80,80],[80,66],[66,58],[58,58]],W=220,HH=124,K=1.0;
+ function line(V){var d='',sm=function(t){return t*t*(3-2*t)};for(var c=0;c<5;c++){for(var j=0;j<=22;j++){var t=j/22,x=c*W+t*W,v=V[c][0]+(V[c][1]-V[c][0])*sm(Math.min(1,t/.7));d+=(d?' L':'M')+x.toFixed(1)+' '+(12+(100-v)*K).toFixed(1)}}return d}
+ function panel(cls,V,stroke,lab){return '<div class="usd-p"><span class="usd-k '+cls+'">'+lab+'</span><svg viewBox="-10 -10 1120 '+(HH+20)+'"><rect class="band" x="0" y="-6" width="'+W+'" height="'+(HH+8)+'" rx="14"/><line x1="0" y1="'+(12+100*K)+'" x2="1100" y2="'+(12+100*K)+'" stroke="rgba(245,245,247,.1)"/><path class="ln0" d="'+line(V)+'" stroke="'+stroke+'"/><path class="ln" d="'+line(V)+'" stroke="'+stroke+'" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1"/><text class="uv" x="1104" text-anchor="end"></text></svg></div>'}
+ function build(){var root=document.getElementById('usp');if(!root||root.querySelector('.usd'))return !!root;var inn=root.querySelector('.u2-in')||root;
+  var d=document.createElement('div');d.className='usd';
+  d.innerHTML=panel('c',CL,'rgba(245,245,247,.6)',L.c+' · '+L.per)+'<div class="usd-nav" role="tablist">'+S.map(function(s,i){return '<button type="button" role="tab"><b>'+(i+1)+'</b>'+s[0]+'</button>'}).join('')+'</div>'+panel('w',OW,'#55c7c7',L.w+' · '+L.goal)+
+   '<div class="usd-c"><div class="c"><small>'+L.c+'</small><p></p></div><div class="w"><small>'+L.w+'</small><p></p></div></div><div class="usd-ctl"><span class="note" style="margin-right:auto;align-self:center;font:700 10px Manrope,sans-serif;letter-spacing:.1em;color:#6f7a88">'+L.note+'</span><button type="button" class="pp"></button></div>';
+  inn.appendChild(d);
+  var bands=[].slice.call(d.querySelectorAll('.band')),lns=[].slice.call(d.querySelectorAll('.ln')),vs=[].slice.call(d.querySelectorAll('.uv')),bs=[].slice.call(d.querySelectorAll('.usd-nav button')),cc=d.querySelector('.usd-c'),cp=cc.querySelector('.c p'),wp=cc.querySelector('.w p'),pp=d.querySelector('.pp');
+  var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  var cur=-1,held=false,tm=0,vis=false,drawn=false;
+  function show(i){cur=i;bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});bands.forEach(function(r){r.setAttribute('x',i*W)});
+   /* the lines draw up to the end of the chosen step; the value at that point follows */
+   var f=(i+1)/5;lns.forEach(function(l){l.style.transition='stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1)';l.style.strokeDashoffset=(1-f).toFixed(3)});
+   [CL,OW].forEach(function(V,k){var v=V[i][1],t=vs[k];var big=k===0||i===0;t.textContent=big?v:L.goal;t.setAttribute('class','uv'+(big?'':' sm'));t.setAttribute('x',((i+1)*W-8));t.setAttribute('y',(12+(100-v)*K-(big?12:10)).toFixed(1));t.setAttribute('fill',k?'#55c7c7':'rgba(245,245,247,.7)');t.setAttribute('text-anchor','end')});
+   cc.classList.remove('on');setTimeout(function(){cp.textContent=S[i][1];wp.textContent=S[i][2];cc.classList.add('on')},250);btn()}
+  function btn(){pp.innerHTML=held?PLAY:PAUSE;pp.setAttribute('aria-label',NL?(held?'Afspelen':'Pauzeren'):(held?'Play':'Pause'))}
+  function next(){clearTimeout(tm);if(held||!vis)return;tm=setTimeout(function(){if(held||!vis)return;if(cur<4){show(cur+1);next()}},6500)}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){show(i);next()})});
+  pp.addEventListener('click',function(){held=!held;btn();if(!held){if(cur>=4)show(0);next()}else clearTimeout(tm)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&H.dataset.usv==='d'){if(!drawn){drawn=true;show(0)}next()}else clearTimeout(tm)},{threshold:.5}).observe(d);else show(0);
+  /* the switch A / D (C follows) */
+  var v=document.createElement('div');v.className='vab usv';v.setAttribute('role','group');v.setAttribute('aria-label','Variant');v.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="d">D</button>';root.appendChild(v);
+  function setV(x){H.dataset.usv=x;[].forEach.call(v.children,function(b){b.classList.toggle('on',b.dataset.v===x)});if(x==='d'&&vis&&!drawn){drawn=true;show(0);next()}}
+  v.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setV(b.dataset.v)});
+  var q='a';try{q=(location.search.match(/[?&]us=(a|d)/)||[])[1]||'a'}catch(e){}setV(q);
+  if(getComputedStyle(root).position==='static')root.style.position='relative';
+  return true}
+ if(!build()){var k=0,t=setInterval(function(){if(build()||++k>40)clearInterval(t)},250)}
+})();
+</script>
+<!--/USD-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

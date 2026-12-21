@@ -6547,7 +6547,36 @@ html.mis-lock,html.mis-lock body{overflow:hidden}
 /* 17u21: 'Wat nicotine kost,' / 'bij [1] medewerker.' */
 html .impact.vb .org .q .r1::after{content:none!important}.impact.vb .org .q .w1{display:inline!important}
 }
+/* 21 dec 17u49 (Glenn): three layouts for De cijfers to compare (switch A B C, ?cl=) */
+@media (min-width:761px){
+html[data-cl="a"] .impact.vb.v4 .org{grid-template-areas:". big" "q per" "q loss" "tl loss" "tk cta"}
+html[data-cl="a"] .impact.vb.v4 .org-loss{margin-top:clamp(44px,9vh,100px)}
+html[data-cl="b"] .impact.vb.v4 .org,html[data-cl="c"] .impact.vb.v4 .org{grid-template-areas:". big" "q per" "q loss" "tl loss" "tk cta";grid-template-rows:auto auto 1fr auto auto}
+html[data-cl="b"] .impact.vb.v4 .org-loss{margin-top:clamp(64px,14vh,140px)}html[data-cl="c"] .impact.vb.v4 .org-loss{margin-top:clamp(48px,10vh,110px)}
+html[data-cl="b"] .impact.vb.v4 .org-cta,html[data-cl="c"] .impact.vb.v4 .org-cta{margin-top:clamp(24px,4vh,40px)!important}
+html[data-cl="b"] .impact.vb.v4 .org .q,html[data-cl="c"] .impact.vb.v4 .org .q{align-self:end}
+html[data-cl="b"] .impact.vb.v4 .org-chart,html[data-cl="c"] .impact.vb.v4 .org-chart{align-self:start;margin-top:clamp(78px,11vh,104px)!important}
+html[data-cl="c"] .impact.vb.v4 .org{column-gap:clamp(56px,7vw,120px)}
+html[data-cl="c"] .impact.vb.v4 .org-big{font-size:clamp(88px,calc(12.5*var(--vu)),190px)}
+html[data-cl="c"] .impact.vb.v4 .org-per{margin-top:clamp(12px,2vh,20px)!important}
+}
+.clsw{position:fixed;top:calc(var(--nav,64px) + 14px);right:var(--pad,24px);z-index:60;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(15,23,32,.72);border:1px solid rgba(245,245,247,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
+.clsw.on{opacity:1;pointer-events:auto}
+.clsw button{border:0;background:none;color:rgba(245,245,247,.6);font:700 13px Manrope,sans-serif;width:34px;height:30px;border-radius:99px;cursor:pointer}
+.clsw button.on{background:#f5f5f7;color:#1b232e}
+@media (max-width:760px){.clsw{display:none}}
 </style>
+<script>
+(function(){var H=document.documentElement,im=document.getElementById('impact');if(!im)return;
+ var sw=document.createElement('div');sw.className='clsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Layout');
+ sw.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button>';document.body.appendChild(sw);
+ function set(v){H.dataset.cl=v;[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-cl',v)}catch(e){}dispatchEvent(new Event('resize'))}
+ var v='a';try{v=(location.search.match(/[?&]cl=([abc])/)||[])[1]||localStorage.getItem('btr-cl')||'a'}catch(e){}set(v);
+ sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){sw.classList.toggle('on',es[0].isIntersecting&&!im.classList.contains('st-on'))},{threshold:.5}).observe(im);
+ new MutationObserver(function(){if(im.classList.contains('st-on'))sw.classList.remove('on')}).observe(im,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 <!--/SYS-->
 <!--NAV-->
 <style>

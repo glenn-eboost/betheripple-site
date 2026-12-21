@@ -6382,7 +6382,9 @@ html[data-nav="c"] .topnav .lang{background:rgba(27,35,46,.55);-webkit-backdrop-
 /* 21 dec 11u31: in C the bar is transparent, so a chapter lands at the very top: no strip of the previous chapter above it */
 html[data-nav="c"]{scroll-padding-top:0}html[data-nav="c"] .snap,html[data-nav="c"] .rk{scroll-margin-top:0}
 /* 21 dec 11u34 (Glenn): no pill behind the logo; the logo itself switches version with the background */
-.topnav .logo.full.lw{display:inline-grid;align-items:center}.topnav .logo.full.lw img.lwm{grid-area:1/1;transition:opacity .45s ease}.topnav .logo.full.lw img.lww{opacity:0}/* 21 dec 11u56: both versions share one grid cell, so the logo never shifts when it changes colour */html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lww{opacity:1}
+.topnav .logo.full.lw{display:inline-grid;align-items:center}.topnav .logo.full.lw img.lwm{grid-area:1/1;transition:opacity .45s ease}.topnav .logo.full.lw img.lww{opacity:0}/* 21 dec 11u56: both versions share one grid cell, so the logo never shifts when it changes colour */.topnav .logo.full.lw img.lwi{grid-area:1/1;justify-self:start;width:30px;height:30px;opacity:0;transition:opacity .45s ease}
+html[data-nav="c"][data-lgt="1"] .topnav .logo.full.lw img.lwm{opacity:0!important}html[data-nav="c"][data-lgt="1"]:not([data-lg="w"]) .topnav .logo.full.lw img.lic,html[data-nav="c"][data-lgt="1"][data-lg="w"] .topnav .logo.full.lw img.liw{opacity:1}
+html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lww{opacity:1}
 }
 </style>
 <script>
@@ -6424,10 +6426,22 @@ html[data-nav="c"]{scroll-padding-top:0}html[data-nav="c"] .snap,html[data-nav="
  /* 21 dec 11u34: the logo version follows the background under it — all white on the pink/orange chapters, the reversed version elsewhere */
  (function(){var lw=document.querySelector('.topnav .logo.full.lw'),m=lw&&lw.querySelector('img.lwm');if(!m)return;
   var w=m.cloneNode();w.src='/logo-white.svg';w.classList.add('lww');lw.appendChild(w);
+  /* 21 dec 12u09 (Glenn): when text slides under the logo, the words fade out and only the icon stays: no text on text */
+  [['/logo-icon.svg','lic'],['/logo-icon-white.svg','liw']].forEach(function(q){var i=document.createElement('img');i.src=q[0];i.alt='';i.className='lwi '+q[1];i.setAttribute('aria-hidden','true');lw.appendChild(i)});
   var WARM={vision:1,results:1,nextstep:1},tn=document.querySelector('.topnav'),pend=0;
   function lg(){pend=0;var r=m.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,els=document.elementsFromPoint(x,y),s=null;
    for(var k=0;k<els.length;k++){if(tn&&tn.contains(els[k]))continue;s=els[k].closest('section[id]');if(s)break}
-   var v=s&&WARM[s.id]?'w':'';if((H.dataset.lg||'')!==v){if(v)H.dataset.lg=v;else delete H.dataset.lg}}
+   var v=s&&WARM[s.id]?'w':'';if((H.dataset.lg||'')!==v){if(v)H.dataset.lg=v;else delete H.dataset.lg}
+   var t=H.dataset.nav==='c'&&txtUnder(r)?'1':'';if((H.dataset.lgt||'')!==t){if(t)H.dataset.lgt=t;else delete H.dataset.lgt}}
+  /* is there visible text under the words of the logo (right of the icon)? */
+  function txtUnder(r){var x0=r.left+r.height+4,x1=r.right,pts=[];for(var i=0;i<6;i++)for(var j=0;j<3;j++)pts.push([x0+(x1-x0)*i/5,r.top+r.height*(.2+.3*j)]);
+   for(var n=0;n<pts.length;n++){var p=pts[n],els=document.elementsFromPoint(p[0],p[1]);
+    for(var k=0;k<els.length;k++){var e=els[k];if(tn&&tn.contains(e))continue;if(e===document.body||e===document.documentElement)break;
+     var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)continue;
+     for(var c=e.firstChild;c;c=c.nextSibling){if(c.nodeType!==3||!c.textContent.trim())continue;var rg=document.createRange();rg.selectNodeContents(c);var rs=rg.getClientRects();
+      for(var q=0;q<rs.length;q++){var b=rs[q];if(p[0]>=b.left&&p[0]<=b.right&&p[1]>=b.top&&p[1]<=b.bottom)return true}}}}
+   return false}
+  setInterval(function(){if(H.dataset.nav==='c'&&!pend){pend=1;requestAnimationFrame(lg)}},450);
   addEventListener('scroll',function(){if(!pend){pend=1;requestAnimationFrame(lg)}},{passive:true});addEventListener('load',lg);addEventListener('resize',lg);lg()})();
 })();
 </script>

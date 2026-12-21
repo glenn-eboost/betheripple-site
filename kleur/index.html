@@ -6392,6 +6392,18 @@ html[data-nav="c"]{scroll-padding-top:0}html[data-nav="c"] .snap,html[data-nav="
 html[data-nav="c"][data-lgt="1"] .topnav .logo.full.lw img.lwm{opacity:0!important}html[data-nav="c"][data-lgt="1"]:not([data-lg="w"]) .topnav .logo.full.lw img.lic,html[data-nav="c"][data-lgt="1"][data-lg="w"] .topnav .logo.full.lw img.liw{opacity:1}
 html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lww{opacity:1}
 }
+/* menu D (21 dec 17u59): quieter */
+@media (min-width:761px){
+html[data-nv="d"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0!important}html[data-nv="d"] .topnav .logo.full.lw img.lww{opacity:1!important}
+html[data-nv="d"][data-lgt="1"] .topnav .logo.full.lw img.lww{opacity:0!important}html[data-nv="d"] .topnav .logo.full.lw img.lic{opacity:0!important}html[data-nv="d"][data-lgt="1"] .topnav .logo.full.lw img.liw{opacity:1!important}
+html[data-nv="d"] .topnav .links a{font-size:13.5px!important;color:rgba(245,245,247,.62)!important}
+html[data-nv="d"] .topnav .links a.on{color:#fff!important}
+html[data-nv="d"] .topnav .links a:hover{color:#fff!important}
+html[data-nv="d"] .topnav .links .ntl .fl{opacity:0!important}
+html[data-nv="d"] .topnav .links .nth{background:rgba(245,245,247,.16)!important}
+html[data-nv="d"] .topnav .cta{background:#f5f5f7!important;color:#1B232E!important;box-shadow:none!important;--ck:#f5f5f7}
+html[data-nv="d"] .topnav .cta:hover{background:#fff!important}
+}
 </style>
 <script>
 (function(){var H=document.documentElement,NL=/^nl/.test(H.lang),nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links');if(!links)return;
@@ -6427,6 +6439,12 @@ html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setV(b.dataset.v)});
  try{localStorage.removeItem('btr-nav')}catch(e){}
  setV('c');
+ /* 21 dec 17u59 (Glenn): a second, quieter menu (D) to compare with C: white logo, smaller items, no coloured fill, white CTA */
+ var sw2=document.createElement('div');sw2.className='vab navsw';sw2.setAttribute('role','group');sw2.setAttribute('aria-label',NL?'Menu-variant':'Menu variant');
+ sw2.innerHTML='<button type="button" data-v="c">Menu C</button><button type="button" data-v="d">Menu D</button>';document.body.appendChild(sw2);
+ function setNv(v){if(v==='d')H.dataset.nv='d';else delete H.dataset.nv;[].forEach.call(sw2.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-nv',v)}catch(e){}requestAnimationFrame(function(){measure();upd()})}
+ var nv0='c';try{nv0=(location.search.match(/[?&]nv=(c|d)/)||[])[1]||localStorage.getItem('btr-nv')||'c'}catch(e){}setNv(nv0);
+ sw2.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setNv(b.dataset.v)});
  addEventListener('scroll',upd,{passive:true});new MutationObserver(function(rs){if(rs.some(function(r){return r.target.tagName==='A'&&r.target.parentNode===links}))upd()}).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();upd()});
  /* 21 dec 11u34: the logo version follows the background under it — all white on the pink/orange chapters, the reversed version elsewhere */
@@ -6789,7 +6807,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cy:[['blij','High'],['gewoon','Het zakt'],['rustig','Nog rustig'],['beloning','Nog eens?']],cy2:[['gewoonte','Normaal'],['leegte','Nicotine zakt'],['spanning','Onrust en drang'],['beloning2','Sigaret']],nr:'Niet-roker',ry:'Hoe ze zich voelen',lk:'Vast',tm:'Tijd',
   src:'Bronnen',srcs:['Parrott, American Psychologist 1999: roken neemt geen stress weg, het haalt de ontwenning van de vorige sigaret weg.','DiFranza e.a. 2006: hoe langer je rookt, hoe sneller de drang terugkomt.','Hughes e.a., Addiction 2004: 1 à 2 op 100 houdt het zonder hulp een jaar vol.','U.S. Surgeon General 2014 en de verklaringen die tabaksfabrikanten sinds 2017 op bevel van de rechtbank publiceren: sigaretten werden zo ontworpen dat ze verslavender zijn.'],
   oc:['Hoeveel van jouw mensen roken of vapen?','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
-  hr:'<em class="tq">Sterke nieuwe mensen</em> links laten liggen omdat ze roken?<br><span class="tq">Denk anders.</span>'}
+  hr:'Of <em class="tq">sterke sollicitanten</em> links laten liggen omdat ze roken?<br><span class="tq">Denk anders.</span>'}
  :{sl:['Should you invest in <em class="tq">people</em>','who choose to smoke or vape?'],ss:'Fair question. <em>But nicotine is not a choice.</em>',
   st:[['Quitting is not a matter of willpower.','Cigarettes and vapes are designed to <em>enslave</em> people.'],
    ['The first cigarette: <b>a kick.</b> A free choice.'],
@@ -6801,7 +6819,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cy:[['blij','High'],['gewoon','It fades'],['rustig','Still calm'],['beloning','Once more?']],cy2:[['gewoonte','Normal'],['leegte','Nicotine drops'],['spanning','Unrest and craving'],['beloning2','Cigarette']],nr:'Non-smoker',ry:'How they feel',lk:'Hooked',tm:'Time',
   src:'Sources',srcs:['Parrott, American Psychologist 1999: smoking does not take stress away, it takes away the withdrawal of the previous cigarette.','DiFranza et al. 2006: the longer you smoke, the faster the craving returns.','Hughes et al., Addiction 2004: 1 to 2 in 100 make it a year without help.','U.S. Surgeon General 2014 and the statements tobacco makers have published by court order since 2017: cigarettes were designed to be more addictive.'],
   oc:['How many of your people smoke or vape?','What does your organisation lose <span>to nicotine every year?</span>'],
-  hr:'Pass over <em class="tq">strong new people</em> because they smoke?<br><span class="tq">Think again.</span>'};
+  hr:'Or pass over <em class="tq">strong candidates</em> because they smoke?<br><span class="tq">Think again.</span>'};
 
  /* the slogan */
  var sl=document.createElement('section');sl.className='msl mxo';sl.id='msl';sl.setAttribute('aria-label',T.sl.join(' ').replace(/<[^>]+>/g,''));

@@ -3679,7 +3679,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     function btrCta(R){var c=document.querySelector('.topnav>.cta');if(!c)return;var st=0,w={},rk=null;
       try{rk=localStorage.getItem('btr-rk');w=JSON.parse(localStorage.getItem('btr-who')||'{}')||{}}catch(e){}
       if(R.done)st=1;if(st&&(w.co||window.BTRCO)&&R.total>0)st=2;
-      var t=st===2?(NL?'Stop je verlies van € '+R.fmt(R.total)+' per jaar':'Stop your € '+R.fmt(R.total)+' yearly loss'):st===1?(NL?'Ontdek je volledige impact':'See your full impact'):(NL?'Je jaarlijkse nicotinekost':'Your yearly nicotine cost');
+      var t=st===2?(NL?'Stop je verlies van € '+R.fmt(R.total)+' per jaar':'Stop your € '+R.fmt(R.total)+' yearly loss'):st===1?(NL?'Maak je impactrapport':'Create your impact report'):(NL?'Je jaarlijkse nicotinekost':'Your yearly nicotine cost');
       var sv=c.querySelector('svg');if(c.getAttribute('data-st')===String(st)&&c.textContent===t)return;c.setAttribute('data-st',st);c.textContent=t;if(sv)c.insertBefore(sv,c.firstChild)}
     // 10 dec (Glenn): the ripple plays once, the first time this block is shown
     var nxVis=false;function nxRipChk(){if(window.__nxRip||!nxVis)return;var mm=nx.querySelector('.nx-meet');if(mm){window.__nxRip=1;mm.classList.add('go')}}
@@ -6920,7 +6920,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
    ['<b>Dat is verslaving.</b> Aan een product dat <em>ontworpen is om hen vast te houden.</em>']],
   cy:[['blij','High'],['gewoon','Het zakt'],['rustig','Nog rustig'],['beloning','Nog eens?']],cy2:[['gewoonte','Normaal'],['leegte','Nicotine zakt'],['spanning','Onrust en drang'],['beloning2','Sigaret']],nr:'Niet-roker',ry:'Hoe ze zich voelen',lk:'Vast',tm:'Tijd',
   src:'Bronnen',srcs:['Parrott, American Psychologist 1999: roken neemt geen stress weg, het haalt de ontwenning van de vorige sigaret weg.','DiFranza e.a. 2006: hoe langer je rookt, hoe sneller de drang terugkomt.','Hughes e.a., Addiction 2004: 1 à 2 op 100 houdt het zonder hulp een jaar vol.','U.S. Surgeon General 2014 en de verklaringen die tabaksfabrikanten sinds 2017 op bevel van de rechtbank publiceren: sigaretten werden zo ontworpen dat ze verslavender zijn.'],
-  oc:['Hoeveel van jouw mensen roken of vapen?','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
+  oc:['In een paar minuten, met je eigen cijfers.','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
   hr:'Of <em class="tq">sterke sollicitanten</em> links laten liggen omdat ze roken?<br><span class="tq">Denk anders.</span>'}
  :{sl:['Should you invest in <em class="tq">people</em>','who choose to smoke or vape?'],ss:'Fair question. <em>But nicotine is not a choice.</em>',
   st:[['Quitting is not a matter of willpower.','Cigarettes and vapes are designed to <em>enslave</em> people.'],
@@ -6932,7 +6932,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
    ['<b>That is addiction.</b> To a product <em>designed to keep them hooked.</em>']],
   cy:[['blij','High'],['gewoon','It fades'],['rustig','Still calm'],['beloning','Once more?']],cy2:[['gewoonte','Normal'],['leegte','Nicotine drops'],['spanning','Unrest and craving'],['beloning2','Cigarette']],nr:'Non-smoker',ry:'How they feel',lk:'Hooked',tm:'Time',
   src:'Sources',srcs:['Parrott, American Psychologist 1999: smoking does not take stress away, it takes away the withdrawal of the previous cigarette.','DiFranza et al. 2006: the longer you smoke, the faster the craving returns.','Hughes et al., Addiction 2004: 1 to 2 in 100 make it a year without help.','U.S. Surgeon General 2014 and the statements tobacco makers have published by court order since 2017: cigarettes were designed to be more addictive.'],
-  oc:['How many of your people smoke or vape?','What does your organisation lose <span>to nicotine every year?</span>'],
+  oc:['In a few minutes, with your own numbers.','What does your organisation lose <span>to nicotine every year?</span>'],
   hr:'Or pass over <em class="tq">strong candidates</em> because they smoke?<br><span class="tq">Think again.</span>'};
 
  /* the slogan */

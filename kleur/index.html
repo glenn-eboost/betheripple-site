@@ -3020,7 +3020,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       few:[['39','op 100','wil stoppen binnen het jaar.'],['1 à 2','op 100','houdt het op eigen kracht een jaar vol.']],fewsub:'Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.',fewsrc:['Bronnen:','Sciensano, Gezondheidsenquête 2023-24 · Hughes e.a., Addiction 2004'],
       lg:['wil stoppen','houdt het alleen vol'],
       turn:['Niet omdat ze zwak zijn.','Maar omdat een product <span>ontworpen is om hen vast te houden.</span>'],cta:'Dit is de uitdaging',
-      h2:'Dit doet het met hen.<br><span>Daar kiest niemand voor.</span>',turn2:['Zonder hulp lukt het zelden.','Ze hebben <span>hulp nodig.</span>'],cta2:'Maar dit is de uitdaging in Vlaanderen'
+      h2:'Dit doet het met <em class="tq">jouw mensen.</em><br><span>Daar kiest niemand voor.</span>',turn2:['Zonder hulp lukt het zelden.','Ze hebben <span>hulp nodig.</span>'],cta2:'Maar dit is de uitdaging in Vlaanderen'
     }:{
       h:'But there is also<br><span>the impact on your people.</span>',
       hint:'Swipe sideways',prev:'Previous',next:'Next',
@@ -3038,7 +3038,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       few:[['39','in 100','want to quit within the year.'],['1 to 2','in 100','make it a year on their own.']],fewsub:'A quit attempt without help succeeds only 3 to 5 times in 100.',fewsrc:['Sources:','Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004'],
       lg:['want to quit','make it alone'],
       turn:['Not because they are weak.','But because a product <span>was designed to hold on to them.</span>'],cta:'This is the challenge',
-      h2:'This is what it does to them.<br><span>Nobody chooses that.</span>',turn2:['Without help it rarely works.','They <span>need help.</span>'],cta2:'But this is the challenge in Flanders'
+      h2:'This is what it does to <em class="tq">your people.</em><br><span>Nobody chooses that.</span>',turn2:['Without help it rarely works.','They <span>need help.</span>'],cta2:'But this is the challenge in Flanders'
     };
     function art(k){
       if(k==='plan')return '<div class="hu-art plan" aria-hidden="true"><i class="p1"><svg viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="4"/><path d="M12 16h24"/></svg></i><i class="p2"><svg viewBox="0 0 48 48"><rect x="17" y="14" width="14" height="28" rx="3"/><path d="M20 14v-4h8v4M24 3c3 3 3 5 0 7-3-2-3-4 0-7z"/></svg></i><i class="p3"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path class="hand" d="M24 24V12"/><path d="M24 24l7 5"/></svg></i></div>';
@@ -6629,6 +6629,8 @@ html[data-mx="x"] #hire .hr-b .hr-fk{margin-left:auto;margin-right:auto}
 html[data-mx="x"] #human .hu-h{text-align:center;margin-left:auto;margin-right:auto}
 html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140px));padding-bottom:clamp(80px,14vh,160px)}
 @media (prefers-reduced-motion:reduce){.msl [data-m]{opacity:1;transform:none;transition:none}.wyx-ln{transition:none}}
+/* 21 dec 11u49 (Glenn): 'jouw mensen' and 'nieuwe mensen' stand out in turquoise, the colour of the people */
+.hu-h .tq,.hr-h em.tq{color:#55C7C7;font-style:normal;display:inline;font-size:inherit;font-weight:inherit;letter-spacing:inherit;margin:0}
 </style>
 <script>
 (function(){var hire=document.getElementById('hire'),hu=document.getElementById('human'),oc=document.getElementById('orgcta');if(!hire||!hu)return;
@@ -6646,7 +6648,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cy:[['blij','High'],['gewoon','Het zakt'],['rustig','Nog rustig'],['beloning','Nog eens?']],cy2:[['gewoonte','Normaal'],['leegte','Nicotine zakt'],['spanning','Onrust en drang'],['beloning2','Sigaret']],nr:'Niet-roker',ry:'Hoe ze zich voelen',lk:'Vast',tm:'Tijd',
   src:'Bronnen',srcs:['Parrott, American Psychologist 1999: roken neemt geen stress weg, het haalt de ontwenning van de vorige sigaret weg.','DiFranza e.a. 2006: hoe langer je rookt, hoe sneller de drang terugkomt.','Hughes e.a., Addiction 2004: 1 à 2 op 100 houdt het zonder hulp een jaar vol.','U.S. Surgeon General 2014 en de verklaringen die tabaksfabrikanten sinds 2017 op bevel van de rechtbank publiceren: sigaretten werden zo ontworpen dat ze verslavender zijn.'],
   oc:['Hoeveel van jouw mensen roken of vapen?','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
-  hr:'Sterke sollicitanten links laten liggen omdat ze roken?<br><span>Denk anders.</span>'}
+  hr:'Dan sterke <em class="tq">nieuwe mensen</em> links laten liggen omdat ze roken?<br><span>Denk anders.</span>'}
  :{sl:['Should you invest in people','who choose to smoke or vape?'],ss:'Fair question. But nicotine is not a choice.',
   st:[['Quitting is not a matter of willpower.','The path of a smoker.'],
    ['The first cigarette: <b>a kick.</b> A free choice.'],
@@ -6658,7 +6660,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cy:[['blij','High'],['gewoon','It fades'],['rustig','Still calm'],['beloning','Once more?']],cy2:[['gewoonte','Normal'],['leegte','Nicotine drops'],['spanning','Unrest and craving'],['beloning2','Cigarette']],nr:'Non-smoker',ry:'How they feel',lk:'Hooked',tm:'Time',
   src:'Sources',srcs:['Parrott, American Psychologist 1999: smoking does not take stress away, it takes away the withdrawal of the previous cigarette.','DiFranza et al. 2006: the longer you smoke, the faster the craving returns.','Hughes et al., Addiction 2004: 1 to 2 in 100 make it a year without help.','U.S. Surgeon General 2014 and the statements tobacco makers have published by court order since 2017: cigarettes were designed to be more addictive.'],
   oc:['How many of your people smoke or vape?','What does your organisation lose <span>to nicotine every year?</span>'],
-  hr:'Pass over strong candidates because they smoke?<br><span>Think again.</span>'};
+  hr:'So you pass over strong <em class="tq">new people</em> because they smoke?<br><span>Think again.</span>'};
 
  /* the slogan */
  var sl=document.createElement('section');sl.className='msl mxo';sl.id='msl';sl.setAttribute('aria-label',T.sl.join(' '));

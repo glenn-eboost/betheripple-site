@@ -6674,7 +6674,9 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 .wyx-pg button i{display:block;width:7px;height:7px;border-radius:4px;background:rgba(245,245,247,.3);transition:background .3s,width .4s cubic-bezier(.3,.7,.2,1)}
 .wyx-pg button.on i{width:24px;background:#f5f5f7}.wyx-pg button:hover i{background:rgba(245,245,247,.7)}
 .wyx-pp{width:44px;height:44px;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#f5f5f7;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.wyx-pp:hover{background:rgba(245,245,247,.22)}.wyx-pp svg{width:18px;height:18px;fill:currentColor}
+.wyx-pp:hover{background:rgba(245,245,247,.22)}
+/* 21 dec 17u41 (Glenn): ‹ play › around the play button, which never moves */
+.wyx-pc{display:flex;align-items:center;gap:8px}.wyx-ar{width:44px;height:44px;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#f5f5f7;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .3s,background .3s}.wyx-ar:hover{background:rgba(245,245,247,.22)}.wyx-ar svg{width:18px;height:18px}.wyx-ar:disabled{opacity:.3;cursor:default}.wyx-pp svg{width:18px;height:18px;fill:currentColor}
 .wyx-hb{width:44px;height:44px;border-radius:50%;border:1px solid rgba(85,199,199,.35);background:rgba(85,199,199,.08);color:#55c7c7;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .wyx-hb svg{width:20px;height:20px;fill:currentColor}
 .wyx-src{position:absolute;right:var(--pad,6vw);bottom:calc(4vh + 56px);width:min(420px,86vw);padding:20px 22px;border-radius:20px;background:#1b2a31;border:1px solid rgba(245,245,247,.12);box-shadow:0 30px 80px rgba(0,0,0,.45);font:500 14px/1.5 Manrope,sans-serif;color:#c9d0d8;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .3s;z-index:3}
@@ -6800,7 +6802,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var wx=document.createElement('section');wx.className='wyx mxo';wx.id='wyx';wx.setAttribute('aria-label',T.st[0][0]);
  wx.innerHTML='<div class="wyx-st"><div class="wyx-tx" aria-live="polite">'+T.st.map(function(s,i){return '<p class="wyx-ln t'+i+'">'+s[0]+(s[1]?'<small>'+s[1]+'</small>':'')+'</p>'}).join('')+'</div>'+
   '<div class="wyx-vs"><div class="wyx-cy">'+cyc+'</div><div class="wyx-gr">'+graph+'</div></div>'+
-  '<div class="wyx-ft"><div class="wyx-ctl"><div class="wyx-pg" role="group">'+T.st.map(function(x,i){return '<button type="button" aria-label="'+(NL?'Stap ':'Step ')+(i+1)+'"><i></i></button>'}).join('')+'</div><button type="button" class="wyx-pp"></button></div><button type="button" class="wyx-hb" aria-label="'+T.src+'" title="'+T.src+'">'+HAT+'</button></div>'+
+  '<div class="wyx-ft"><div class="wyx-ctl"><div class="wyx-pg" role="group">'+T.st.map(function(x,i){return '<button type="button" aria-label="'+(NL?'Stap ':'Step ')+(i+1)+'"><i></i></button>'}).join('')+'</div><div class="wyx-pc"><button type="button" class="wyx-ar prv" aria-label="'+(NL?'Vorige stap':'Previous step')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="wyx-pp"></button><button type="button" class="wyx-ar nxt" aria-label="'+(NL?'Volgende stap':'Next step')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div><button type="button" class="wyx-hb" aria-label="'+T.src+'" title="'+T.src+'">'+HAT+'</button></div>'+
   '<div class="wyx-src" role="dialog" aria-label="'+T.src+'"><b>'+T.src+'</b><ul>'+T.srcs.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeLb);addEventListener('load',placeLb);
  var lns=[].slice.call(wx.querySelectorAll('.wyx-ln')),pg=[].slice.call(wx.querySelectorAll('.wyx-pg button')),sm=wx.querySelector('.sm'),tip=wx.querySelector('.tip'),cd=wx.querySelector('.cd'),lbs=[].slice.call(wx.querySelectorAll('.wyx-cy .lb')),cgs=[].slice.call(wx.querySelectorAll('.cg')),lks=[].slice.call(wx.querySelectorAll('.lk')),cySvg=wx.querySelector('.wyx-cy svg');
@@ -6819,15 +6821,17 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cgs.forEach(function(cc,i){cc.style.opacity=X>=XS[i][0]+.5?1:0});lks.forEach(function(l){l.style.opacity=X>=XL+20?1:0})}
  /* 14 dec 18u08 (Glenn): the story no longer holds the scroll: it plays by itself on one screen, with dots and play/pause; scrolling goes on down the page */
  var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',RE='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>';
- var ppB=wx.querySelector('.wyx-pp'),DUR=[3000,7000,5000,5600,4600,5000,5400],k=0,t0=0,el=0,playing=false,raf=0,ended=false,inView=false,held=false,once=false;
- function frame(now){if(!playing)return;el=now-t0;var D=DUR[k],e=Math.max(0,Math.min(1,(el-600)/(D*.62)));e=e*e*(3-2*e);var sp=SPAN[k];draw(sp[0]+(sp[1]-sp[0])*e);
+ var ppB=wx.querySelector('.wyx-pp'),DUR=[2800,6000,4300,4800,4000,4400,5000],k=0,t0=0,el=0,playing=false,raf=0,ended=false,inView=false,held=false,once=false;
+ function frame(now){if(!playing)return;el=now-t0;var D=DUR[k],e=Math.max(0,Math.min(1,(el-500)/(D*.7)));/* 21 dec 17u42 (Glenn): a bit faster, less waiting at the end of a step */e=e*e*(3-2*e);var sp=SPAN[k];draw(sp[0]+(sp[1]-sp[0])*e);
   if(el>=D){if(once){playing=false;el=D;btn();return}if(k<N-1){step(k+1,true);return}playing=false;ended=true;btn()}else raf=requestAnimationFrame(frame)}
  function step(n,go){k=n;show(n);draw(SPAN[n][0]);t0=performance.now();el=0;ended=false;once=held;cancelAnimationFrame(raf);if(go){playing=true;raf=requestAnimationFrame(frame)}btn()}
- function btn(){var run=playing&&!held;ppB.innerHTML=ended&&!held?RE:run?PAUSE:PLAY;ppB.setAttribute('aria-label',NL?(ended&&!held?'Opnieuw':run?'Pauzeren':'Afspelen'):(ended&&!held?'Replay':run?'Pause':'Play'))}
+ var arP=wx.querySelector('.wyx-ar.prv'),arN=wx.querySelector('.wyx-ar.nxt');
+ function btn(){arP.disabled=k<=0;arN.disabled=k>=N-1;var run=playing&&!held;ppB.innerHTML=ended&&!held?RE:run?PAUSE:PLAY;ppB.setAttribute('aria-label',NL?(ended&&!held?'Opnieuw':run?'Pauzeren':'Afspelen'):(ended&&!held?'Replay':run?'Pause':'Play'))}
  function play(){held=false;once=false;if(ended){step(0,true);return}if(el>=DUR[k]&&k<N-1){step(k+1,true);return}playing=true;t0=performance.now()-el;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);btn()}
  function pause(){playing=false;cancelAnimationFrame(raf);btn()}
  ppB.addEventListener('click',function(){if(held||!playing)play();else{held=true;pause()}wx.dataset.user=1});
  pg.forEach(function(b,i){b.addEventListener('click',function(){step(i,true);wx.dataset.user=1})});
+ arP.addEventListener('click',function(){if(k>0){step(k-1,true);wx.dataset.user=1}});arN.addEventListener('click',function(){if(k<N-1){step(k+1,true);wx.dataset.user=1}});
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function onScroll(){}
  if(RM){step(N-1,false);draw(XE)}else{step(0,false);

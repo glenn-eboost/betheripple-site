@@ -6419,16 +6419,16 @@ html[data-nav="c"] .topnav .links a:not(.on):hover{color:#fff!important}
 html[data-nv="d"] .topnav{border-bottom-color:rgba(245,245,247,.035)!important}/* 19u01: the line under the band is barely there */
 html[data-nv="d"] .topnav .links{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-nv="d"] .topnav .links .ntl{display:none!important}
-html[data-nv="d"] .topnav .links .nth{background:rgba(245,245,247,.82)!important}
-html[data-nv="d"] .topnav .links a.on{color:#1B232E!important}
+html[data-nv="d"] .topnav .links .nth{background:rgba(245,245,247,.1)!important}/* 21 dec 22u57 (Glenn): menu items stand out less than the button on the right */
+html[data-nv="d"] .topnav .links a.on{color:#f5f5f7!important}
 html[data-nv="d"] .topnav .links a.pass{color:rgba(245,245,247,.62)!important}
 html[data-nv="d"] .topnav .links a:not(.on):hover{color:#fff!important}
 html[data-nv="d"] .topnav .logo.full.lw img.lwm:not(.lww),html[data-nv="d"] .topnav .logo.full.lw img.lic{opacity:0!important}html[data-nv="d"] .topnav .logo.full.lw img.lww{opacity:1!important}
 html[data-nv="d"] .topnav .lang{width:var(--itemh,32px)!important;height:var(--itemh,32px)!important;min-width:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:50%!important;align-self:center;border:1px solid rgba(245,245,247,.22);background:transparent;transition:background-color .25s,color .25s}
 html[data-nv="d"] .topnav .lang:hover{background:rgba(245,245,247,.16)!important;color:#fff!important}
-html[data-nv="d"] .topnav a.cta{background:rgba(245,245,247,.14)!important;color:#f5f5f7!important;box-shadow:none!important;--ck:#2A3442;transition:background-color .25s}
+html[data-nv="d"] .topnav a.cta{background:rgba(245,245,247,.2)!important;color:#f5f5f7!important;box-shadow:none!important;--ck:#2A3442;transition:background-color .25s}
 html[data-nv="d"] .topnav a.cta .ci{--ck:#2A3442!important}
-html[data-nv="d"] .topnav a.cta:hover{background:rgba(245,245,247,.24)!important;color:#fff!important}
+html[data-nv="d"] .topnav a.cta:hover{background:rgba(245,245,247,.3)!important;color:#fff!important}
 }
 </style>
 <script>
@@ -6569,8 +6569,8 @@ html.mis-lock,html.mis-lock body{overflow:hidden}
 <script>
 (function(){
  var NL=(document.documentElement.lang||'').toLowerCase().indexOf('nl')===0;
- var T=NL?{b:'Word deel van de missie',h:'Samen naar <span>1.000 mensen</span> vrij van nicotine.',p:'Hier start binnenkort het gesprek over hoe jij mee de rimpel maakt.',x:'Sluiten'}
-        :{b:'Be part of the mission',h:'Together to <span>1,000 people</span> free from nicotine.',p:'This is where the conversation about how you help make the ripple will start soon.',x:'Close'};
+ var T=NL?{b:'Wij doen mee',h:'Samen naar <span>1.000 mensen</span> vrij van nicotine.',p:'Hier start binnenkort het gesprek over hoe jij mee de rimpel maakt.',x:'Sluiten'}
+        :{b:'Count us in',h:'Together to <span>1,000 people</span> free from nicotine.',p:'This is where the conversation about how you help make the ripple will start soon.',x:'Close'};
  var txt=document.querySelector('.hero .txt');if(!txt)return;
  var b=document.createElement('button');b.type='button';b.className='mis-b';b.setAttribute('aria-haspopup','dialog');
  b.innerHTML='<span>'+T.b+'</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';

@@ -6346,6 +6346,7 @@ html[data-nav="b"] .topnav .nav-ind,html[data-nav="b"] .topnav .prog{display:non
 html[data-nav="b"] .topnav .links{position:relative;gap:0!important;align-items:center;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
 html[data-nav="b"] .topnav .links a{position:relative;z-index:2;padding:6px 13px;border-radius:99px;color:rgba(255,255,255,.62);transition:color .45s ease}
 html[data-nav="b"] .topnav .links a:hover{color:#fff}
+html[data-nav="b"] .topnav .links a:focus{outline:none}html[data-nav="b"] .topnav .links a:focus-visible{outline:2px solid #55C7C7;outline-offset:-2px}
 html[data-nav="b"] .topnav .links a.pass{color:#fff}
 html[data-nav="b"] .topnav .links a.on{color:#1B232E}
 html[data-nav="b"] .ntl{display:block;position:absolute;left:4px;top:4px;bottom:4px;right:4px;border-radius:99px;overflow:hidden;pointer-events:none;z-index:0}
@@ -6374,8 +6375,8 @@ html[data-nav="b"] .nth.on{opacity:1}
   secs=as.map(function(a){return document.getElementById(a.dataset.s)})}
  function topOf(el){return el?el.getBoundingClientRect().top+scrollY:Infinity}
  function upd(){if(H.dataset.nav!=='b'||!xs.length)return;
-  var y=scrollY+innerHeight*.35,tops=secs.map(topOf),i=-1;
-  for(var k=0;k<tops.length;k++)if(y>=tops[k])i=k;
+  var y=scrollY+innerHeight*.35,tops=secs.map(topOf),i=as.indexOf(links.querySelector('a.on'));
+  /* 21 dec: the thumb follows the menu's own active item, so text colour and thumb always agree */
   /* the fill runs on continuously with the page, up to the right edge of the active item */
   var x=0;
   if(i>=0){var a=as[i],nx=(i+1<tops.length&&isFinite(tops[i+1]))?tops[i+1]:document.documentElement.scrollHeight,f=Math.max(0,Math.min(1,(y-tops[i])/Math.max(1,nx-tops[i])));
@@ -6392,7 +6393,7 @@ html[data-nav="b"] .nth.on{opacity:1}
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setV(b.dataset.v)});
  var q=null;try{q=(location.search.match(/[?&]nav=(a|b)/)||[])[1]||localStorage.getItem('btr-nav')}catch(e){}
  setV(q==='b'?'b':'a');
- addEventListener('scroll',upd,{passive:true});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
+ addEventListener('scroll',upd,{passive:true});new MutationObserver(function(rs){if(rs.some(function(r){return r.target.tagName==='A'&&r.target.parentNode===links}))upd()}).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();upd()});
 })();
 </script>

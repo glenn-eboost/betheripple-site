@@ -1767,7 +1767,7 @@ button svg,button i,button img{pointer-events:none}
 @keyframes stIn{to{opacity:1;transform:none}}
 .st-top{padding-top:9%}
 .st-bot{padding:0 13% 10%;display:flex;flex-direction:column;align-items:center}
-.st-lab{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:rgba(20,26,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,245,247,.18);font:600 15px/1.25 Manrope,sans-serif;color:#E6EAEE}
+.st-lab{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:rgba(20,26,34,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;/* 21 dec 12u20 (Glenn): filled, no outline */font:600 15px/1.25 Manrope,sans-serif;color:#E6EAEE}
 .st-lab i{width:9px;height:9px;border-radius:50%;flex:none}
 .st-line{margin:0;font:700 clamp(26px,calc(2.3*var(--vu)),36px)/1.12 Outfit,sans-serif;letter-spacing:-.025em;color:#fff;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .st-sub{margin:10px 0 0;font:600 clamp(17px,calc(1.35*var(--vu)),20px)/1.35 Outfit,sans-serif;color:rgba(245,245,247,.78);text-wrap:balance}
@@ -3549,7 +3549,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     // 11 dec (Glenn): entering the stories, first one big line (no photo); after ~2 s it hands over to the first story by itself
     // 11 dec 16u30 (Glenn): the intro sits right inside the photo circle: a bubble in place of the first photo
     var bub=document.getElementById('st-bub');function bubAt(){var it=items[cur];if(!bub||!it)return;var op=bub.offsetParent||im,o=op.getBoundingClientRect(),r=it.getBoundingClientRect();if(!r.width)return;bub.style.left=(r.left-o.left)+'px';bub.style.top=(r.top-o.top)+'px';bub.style.width=r.width+'px';bub.style.height=r.height+'px';bub.style.fontSize=Math.round(r.width*.085)+'px'}
-    var inT=0,afT=0;function intro(){if(M())return;im.classList.add('st-intro');clearTimeout(inT)}/* 21 dec 12u11 (Glenn): the green circle is the first item of the stories; nothing moves on by itself */
+    var inT=0,afT=0;function intro(){if(M())return;im.classList.add('st-intro');clearTimeout(inT);inT=setTimeout(function(){if(im.classList.contains('st-intro')&&open&&!cv){endIntro();lay();paint()}},3200)}/* 21 dec 12u20 (Glenn): after ± 3 s the green circle moves on to the first story, the same way scrolling does *//* 21 dec 12u11 (Glenn): the green circle is the first item of the stories; nothing moves on by itself */
     function reIntro(){if(M())return;im.classList.remove('st-after');im.classList.add('st-intro');lay();paint()}
     function endIntro(){clearTimeout(inT);if(!im.classList.contains('st-intro'))return;im.classList.remove('st-intro');im.classList.add('st-after');clearTimeout(afT);afT=setTimeout(function(){im.classList.remove('st-after')},1400)}
     function shut(){setCv(false);endIntro();if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
@@ -5060,7 +5060,7 @@ html[data-rs="a"] .rs-ppl{display:none}
  if(window.btrHuText)btrHuText('n');
  function setHR(v){H.dataset.hr=v;[].forEach.call(document.querySelectorAll('.vab[data-k="hr"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-hr',v)}catch(e){}}
  function setWY(v){H.dataset.wy=v;[].forEach.call(document.querySelectorAll('.vab[data-k="wy"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-wy',v)}catch(e){}}
- setHR(pick('hr',['a','b','c'],'a'));setWY('a');/* 14 dec 17u08 (Glenn): willpower = version A, B and C are gone */
+ setHR('b');/* 21 dec 12u21 (Glenn): hiring = version B */setWY('a');/* 14 dec 17u08 (Glenn): willpower = version A, B and C are gone */
  [].forEach.call(document.querySelectorAll('.vab[data-k="wy"]'),function(v){v.style.display='none'});
  // 2 · the people's recovery, before "You invest in results"
  var res=document.querySelector('.ap-res');
@@ -6578,8 +6578,8 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 /* slogan: a breather, centred, lots of air */
 .msl{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(var(--nav,64px) + 6vh) var(--pad,6vw) 10vh;box-sizing:border-box;color:#f5f5f7}
 .msl h2{margin:0;font:700 clamp(40px,calc(5.6*var(--vu,1vw)),92px)/1.04 Outfit,sans-serif;letter-spacing:-.04em;max-width:18em;text-wrap:balance}
-.msl h2 span{display:block;color:rgba(245,245,247,.38)}
-.msl p{margin:clamp(22px,4vh,40px) auto 0;font:600 clamp(19px,calc(1.8*var(--vu,1vw)),28px)/1.35 Outfit,sans-serif;color:#55c7c7;max-width:24em}
+.msl h2 span{display:block;color:#f5f5f7}.msl h2 .tq{font-style:normal;color:#55C7C7}/* 12u18 reset: white question, the people turquoise; the answer white with nicotine's truth in coral */
+.msl p{margin:clamp(22px,4vh,40px) auto 0;font:600 clamp(19px,calc(1.8*var(--vu,1vw)),28px)/1.35 Outfit,sans-serif;color:#f5f5f7;max-width:24em}.msl p em{font-style:normal;color:#F1714D}
 .msl [data-m]{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .msl.in [data-m]{opacity:1;transform:none}
 
@@ -6587,11 +6587,13 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 .wyx{position:relative;color:#f5f5f7}
 .wyx-st{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--nav,64px) + 2vh) var(--pad,6vw) 4vh;box-sizing:border-box;overflow:hidden}
 .wyx-tx{position:relative;width:min(1100px,100%);height:clamp(150px,24vh,230px);display:flex;align-items:flex-end;justify-content:center;text-align:center}
-.wyx-ln{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:20em;font:700 clamp(28px,calc(3.5*var(--vu,1vw)),56px)/1.12 Outfit,sans-serif;letter-spacing:-.03em;color:rgba(245,245,247,.42);text-wrap:balance;opacity:0;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease}
+.wyx-ln{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:20em;font:700 clamp(28px,calc(3.5*var(--vu,1vw)),56px)/1.12 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;text-wrap:balance;opacity:0;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease}
 .wyx-ln.on{opacity:1;transform:none;transition:opacity .5s ease .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
-.wyx-ln b{color:#f5f5f7;font-weight:700}.wyx-ln em{font-style:normal;color:#F1714D}
+.wyx-ln b{color:var(--ac,#f5f5f7);font-weight:700}.wyx-ln em{font-style:normal;color:var(--ac,#F1714D)}
+/* 21 dec 12u17 (Glenn: reset the colours as a marketer and designer): the sentence is white, one accent per step, in the colour of the emotion on the line below: green kick, lime, yellow normal, coral hooked */
+.wyx-ln.t1{--ac:#8ACD5E}.wyx-ln.t2{--ac:#C2CB55}.wyx-ln.t3{--ac:#E8C547}.wyx-ln.t4,.wyx-ln.t5,.wyx-ln.t6{--ac:#F1714D}.wyx-ln.t6 b{color:#f5f5f7}
 .wyx-ln.t0{font-size:clamp(38px,calc(5*var(--vu,1vw)),84px);color:#f5f5f7;max-width:13em}
-.wyx-ln small{display:block;margin-top:14px;font:600 clamp(16px,calc(1.4*var(--vu,1vw)),21px)/1.4 Manrope,sans-serif;letter-spacing:0;color:rgba(245,245,247,.6)}
+.wyx-ln small{display:block;margin-top:14px;font:600 clamp(16px,calc(1.4*var(--vu,1vw)),21px)/1.4 Manrope,sans-serif;letter-spacing:0;color:rgba(245,245,247,.72)}
 .wyx-vs{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,40px);width:min(1200px,100%);margin-top:clamp(18px,4vh,44px)}
 .wyx-cy{flex:none;width:clamp(130px,12vw,175px);margin:0 clamp(108px,8.5vw,128px)}/* 21 dec 11u54 (Glenn): smaller circle, the graph gets the room */
 .wyx-gr{flex:1;min-width:0;max-width:900px}
@@ -6647,7 +6649,7 @@ html:not([data-mx="x"]) .hrx{display:none}
 .hrx-st:nth-child(1){height:52%;transition-delay:3.4s;opacity:.7}.hrx-st:nth-child(2){height:76%;transition-delay:3.7s;opacity:.85}.hrx-st:nth-child(3){height:100%;transition-delay:4s}
 .hrx-sl{display:flex;gap:clamp(10px,1.4vw,18px);justify-content:center}
 .hrx-sl span{width:clamp(56px,5.4vw,84px);font:600 clamp(12px,.95vw,14px)/1.25 Manrope,sans-serif;color:#c9d0d8;margin-top:10px;opacity:0;transition:opacity .6s ease 4.3s}
-.hrx.on .hrx-k{opacity:1}.hrx.on .hrx-b,.hrx.on .hrx-st{transform:none}.hrx.on .hrx-b.sm{box-shadow:0 0 18px 2px rgba(232,197,71,.45)}
+.hrx.on .hrx-k{opacity:1}.hrx.on .hrx-b,.hrx.on .hrx-st{transform:none}.hrx.on .hrx-b.sm{box-shadow:none}/* 21 dec 12u21 (Glenn): no glow */
 .hrx.on .hrx-f .hrx-ar{opacity:1;transform:none}
 .hrx.on .hrx-p svg{transform:none;opacity:1}.hrx.on .hrx-ch,.hrx.on .hrx-sl span{opacity:1}
 @media (max-width:760px){.hrx{--h:200px;grid-template-columns:1fr;row-gap:28px}.hrx-f{display:none}}
@@ -6662,15 +6664,17 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
 @media (prefers-reduced-motion:reduce){.msl [data-m]{opacity:1;transform:none;transition:none}.wyx-ln{transition:none}}
 /* 21 dec 11u49 (Glenn): 'jouw mensen' and 'nieuwe mensen' stand out in turquoise, the colour of the people */
 /* 21 dec 12u13 (Glenn: think like a marketer and designer): one accent per title. The set-up line is soft white, the people in it turquoise, the punch line full white */
-.hu-h:has(.tq),.hr-h:has(.tq){color:rgba(245,245,247,.62)!important}.hu-h:has(.tq) span,.hr-h:has(.tq) span{color:#f5f5f7!important}
+.hu-h:has(.tq),.hr-h:has(.tq),.hu-h:has(.tq) span,.hr-h:has(.tq) span{color:#f5f5f7!important}/* 12u18 reset: no grey; white, with the people as the one turquoise accent */
 .hu-h .tq,.hr-h em.tq{color:#55C7C7;font-style:normal;display:inline;font-size:inherit;font-weight:inherit;letter-spacing:inherit;margin:0}
+/* 21 dec 12u21 (Glenn): hiring version B chosen, the A/B/C switch is gone */
+.vab[data-k="hr"]{display:none!important}
 </style>
 <script>
 (function(){var hire=document.getElementById('hire'),hu=document.getElementById('human'),oc=document.getElementById('orgcta');if(!hire||!hu)return;
  var NL=/^nl/.test(document.documentElement.lang),H=document.documentElement;
  var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
  var T=NL?{
-  sl:['Moet jij investeren in mensen','die kiezen om te roken of te vapen?'],ss:'Eerlijke vraag. Maar nicotine is geen keuze.',
+  sl:['Moet jij investeren in <em class="tq">mensen</em>','die kiezen om te roken of te vapen?'],ss:'Eerlijke vraag. <em>Maar nicotine is geen keuze.</em>',
   st:[['Stoppen is geen kwestie van wilskracht.','Het traject van een roker.'],
    ['De eerste sigaret: <b>een kick.</b> Een vrije keuze.'],
    ['Ze willen die kick terug. <b>Hij komt, maar minder hoog.</b>'],
@@ -6682,7 +6686,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   src:'Bronnen',srcs:['Parrott, American Psychologist 1999: roken neemt geen stress weg, het haalt de ontwenning van de vorige sigaret weg.','DiFranza e.a. 2006: hoe langer je rookt, hoe sneller de drang terugkomt.','Hughes e.a., Addiction 2004: 1 à 2 op 100 houdt het zonder hulp een jaar vol.','U.S. Surgeon General 2014 en de verklaringen die tabaksfabrikanten sinds 2017 op bevel van de rechtbank publiceren: sigaretten werden zo ontworpen dat ze verslavender zijn.'],
   oc:['Hoeveel van jouw mensen roken of vapen?','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
   hr:'Dan <em class="tq">sterke nieuwe mensen</em> links laten liggen omdat ze roken?<br><span>Denk anders.</span>'}
- :{sl:['Should you invest in people','who choose to smoke or vape?'],ss:'Fair question. But nicotine is not a choice.',
+ :{sl:['Should you invest in <em class="tq">people</em>','who choose to smoke or vape?'],ss:'Fair question. <em>But nicotine is not a choice.</em>',
   st:[['Quitting is not a matter of willpower.','The path of a smoker.'],
    ['The first cigarette: <b>a kick.</b> A free choice.'],
    ['They want that kick back. <b>It comes, but less high.</b>'],
@@ -6696,7 +6700,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   hr:'So you pass over <em class="tq">strong new people</em> because they smoke?<br><span>Think again.</span>'};
 
  /* the slogan */
- var sl=document.createElement('section');sl.className='msl mxo';sl.id='msl';sl.setAttribute('aria-label',T.sl.join(' '));
+ var sl=document.createElement('section');sl.className='msl mxo';sl.id='msl';sl.setAttribute('aria-label',T.sl.join(' ').replace(/<[^>]+>/g,''));
  sl.innerHTML='<div><h2 data-m>'+T.sl[0]+'<span>'+T.sl[1]+'</span></h2><p data-m style="transition-delay:.5s">'+T.ss+'</p></div>';
 
  /* 21 dec (Glenn): the willpower story is the path of a smoker, not one day: the first cigarette is a high (a free choice), the next one a lower high,
@@ -6726,7 +6730,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var LP=[[CX,CY-R-16,'middle'],[CX+R+16,CY+4,"start"],[CX,CY+R+24,'middle'],[CX-R-16,CY+4,"end"]];
  function lbl(set,cls){return set.map(function(it,k){var q=LP[k];return '<g class="lb '+cls+'" data-p="'+k+'" data-x="'+q[0]+'" data-a="'+q[2]+'"><image href="/img/masc/'+it[0]+'.png" width="34" height="34" y="'+(q[1]-24)+'" x="'+q[0]+'"/><text x="'+q[0]+'" y="'+q[1]+'" text-anchor="start">'+it[1]+'</text></g>'}).join('')}
  function placeLb(){[].forEach.call(wx.querySelectorAll('.wyx-cy g.lb'),function(g){var t=g.querySelector('text'),im=g.querySelector('image'),w=t.getComputedTextLength();if(!w)return;var x=+g.dataset.x,tw=34+6+w,l=g.dataset.a==='middle'?x-tw/2:g.dataset.a==='end'?x-tw:x;im.setAttribute('x',l.toFixed(1));t.setAttribute('x',(l+40).toFixed(1))})}
- var cyc='<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="rgba(245,245,247,.16)" stroke-width="2"/>'+lbl(T.cy,'s1')+lbl(T.cy2,'s2')+
+ var cyc='<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="rgba(245,245,247,.24)" stroke-width="3.5"/>'+lbl(T.cy,'s1')+lbl(T.cy2,'s2')+
   '<circle class="cd" r="9" fill="#E8C547"/></svg>';
  var N=T.st.length;
  var wx=document.createElement('section');wx.className='wyx mxo';wx.id='wyx';wx.setAttribute('aria-label',T.st[0][0]);
@@ -6751,7 +6755,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cgs.forEach(function(cc,i){cc.style.opacity=X>=XS[i][0]+.5?1:0});lks.forEach(function(l){l.style.opacity=X>=XL+20?1:0})}
  /* 14 dec 18u08 (Glenn): the story no longer holds the scroll: it plays by itself on one screen, with dots and play/pause; scrolling goes on down the page */
  var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',RE='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>';
- var ppB=wx.querySelector('.wyx-pp'),DUR=[3000,7000,5000,5600,6400,5000,5400],k=0,t0=0,el=0,playing=false,raf=0,ended=false,inView=false,held=false,once=false;
+ var ppB=wx.querySelector('.wyx-pp'),DUR=[3000,7000,5000,5600,4600,5000,5400],k=0,t0=0,el=0,playing=false,raf=0,ended=false,inView=false,held=false,once=false;
  function frame(now){if(!playing)return;el=now-t0;var D=DUR[k],e=Math.max(0,Math.min(1,(el-600)/(D*.62)));e=e*e*(3-2*e);var sp=SPAN[k];draw(sp[0]+(sp[1]-sp[0])*e);
   if(el>=D){if(once){playing=false;el=D;btn();return}if(k<N-1){step(k+1,true);return}playing=false;ended=true;btn()}else raf=requestAnimationFrame(frame)}
  function step(n,go){k=n;show(n);draw(SPAN[n][0]);t0=performance.now();el=0;ended=false;once=held;cancelAnimationFrame(raf);if(go){playing=true;raf=requestAnimationFrame(frame)}btn()}
@@ -6780,9 +6784,9 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var hrB=hire.querySelector('.hr-s.hr-b'),hrF=hrB&&hrB.querySelector('.hr-fk');if(hrF)hrF.parentNode.insertBefore(hrx,hrF);
  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){hrx.classList.add('on');o.disconnect()}},{threshold:.35}).observe(hrx);else hrx.classList.add('on');
  /* the switch X / Y for the whole chapter (?mx=x|y) */
- var sw=document.createElement('div');sw.className='mxsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Versie');sw.innerHTML='<button type="button" data-v="x">X</button><button type="button" data-v="y">Y</button><i></i><button type="button" data-b="1" title="'+(NL?'Achtergrond':'Background')+' 1">1</button><button type="button" data-b="2" title="'+(NL?'Achtergrond':'Background')+' 2">2</button><button type="button" data-b="3" title="'+(NL?'Achtergrond':'Background')+' 3">3</button>';
+ var sw=document.createElement('div');sw.className='mxsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Versie');sw.innerHTML='<button type="button" data-b="1" title="'+(NL?'Achtergrond':'Background')+' 1">1</button><button type="button" data-b="2" title="'+(NL?'Achtergrond':'Background')+' 2">2</button><button type="button" data-b="3" title="'+(NL?'Achtergrond':'Background')+' 3">3</button>';
  function setBg(b){H.dataset.mbg=b;[].forEach.call(sw.querySelectorAll('[data-b]'),function(x){x.classList.toggle('on',x.dataset.b===b)})}
- var bg0='1';try{bg0=(location.search.match(/[?&]bg=([123])/)||[])[1]||'1'}catch(e){}setBg(bg0);document.body.appendChild(sw);
+ setBg('1');/* 21 dec 12u18 (Glenn): background 1 chosen, version X chosen: the switch is gone */
  var hrH=hire.querySelector('.hr-s.hr-b .hr-h'),hrH0=hrH&&hrH.innerHTML;
  var ocK=oc&&oc.querySelector('.oc-k'),ocH=oc&&oc.querySelector('.oc-h'),ocK0=ocK&&ocK.innerHTML,ocH0=ocH&&ocH.innerHTML;
  function set(v){H.dataset.mx=v;[].forEach.call(sw.querySelectorAll('[data-v]'),function(b){b.classList.toggle('on',b.dataset.v===v)});
@@ -6794,7 +6798,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
    if(ocK){ocK.innerHTML=ocK0;ocH.innerHTML=ocH0}
    if(hrH)hrH.innerHTML=hrH0}
   onScroll();dispatchEvent(new Event('resize'))}
- var v='x';try{v=(location.search.match(/[?&]mx=(x|y)/)||[])[1]||'x'}catch(e){}set(v);
+ set('x');/* 21 dec 12u18 (Glenn): version X is chosen, Y is gone */
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.b){setBg(b.dataset.b);return}var top=hire.getBoundingClientRect().top;set(b.dataset.v);var f=document.getElementById(b.dataset.v==='x'?'msl':'hire');if(f)f.scrollIntoView()});
  /* the switch shows while the chapter is on screen */
  if('IntersectionObserver' in window){var vis={},io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});sw.classList.toggle('on',Object.keys(vis).some(function(k){return vis[k]}))},{threshold:.2});[sl,wx,hu,hire,oc].forEach(function(el){if(el)io.observe(el)})}

@@ -6339,25 +6339,34 @@ html:not([data-usv="d"]) .usd{display:none}
 <!--NAVT-->
 <style>
 /* 21 dec (Glenn): menu variant B, a timeline as one whole: one capsule, a clean teal (21 dec, Glenn: the logo colours looked muddy) fills it up to where you are, a white thumb glides to the active item */
-html[data-nav="b"] .topnav .nav-ind,html[data-nav="b"] .topnav .prog{display:none!important}
+html:is([data-nav="b"],[data-nav="c"]) .topnav .nav-ind,html:is([data-nav="b"],[data-nav="c"]) .topnav .prog{display:none!important}
 .ntl,.nth{display:none}
 @media (min-width:761px){
-html[data-nav="b"] .topnav .links{position:relative;gap:0!important;align-items:center;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
-html[data-nav="b"] .topnav .links a{position:relative;z-index:2;padding:6px 13px;border-radius:99px;color:rgba(255,255,255,.62);transition:color .45s ease}
-html[data-nav="b"] .topnav .links a:hover{color:#fff}
-html[data-nav="b"] .topnav .links a:focus{outline:none}html[data-nav="b"] .topnav .links a:focus-visible{outline:2px solid #55C7C7;outline-offset:-2px}
-html[data-nav="b"] .topnav .links a.pass{color:#fff}
-html[data-nav="b"] .topnav .links a.on{color:#1B232E}
-html[data-nav="b"] .ntl{display:block;position:absolute;left:4px;top:4px;bottom:4px;right:4px;border-radius:99px;overflow:hidden;pointer-events:none;z-index:0}
+html:is([data-nav="b"],[data-nav="c"]) .topnav .links{position:relative;gap:0!important;align-items:center;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
+html:is([data-nav="b"],[data-nav="c"]) .topnav .links a{position:relative;z-index:2;padding:6px 13px;border-radius:99px;color:rgba(255,255,255,.62);transition:color .45s ease}
+html:is([data-nav="b"],[data-nav="c"]) .topnav .links a:hover{color:#fff}
+html:is([data-nav="b"],[data-nav="c"]) .topnav .links a:focus{outline:none}html:is([data-nav="b"],[data-nav="c"]) .topnav .links a:focus-visible{outline:2px solid #55C7C7;outline-offset:-2px}
+html:is([data-nav="b"],[data-nav="c"]) .topnav .links a.pass{color:#fff}
+html:is([data-nav="b"],[data-nav="c"]) .topnav .links a.on{color:#1B232E}
+html:is([data-nav="b"],[data-nav="c"]) .ntl{display:block;position:absolute;left:4px;top:4px;bottom:4px;right:4px;border-radius:99px;overflow:hidden;pointer-events:none;z-index:0}
 .ntl .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#2C4656,#357B82);transition:width .6s cubic-bezier(.32,.72,0,1)}
 .ntl .ln,.ntl i{display:none}
-html[data-nav="b"] .nth{display:block;position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:#F5F5F7;z-index:1;pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.32,.72,0,1),width .55s cubic-bezier(.32,.72,0,1),opacity .3s ease}
-html[data-nav="b"] .nth.on{opacity:1}
+html:is([data-nav="b"],[data-nav="c"]) .nth{display:block;position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:#F5F5F7;z-index:1;pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.32,.72,0,1),width .55s cubic-bezier(.32,.72,0,1),opacity .3s ease}
+html:is([data-nav="b"],[data-nav="c"]) .nth.on{opacity:1}
 }
-@media (min-width:761px) and (max-width:1400px){html[data-nav="b"] .topnav .links a{padding:5px 10px;font-size:12.5px}}
+@media (min-width:761px) and (max-width:1400px){html:is([data-nav="b"],[data-nav="c"]) .topnav .links a{padding:5px 10px;font-size:12.5px}}
 .navsw{position:fixed!important;z-index:60;left:14px!important;right:auto!important;top:auto!important;bottom:14px!important}
 .navsw button{width:auto!important;min-width:0!important;padding:0 12px!important;white-space:nowrap}
 @media (max-width:760px){.navsw{display:none}}
+
+/* 21 dec (Glenn): menu C = B without the bar: no background and no line under the menu; the capsule floats and carries its own frosted glass */
+@media (min-width:761px){
+html[data-nav="c"] .topnav{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+html[data-nav="c"] .topnav::before,html[data-nav="c"] .topnav::after{display:none!important}
+html[data-nav="c"] .topnav .links{background:rgba(27,35,46,.55);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+html[data-nav="c"] .topnav .brand,html[data-nav="c"] .topnav .lang{background:rgba(27,35,46,.55);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-radius:99px}
+html[data-nav="c"] .topnav .brand{padding:6px 14px 6px 10px;margin-left:-10px}
+}
 </style>
 <script>
 (function(){var H=document.documentElement,NL=/^nl/.test(H.lang),nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links');if(!links)return;
@@ -6373,7 +6382,7 @@ html[data-nav="b"] .nth.on{opacity:1}
   
   secs=as.map(function(a){return document.getElementById(a.dataset.s)})}
  function topOf(el){return el?el.getBoundingClientRect().top+scrollY:Infinity}
- function upd(){if(H.dataset.nav!=='b'||!xs.length)return;
+ function upd(){if(!/^[bc]$/.test(H.dataset.nav)||!xs.length)return;
   var y=scrollY+innerHeight*.35,tops=secs.map(topOf),i=as.indexOf(links.querySelector('a.on'));
   /* 21 dec: the thumb follows the menu's own active item, so text colour and thumb always agree */
   /* the fill runs on continuously with the page, up to the right edge of the active item */
@@ -6384,14 +6393,14 @@ html[data-nav="b"] .nth.on{opacity:1}
   if(i>=0){var A=as[i];th.style.transform='translateX('+A.offsetLeft+'px)';th.style.width=A.offsetWidth+'px';th.classList.add('on')}else th.classList.remove('on');
   as.forEach(function(a,k){a.classList.toggle('pass',k<i)})}
  function setV(v){H.dataset.nav=v;try{localStorage.setItem('btr-nav',v)}catch(e){}
-  as.forEach(function(a){var t=v==='b'&&REN[a.dataset.s]?REN[a.dataset.s]:a.dataset.t0;if(a.textContent!==t)a.textContent=t});
+  as.forEach(function(a){var t=(v==='b'||v==='c')&&REN[a.dataset.s]?REN[a.dataset.s]:a.dataset.t0;if(a.textContent!==t)a.textContent=t});
   [].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.v===v)});
   requestAnimationFrame(function(){measure();upd();dispatchEvent(new Event('resize'))})}
  var sw=document.createElement('div');sw.className='vab navsw';sw.setAttribute('role','group');sw.setAttribute('aria-label',NL?'Menu-variant':'Menu variant');
- sw.innerHTML='<button type="button" data-v="a">'+(NL?'Menu A':'Menu A')+'</button><button type="button" data-v="b">'+(NL?'Menu B':'Menu B')+'</button>';document.body.appendChild(sw);
+ sw.innerHTML='<button type="button" data-v="a">'+(NL?'Menu A':'Menu A')+'</button><button type="button" data-v="b">Menu B</button><button type="button" data-v="c">Menu C</button>';document.body.appendChild(sw);
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setV(b.dataset.v)});
- var q=null;try{q=(location.search.match(/[?&]nav=(a|b)/)||[])[1]||localStorage.getItem('btr-nav')}catch(e){}
- setV(q==='b'?'b':'a');
+ var q=null;try{q=(location.search.match(/[?&]nav=(a|b|c)/)||[])[1]||localStorage.getItem('btr-nav')}catch(e){}
+ setV(q==='b'||q==='c'?q:'a');
  addEventListener('scroll',upd,{passive:true});new MutationObserver(function(rs){if(rs.some(function(r){return r.target.tagName==='A'&&r.target.parentNode===links}))upd()}).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();upd()});
 })();
@@ -6514,9 +6523,10 @@ html[data-nav="b"] .nth.on{opacity:1}
 .mxsw button.on{background:#f5f5f7;color:#1b232e}
 /* 14 dec 18u13 (Glenn): three background colours for the chapter, instead of the green */
 .mxsw i{width:1px;margin:6px 4px;background:rgba(245,245,247,.2)}
-html[data-mbg="1"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(70% 55% at 85% 8%,rgba(190,120,170,.16) 0%,rgba(190,120,170,0) 70%) fixed,radial-gradient(60% 45% at 0% 100%,rgba(241,113,77,.08) 0%,rgba(241,113,77,0) 70%) fixed,#1c1722!important}
-html[data-mbg="2"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(70% 55% at 85% 8%,rgba(110,120,255,.20) 0%,rgba(110,120,255,0) 70%) fixed,radial-gradient(60% 45% at 0% 100%,rgba(150,90,220,.12) 0%,rgba(150,90,220,0) 70%) fixed,#11152b!important}
-html[data-mbg="3"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(60% 50% at 50% 0%,rgba(245,245,247,.07) 0%,rgba(245,245,247,0) 70%) fixed,#0c0d10!important}
+/* 21 dec (Glenn): Mensen backgrounds in the deep teal range, close to the blue of Impact but more human: 1 = his pick #16435A, 2 = deeper (closer to Impact), 3 = a touch greener */
+html[data-mbg="1"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(70% 55% at 85% 8%,rgba(85,199,199,.16) 0%,rgba(85,199,199,0) 70%) fixed,radial-gradient(60% 45% at 0% 100%,rgba(241,154,130,.07) 0%,rgba(241,154,130,0) 70%) fixed,#16435A!important}
+html[data-mbg="2"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(70% 55% at 85% 8%,rgba(85,199,199,.14) 0%,rgba(85,199,199,0) 70%) fixed,radial-gradient(60% 45% at 0% 100%,rgba(241,154,130,.07) 0%,rgba(241,154,130,0) 70%) fixed,#123747!important}
+html[data-mbg="3"] :is(#hire,#human,#orgcta,#msl,#wyx){background:radial-gradient(70% 55% at 85% 8%,rgba(120,210,190,.14) 0%,rgba(85,199,199,0) 70%) fixed,radial-gradient(60% 45% at 0% 100%,rgba(241,154,130,.07) 0%,rgba(241,154,130,0) 70%) fixed,#164A50!important}
 html:not([data-mx="x"]) .mxo{display:none!important}
 html[data-mx="x"] #wy{display:none!important}
 html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}

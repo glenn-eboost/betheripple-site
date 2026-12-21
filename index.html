@@ -6432,6 +6432,12 @@ html[data-nv="d"] .topnav a.cta:hover{background:rgba(245,245,247,.3)!important;
 /* 21 dec 23u04 (Glenn): on the first screen of the home page the logo icon is in colour; after that it turns white */
 html[data-nv="d"] .topnav.clear .logo.full.lw img.lwm:not(#z){opacity:1!important}
 html[data-nv="d"] .topnav.clear .logo.full.lw img.lww:not(#z),html[data-nv="d"] .topnav.clear .logo.full.lw img.liw:not(#z),html[data-nv="d"] .topnav.clear .logo.full.lw img.lic:not(#z){opacity:0!important}
+/* 21 dec 23u07 (Glenn): the menu button as in "Menuknop 1": the coral-pink gradient in the letters, a thin border; on hover the gradient becomes the background with white letters */
+@media (min-width:761px){
+html[data-nv="d"] .topnav a.cta:not(#z){background:transparent!important;border:1px solid rgba(255,255,255,.18)!important;box-sizing:border-box;transition:background .25s,border-color .25s,color .25s}
+html[data-nv="d"] .topnav a.cta:not(#z){background-image:linear-gradient(90deg,#F7A68E,#EF7468 50%,#D65E9C)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+html[data-nv="d"] .topnav a.cta:hover:not(#z){background-image:linear-gradient(90deg,#DB5A52,#B0427A)!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff;border-color:transparent!important}
+}
 </style>
 <script>
 (function(){var H=document.documentElement,NL=/^nl/.test(H.lang),nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links');if(!links)return;
@@ -6955,7 +6961,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
    ['<b>Dat is verslaving.</b> Aan een product dat <em>ontworpen is om hen vast te houden.</em>']],
   cy:[['blij','High'],['gewoon','Het zakt'],['rustig','Nog rustig'],['beloning','Nog eens?']],cy2:[['gewoonte','Normaal'],['leegte','Nicotine zakt'],['spanning','Onrust en drang'],['beloning2','Sigaret']],nr:'Niet-roker',ry:'Hoe ze zich voelen',lk:'Vast',tm:'Tijd',
   src:'Bronnen',srcs:['Parrott, American Psychologist 1999: roken neemt geen stress weg, het haalt de ontwenning van de vorige sigaret weg.','DiFranza e.a. 2006: hoe langer je rookt, hoe sneller de drang terugkomt.','Hughes e.a., Addiction 2004: 1 à 2 op 100 houdt het zonder hulp een jaar vol.','U.S. Surgeon General 2014 en de verklaringen die tabaksfabrikanten sinds 2017 op bevel van de rechtbank publiceren: sigaretten werden zo ontworpen dat ze verslavender zijn.'],
-  oc:['In een paar minuten, met je eigen cijfers.','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
+  oc:['Maar dit is vandaag belangrijk.','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
   hr:'Of <em class="tq">sterke sollicitanten</em> links laten liggen omdat ze roken?<br><span class="tq">Denk anders.</span>'}
  :{sl:['Should you invest in <em class="tq">people</em>','who choose to smoke or vape?'],ss:'Fair question. <em>But nicotine is not a choice.</em>',
   st:[['Quitting is not a matter of willpower.','Cigarettes and vapes are designed to <em>enslave</em> people.'],
@@ -6967,7 +6973,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
    ['<b>That is addiction.</b> To a product <em>designed to keep them hooked.</em>']],
   cy:[['blij','High'],['gewoon','It fades'],['rustig','Still calm'],['beloning','Once more?']],cy2:[['gewoonte','Normal'],['leegte','Nicotine drops'],['spanning','Unrest and craving'],['beloning2','Cigarette']],nr:'Non-smoker',ry:'How they feel',lk:'Hooked',tm:'Time',
   src:'Sources',srcs:['Parrott, American Psychologist 1999: smoking does not take stress away, it takes away the withdrawal of the previous cigarette.','DiFranza et al. 2006: the longer you smoke, the faster the craving returns.','Hughes et al., Addiction 2004: 1 to 2 in 100 make it a year without help.','U.S. Surgeon General 2014 and the statements tobacco makers have published by court order since 2017: cigarettes were designed to be more addictive.'],
-  oc:['In a few minutes, with your own numbers.','What does your organisation lose <span>to nicotine every year?</span>'],
+  oc:['But this is what matters today.','What does your organisation lose <span>to nicotine every year?</span>'],
   hr:'Or pass over <em class="tq">strong candidates</em> because they smoke?<br><span class="tq">Think again.</span>'};
 
  /* the slogan */

@@ -2107,7 +2107,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   <h2 class="big2 q" id="impact-t"><span class="r1">What nicotine costs on average,</span>
     <span class="r2"><span class="w1">with</span>
     <span class="stepper">
-      <span class="play" aria-hidden="true"><span>Count who smokes or vapes</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="play" aria-hidden="true"><span>Count who smokes or vapes (avg. 16.5%)</span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <button type="button" class="step" id="minus" aria-label="Ten employees less"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       <input class="qty" id="n" autocomplete="off" type="number" min="1" max="10000" inputmode="numeric" value="1" aria-label="Number of employees hooked on nicotine" style="width:1.3em">
       <button type="button" class="step" id="plus" aria-label="Ten employees more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
@@ -6336,6 +6336,65 @@ html:not([data-usv="d"]) .usd{display:none}
 })();
 </script>
 <!--/USD-->
+<!--NAVT-->
+<style>
+/* 21 dec (Glenn): menu variant B, a timeline: you follow the chapters of the story */
+html[data-nav="b"] .topnav .nav-ind,html[data-nav="b"] .topnav .prog{display:none!important}
+.ntl{display:none}
+@media (min-width:761px){
+html[data-nav="b"] .topnav .links{position:relative;padding-bottom:0}
+html[data-nav="b"] .topnav .links a{position:relative;color:rgba(255,255,255,.62);padding-bottom:0}
+html[data-nav="b"] .topnav .links a.pass{color:rgba(255,255,255,.62)}
+html[data-nav="b"] .topnav .links a.on{color:#fff}
+html[data-nav="b"] .ntl{display:block;position:absolute;left:0;right:0;bottom:-15px;height:9px;pointer-events:none}
+.ntl .ln,.ntl .fl{position:absolute;top:4px;height:1px;border-radius:1px}
+.ntl .ln{background:rgba(255,255,255,.16)}
+.ntl .fl{height:2px;top:3.5px;background:linear-gradient(90deg,#F29A82,#E8635A,#BC4A82);width:0;transition:width .25s linear}
+.ntl i{position:absolute;top:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:rgba(255,255,255,.28);transition:background-color .3s ease,transform .3s ease}
+.ntl i.pass{background:#E8635A}
+.ntl i.on{background:#fff;transform:scale(1.6);box-shadow:0 0 0 3px rgba(232,99,90,.35)}
+}
+.navsw{position:fixed!important;z-index:60;left:14px!important;right:auto!important;top:auto!important;bottom:14px!important}
+.navsw button{width:auto!important;min-width:0!important;padding:0 12px!important;white-space:nowrap}
+@media (max-width:760px){.navsw{display:none}}
+</style>
+<script>
+(function(){var H=document.documentElement,NL=/^nl/.test(H.lang),nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links');if(!links)return;
+ var as=[].slice.call(links.querySelectorAll('a[data-s]'));
+ /* labels in the timeline variant (only where the story asks for it) */
+ var REN={nextstep:NL?'Neem actie':'Take action',results:NL?'Neem actie':'Take action'};
+ as.forEach(function(a){a.dataset.t0=a.textContent});
+ var tl=document.createElement('div');tl.className='ntl';tl.setAttribute('aria-hidden','true');tl.innerHTML='<span class="ln"></span><span class="fl"></span>'+as.map(function(){return '<i></i>'}).join('');links.appendChild(tl);
+ var ln=tl.querySelector('.ln'),fl=tl.querySelector('.fl'),dots=[].slice.call(tl.querySelectorAll('i'));
+ var xs=[],secs=[];
+ function measure(){xs=as.map(function(a){return a.offsetLeft+a.offsetWidth/2});
+  dots.forEach(function(d,k){d.style.left=xs[k].toFixed(1)+'px'});
+  if(xs.length){ln.style.left=xs[0]+'px';ln.style.width=(xs[xs.length-1]-xs[0])+'px';fl.style.left=xs[0]+'px'}
+  secs=as.map(function(a){return document.getElementById(a.dataset.s)})}
+ function topOf(el){return el?el.getBoundingClientRect().top+scrollY:Infinity}
+ function upd(){if(H.dataset.nav!=='b'||!xs.length)return;
+  var y=scrollY+innerHeight*.35,tops=secs.map(topOf),i=-1;
+  for(var k=0;k<tops.length;k++)if(y>=tops[k])i=k;
+  var x=xs[0];
+  if(i>=0){var nx=(i+1<tops.length&&isFinite(tops[i+1]))?tops[i+1]:document.documentElement.scrollHeight;var f=Math.max(0,Math.min(1,(y-tops[i])/Math.max(1,nx-tops[i])));
+   x=i+1<xs.length?xs[i]+(xs[i+1]-xs[i])*f:xs[i]}
+  fl.style.width=Math.max(0,x-xs[0]).toFixed(1)+'px';
+  dots.forEach(function(d,k){d.classList.toggle('pass',k<i);d.classList.toggle('on',k===i)});
+  as.forEach(function(a,k){a.classList.toggle('pass',k<i)})}
+ function setV(v){H.dataset.nav=v;try{localStorage.setItem('btr-nav',v)}catch(e){}
+  as.forEach(function(a){var t=v==='b'&&REN[a.dataset.s]?REN[a.dataset.s]:a.dataset.t0;if(a.textContent!==t)a.textContent=t});
+  [].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.v===v)});
+  requestAnimationFrame(function(){measure();upd();dispatchEvent(new Event('resize'))})}
+ var sw=document.createElement('div');sw.className='vab navsw';sw.setAttribute('role','group');sw.setAttribute('aria-label',NL?'Menu-variant':'Menu variant');
+ sw.innerHTML='<button type="button" data-v="a">'+(NL?'Menu A':'Menu A')+'</button><button type="button" data-v="b">'+(NL?'Menu B':'Menu B')+'</button>';document.body.appendChild(sw);
+ sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setV(b.dataset.v)});
+ var q=null;try{q=(location.search.match(/[?&]nav=(a|b)/)||[])[1]||localStorage.getItem('btr-nav')}catch(e){}
+ setV(q==='b'?'b':'a');
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();upd()});
+})();
+</script>
+<!--/NAVT-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

@@ -6484,6 +6484,49 @@ html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:
 })();
 </script>
 <!--/PUSH-->
+<style>
+/* 21 dec 17u16 (Glenn): a positive button under the mission; it opens a full-screen overlay where a conversation will live later */
+.hero .mis-b{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 16px;margin-top:clamp(6px,1vw,14px);border:0;border-radius:99px;background:#f5f5f7;color:#1B232E;font:700 17px/1 Manrope,sans-serif;cursor:pointer;transition:transform .25s ease,background .25s ease}
+.hero .mis-b:hover{background:#fff;transform:translateY(-1px)}
+.hero .mis-b:focus-visible{outline:2px solid #55C7C7;outline-offset:3px}
+.hero .mis-b img{width:26px;height:26px;flex:none}
+.hero .mis-b .ar{width:40px;height:40px;border-radius:50%;background:#1B232E;color:#f5f5f7;display:grid;place-items:center;flex:none}
+.hero .mis-b .ar svg{width:18px;height:18px}
+@media (max-width:600px){.hero .mis-b{height:52px;font-size:16px}}
+.mis-ov{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:clamp(24px,6vw,80px);background:radial-gradient(120% 90% at 70% 20%,#21405a 0%,#1B232E 60%);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.mis-ov.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.mis-ov .x{position:absolute;top:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#f5f5f7;cursor:pointer;display:grid;place-items:center}
+.mis-ov .x:hover{background:rgba(245,245,247,.2)}
+.mis-ov .x svg{width:18px;height:18px}
+.mis-ov .in{max-width:720px;text-align:center;transform:translateY(16px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mis-ov.on .in{transform:none}
+.mis-ov .in img{width:64px;height:64px;margin:0 auto clamp(18px,3vh,28px);display:block}
+.mis-ov h2{margin:0;font:700 clamp(34px,calc(4.6*var(--vu,1vw)),68px)/1.05 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;text-wrap:balance}
+.mis-ov h2 span{color:#55C7C7}
+.mis-ov p{margin:clamp(16px,2.6vh,24px) auto 0;font:600 clamp(17px,calc(1.5*var(--vu,1vw)),22px)/1.45 Manrope,sans-serif;color:#f5f5f7;max-width:30em}
+html.mis-lock,html.mis-lock body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.mis-ov,.mis-ov .in,.hero .mis-b{transition:none}}
+</style>
+<script>
+(function(){
+ var NL=(document.documentElement.lang||'').toLowerCase().indexOf('nl')===0;
+ var T=NL?{b:'Word deel van de missie',h:'Samen naar <span>1.000 mensen</span> vrij van nicotine.',p:'Hier start binnenkort het gesprek over hoe jij mee de rimpel maakt.',x:'Sluiten'}
+        :{b:'Be part of the mission',h:'Together to <span>1,000 people</span> free from nicotine.',p:'This is where the conversation about how you help make the ripple will start soon.',x:'Close'};
+ var txt=document.querySelector('.hero .txt');if(!txt)return;
+ var b=document.createElement('button');b.type='button';b.className='mis-b';b.setAttribute('aria-haspopup','dialog');
+ b.innerHTML='<img src="/logo-icon.svg" alt="" aria-hidden="true"><span>'+T.b+'</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+ txt.appendChild(b);
+ var ov=document.createElement('div');ov.className='mis-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','mis-h');ov.setAttribute('aria-hidden','true');
+ ov.innerHTML='<button type="button" class="x" aria-label="'+T.x+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="in"><img src="/logo-icon.svg" alt="" aria-hidden="true"><h2 id="mis-h">'+T.h+'</h2><p>'+T.p+'</p></div>';
+ document.body.appendChild(ov);
+ var x=ov.querySelector('.x'),H=document.documentElement;
+ function open(){ov.classList.add('on');ov.setAttribute('aria-hidden','false');H.classList.add('mis-lock');setTimeout(function(){x.focus()},50)}
+ function close(){ov.classList.remove('on');ov.setAttribute('aria-hidden','true');H.classList.remove('mis-lock');b.focus()}
+ b.addEventListener('click',open);x.addEventListener('click',close);
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('on'))close();if(e.key==='Tab'&&ov.classList.contains('on')){e.preventDefault();x.focus()}});
+})();
+</script>
+<!--/MIS-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

@@ -2074,7 +2074,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   <button type="button" class="mnav" id="mnav" aria-expanded="false" aria-controls="mlinks"><span id="mnav-t">menu</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="links" id="mlinks">
     <a href="#impact" data-s="impact">Impact</a>
-    <a href="#hire" data-s="hire">People</a>
+    <a href="#hire" data-s="hire">Your people</a>
     <a href="#challenge" data-s="challenge">Challenge</a>
     <a href="#vision" data-s="vision">Vision</a>
     <a href="#research" data-s="research">Research</a>
@@ -6338,21 +6338,21 @@ html:not([data-usv="d"]) .usd{display:none}
 <!--/USD-->
 <!--NAVT-->
 <style>
-/* 21 dec (Glenn): menu variant B, a timeline: you follow the chapters of the story */
+/* 21 dec (Glenn): menu variant B, a timeline: the line runs through the middle of the menu items, the items sit on it as pills */
 html[data-nav="b"] .topnav .nav-ind,html[data-nav="b"] .topnav .prog{display:none!important}
 .ntl{display:none}
 @media (min-width:761px){
-html[data-nav="b"] .topnav .links{position:relative;padding-bottom:0}
-html[data-nav="b"] .topnav .links a{position:relative;color:rgba(255,255,255,.62);padding-bottom:0}
-html[data-nav="b"] .topnav .links a.pass{color:rgba(255,255,255,.62)}
-html[data-nav="b"] .topnav .links a.on{color:#fff}
-html[data-nav="b"] .ntl{display:block;position:absolute;left:0;right:0;bottom:-15px;height:9px;pointer-events:none}
-.ntl .ln,.ntl .fl{position:absolute;top:4px;height:1px;border-radius:1px}
-.ntl .ln{display:none}
+html[data-nav="b"] .topnav .links{position:relative;gap:clamp(10px,1.2vw,18px)!important;align-items:center}
+html[data-nav="b"] .topnav .links a{position:relative;z-index:1;padding:6px 12px;border-radius:99px;background:#1F2631;color:rgba(255,255,255,.62);transition:background-color .3s ease,color .3s ease}
+html[data-nav="b"] .topnav .links a:hover{color:#fff}
+html[data-nav="b"] .topnav .links a.on{background:#F5F5F7;color:#1B232E}
+html[data-nav="b"] .ntl{display:block;position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;pointer-events:none;z-index:0}
+.ntl .ln,.ntl .fl{position:absolute;top:0;height:2px;border-radius:2px}
+.ntl .ln{background:rgba(255,255,255,.12)}
 .ntl .fl{background:linear-gradient(90deg,#F29A82,#E8635A,#BC4A82);width:0;transition:width .25s linear}
 .ntl i{display:none}
-html[data-nav="b"] .topnav .links a.pass{color:rgba(255,255,255,.62)}
 }
+@media (min-width:761px) and (max-width:1400px){html[data-nav="b"] .topnav .links{gap:8px!important}html[data-nav="b"] .topnav .links a{padding:5px 9px;font-size:12.5px}}
 .navsw{position:fixed!important;z-index:60;left:14px!important;right:auto!important;top:auto!important;bottom:14px!important}
 .navsw button{width:auto!important;min-width:0!important;padding:0 12px!important;white-space:nowrap}
 @media (max-width:760px){.navsw{display:none}}
@@ -6394,6 +6394,40 @@ html[data-nav="b"] .topnav .links a.pass{color:rgba(255,255,255,.62)}
 })();
 </script>
 <!--/NAVT-->
+<!--PUSH-->
+<style>
+/* 21 dec (Glenn): pages with horizontal navigation slide instead of fading: the new page pushes the old one off the screen */
+#research,#results{overflow-x:clip}
+.psh-p{opacity:1!important;visibility:visible!important;transition:transform .75s cubic-bezier(.32,.72,0,1)!important;will-change:transform}
+.psh-p.psh-off{visibility:hidden!important;transition:transform .75s cubic-bezier(.32,.72,0,1),visibility 0s linear .75s!important}
+#impact{overflow-x:clip}
+#impact #im-a{transition:transform .75s cubic-bezier(.32,.72,0,1)!important}
+#impact.st-on #im-a{opacity:1!important;transform:translate3d(-140vw,0,0)!important}
+#impact #st > :not(#st-nav):not(.st-hint){transition:transform .75s cubic-bezier(.32,.72,0,1),opacity .6s ease!important;transform:translate3d(100vw,0,0)}
+#impact.st-on #st > :not(#st-nav):not(.st-hint){transform:none}
+@media (max-width:760px){#impact #st > :not(#st-nav):not(.st-hint),#impact.st-on #im-a{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.psh-p{transition:none!important}}
+</style>
+<script>
+(function(){
+ function pusher(stage,sel,isOn){if(!stage)return;var ps=[].slice.call(stage.querySelectorAll(sel));if(ps.length<2)return;var cur=-1,busy=false;
+  ps.forEach(function(p){p.classList.add('psh-p')});
+  function apply(){var i=-1;ps.forEach(function(p,k){if(isOn(p))i=k});if(i<0||i===cur)return;cur=i;busy=true;
+   var dx=Math.max(innerWidth,stage.getBoundingClientRect().width+200);
+   ps.forEach(function(p,k){var x=k<i?-dx:k>i?dx:0;p.style.transform='translate3d('+x+'px,0,0)';p.classList.toggle('psh-off',k!==i)});busy=false}
+  /* first position without animation */
+  ps.forEach(function(p){p.style.transition='none'});apply();stage.offsetWidth;ps.forEach(function(p){p.style.transition=''});
+  new MutationObserver(function(){if(!busy)apply()}).observe(stage,{subtree:false,childList:false,attributes:true,attributeFilter:['class'],attributeOldValue:false,characterData:false,characterDataOldValue:false});
+  ps.forEach(function(p){new MutationObserver(function(){if(!busy)apply()}).observe(p,{attributes:true,attributeFilter:['class']})});
+  addEventListener('resize',function(){cur=-1;ps.forEach(function(p){p.style.transition='none'});apply();stage.offsetWidth;ps.forEach(function(p){p.style.transition=''})})}
+ function init(){
+  pusher(document.querySelector('#results .res-stage'),':scope > .res-p',function(p){return p.classList.contains('on')});
+  pusher(document.querySelector('#research .rsb-stage'),':scope > .rsb-s',function(p){return p.classList.contains('on')||(p.classList.contains('pre')&&!document.querySelector('#research .rsb-s.on'))});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,300)});else setTimeout(init,300);
+})();
+</script>
+<!--/PUSH-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

@@ -2104,7 +2104,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
  <div class="org">
  <div class="org-l">
   
-  <h2 class="big2 q" id="impact-t"><span class="r1">What nicotine costs on average,</span>
+  <h2 class="big2 q" id="impact-t"><span class="r1">What nicotine costs,</span>
     <span class="r2"><span class="w1">with</span>
     <span class="stepper">
       <span class="play" aria-hidden="true"><span>Count who smokes or vapes<br><small class="hwp">(white-collar ± 14%, blue-collar ± 25%)</small></span><svg width="46" height="40" viewBox="0 0 46 40" fill="none"><path d="M4 6 C 22 4, 34 12, 36 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M29 26 L36 33 L41 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -2115,7 +2115,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     <span class="who" id="who" aria-live="polite">employee.</span></span></h2>
   <div class="org-kick" id="o-kick"></div>
   <div class="org-big" id="o-cost" aria-live="polite"></div>
-  <div class="org-per"><i class="org-lp">lost productivity and margin</i><span>lost productivity and margin after</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · every year again</em></div>
+  <div class="org-per"><i class="org-lp">avg. lost productivity and margin</i><span>lost productivity and margin after</span> <b id="o-per"></b><em id="o-ever" class="org-ever"> · every year again</em></div>
   <div class="org-loss" id="o-loss"></div>
   <div class="org-tiles">
    <button type="button" class="org-t infobtn" data-k="fte" aria-haspopup="dialog"><b><em id="o-fte"></em> <small>FTE</small></b><span>extra hire</span></button>
@@ -4586,6 +4586,8 @@ requestAnimationFrame(tick);
  .impact.vb.v4 .org .q{--h:clamp(40px,calc(5.4*var(--vu)),78px);align-self:center;margin:0}
  .impact.vb.v4 .org-kick{display:none}
  .impact.vb.v4 .org-chart{grid-area:tl;max-width:var(--qw,100%);align-self:end;margin:clamp(64px,13vh,150px) 0 -14px!important;height:clamp(40px,6vh,60px)}
+/* 21 dec 17u21 (Glenn): the time labels sit right under the timeline; the block keeps its bottom line */
+
  .impact.vb.v4 .org-ticks{grid-area:tk;align-self:end;margin-top:2px;max-width:var(--qw,100%)}
  .impact.vb.v4 .org-hint{display:none}
  .impact.vb.v4 .org-cta{align-self:end;margin:clamp(10px,1.6vh,16px) 0 0!important}
@@ -6483,6 +6485,7 @@ html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:
 })();
 </script>
 <!--/PUSH-->
+<!--MIS-->
 <style>
 /* 21 dec 17u16 (Glenn): a positive button under the mission; it opens a full-screen overlay where a conversation will live later */
 .hero .mis-b{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 16px;margin-top:clamp(6px,1vw,14px);border:0;border-radius:99px;background:#f5f5f7;color:#1B232E;font:700 17px/1 Manrope,sans-serif;cursor:pointer;transition:transform .25s ease,background .25s ease}
@@ -6526,6 +6529,24 @@ html.mis-lock,html.mis-lock body{overflow:hidden}
 })();
 </script>
 <!--/MIS-->
+<!--SYS-->
+<style>
+/* 21 dec 17u24 (Glenn): the design rules apply everywhere. Navigation and chapter buttons are one size: 44 px high, text 15 px (desktop) */
+@media (min-width:761px){
+.hl-ctrl .grp{height:44px}
+.hl-ctrl .s-segs .grp .gl{height:44px;font-size:15px}
+.rsb-nav button{height:44px}
+.res-nav{min-height:44px}
+.res-nav button,.res-tabs button{height:44px}
+.pn-b{height:44px;font-size:15px}
+/* 17u21 (Glenn): the time labels sit right under the timeline */
+.impact.vb.v4 .org-chart{margin-bottom:0!important}.impact.vb.v4 .org-ticks{align-self:start!important;margin-top:22px!important}
+.impact.vb .org .q .r1{max-width:none}
+/* 17u21: 'Wat nicotine kost,' / 'bij [1] medewerker.' */
+html .impact.vb .org .q .r1::after{content:none!important}.impact.vb .org .q .w1{display:inline!important}
+}
+</style>
+<!--/SYS-->
 <!--NAV-->
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */

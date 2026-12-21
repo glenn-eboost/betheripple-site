@@ -3497,18 +3497,18 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       var iv=im.classList.contains('st-intro')?1:0;
       var wr=function(d){if(!open||iv)return d;d=((d%N)+N)%N;return d>N/2?d-N:d};/* 14 dec: the stories form a loop */
       items.forEach(function(el,k){var d=wr(k-cur+iv),sc2=d===0?1:nsc,op=open?(d===0?1:Math.abs(d)===1?.7:0):(d===0?1:0),a;
-        if(m&&open)a=-Math.PI/2+d*step*Math.PI/180;else if(!m&&open&&stepU)a=Math.PI+d*(d<0?stepD:stepU)*Math.PI/180;else a=Math.PI+d*step*Math.PI/180;
+        if(m&&open)a=-Math.PI/2+d*step*Math.PI/180;else if(!m&&open&&stepU)a=Math.PI-d*(d>0?stepD:stepU)*Math.PI/180;else a=Math.PI-d*step*Math.PI/180;/* 21 dec (Glenn): the next story comes from below, the way you scroll */
         var x=ccx+R*Math.cos(a),y=ccy+R*Math.sin(a);
         if(!im.classList.contains('st-ready'))op=0;
         el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc2+')';el.style.opacity=op;el.style.pointerEvents=op>0?'':'none';
         el.classList.toggle('n',d!==0);el.classList.toggle('a',d===0);el.tabIndex=op>0?0:-1});
-      var bb=document.getElementById('st-bub');if(bb&&!m){if(items[0]&&bb.parentNode!==items[0].parentNode)items[0].parentNode.appendChild(bb);var db=iv?0:-1,ab=open&&stepU?Math.PI+db*(db<0?stepD:stepU)*Math.PI/180:Math.PI+db*step*Math.PI/180;bb.style.transform='translate('+(ccx+R*Math.cos(ab)).toFixed(1)+'px,'+(ccy+R*Math.sin(ab)).toFixed(1)+'px) scale('+(db===0?1:nsc)+')';bb.style.opacity=(open&&iv&&im.classList.contains('st-ready'))?1:0}
+      var bb=document.getElementById('st-bub');if(bb&&!m){if(items[0]&&bb.parentNode!==items[0].parentNode)items[0].parentNode.appendChild(bb);var db=iv?0:-1,ab=open&&stepU?Math.PI-db*(db>0?stepD:stepU)*Math.PI/180:Math.PI-db*step*Math.PI/180;bb.style.transform='translate('+(ccx+R*Math.cos(ab)).toFixed(1)+'px,'+(ccy+R*Math.sin(ab)).toFixed(1)+'px) scale('+(db===0?1:nsc)+')';bb.style.opacity=(open&&iv&&im.classList.contains('st-ready'))?1:0}
       // the scrubber: a fine arc just left of the big photo, one dot per story, the current one white
-      if(!m){var Ra=R+sz/2+40,ds=5.2*Math.PI/180,lo=open&&!iv?-Math.floor((N-1)/2):-(cur-iv),hi=open&&!iv?Math.ceil((N-1)/2):(N-1-cur+iv),a0=Math.PI+(lo-.8)*ds,a1=Math.PI+(hi+.8)*ds;
+      if(!m){var Ra=R+sz/2+40,ds=5.2*Math.PI/180,hN=(N-1)/2,a0=Math.PI-(hN+.8)*ds,a1=Math.PI+(hN+.8)*ds;/* 21 dec (Glenn): the dots stand still, first story on top; the light moves to the active dot, which grows */
         var P=function(a){return [ccx+Ra*Math.cos(a),ccy+Ra*Math.sin(a)]},p0=P(a0),p1=P(a1);
         tr.setAttribute('d','M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+Ra+' '+Ra+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1));
-        grad.setAttribute('y1',p0[1]);grad.setAttribute('y2',p1[1]);
-        dts.forEach(function(c,k){var p=P(Math.PI+wr(k-cur+iv)*ds);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',k===cur&&!iv?5:3.5);c.classList.toggle('on',k===cur&&!iv);dhs[k].setAttribute('cx',p[0].toFixed(1));dhs[k].setAttribute('cy',p[1].toFixed(1))});sc.style.display=''}
+        var pa=P(Math.PI+(hN-(iv?0:cur))*ds),hl=Math.abs(p1[1]-p0[1])*.55;grad.setAttribute('y1',(pa[1]-hl).toFixed(1));grad.setAttribute('y2',(pa[1]+hl).toFixed(1));
+        dts.forEach(function(c,k){var p=P(Math.PI+(hN-k)*ds);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',k===cur&&!iv?7:3.5);c.classList.toggle('on',k===cur&&!iv);dhs[k].setAttribute('cx',p[0].toFixed(1));dhs[k].setAttribute('cy',p[1].toFixed(1))});sc.style.display=''}
       else sc.style.display='none';
       hint.style.right=(m?18:40)+'px';hint.style.top=(pcy-sz/2-(m?84:104))+'px';hint.classList.remove('lo');
       // 10 dec (Glenn): on desktop the hint sits low, on the line of '2. sleep door de tijd', so the eye goes from 2 to 3; the arrow points up to the photo
@@ -6338,21 +6338,22 @@ html:not([data-usv="d"]) .usd{display:none}
 <!--/USD-->
 <!--NAVT-->
 <style>
-/* 21 dec (Glenn): menu variant B, a timeline: the line runs through the middle of the menu items, the items sit on it as pills */
+/* 21 dec (Glenn): menu variant B, a timeline as one whole: one capsule, the colour of the logo fills it up to where you are, a white thumb glides to the active item */
 html[data-nav="b"] .topnav .nav-ind,html[data-nav="b"] .topnav .prog{display:none!important}
-.ntl{display:none}
+.ntl,.nth{display:none}
 @media (min-width:761px){
-html[data-nav="b"] .topnav .links{position:relative;gap:clamp(10px,1.2vw,18px)!important;align-items:center}
-html[data-nav="b"] .topnav .links a{position:relative;z-index:1;padding:6px 12px;border-radius:99px;background:#1F2631;color:rgba(255,255,255,.62);transition:background-color .3s ease,color .3s ease}
+html[data-nav="b"] .topnav .links{position:relative;gap:0!important;align-items:center;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
+html[data-nav="b"] .topnav .links a{position:relative;z-index:2;padding:6px 13px;border-radius:99px;color:rgba(255,255,255,.62);transition:color .45s ease}
 html[data-nav="b"] .topnav .links a:hover{color:#fff}
-html[data-nav="b"] .topnav .links a.on{background:#F5F5F7;color:#1B232E}
-html[data-nav="b"] .ntl{display:block;position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;pointer-events:none;z-index:0}
-.ntl .ln,.ntl .fl{position:absolute;top:0;height:2px;border-radius:2px}
-.ntl .ln{background:rgba(255,255,255,.12)}
-.ntl .fl{background:linear-gradient(90deg,#F29A82,#E8635A,#BC4A82);width:0;transition:width .25s linear}
-.ntl i{display:none}
+html[data-nav="b"] .topnav .links a.pass{color:#fff}
+html[data-nav="b"] .topnav .links a.on{color:#1B232E}
+html[data-nav="b"] .ntl{display:block;position:absolute;left:4px;top:4px;bottom:4px;right:4px;border-radius:99px;overflow:hidden;pointer-events:none;z-index:0}
+.ntl .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(242,154,130,.55),rgba(232,99,90,.55),rgba(188,74,130,.55));transition:width .6s cubic-bezier(.32,.72,0,1)}
+.ntl .ln,.ntl i{display:none}
+html[data-nav="b"] .nth{display:block;position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:#F5F5F7;z-index:1;pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.32,.72,0,1),width .55s cubic-bezier(.32,.72,0,1),opacity .3s ease}
+html[data-nav="b"] .nth.on{opacity:1}
 }
-@media (min-width:761px) and (max-width:1400px){html[data-nav="b"] .topnav .links{gap:8px!important}html[data-nav="b"] .topnav .links a{padding:5px 9px;font-size:12.5px}}
+@media (min-width:761px) and (max-width:1400px){html[data-nav="b"] .topnav .links a{padding:5px 10px;font-size:12.5px}}
 .navsw{position:fixed!important;z-index:60;left:14px!important;right:auto!important;top:auto!important;bottom:14px!important}
 .navsw button{width:auto!important;min-width:0!important;padding:0 12px!important;white-space:nowrap}
 @media (max-width:760px){.navsw{display:none}}
@@ -6364,21 +6365,22 @@ html[data-nav="b"] .ntl{display:block;position:absolute;left:0;right:0;top:50%;h
  var REN={nextstep:NL?'Neem actie':'Take action',results:NL?'Neem actie':'Take action'};
  as.forEach(function(a){a.dataset.t0=a.textContent});
  var tl=document.createElement('div');tl.className='ntl';tl.setAttribute('aria-hidden','true');tl.innerHTML='<span class="ln"></span><span class="fl"></span>'+as.map(function(){return '<i></i>'}).join('');links.appendChild(tl);
- var ln=tl.querySelector('.ln'),fl=tl.querySelector('.fl'),dots=[].slice.call(tl.querySelectorAll('i'));
+ var ln=tl.querySelector('.ln'),fl=tl.querySelector('.fl'),dots=[].slice.call(tl.querySelectorAll('i'));var th=document.createElement('i');th.className='nth';th.setAttribute('aria-hidden','true');links.appendChild(th);
  var xs=[],secs=[];
  function measure(){xs=as.map(function(a){return a.offsetLeft+a.offsetWidth/2});
   dots.forEach(function(d,k){d.style.left=xs[k].toFixed(1)+'px'});
-  if(xs.length){ln.style.left=xs[0]+'px';ln.style.width=(xs[xs.length-1]-xs[0])+'px';fl.style.left=xs[0]+'px'}
+  
   secs=as.map(function(a){return document.getElementById(a.dataset.s)})}
  function topOf(el){return el?el.getBoundingClientRect().top+scrollY:Infinity}
  function upd(){if(H.dataset.nav!=='b'||!xs.length)return;
   var y=scrollY+innerHeight*.35,tops=secs.map(topOf),i=-1;
   for(var k=0;k<tops.length;k++)if(y>=tops[k])i=k;
-  var x=xs[0];
-  if(i>=0){var nx=(i+1<tops.length&&isFinite(tops[i+1]))?tops[i+1]:document.documentElement.scrollHeight;var f=Math.max(0,Math.min(1,(y-tops[i])/Math.max(1,nx-tops[i])));
-   x=i+1<xs.length?xs[i]+(xs[i+1]-xs[i])*f:xs[i]}
-  fl.style.width=Math.max(0,x-xs[0]).toFixed(1)+'px';
-  dots.forEach(function(d,k){d.classList.toggle('pass',k<i);d.classList.toggle('on',k===i)});
+  /* the fill runs on continuously with the page, up to the right edge of the active item */
+  var x=0;
+  if(i>=0){var a=as[i],nx=(i+1<tops.length&&isFinite(tops[i+1]))?tops[i+1]:document.documentElement.scrollHeight,f=Math.max(0,Math.min(1,(y-tops[i])/Math.max(1,nx-tops[i])));
+   var r0=a.offsetLeft+a.offsetWidth,r1=i+1<as.length?as[i+1].offsetLeft+as[i+1].offsetWidth:r0;x=r0+(r1-r0)*f*.35-4}
+  fl.style.width=Math.max(0,x).toFixed(1)+'px';
+  if(i>=0){var A=as[i];th.style.transform='translateX('+A.offsetLeft+'px)';th.style.width=A.offsetWidth+'px';th.classList.add('on')}else th.classList.remove('on');
   as.forEach(function(a,k){a.classList.toggle('pass',k<i)})}
  function setV(v){H.dataset.nav=v;try{localStorage.setItem('btr-nav',v)}catch(e){}
   as.forEach(function(a){var t=v==='b'&&REN[a.dataset.s]?REN[a.dataset.s]:a.dataset.t0;if(a.textContent!==t)a.textContent=t});

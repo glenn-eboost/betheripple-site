@@ -6821,8 +6821,8 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cgs.forEach(function(cc,i){cc.style.opacity=X>=XS[i][0]+.5?1:0});lks.forEach(function(l){l.style.opacity=X>=XL+20?1:0})}
  /* 14 dec 18u08 (Glenn): the story no longer holds the scroll: it plays by itself on one screen, with dots and play/pause; scrolling goes on down the page */
  var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',RE='<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>';
- var ppB=wx.querySelector('.wyx-pp'),DUR=[3000,7000,5000,5600,4600,5000,5400],k=0,t0=0,el=0,playing=false,raf=0,ended=false,inView=false,held=false,once=false;
- function frame(now){if(!playing)return;el=now-t0;var D=DUR[k],e=Math.max(0,Math.min(1,(el-600)/(D*.62)));e=e*e*(3-2*e);var sp=SPAN[k];draw(sp[0]+(sp[1]-sp[0])*e);
+ var ppB=wx.querySelector('.wyx-pp'),DUR=[2800,6000,4300,4800,4000,4400,5000],k=0,t0=0,el=0,playing=false,raf=0,ended=false,inView=false,held=false,once=false;
+ function frame(now){if(!playing)return;el=now-t0;var D=DUR[k],e=Math.max(0,Math.min(1,(el-500)/(D*.7)));/* 21 dec 17u42 (Glenn): a bit faster, less waiting at the end of a step */e=e*e*(3-2*e);var sp=SPAN[k];draw(sp[0]+(sp[1]-sp[0])*e);
   if(el>=D){if(once){playing=false;el=D;btn();return}if(k<N-1){step(k+1,true);return}playing=false;ended=true;btn()}else raf=requestAnimationFrame(frame)}
  function step(n,go){k=n;show(n);draw(SPAN[n][0]);t0=performance.now();el=0;ended=false;once=held;cancelAnimationFrame(raf);if(go){playing=true;raf=requestAnimationFrame(frame)}btn()}
  var arP=wx.querySelector('.wyx-ar.prv'),arN=wx.querySelector('.wyx-ar.nxt');

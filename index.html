@@ -5556,7 +5556,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 (function(){var hu=document.getElementById('human');if(!hu)return;var cur=210;
  function fit(){if(innerWidth<761){hu.style.removeProperty('--hph');return}var nav=hu.querySelector('.hu-nav');if(!nav)return;
   var g=Math.min(96,Math.max(48,innerHeight*.12)),nb=nav.getBoundingClientRect().bottom-hu.getBoundingClientRect().top,want=innerHeight-g;
-  var h=Math.max(110,Math.min(400,Math.round(cur+(want-nb))));if(Math.abs(h-cur)>1){cur=h;hu.style.setProperty('--hph',h+'px')}}
+  var h=Math.max(84,Math.min(400,Math.round(cur+(want-nb))));if(Math.abs(h-cur)>1){cur=h;hu.style.setProperty('--hph',h+'px')}}
  var t=0;function q(){clearTimeout(t);t=setTimeout(function(){fit();fit()},60)}
  addEventListener('resize',q);if(document.fonts)document.fonts.ready.then(q);setTimeout(q,300);setTimeout(q,1500);if(window.ResizeObserver)new ResizeObserver(q).observe(hu)})();
 </script>
@@ -6398,11 +6398,20 @@ html[data-nv="d"][data-lgt="1"] .topnav .logo.full.lw img.lww{opacity:0!importan
 html[data-nv="d"] .topnav .links a{font-size:13.5px!important;color:rgba(245,245,247,.62)!important}
 html[data-nv="d"] .topnav .links a.on{color:#fff!important}
 html[data-nv="d"] .topnav .links a:hover{color:#fff!important}
-html[data-nv="d"] .topnav .links .ntl .fl{opacity:0!important}
-html[data-nv="d"] .topnav .links .nth{background:rgba(245,245,247,.16)!important}
+/* 21 dec 18u11 (Glenn): menu D is chosen, with the timeline back in quiet tints: a soft white fill up to where you are */
+html[data-nv="d"] .topnav .links .ntl .fl{opacity:1!important;background:linear-gradient(90deg,rgba(245,245,247,.03),rgba(245,245,247,.12))!important}
+html[data-nv="d"] .topnav .links a.pass{color:rgba(245,245,247,.88)!important}
+html[data-nv="d"] .topnav .links .nth{background:rgba(245,245,247,.22)!important}
 html[data-nv="d"] .topnav .cta{background:#f5f5f7!important;color:#1B232E!important;box-shadow:none!important;--ck:#f5f5f7}
-html[data-nv="d"] .topnav .cta:hover{background:#fff!important}
+html[data-nv="d"] .topnav .cta:hover{background:#55C7C7!important;color:#1B232E!important}
 }
+/* 18u07: content under the icon too: the whole logo fades */
+html[data-nav="c"][data-lgi="1"] .topnav .logo.full.lw img{opacity:0!important}
+/* 21 dec 18u11 (Glenn): EN is a round button, exactly as tall as the menu capsule and no wider than before */
+@media (min-width:761px){html[data-nav="c"] .topnav .lang{width:40px!important;height:40px!important;min-width:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:50%!important;align-self:center;transition:background-color .25s,color .25s}
+html[data-nav="c"] .topnav .lang:hover{background:rgba(245,245,247,.18)!important;color:#fff!important}
+html[data-nav="c"] .topnav .links a:not(.on):hover{color:#fff!important}
+.topnav a.brand{transition:opacity .25s}.topnav a.brand:hover{opacity:.78}}
 </style>
 <script>
 (function(){var H=document.documentElement,NL=/^nl/.test(H.lang),nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links');if(!links)return;
@@ -6440,9 +6449,9 @@ html[data-nv="d"] .topnav .cta:hover{background:#fff!important}
  setV('c');
  /* 21 dec 17u59 (Glenn): a second, quieter menu (D) to compare with C: white logo, smaller items, no coloured fill, white CTA */
  var sw2=document.createElement('div');sw2.className='vab navsw';sw2.setAttribute('role','group');sw2.setAttribute('aria-label',NL?'Menu-variant':'Menu variant');
- sw2.innerHTML='<button type="button" data-v="c">Menu C</button><button type="button" data-v="d">Menu D</button>';document.body.appendChild(sw2);
- function setNv(v){if(v==='d')H.dataset.nv='d';else delete H.dataset.nv;[].forEach.call(sw2.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-nv',v)}catch(e){}requestAnimationFrame(function(){measure();upd()})}
- var nv0='c';try{nv0=(location.search.match(/[?&]nv=(c|d)/)||[])[1]||localStorage.getItem('btr-nv')||'c'}catch(e){}setNv(nv0);
+ sw2.innerHTML='<button type="button" data-v="c">Menu C</button><button type="button" data-v="d">Menu D</button>';/* 21 dec 18u11 (Glenn): menu D is chosen; the switch is gone */
+ function setNv(v){if(v==='d')H.dataset.nv='d';else delete H.dataset.nv;[].forEach.call(sw2.children,function(b){b.classList.toggle('on',b.dataset.v===v)});requestAnimationFrame(function(){measure();upd()})}
+ try{localStorage.removeItem('btr-nv')}catch(e){}setNv('d');
  sw2.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setNv(b.dataset.v)});
  addEventListener('scroll',upd,{passive:true});new MutationObserver(function(rs){if(rs.some(function(r){return r.target.tagName==='A'&&r.target.parentNode===links}))upd()}).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();upd()});
@@ -6455,15 +6464,25 @@ html[data-nv="d"] .topnav .cta:hover{background:#fff!important}
   function lg(){pend=0;var r=m.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,els=document.elementsFromPoint(x,y),s=null;
    for(var k=0;k<els.length;k++){if(tn&&tn.contains(els[k]))continue;s=els[k].closest('section[id]');if(s)break}
    var v=s&&WARM[s.id]?'w':'';if((H.dataset.lg||'')!==v){if(v)H.dataset.lg=v;else delete H.dataset.lg}
-   var t=H.dataset.nav==='c'&&txtUnder(r)?'1':'';if((H.dataset.lgt||'')!==t){if(t)H.dataset.lgt=t;else delete H.dataset.lgt}}
+   var ic=H.dataset.nav==='c'&&contentUnder(r.left,r.left+r.height,r),t=H.dataset.nav==='c'&&(ic||txtUnder(r))?'1':'';if((H.dataset.lgt||'')!==t){if(t)H.dataset.lgt=t;else delete H.dataset.lgt}
+   var iv=ic?'1':'';if((H.dataset.lgi||'')!==iv){if(iv)H.dataset.lgi=iv;else delete H.dataset.lgi}}
   /* is there visible text under the words of the logo (right of the icon)? */
-  function txtUnder(r){var x0=r.left+r.height+4,x1=r.right,pts=[];for(var i=0;i<6;i++)for(var j=0;j<3;j++)pts.push([x0+(x1-x0)*i/5,r.top+r.height*(.2+.3*j)]);
+  /* 21 dec 18u07 (Glenn): not only text: any content (a card, a photo, an icon, a graph) under the logo counts */
+  var MEDIA={IMG:1,SVG:1,CANVAS:1,VIDEO:1,PICTURE:1,PATH:1,CIRCLE:1,RECT:1,LINE:1,POLYLINE:1,POLYGON:1,ELLIPSE:1,G:1,TEXT:1,IMAGE:1};
+  function isContentAt(e,p){var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity<.05)return false;
+   if(MEDIA[e.tagName.toUpperCase()])return true;
+   var br=e.getBoundingClientRect();var big=br.width>=innerWidth*.9;
+   if(!big){var bg=cs.backgroundColor,m=bg.match(/rgba?\(([^)]+)\)/),a=m?(m[1].split(',')[3]!==undefined?+m[1].split(',')[3]:1):0;if(a>.12||cs.backgroundImage!=='none'||(parseFloat(cs.borderTopWidth)>0&&cs.borderTopStyle!=='none'&&!/rgba\([^)]*,\s*0\)/.test(cs.borderTopColor)))return true}
+   for(var c=e.firstChild;c;c=c.nextSibling){if(c.nodeType!==3||!c.textContent.trim())continue;var rg=document.createRange();rg.selectNodeContents(c);var rs=rg.getClientRects();
+    for(var q=0;q<rs.length;q++){var b=rs[q];if(p[0]>=b.left&&p[0]<=b.right&&p[1]>=b.top&&p[1]<=b.bottom)return true}}
+   return false}
+  function contentUnder(x0,x1,r){var pts=[];for(var i=0;i<5;i++)for(var j=0;j<3;j++)pts.push([x0+(x1-x0)*i/4,r.top+r.height*(.15+.35*j)]);
    for(var n=0;n<pts.length;n++){var p=pts[n],els=document.elementsFromPoint(p[0],p[1]);
     for(var k=0;k<els.length;k++){var e=els[k];if(tn&&tn.contains(e))continue;if(e===document.body||e===document.documentElement)break;
-     var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)continue;
-     for(var c=e.firstChild;c;c=c.nextSibling){if(c.nodeType!==3||!c.textContent.trim())continue;var rg=document.createRange();rg.selectNodeContents(c);var rs=rg.getClientRects();
-      for(var q=0;q<rs.length;q++){var b=rs[q];if(p[0]>=b.left&&p[0]<=b.right&&p[1]>=b.top&&p[1]<=b.bottom)return true}}}}
+     var br=e.getBoundingClientRect();if(br.width>=innerWidth*.9&&br.height>=innerHeight*.5)break;
+     if(isContentAt(e,p))return true}}
    return false}
+  function txtUnder(r){return contentUnder(r.left+r.height+4,r.right,r)}
   setInterval(function(){if(H.dataset.nav==='c'&&!pend){pend=1;requestAnimationFrame(lg)}},450);
   addEventListener('scroll',function(){if(!pend){pend=1;requestAnimationFrame(lg)}},{passive:true});addEventListener('load',lg);addEventListener('resize',lg);lg()})();
 })();
@@ -6584,6 +6603,29 @@ html[data-cl="c"] .impact.vb.v4 .org-per{margin-top:clamp(12px,2vh,20px)!importa
 @media (max-width:760px){.clsw{display:none}}
 /* 21 dec 18u04 (Glenn): the line "Zonder hulp lukt het zelden ... / Maar dit is de uitdaging in Vlaanderen" is gone */
 .hu-turn{display:none!important}
+/* 21 dec 18u06 (Glenn, Apple style): Je mensen: bigger title and card text; the source button sits bottom right, with the numbers */
+@media (min-width:761px){
+#human .hu-h{font-size:clamp(40px,4.4vw,68px)!important;line-height:1.05}
+#human .hu-n,#human .hu-n.w{font-size:clamp(44px,3.8vw,58px)!important}
+#human .hu-l{font-size:clamp(17px,1.35vw,20px)!important;line-height:1.4}
+#human .hu-t .hu-sb{top:auto!important;bottom:20px!important;right:20px!important;left:auto!important}
+#human .hu-b{padding-right:72px}
+#human .fws-s span{font-size:clamp(17px,1.35vw,20px)!important}#human .fws-s b{font-size:clamp(36px,3.2vw,48px)!important}
+}
+/* 21 dec 18u06: short windows: less air above the title so #human keeps readable text */
+@media (min-width:761px) and (max-height:760px){#human.hu{padding-top:calc(var(--nav,64px) + 22px)!important;padding-bottom:24px!important}#human .hu-h{font-size:clamp(34px,3.6vw,52px)!important;margin-bottom:18px!important}}
+/* 21 dec 18u12 (Glenn): every button answers a hover with a colour change, never with movement */
+@media (hover:hover){
+.bt-how:hover i,.card:hover .plus,.hc2:hover i,.hc2:hover,.hero .mis-b:hover,.howcalc:hover .plus,.hu-cta:hover i,.hu-sb:hover,.imc-btn:hover,.more:hover .plus,.nx-c:hover em,.nx-c:hover,.oc-btn:hover,.org-go:hover .og-ar,.org-go:hover,.org-how:hover .chev,.rp-c:hover,.st-real:hover,.btr-cta:hover,.btr:hover,.rp-cp:hover{transform:none!important}
+.impact.calc-on .hc2:hover i{transform:rotate(180deg)!important}
+.hero .mis-b{transition:background .25s,filter .25s}.hero .mis-b:hover{filter:none!important;background:linear-gradient(90deg,#EB6E63,#C8538F)!important}
+.nx-c.w:hover,.rp-c.w:hover{background:#DDF3F3!important;border-color:#DDF3F3!important}
+.gl{transition:color .25s}.gl:hover{color:#55C7C7!important}
+.wyx-hb,.hu-sb{transition:background-color .25s,border-color .25s}.wyx-hb:hover,.hu-sb:hover{background:rgba(85,199,199,.24)!important;border-color:rgba(85,199,199,.75)!important}
+.hu-a:not(:disabled):hover,.wyx-ar:not(:disabled):hover,.hl-arw button:not(:disabled):hover,.rsb-rp:hover,.pn-b:not(.on):hover{background:rgba(245,245,247,.26)!important;color:#fff!important}
+.gd .done:hover{background:rgba(245,245,247,.6)!important}
+.btr:not(.on):hover,.rp-cp:hover{color:#f5f5f7!important;border-color:rgba(85,199,199,.75)!important}
+}
 </style>
 <script>
 (function(){var H=document.documentElement,im=document.getElementById('impact');if(!im)return;
@@ -6965,14 +7007,16 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
 /* 11 dec 19u46 (Glenn): every screen shows completely in the browser window, whatever its size (taskbar, small laptop). When a screen's content is taller than the window, its content is scaled down just enough to fit; navigation stays in view. Resets when the window size changes. */
 (function(){
   var SEL='#hire .hr-s,#wy,#human,#ap-j .ap-js,#usp .u2-in,#nextstep,#behind,#challenge,#results,#vision .vs-in,#vision .vs-org,#research .rsb-st';
+  /* 21 dec 18u06: #human may shrink to 90% at most, so its text stays readable (was 66%) */
   var Z=new WeakMap(),busy=false;
   function kids(S){return [].filter.call(S.children,function(c){var cs=getComputedStyle(c);return cs.position!=='absolute'&&cs.position!=='fixed'&&cs.display!=='none'})}
   function natural(S){return Math.max(S.offsetHeight,S.scrollHeight)}
   function fit(S,reset){if(innerWidth<=760){kids(S).forEach(function(c){c.style.zoom=''});return}
     var z=reset?1:(Z.get(S)||1);if(reset)kids(S).forEach(function(c){c.style.zoom=''});
+    if(S.id==='human'&&(parseFloat(S.style.getPropertyValue('--hph'))||210)>86)return; /* the photos shrink first; zoom only when they cannot */
     var cs=getComputedStyle(S),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),A=innerHeight,H=natural(S);
     if(H<=A+1)return;
-    var inner=(H-pad)/z,want=Math.max(.66,Math.min(1,(A-pad-2)/inner));
+    var inner=(H-pad)/z,want=Math.max(S.id==='human'?.9:.66,Math.min(1,(A-pad-2)/inner));
     if(want<z-.003){z=want;Z.set(S,z);kids(S).forEach(function(c){c.style.zoom=z})}}
   function all(reset){if(busy)return;busy=true;[].forEach.call(document.querySelectorAll(SEL),function(S){if(S.offsetParent!==null||S.getClientRects().length)fit(S,reset)});busy=false}
   var ro=new ResizeObserver(function(es){es.forEach(function(e){fit(e.target,false)})});

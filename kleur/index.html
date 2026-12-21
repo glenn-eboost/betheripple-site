@@ -6645,13 +6645,33 @@ html[data-cl="c"] .impact.vb.v4 .org-per{margin-top:clamp(12px,2vh,20px)!importa
 .wyx-ft:not(#z){min-height:36px!important}
 .hl-ppw:not(#z){align-items:center!important;height:auto!important}
 }
+/* 21 dec 18u48 (Glenn): De cijfers in balance. D and E: two columns on shared lines: title and amount start on one line, the timeline ends on the same line as the tiles, buttons on one line underneath. E: the calculate button under the timeline (it belongs with the counter), the sources link under the tiles. */
+@media (min-width:761px){
+html:is([data-cl="d"],[data-cl="e"]) .impact.vb.v4 .org{grid-template-areas:"q big" "q per" "tl loss" "tk loss" "cl cta"!important;grid-template-rows:auto auto 1fr auto auto!important;grid-template-columns:max-content minmax(0,1fr)!important;column-gap:clamp(48px,5vw,88px)!important;align-items:start;width:min(1480px,100%)!important;max-width:1480px!important}
+html:is([data-cl="d"],[data-cl="e"]) .impact.vb.v4 .org .q{align-self:start!important;margin-top:calc(var(--bigcap,.13) * 1em)}
+html:is([data-cl="d"],[data-cl="e"]) .impact.vb.v4 .org-loss{align-self:end!important;margin-top:clamp(40px,7vh,80px)!important}
+html:is([data-cl="d"],[data-cl="e"]) .impact.vb.v4 .org-chart{align-self:end!important;margin-top:clamp(40px,7vh,80px)!important;margin-bottom:0!important}
+html:is([data-cl="d"],[data-cl="e"]) .impact.vb.v4 :is(.org-chart,.org-ticks){width:100%!important;max-width:none!important;justify-self:stretch!important}
+html:is([data-cl="d"],[data-cl="e"]) .impact.vb.v4 .org-ticks{align-self:end!important;margin-top:14px!important;margin-bottom:0!important}
+html:is([data-cl="d"],[data-cl="e"]) .impact.vb.v4 .org-cta{margin-top:clamp(28px,4.5vh,44px)!important;align-self:start!important}
+html[data-cl="e"] .impact.vb.v4 .org-cta{display:contents!important}
+html[data-cl="e"] .impact.vb.v4 .org-cta .org-go{grid-area:cl;justify-self:start;margin-top:clamp(28px,4.5vh,44px)!important}
+html[data-cl="e"] .impact.vb.v4 .org-cta .org-how{grid-area:cta;justify-self:start;margin-top:clamp(28px,4.5vh,44px)!important}
+}
+/* 21 dec 18u48 (Glenn): navigation never looks bigger than a call to action (Apple: hierarchy by size and fill): navigation 32 px, 13.5 px text, grey; actions stay 44 px and filled */
+@media (min-width:761px){
+:is(.hl-ctrl .s-segs,.wyx-pg,.res-nav):not(#z):not(#z){height:32px!important;min-height:32px!important}
+:is(.hl-ctrl .grp,.hl-ctrl .s-segs .grp .gl,.rsb-nav button,.res-nav button,.res-tabs button,.pn-b,.wyx-pg button,.bt-how,.st-ov-x):not(#z):not(#z){height:32px!important;min-height:32px!important;font-size:13.5px!important}
+:is(.hu-a,.hl-ar,.hl-ctrl .pp,.wyx-pp,.wyx-ar,.wyx-hb,.hu-sb,.us-src,.vs-src,.rsb-rp,.u2-pp,.hl-arw button):not(#z):not(#z){width:32px!important;height:32px!important;min-width:32px!important}
+.wyx-ft:not(#z){min-height:32px!important}
+}
 </style>
 <script>
 (function(){var H=document.documentElement,im=document.getElementById('impact');if(!im)return;
  var sw=document.createElement('div');sw.className='clsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Layout');
- sw.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button>';document.body.appendChild(sw);
+ sw.innerHTML='<button type="button" data-v="b">B</button><button type="button" data-v="d">D</button><button type="button" data-v="e">E</button>';/* 21 dec 18u48 (Glenn): C is out; D and E align both columns on shared lines */document.body.appendChild(sw);
  function set(v){H.dataset.cl=v;[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-cl',v)}catch(e){}dispatchEvent(new Event('resize'))}
- var v='a';try{v=(location.search.match(/[?&]cl=([abc])/)||[])[1]||localStorage.getItem('btr-cl')||'a'}catch(e){}set(v);
+ var v='e';try{v=(location.search.match(/[?&]cl=([bde])/)||[])[1]||localStorage.getItem('btr-cl')||'e'}catch(e){}if(!/^[bde]$/.test(v))v='e';set(v);
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v)});
  if('IntersectionObserver' in window)new IntersectionObserver(function(es){sw.classList.toggle('on',es[0].isIntersecting&&!im.classList.contains('st-on'))},{threshold:.5}).observe(im);
  new MutationObserver(function(){if(im.classList.contains('st-on'))sw.classList.remove('on')}).observe(im,{attributes:true,attributeFilter:['class']});

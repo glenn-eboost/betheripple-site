@@ -3508,10 +3508,10 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         if(!im.classList.contains('st-ready'))op=0;
         el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc2+')';el.style.opacity=op;el.style.pointerEvents=op>0?'':'none';
         el.classList.toggle('n',d!==0);el.classList.toggle('a',d===0);el.tabIndex=op>0?0:-1});
-      var bb=document.getElementById('st-bub');if(bb&&!m){if(items[0]&&bb.parentNode!==items[0].parentNode)items[0].parentNode.appendChild(bb);var db=iv?0:-1,ab=open&&stepU?Math.PI-db*(db>0?stepD:stepU)*Math.PI/180:Math.PI-db*step*Math.PI/180;var bOn=open&&iv&&im.classList.contains('st-ready'),bT='translate('+(ccx+R*Math.cos(ab)).toFixed(1)+'px,'+(ccy+R*Math.sin(ab)).toFixed(1)+'px) scale('+(db===0?1:nsc)+')';
+      var bb=document.getElementById('st-bub');if(bb&&!m){if(items[0]&&bb.parentNode!==items[0].parentNode)items[0].parentNode.appendChild(bb);var db=iv?0:-(cur+1),ab=open&&stepU?Math.PI-db*(db>0?stepD:stepU)*Math.PI/180:Math.PI-db*step*Math.PI/180;var bRd=open&&im.classList.contains('st-ready'),bOn=bRd&&(iv||db===-1),bT='translate('+(ccx+R*Math.cos(ab)).toFixed(1)+'px,'+(ccy+R*Math.sin(ab)).toFixed(1)+'px) scale('+(db===0?1:nsc)+')';
         /* 21 dec 11u51 (Glenn): the intro circle appears in its place and fades in; it no longer flies in across the screen */
         if(bOn&&bb.dataset.on!=='1'){bb.style.transition='opacity .7s ease';bb.style.transform=bT;void bb.offsetWidth;bb.style.transition=''}else bb.style.transform=bT;
-        bb.dataset.on=bOn?'1':'0';bb.style.opacity=bOn?1:0}
+        bb.dataset.on=bOn?'1':'0';bb.style.opacity=bOn?(iv?1:.7):0;bb.classList.toggle('n',!iv)}/* 21 dec 12u11: after the circle, it waits above like a previous story */
       // the scrubber: a fine arc just left of the big photo, one dot per story, the current one white
       if(!m){var Ra=R+sz/2+40,ds=5.2*Math.PI/180,hN=(N-1)/2,a0=Math.PI-(hN+.8)*ds,a1=Math.PI+(hN+.8)*ds;/* 21 dec (Glenn): the dots stand still, first story on top; the light moves to the active dot, which grows */
         var P=function(a){return [ccx+Ra*Math.cos(a),ccy+Ra*Math.sin(a)]},p0=P(a0),p1=P(a1);
@@ -3545,11 +3545,12 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     var arwS=window.btrArrows?btrArrows(nav,null,function(){stTo(stIdx()-1)},function(){stTo(stIdx()+1)}):null;
     function paint(){gC.classList.toggle('on',!open);gV.classList.toggle('on',open&&!cv);if(gO)gO.classList.toggle('on',cv);if(arwS)arwS(stIdx()>0,stIdx()<N);
       dots.forEach(function(b,k){var on=open&&!cv&&k===cur;b.setAttribute('aria-selected',on?'true':'false');b.style.setProperty('--p',on?1:0)})}
-    function go(k){if(k<0||k>=N)return false;if(cv&&open&&k===cur){setCv(false);return true}if(open&&k===cur)return false;if(cv)setCv(false);cur=k;if(!open){open=true;y0=scrollY;im.classList.add('st-on');intro()}else endIntro();text();lay();paint();return true}
+    function go(k){if(k<0||k>=N)return false;if(cv&&open&&k===cur){setCv(false);return true}if(open&&k===cur)return false;if(cv)setCv(false);cur=k;var first=!open;if(!open){open=true;y0=scrollY;im.classList.add('st-on','st-nt');intro()}else endIntro();text();lay();paint();if(first)requestAnimationFrame(function(){requestAnimationFrame(function(){im.classList.remove('st-nt')})});return true}
     // 11 dec (Glenn): entering the stories, first one big line (no photo); after ~2 s it hands over to the first story by itself
     // 11 dec 16u30 (Glenn): the intro sits right inside the photo circle: a bubble in place of the first photo
     var bub=document.getElementById('st-bub');function bubAt(){var it=items[cur];if(!bub||!it)return;var op=bub.offsetParent||im,o=op.getBoundingClientRect(),r=it.getBoundingClientRect();if(!r.width)return;bub.style.left=(r.left-o.left)+'px';bub.style.top=(r.top-o.top)+'px';bub.style.width=r.width+'px';bub.style.height=r.height+'px';bub.style.fontSize=Math.round(r.width*.085)+'px'}
-    var inT=0,afT=0;function intro(){if(M())return;im.classList.add('st-intro');clearTimeout(inT);if(im.classList.contains('hx'))return;inT=setTimeout(function(){endIntro();lay();paint()},2600)}
+    var inT=0,afT=0;function intro(){if(M())return;im.classList.add('st-intro');clearTimeout(inT)}/* 21 dec 12u11 (Glenn): the green circle is the first item of the stories; nothing moves on by itself */
+    function reIntro(){if(M())return;im.classList.remove('st-after');im.classList.add('st-intro');lay();paint()}
     function endIntro(){clearTimeout(inT);if(!im.classList.contains('st-intro'))return;im.classList.remove('st-intro');im.classList.add('st-after');clearTimeout(afT);afT=setTimeout(function(){im.classList.remove('st-after')},1400)}
     function shut(){setCv(false);endIntro();if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
     function setCv(on){if(cv===on)return;cv=on;im.classList.toggle('cv-on',on);var c=document.getElementById('im-c');if(c)c.setAttribute('aria-hidden',on?'false':'true');paint()}
@@ -3583,7 +3584,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       if(y<-innerHeight*.6||y>2*H+innerHeight*.9){return}
       if(p>.03&&!open)go(cur<0?0:cur);else if(p<=.03&&open)shut();
       if(p>1.03&&!cv)setCv(true);else if(p<=1.03&&cv)setCv(false);
-      if(p>=.97&&p<=1.03&&im.classList.contains('st-intro')&&!hxT)hxT=setTimeout(function(){hxT=0;endIntro();lay();paint()},2600);
+      
       clearTimeout(setl);setl=setTimeout(function(){auto=false;var y2=scrollY-B0(),q=y2/H;if(q<=0.002||q>=1.998)return;var f=q-Math.floor(q),k=Math.floor(q);
         var t=dn?(f>.22?k+1:k):(f<.78?k:k+1);t=Math.max(0,Math.min(2,t));if(Math.abs(q-t)>.004)toAnchor(t)},160)},{passive:true});
     addEventListener('resize',hxSet);setTimeout(hxSet,0);
@@ -3617,13 +3618,13 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         else if(onPhoto)gw.own=1;
         else gw.own=0;
         /* 21 dec (Glenn): no loop any more: past the last or before the first story the gesture belongs to the page */
-        if(gw.own&&(cur+sg<0||(!im.classList.contains('st-intro')&&cur+sg>=N)))gw.own=0}
+        var inI=im.classList.contains('st-intro');if(gw.own&&((inI&&sg<0)||(!inI&&cur+sg>=N)))gw.own=0}
       else{gw.pk=Math.max(gw.pk,ad);gw.mn=Math.min(gw.mn,ad);if(gw.done)gw.tm=Math.min(gw.tm,ad)}
       if(!gw.own)return;
       e.preventDefault();e.stopPropagation();if(fresh&&window.btrSnapIm)btrSnapIm();
       if(gw.done)return;
       gw.acc+=d;if(Math.abs(gw.acc)<24)return;
-      gw.done=now;gw.tm=ad;if(im.classList.contains('st-intro')&&sg>0){endIntro();lay();paint()}else go(cur+sg)},{passive:false,capture:true});
+      gw.done=now;gw.tm=ad;if(im.classList.contains('st-intro')){if(sg>0){endIntro();lay();paint()}}else if(cur===0&&sg<0)reIntro();else go(cur+sg)},{passive:false,capture:true});
     // touch: swipe left opens the stories and goes on, swipe right goes back
     var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});
     im.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
@@ -4677,6 +4678,8 @@ requestAnimationFrame(tick);
 .st-bub{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);font-size:calc(var(--sz)*.085);z-index:2;box-sizing:border-box;padding:0 9%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease;will-change:transform;background:radial-gradient(80% 80% at 30% 20%,rgba(85,199,199,.3) 0%,rgba(85,199,199,0) 60%),linear-gradient(140deg,#16404a 0%,#1c2b38 100%);border:1px solid rgba(85,199,199,.28);box-shadow:0 30px 80px rgba(0,0,0,.45);font-family:Outfit,sans-serif;letter-spacing:-.03em;line-height:1.08}
 .st-bub b{font-weight:700;color:#f5f5f7}.st-bub span{font-weight:700;color:#55C7C7}
 .impact:not(.st-ready) .st-bub{transition:none}
+.impact.st-nt .st-i,.impact.st-nt .st-bub{transition:none!important}/* 21 dec 12u11: opening the stories, the photos are already in place; nothing flies in behind the circle */
+.st-bub.n{filter:blur(4px) brightness(.8) saturate(.8);transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease,filter .7s ease}
 @media (max-width:760px){.st-bub{display:none}}
 .impact.st-after .st-i{transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .7s ease .3s!important}
 .impact.st-after .st-sc{transition:opacity .7s ease .3s!important}
@@ -6383,7 +6386,9 @@ html[data-nav="c"] .topnav .lang{background:rgba(27,35,46,.55);-webkit-backdrop-
 /* 21 dec 11u31: in C the bar is transparent, so a chapter lands at the very top: no strip of the previous chapter above it */
 html[data-nav="c"]{scroll-padding-top:0}html[data-nav="c"] .snap,html[data-nav="c"] .rk{scroll-margin-top:0}
 /* 21 dec 11u34 (Glenn): no pill behind the logo; the logo itself switches version with the background */
-.topnav .logo.full.lw{display:inline-grid;align-items:center}.topnav .logo.full.lw img.lwm{grid-area:1/1;transition:opacity .45s ease}.topnav .logo.full.lw img.lww{opacity:0}/* 21 dec 11u56: both versions share one grid cell, so the logo never shifts when it changes colour */html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lww{opacity:1}
+.topnav .logo.full.lw{display:inline-grid;align-items:center}.topnav .logo.full.lw img.lwm{grid-area:1/1;transition:opacity .45s ease}.topnav .logo.full.lw img.lww{opacity:0}/* 21 dec 11u56: both versions share one grid cell, so the logo never shifts when it changes colour */.topnav .logo.full.lw img.lwi{grid-area:1/1;justify-self:start;width:30px;height:30px;opacity:0;transition:opacity .45s ease}
+html[data-nav="c"][data-lgt="1"] .topnav .logo.full.lw img.lwm{opacity:0!important}html[data-nav="c"][data-lgt="1"]:not([data-lg="w"]) .topnav .logo.full.lw img.lic,html[data-nav="c"][data-lgt="1"][data-lg="w"] .topnav .logo.full.lw img.liw{opacity:1}
+html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lww{opacity:1}
 }
 </style>
 <script>
@@ -6416,19 +6421,31 @@ html[data-nav="c"]{scroll-padding-top:0}html[data-nav="c"] .snap,html[data-nav="
   [].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.v===v)});
   requestAnimationFrame(function(){measure();upd();dispatchEvent(new Event('resize'))})}
  var sw=document.createElement('div');sw.className='vab navsw';sw.setAttribute('role','group');sw.setAttribute('aria-label',NL?'Menu-variant':'Menu variant');
- sw.innerHTML='<button type="button" data-v="a">'+(NL?'Menu A':'Menu A')+'</button><button type="button" data-v="b">Menu B</button><button type="button" data-v="c">Menu C</button>';document.body.appendChild(sw);
+ sw.innerHTML='<button type="button" data-v="a">'+(NL?'Menu A':'Menu A')+'</button><button type="button" data-v="b">Menu B</button><button type="button" data-v="c">Menu C</button>';/* 21 dec 12u11 (Glenn): menu C is chosen; the switch is gone */
  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setV(b.dataset.v)});
- var q=null;try{q=(location.search.match(/[?&]nav=(a|b|c)/)||[])[1]||localStorage.getItem('btr-nav')}catch(e){}
- setV(q==='b'||q==='c'?q:'a');
+ try{localStorage.removeItem('btr-nav')}catch(e){}
+ setV('c');
  addEventListener('scroll',upd,{passive:true});new MutationObserver(function(rs){if(rs.some(function(r){return r.target.tagName==='A'&&r.target.parentNode===links}))upd()}).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();upd()});
  /* 21 dec 11u34: the logo version follows the background under it — all white on the pink/orange chapters, the reversed version elsewhere */
  (function(){var lw=document.querySelector('.topnav .logo.full.lw'),m=lw&&lw.querySelector('img.lwm');if(!m)return;
   var w=m.cloneNode();w.src='/logo-white.svg';w.classList.add('lww');lw.appendChild(w);
+  /* 21 dec 12u09 (Glenn): when text slides under the logo, the words fade out and only the icon stays: no text on text */
+  [['/logo-icon.svg','lic'],['/logo-icon-white.svg','liw']].forEach(function(q){var i=document.createElement('img');i.src=q[0];i.alt='';i.className='lwi '+q[1];i.setAttribute('aria-hidden','true');lw.appendChild(i)});
   var WARM={vision:1,results:1,nextstep:1},tn=document.querySelector('.topnav'),pend=0;
   function lg(){pend=0;var r=m.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,els=document.elementsFromPoint(x,y),s=null;
    for(var k=0;k<els.length;k++){if(tn&&tn.contains(els[k]))continue;s=els[k].closest('section[id]');if(s)break}
-   var v=s&&WARM[s.id]?'w':'';if((H.dataset.lg||'')!==v){if(v)H.dataset.lg=v;else delete H.dataset.lg}}
+   var v=s&&WARM[s.id]?'w':'';if((H.dataset.lg||'')!==v){if(v)H.dataset.lg=v;else delete H.dataset.lg}
+   var t=H.dataset.nav==='c'&&txtUnder(r)?'1':'';if((H.dataset.lgt||'')!==t){if(t)H.dataset.lgt=t;else delete H.dataset.lgt}}
+  /* is there visible text under the words of the logo (right of the icon)? */
+  function txtUnder(r){var x0=r.left+r.height+4,x1=r.right,pts=[];for(var i=0;i<6;i++)for(var j=0;j<3;j++)pts.push([x0+(x1-x0)*i/5,r.top+r.height*(.2+.3*j)]);
+   for(var n=0;n<pts.length;n++){var p=pts[n],els=document.elementsFromPoint(p[0],p[1]);
+    for(var k=0;k<els.length;k++){var e=els[k];if(tn&&tn.contains(e))continue;if(e===document.body||e===document.documentElement)break;
+     var cs=getComputedStyle(e);if(cs.visibility==='hidden'||+cs.opacity===0)continue;
+     for(var c=e.firstChild;c;c=c.nextSibling){if(c.nodeType!==3||!c.textContent.trim())continue;var rg=document.createRange();rg.selectNodeContents(c);var rs=rg.getClientRects();
+      for(var q=0;q<rs.length;q++){var b=rs[q];if(p[0]>=b.left&&p[0]<=b.right&&p[1]>=b.top&&p[1]<=b.bottom)return true}}}}
+   return false}
+  setInterval(function(){if(H.dataset.nav==='c'&&!pend){pend=1;requestAnimationFrame(lg)}},450);
   addEventListener('scroll',function(){if(!pend){pend=1;requestAnimationFrame(lg)}},{passive:true});addEventListener('load',lg);addEventListener('resize',lg);lg()})();
 })();
 </script>
@@ -6644,6 +6661,8 @@ html[data-mx="x"] #human .hu-h{text-align:center;margin-left:auto;margin-right:a
 html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140px));padding-bottom:clamp(80px,14vh,160px)}
 @media (prefers-reduced-motion:reduce){.msl [data-m]{opacity:1;transform:none;transition:none}.wyx-ln{transition:none}}
 /* 21 dec 11u49 (Glenn): 'jouw mensen' and 'nieuwe mensen' stand out in turquoise, the colour of the people */
+/* 21 dec 12u13 (Glenn: think like a marketer and designer): one accent per title. The set-up line is soft white, the people in it turquoise, the punch line full white */
+.hu-h:has(.tq),.hr-h:has(.tq){color:rgba(245,245,247,.62)!important}.hu-h:has(.tq) span,.hr-h:has(.tq) span{color:#f5f5f7!important}
 .hu-h .tq,.hr-h em.tq{color:#55C7C7;font-style:normal;display:inline;font-size:inherit;font-weight:inherit;letter-spacing:inherit;margin:0}
 </style>
 <script>
@@ -6662,7 +6681,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cy:[['blij','High'],['gewoon','Het zakt'],['rustig','Nog rustig'],['beloning','Nog eens?']],cy2:[['gewoonte','Normaal'],['leegte','Nicotine zakt'],['spanning','Onrust en drang'],['beloning2','Sigaret']],nr:'Niet-roker',ry:'Hoe ze zich voelen',lk:'Vast',tm:'Tijd',
   src:'Bronnen',srcs:['Parrott, American Psychologist 1999: roken neemt geen stress weg, het haalt de ontwenning van de vorige sigaret weg.','DiFranza e.a. 2006: hoe langer je rookt, hoe sneller de drang terugkomt.','Hughes e.a., Addiction 2004: 1 à 2 op 100 houdt het zonder hulp een jaar vol.','U.S. Surgeon General 2014 en de verklaringen die tabaksfabrikanten sinds 2017 op bevel van de rechtbank publiceren: sigaretten werden zo ontworpen dat ze verslavender zijn.'],
   oc:['Hoeveel van jouw mensen roken of vapen?','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
-  hr:'Dan sterke <em class="tq">nieuwe mensen</em> links laten liggen omdat ze roken?<br><span>Denk anders.</span>'}
+  hr:'Dan <em class="tq">sterke nieuwe mensen</em> links laten liggen omdat ze roken?<br><span>Denk anders.</span>'}
  :{sl:['Should you invest in people','who choose to smoke or vape?'],ss:'Fair question. But nicotine is not a choice.',
   st:[['Quitting is not a matter of willpower.','The path of a smoker.'],
    ['The first cigarette: <b>a kick.</b> A free choice.'],
@@ -6674,7 +6693,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   cy:[['blij','High'],['gewoon','It fades'],['rustig','Still calm'],['beloning','Once more?']],cy2:[['gewoonte','Normal'],['leegte','Nicotine drops'],['spanning','Unrest and craving'],['beloning2','Cigarette']],nr:'Non-smoker',ry:'How they feel',lk:'Hooked',tm:'Time',
   src:'Sources',srcs:['Parrott, American Psychologist 1999: smoking does not take stress away, it takes away the withdrawal of the previous cigarette.','DiFranza et al. 2006: the longer you smoke, the faster the craving returns.','Hughes et al., Addiction 2004: 1 to 2 in 100 make it a year without help.','U.S. Surgeon General 2014 and the statements tobacco makers have published by court order since 2017: cigarettes were designed to be more addictive.'],
   oc:['How many of your people smoke or vape?','What does your organisation lose <span>to nicotine every year?</span>'],
-  hr:'So you pass over strong <em class="tq">new people</em> because they smoke?<br><span>Think again.</span>'};
+  hr:'So you pass over <em class="tq">strong new people</em> because they smoke?<br><span>Think again.</span>'};
 
  /* the slogan */
  var sl=document.createElement('section');sl.className='msl mxo';sl.id='msl';sl.setAttribute('aria-label',T.sl.join(' '));

@@ -6450,9 +6450,9 @@ html[data-nav="c"] .topnav .links a:not(.on):hover{color:#fff!important}
  setV('c');
  /* 21 dec 17u59 (Glenn): a second, quieter menu (D) to compare with C: white logo, smaller items, no coloured fill, white CTA */
  var sw2=document.createElement('div');sw2.className='vab navsw';sw2.setAttribute('role','group');sw2.setAttribute('aria-label',NL?'Menu-variant':'Menu variant');
- sw2.innerHTML='<button type="button" data-v="c">Menu C</button><button type="button" data-v="d">Menu D</button>';/* 21 dec 18u11 (Glenn): menu D is chosen; the switch is gone */
- function setNv(v){if(v==='d')H.dataset.nv='d';else delete H.dataset.nv;[].forEach.call(sw2.children,function(b){b.classList.toggle('on',b.dataset.v===v)});requestAnimationFrame(function(){measure();upd()})}
- try{localStorage.removeItem('btr-nv')}catch(e){}setNv('d');
+ sw2.innerHTML='<button type="button" data-v="d">Menu D</button><button type="button" data-v="b">Menu B</button>';document.body.appendChild(sw2);/* 21 dec 18u42 (Glenn): the switch is back: D next to the first proposal, B (a full band with background) */
+ function setNv(v){if(v==='b'){delete H.dataset.nv;setV('b')}else{v='d';H.dataset.nv='d';setV('c')}try{localStorage.setItem('btr-nv',v)}catch(e){}[].forEach.call(sw2.children,function(b){b.classList.toggle('on',b.dataset.v===v)});requestAnimationFrame(function(){measure();upd()})}
+ var nv0='d';try{nv0=(location.search.match(/[?&]nv=(b|d)/)||[])[1]||localStorage.getItem('btr-nv')||'d'}catch(e){}setNv(nv0);
  function ih(){var a=links.querySelector('a');if(a&&a.offsetHeight)H.style.setProperty('--itemh',a.offsetHeight+'px')}ih();addEventListener('resize',ih);if(document.fonts)document.fonts.ready.then(ih);
  sw2.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setNv(b.dataset.v)});
  addEventListener('scroll',upd,{passive:true});new MutationObserver(function(rs){if(rs.some(function(r){return r.target.tagName==='A'&&r.target.parentNode===links}))upd()}).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
@@ -6633,8 +6633,16 @@ html[data-cl="c"] .impact.vb.v4 .org-per{margin-top:clamp(12px,2vh,20px)!importa
 .hero .mis-b:not(#z){height:44px!important;font-size:15px!important;padding:0 5px 0 20px!important;gap:12px!important}.hero .mis-b .ar{width:34px!important;height:34px!important}.hero .mis-b .ar svg{width:16px;height:16px}
 :is(.org-how,.org-go,.rk-back,.hc-cta,.oc-btn,.vs-btn,.btr,.rp-cp,.ptn-go,.cpill,.btr-cta,.ap-modes button,.qa-s button):not(#z):not(#z){height:44px!important;min-height:44px!important;box-sizing:border-box!important;padding-top:0!important;padding-bottom:0!important;font-size:15px!important}
 :is(.org-go,.hc-cta,.oc-btn,.btr-cta) .og-ar:not(#z):not(#z){width:32px!important;height:32px!important}:is(.oc-btn,.btr-cta) .og-ci:not(#z):not(#z){width:17px!important;height:17px!important}
-:is(.hu-a,.hl-ar,.hl-ctrl .pp,.us-src,.vs-src,.rip-x,.hu-sb,.wyx-hb,.qa-f button):not(#z):not(#z){width:44px!important;height:44px!important;min-width:44px!important;box-sizing:border-box!important}
+:is(.rip-x,.qa-f button):not(#z):not(#z){width:44px!important;height:44px!important;min-width:44px!important;box-sizing:border-box!important}
 .hl-amb{display:none!important}
+}
+/* 21 dec 18u41 (Glenn): navigation is quieter than the content: every navigation control is 36 px, text 14 px (Vlaanderen was the reference); action buttons stay 44 px */
+@media (min-width:761px){
+:is(.hl-ctrl .s-segs,.wyx-pg,.res-nav):not(#z):not(#z){height:36px!important;min-height:36px!important}
+:is(.hl-ctrl .grp,.hl-ctrl .s-segs .grp .gl,.rsb-nav button,.res-nav button,.res-tabs button,.pn-b,.wyx-pg button,.bt-how,.st-ov-x):not(#z):not(#z){height:36px!important;min-height:36px!important;font-size:14px!important}
+:is(.hu-a,.hl-ar,.hl-ctrl .pp,.wyx-pp,.wyx-ar,.wyx-hb,.hu-sb,.us-src,.vs-src,.rsb-rp,.u2-pp,.hl-arw button):not(#z):not(#z){width:36px!important;height:36px!important;min-width:36px!important;box-sizing:border-box!important}
+.wyx-ft:not(#z){min-height:36px!important}
+.hl-ppw:not(#z){align-items:center!important;height:auto!important}
 }
 </style>
 <script>

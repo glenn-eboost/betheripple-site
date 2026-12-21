@@ -6414,6 +6414,21 @@ html[data-nav="c"][data-lgi="1"] .topnav .logo.full.lw img{opacity:0!important}
 html[data-nav="c"] .topnav .lang:hover{background:rgba(245,245,247,.18)!important;color:#fff!important}
 html[data-nav="c"] .topnav .links a:not(.on):hover{color:#fff!important}
 .topnav a.brand{transition:opacity .25s}.topnav a.brand:hover{opacity:.78}}
+/* 21 dec 18u55 (Glenn): menu D refined. One full band behind the whole menu (no capsule behind the items); the time fill is hidden (kept for later); the active item is a soft light-grey pill with dark text; white logo icon always; EN a circle; the button on the right is translucent white with a white calculator, no orange */
+@media (min-width:761px){
+html[data-nv="d"] .topnav .links{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-nv="d"] .topnav .links .ntl{display:none!important}
+html[data-nv="d"] .topnav .links .nth{background:rgba(245,245,247,.82)!important}
+html[data-nv="d"] .topnav .links a.on{color:#1B232E!important}
+html[data-nv="d"] .topnav .links a.pass{color:rgba(245,245,247,.62)!important}
+html[data-nv="d"] .topnav .links a:not(.on):hover{color:#fff!important}
+html[data-nv="d"] .topnav .logo.full.lw img.lwm:not(.lww),html[data-nv="d"] .topnav .logo.full.lw img.lic{opacity:0!important}html[data-nv="d"] .topnav .logo.full.lw img.lww{opacity:1!important}
+html[data-nv="d"] .topnav .lang{width:var(--itemh,32px)!important;height:var(--itemh,32px)!important;min-width:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:50%!important;align-self:center;border:1px solid rgba(245,245,247,.22);background:transparent;transition:background-color .25s,color .25s}
+html[data-nv="d"] .topnav .lang:hover{background:rgba(245,245,247,.16)!important;color:#fff!important}
+html[data-nv="d"] .topnav a.cta{background:rgba(245,245,247,.14)!important;color:#f5f5f7!important;box-shadow:none!important;--ck:#2A3442;transition:background-color .25s}
+html[data-nv="d"] .topnav a.cta .ci{--ck:#2A3442!important}
+html[data-nv="d"] .topnav a.cta:hover{background:rgba(245,245,247,.24)!important;color:#fff!important}
+}
 </style>
 <script>
 (function(){var H=document.documentElement,NL=/^nl/.test(H.lang),nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links');if(!links)return;
@@ -6452,7 +6467,7 @@ html[data-nav="c"] .topnav .links a:not(.on):hover{color:#fff!important}
  /* 21 dec 17u59 (Glenn): a second, quieter menu (D) to compare with C: white logo, smaller items, no coloured fill, white CTA */
  var sw2=document.createElement('div');sw2.className='vab navsw';sw2.setAttribute('role','group');sw2.setAttribute('aria-label',NL?'Menu-variant':'Menu variant');
  sw2.innerHTML='<button type="button" data-v="d">Menu D</button><button type="button" data-v="b">Menu B</button>';document.body.appendChild(sw2);/* 21 dec 18u42 (Glenn): the switch is back: D next to the first proposal, B (a full band with background) */
- function setNv(v){if(v==='b'){delete H.dataset.nv;setV('b')}else{v='d';H.dataset.nv='d';setV('c')}try{localStorage.setItem('btr-nv',v)}catch(e){}[].forEach.call(sw2.children,function(b){b.classList.toggle('on',b.dataset.v===v)});requestAnimationFrame(function(){measure();upd()})}
+ function setNv(v){if(v==='b'){delete H.dataset.nv;setV('b')}else{v='d';H.dataset.nv='d';setV('b')}/* 21 dec 18u55: D now sits on a full band, like B */try{localStorage.setItem('btr-nv',v)}catch(e){}[].forEach.call(sw2.children,function(b){b.classList.toggle('on',b.dataset.v===v)});requestAnimationFrame(function(){measure();upd()})}
  var nv0='d';try{nv0=(location.search.match(/[?&]nv=(b|d)/)||[])[1]||localStorage.getItem('btr-nv')||'d'}catch(e){}setNv(nv0);
  function ih(){var a=links.querySelector('a');if(a&&a.offsetHeight)H.style.setProperty('--itemh',a.offsetHeight+'px')}ih();addEventListener('resize',ih);if(document.fonts)document.fonts.ready.then(ih);
  sw2.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setNv(b.dataset.v)});

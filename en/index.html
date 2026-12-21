@@ -3600,7 +3600,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       var gap=now-gw.t;gw.t=now;
       var fresh=gap>180||sg!==gw.s||(gw.done&&now-gw.done>450&&gw.mn<gw.pk*.7&&ad>gw.mn*1.6+2);
       if(fresh){gw.s=sg;gw.acc=0;gw.pk=gw.mn=ad;gw.done=0;
-        var onScene=e.target.closest&&e.target.closest('#impact'),onPhoto=e.target.closest&&e.target.closest('.st-i');
+        var onScene=e.target.closest&&e.target.closest('#impact'),onPhoto=e.target.closest&&e.target.closest('.st-i');/* 21 dec (Glenn): on the photos it works both ways, also when the cursor sits between two photos or on the arc */if(!onPhoto&&onScene){var ai=items[cur],ar=ai&&ai.getBoundingClientRect();if(ar&&ar.width&&e.clientX>ar.left-140&&e.clientX<ar.right+40&&e.clientY>56&&e.clientY<innerHeight-90)onPhoto=ai}
         if(hz&&onScene)gw.own=2;
         else if(onPhoto)gw.own=1;
         else gw.own=0}

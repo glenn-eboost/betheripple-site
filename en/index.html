@@ -1903,7 +1903,7 @@ button svg,button i,button img{pointer-events:none}
 /* 10 dec (Glenn): Vision — after the challenge, before the research. Orange/purple, one ripple */
 .vs{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav,64px) + var(--navgap,64px)) var(--pad,6vw) clamp(64px,10vh,110px);color:#fff;background:linear-gradient(120deg,#8E2F68 0%,#AE3F74 28%,#D65D75 60%,#F1714D 100%);overflow:hidden;box-sizing:border-box}
 .vs-in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:center}
-.vs-k{font:700 15px Manrope,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.8)}
+.vs-k{font:700 15px Manrope,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.62)}
 .vs-h{margin:14px 0 0;font:700 clamp(36px,calc(5*var(--vu)),72px)/1.02 Outfit,sans-serif;letter-spacing:-.035em}
 .vs-h span{color:#FFE3D6}
 .vs-g{margin-top:clamp(28px,5vh,48px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -2025,14 +2025,14 @@ html[lang^="en"] .impact.vb .org .q .r1::after{content:" with"}
 
 /* 11 dec (Glenn): Vision is no sales page. First the people (freedom), then — with room in between — the organisation (results, not sessions) */
 .vs{flex-direction:column;justify-content:flex-start}
-.vs-lead{margin:clamp(18px,3vh,28px) 0 0;max-width:34em;font:600 clamp(18px,calc(1.45*var(--vu)),23px)/1.5 Manrope,sans-serif;color:rgba(255,255,255,.92)}
+.vs-lead{margin:clamp(18px,3vh,28px) 0 0;max-width:34em;font:600 clamp(18px,calc(1.45*var(--vu)),23px)/1.5 Manrope,sans-serif;color:#fff}
 .vs-org{width:100%;max-width:1240px;margin:clamp(120px,20vh,220px) auto 0;padding-top:clamp(40px,7vh,72px);border-top:1px solid rgba(255,255,255,.22)}
 .vs-h2{margin:0;font:700 clamp(30px,calc(3.8*var(--vu)),56px)/1.05 Outfit,sans-serif;letter-spacing:-.03em;color:#fff}
 .vs-h2 span{color:#FFE3D6}
 .vs-four{list-style:none;margin:clamp(32px,6vh,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .vs-four li{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid rgba(255,255,255,.7)}
 .vs-four b{font:700 clamp(20px,calc(1.7*var(--vu)),26px)/1.1 Outfit,sans-serif;letter-spacing:-.015em}
-.vs-four span{font:500 15px/1.5 Manrope,sans-serif;color:rgba(255,255,255,.88)}
+.vs-four span{font:500 15px/1.5 Manrope,sans-serif;color:#fff}
 .vs-org .vs-btn{margin-top:clamp(40px,7vh,64px)}
 @media (max-width:860px){.vs-org{margin-top:96px;padding-top:40px}.vs-four{grid-template-columns:1fr 1fr;gap:24px 18px}}
 
@@ -4490,7 +4490,7 @@ requestAnimationFrame(tick);
 @media (max-width:760px){.st-q .st-line{font-size:26px}}
 
 /* 11 dec (Glenn): vision — freedom first; 10% nicotine / 90% psychology with its source */
-.vs-ratio{display:flex;align-items:center;gap:clamp(14px,2vw,22px);margin:clamp(26px,4vh,40px) 0 0;font:600 clamp(15px,calc(1.2*var(--vu)),18px)/1 Manrope,sans-serif;color:rgba(255,255,255,.85);flex-wrap:wrap}
+.vs-ratio{display:flex;align-items:center;gap:clamp(14px,2vw,22px);margin:clamp(26px,4vh,40px) 0 0;font:600 clamp(15px,calc(1.2*var(--vu)),18px)/1 Manrope,sans-serif;color:#fff;flex-wrap:wrap}
 .vs-ratio b{font:800 clamp(30px,calc(3*var(--vu)),46px)/1 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;margin-right:8px}
 .vs-ratio span:nth-of-type(2) b{color:#FFE3D6}
 .vs-ratio>i{width:1px;height:34px;background:rgba(255,255,255,.35)}
@@ -5144,7 +5144,7 @@ html[data-ch="c"] #challenge .hl-h{position:absolute;width:1px;height:1px;overfl
 html[data-ch="c"] .hl-tt{display:flex}
 /* Vision: the second line in see-through white, so the colour behind shows in it */
 /* 11 dec 17u55 (Glenn): B, colours swapped: the first sentence see-through, the second in full white; same for "You want lasting, measurable impact" */
-.vs-h,.vs-h2{color:rgba(255,255,255,.5)}.vs-h span,.vs-h2 span{color:#fff}
+.vs-h,.vs-h2{color:rgba(255,255,255,.62)}.vs-h span,.vs-h2 span{color:#fff}
 #vision>.vab{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.25)}#vision>.vab button{color:rgba(255,255,255,.85)}#vision>.vab button.on{background:#fff;color:#8E2F68}
 @media (max-width:760px){html[data-ch="c"] #challenge .hl-h{position:static;width:auto;height:auto;clip:auto;margin:0 0 20px;padding:0 var(--pad)}html[data-ch="c"] .hl-tt{display:none}#challenge>.vab,#vision>.vab{display:none}}
 </style>
@@ -5622,7 +5622,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .res-flt{align-self:center}
 .res-big{display:block;font:800 min(clamp(64px,calc(8.4*var(--vu)),132px),15vh)/.9 Outfit,sans-serif;letter-spacing:-.05em;color:var(--fg);font-variant-numeric:tabular-nums}
 .res-flt .lead{margin:.35em 0 0;font:700 min(clamp(20px,calc(2*var(--vu)),30px),4vh)/1.2 Outfit,sans-serif;letter-spacing:-.02em;color:var(--fg);max-width:16em}
-.res-flt .sub{margin:.9em 0 0;font:500 clamp(15px,calc(1.15*var(--vu)),17px)/1.5 Manrope,sans-serif;color:var(--mut);max-width:26em}
+.res-flt .sub{margin:.9em 0 0;font:500 clamp(15px,calc(1.15*var(--vu)),17px)/1.5 Manrope,sans-serif;color:#fff;max-width:26em}
 .res-fl .res-card{margin-top:0;display:flex;align-items:center;justify-content:center;padding:clamp(8px,1.4vh,16px)}
 .res-rp{position:relative;width:100%;height:100%;min-height:0}
 .res-rp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -6371,7 +6371,7 @@ html:not([data-usv="d"]) .usd{display:none}
 /* 14 dec 18u29 (Glenn): more room between the two sentences of the first challenge screen */
 .oz-open h3.t{margin-top:clamp(28px,6vh,64px)!important}
 /* 14 dec 18u55 (Glenn): no more cream yellow text: the transparent white instead */
-.vs-h span,.vs-h2 span,.vs-ratio span:nth-of-type(2) b{color:rgba(255,255,255,.62)!important}
+.vs-h span,.vs-h2 span{color:#fff!important}.vs-ratio span:nth-of-type(2) b{color:rgba(255,255,255,.62)!important}
 /* 14 dec 19u29 (Glenn): numbers variant C: the four numbers in one horizontal block, thin vertical lines between them; the heading stays above the block */
 .impact.tgc .org-loss{gap:0!important}
 .impact.tgc .ol-r{background:rgba(245,245,247,.05)!important;border:1px solid rgba(245,245,247,.08)!important;border-left:0!important;border-right:0!important;border-radius:0!important;padding:clamp(18px,3vh,28px) clamp(18px,1.8vw,28px)!important;min-height:0!important;position:relative}

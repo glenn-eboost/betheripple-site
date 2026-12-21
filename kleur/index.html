@@ -5191,7 +5191,7 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
   /* 14 dec 16u04 (Glenn): variant D is chosen, A to C are gone */
   set('d');w.style.display='none';
   /* 14 dec 16u04 (Glenn): the four tiles bigger, two variants to compare: D = as it was, A = more space around the numbers, B = bigger tiles with bigger content. ?tg=d|a|b */
-  var tg='a';try{tg=(location.search.match(/[?&]tg=(a|b|d)/)||[])[1]||'a'}catch(e){}/* 16u48 (Glenn): A is the choice; it is no longer remembered per browser so everyone starts on A */
+  /* 21 dec (Glenn): C is the choice, the other variants are gone */ var tg='c';/* 16u48 (Glenn): A is the choice; it is no longer remembered per browser so everyone starts on A */
   var sw=document.createElement('div');sw.className='vab tgsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Variant');sw.innerHTML='<button type="button" data-t="d">D</button><button type="button" data-t="a">A</button><button type="button" data-t="b">B</button><button type="button" data-t="c">C</button>';w.parentNode.insertBefore(sw,w);
   function st(t){tg=t;im.classList.toggle('tga',t==='a');im.classList.toggle('tgb',t==='b');im.classList.toggle('tgc',t==='c');[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('btr-tg',t)}catch(e){}}
   st(tg);sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b)st(b.dataset.t)});
@@ -5934,7 +5934,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 }
 #o-how .chev{display:none!important} /* 14 dec 16u20 (Glenn): no arrow on 'Are these numbers backed up?' */
 .tgsw{display:none}
-@media (min-width:761px){.impact.vb .tgsw{display:flex}}
+
 </style>
 <!--MBG-->
 <style>
@@ -6349,11 +6349,10 @@ html[data-nav="b"] .topnav .links a.pass{color:rgba(255,255,255,.62)}
 html[data-nav="b"] .topnav .links a.on{color:#fff}
 html[data-nav="b"] .ntl{display:block;position:absolute;left:0;right:0;bottom:-15px;height:9px;pointer-events:none}
 .ntl .ln,.ntl .fl{position:absolute;top:4px;height:1px;border-radius:1px}
-.ntl .ln{background:rgba(255,255,255,.16)}
-.ntl .fl{height:2px;top:3.5px;background:linear-gradient(90deg,#F29A82,#E8635A,#BC4A82);width:0;transition:width .25s linear}
-.ntl i{position:absolute;top:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:rgba(255,255,255,.28);transition:background-color .3s ease,transform .3s ease}
-.ntl i.pass{background:#E8635A}
-.ntl i.on{background:#fff;transform:scale(1.6);box-shadow:0 0 0 3px rgba(232,99,90,.35)}
+.ntl .ln{display:none}
+.ntl .fl{background:linear-gradient(90deg,#F29A82,#E8635A,#BC4A82);width:0;transition:width .25s linear}
+.ntl i{display:none}
+html[data-nav="b"] .topnav .links a.pass{color:rgba(255,255,255,.62)}
 }
 .navsw{position:fixed!important;z-index:60;left:14px!important;right:auto!important;top:auto!important;bottom:14px!important}
 .navsw button{width:auto!important;min-width:0!important;padding:0 12px!important;white-space:nowrap}

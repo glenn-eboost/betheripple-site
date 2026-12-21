@@ -6430,6 +6430,9 @@ html[data-nv="d"] .topnav a.cta{background:rgba(245,245,247,.2)!important;color:
 html[data-nv="d"] .topnav a.cta .ci{--ck:#2A3442!important}
 html[data-nv="d"] .topnav a.cta:hover{background:rgba(245,245,247,.3)!important;color:#fff!important}
 }
+/* 21 dec 23u04 (Glenn): on the first screen of the home page the logo icon is in colour; after that it turns white */
+html[data-nv="d"] .topnav.clear .logo.full.lw img.lwm:not(#z){opacity:1!important}
+html[data-nv="d"] .topnav.clear .logo.full.lw img.lww:not(#z),html[data-nv="d"] .topnav.clear .logo.full.lw img.liw:not(#z),html[data-nv="d"] .topnav.clear .logo.full.lw img.lic:not(#z){opacity:0!important}
 </style>
 <script>
 (function(){var H=document.documentElement,NL=/^nl/.test(H.lang),nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links');if(!links)return;

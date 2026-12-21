@@ -6384,11 +6384,12 @@ html[data-nav="c"] .topnav .brand{padding:6px 14px 6px 10px;margin-left:-10px}
   secs=as.map(function(a){return document.getElementById(a.dataset.s)})}
  function topOf(el){return el?el.getBoundingClientRect().top+scrollY:Infinity}
  function upd(){if(!/^[bc]$/.test(H.dataset.nav)||!xs.length)return;
-  var y=scrollY+innerHeight*.35,tops=secs.map(topOf),i=as.indexOf(links.querySelector('a.on'));
+  var y=scrollY+(document.querySelector('.topnav')||{offsetHeight:80}).offsetHeight+4,tops=secs.map(topOf),i=as.indexOf(links.querySelector('a.on'));
   /* 21 dec: the thumb follows the menu's own active item, so text colour and thumb always agree */
   /* the fill runs on continuously with the page, up to the right edge of the active item */
+  /* 21 dec 11u31 (Glenn): landing on a section shows the fill exactly at its item; it only grows once you scroll into the section */
   var x=0;
-  if(i>=0){var a=as[i],nx=(i+1<tops.length&&isFinite(tops[i+1]))?tops[i+1]:document.documentElement.scrollHeight,f=Math.max(0,Math.min(1,(y-tops[i])/Math.max(1,nx-tops[i])));
+  if(i>=0){var a=as[i],nx=(i+1<tops.length&&isFinite(tops[i+1]))?tops[i+1]:document.documentElement.scrollHeight,f=Math.max(0,Math.min(1,(y-tops[i]-24)/Math.max(1,nx-tops[i])));
    var r0=a.offsetLeft+a.offsetWidth,r1=i+1<as.length?as[i+1].offsetLeft+as[i+1].offsetWidth:r0;x=r0+(r1-r0)*f*.35-4}
   fl.style.width=Math.max(0,x).toFixed(1)+'px';
   if(i>=0){var A=as[i];th.style.transform='translateX('+A.offsetLeft+'px)';th.style.width=A.offsetWidth+'px';th.classList.add('on')}else th.classList.remove('on');

@@ -1741,7 +1741,7 @@ button svg,button i,button img{pointer-events:none}
 .st-w{position:absolute;left:0;top:0;width:100%;height:100%}
 .st-sc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s ease;pointer-events:none;overflow:visible}
 .impact.st-on .st-sc{opacity:1}
-.st-sc .tr{fill:none;stroke:url(#stTr);stroke-width:1.5}
+.st-sc .tr{fill:none;stroke:url(#stTr);stroke-width:1.5}.st-sc .trb{fill:none;stroke:rgba(245,245,247,.16);stroke-width:1.5}/* 21 dec 11u52 (Glenn): every dot sits visibly on the line */
 .st-sc .dt{fill:rgba(245,245,247,.32);cursor:pointer;pointer-events:auto;transition:fill .3s}
 .st-sc .dt.on{fill:#F5F5F7}
 .st-sc .dh{fill:transparent;cursor:pointer;pointer-events:auto}
@@ -3469,7 +3469,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     var QI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5C4 8.4 6.3 6 9.6 5.4l.6 1.8C8.4 7.8 7.4 9 7.3 10.6H10V18H4v-5.5zm10 0c0-4.1 2.3-6.5 5.6-7.1l.6 1.8c-1.8.6-2.8 1.8-2.9 3.4H20V18h-6v-5.5z" fill="currentColor"/></svg>';
     var st=document.createElement('div');st.className='wst';st.id='st';st.setAttribute('aria-label',T.t);
     var arrow='<svg viewBox="0 0 46 40" fill="none" aria-hidden="true"><path d="M6 4 C 26 4, 38 14, 40 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M33 27 L40 34 L44 25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    st.innerHTML='<svg class="st-sc" aria-hidden="true"><defs><linearGradient id="stTr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F5F7" stop-opacity="0"/><stop offset=".5" stop-color="#F5F5F7" stop-opacity=".28"/><stop offset="1" stop-color="#F5F5F7" stop-opacity="0"/></linearGradient></defs><path class="tr"/>'+S.map(function(o,k){return '<circle class="dh" data-k="'+k+'" r="14"/><circle class="dt" data-k="'+k+'" r="3.5"/>'}).join('')+'</svg>'+
+    st.innerHTML='<svg class="st-sc" aria-hidden="true"><defs><linearGradient id="stTr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F5F7" stop-opacity="0"/><stop offset=".5" stop-color="#F5F5F7" stop-opacity=".28"/><stop offset="1" stop-color="#F5F5F7" stop-opacity="0"/></linearGradient></defs><path class="trb"/><path class="tr"/>'+S.map(function(o,k){return '<circle class="dh" data-k="'+k+'" r="14"/><circle class="dt" data-k="'+k+'" r="3.5"/>'}).join('')+'</svg>'+
       '<div class="st-w">'+S.map(function(o,k){return '<button type="button" class="st-i" data-k="'+k+'" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"><picture><source type="image/webp" srcset="'+o.img+'-600.webp 600w, '+o.img+'.webp 1000w" sizes="(max-width:760px) 90vw, 760px"><img src="'+o.img+'.jpg" alt="" loading="lazy" decoding="async"></picture></button>'}).join('')+'</div>'+
       '<div class="st-hint"><span>'+T.hint+'</span>'+arrow+'</div>'+
       '<h3 class="st-title"><em>'+T.em+'</em>'+T.t+'</h3><p class="st-big" id="st-big"><span class="sbi">'+T.big+'</span></p><div class="st-bub" id="st-bub" aria-hidden="true"><b>'+N+(NL?' echte verhalen':' real stories')+'</b><span>'+(NL?'vanop de werkvloer.':'from the workplace.')+'</span></div>'+
@@ -3479,10 +3479,15 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       '<div class="imc-v" aria-hidden="true"><div class="imc-card"><div class="imc-ct">'+T.cr+'</div><div class="imc-cs">'+T.cs+'</div><div class="imc-big"><i></i></div><div class="imc-row"><i></i><i></i><i></i></div><div class="imc-bars">'+[22,30,38,47,55,64,72,80,88,96].map(function(h,k){return '<b style="height:'+h+'%;--d:'+(k*.05).toFixed(2)+'s"></b>'}).join('')+'</div></div></div></div>';
     im.appendChild(st);
     var nav=document.getElementById('st-nav');
-    var items=[].slice.call(st.querySelectorAll('.st-i')),sc=st.querySelector('.st-sc'),tr=sc.querySelector('.tr'),grad=sc.querySelector('#stTr'),dts=[].slice.call(sc.querySelectorAll('.dt')),dhs=[].slice.call(sc.querySelectorAll('.dh')),
+    var items=[].slice.call(st.querySelectorAll('.st-i')),sc=st.querySelector('.st-sc'),tr=sc.querySelector('.tr'),trb=sc.querySelector('.trb'),grad=sc.querySelector('#stTr'),dts=[].slice.call(sc.querySelectorAll('.dt')),dhs=[].slice.call(sc.querySelectorAll('.dh')),
       hint=st.querySelector('.st-hint'),ttl=st.querySelector('.st-title'),tx=document.getElementById('st-tx'),sq=document.getElementById('st-q'),dots=[].slice.call(nav.querySelectorAll('.gd button')),gC=nav.querySelector('.grp.cij'),gV=nav.querySelector('.grp.ver'),gO=nav.querySelector('.grp.orga'),cv=false;
     var cur=0,open=false,y0=0;
     function M(){return innerWidth<=760}
+    var scG=null,scP=null,scA=0;
+    function scDraw(q){if(!scG)return;var g=scG,pa=g.P(Math.PI+(g.hN-Math.max(0,q))*g.ds);grad.setAttribute('y1',(pa[1]-g.hl).toFixed(1));grad.setAttribute('y2',(pa[1]+g.hl).toFixed(1));
+      dts.forEach(function(c,k){c.setAttribute('r',(3.5+3.5*Math.max(0,1-Math.abs(k-q))).toFixed(2))})}
+    function scTo(t){if(scP===null||RM){scP=t;cancelAnimationFrame(scA);scA=0;scDraw(t);return}if(scA&&scA.t===t)return;cancelAnimationFrame(scA&&scA.id);var f=scP,t0=performance.now(),D=520;
+      var stp=function(n){var k=Math.min(1,(n-t0)/D),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scP=f+(t-f)*e;scDraw(scP);if(k<1)scA={t:t,id:requestAnimationFrame(stp)};else scA=0};scA={t:t,id:requestAnimationFrame(stp)}}
     function lay(){var W=im.clientWidth,H=im.clientHeight,m=M(),nv=56;
       var sz,R,step,stepU=0,stepD=0,pcx,pcy,ccx,ccy,nsc;
       if(m){sz=Math.min(W-48,(H-nv)*.42);R=W*1.05;step=30;nsc=.62;pcx=W/2;pcy=nv+100+sz/2;ccx=pcx;ccy=pcy+R;
@@ -3496,20 +3501,25 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         if(!open){sz=Math.min(300,H*.34);pcy=nv+(H-nv)*.47;pcx=W-72+sz/2;ccx=pcx+R}}
       st.style.setProperty('--sz',sz+'px');
       var iv=im.classList.contains('st-intro')?1:0;
-      var wr=function(d){if(!open||iv)return d;d=((d%N)+N)%N;return d>N/2?d-N:d};/* 14 dec: the stories form a loop */
+      var wr=function(d){return d};/* 21 dec (Glenn): no loop any more, the first and last story have no neighbour on the other side */
       items.forEach(function(el,k){var d=wr(k-cur+iv),sc2=d===0?1:nsc,op=open?(d===0?1:Math.abs(d)===1?.7:0):(d===0?1:0),a;
         if(m&&open)a=-Math.PI/2+d*step*Math.PI/180;else if(!m&&open&&stepU)a=Math.PI-d*(d>0?stepD:stepU)*Math.PI/180;else a=Math.PI-d*step*Math.PI/180;/* 21 dec (Glenn): the next story comes from below, the way you scroll */
         var x=ccx+R*Math.cos(a),y=ccy+R*Math.sin(a);
         if(!im.classList.contains('st-ready'))op=0;
         el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc2+')';el.style.opacity=op;el.style.pointerEvents=op>0?'':'none';
         el.classList.toggle('n',d!==0);el.classList.toggle('a',d===0);el.tabIndex=op>0?0:-1});
-      var bb=document.getElementById('st-bub');if(bb&&!m){if(items[0]&&bb.parentNode!==items[0].parentNode)items[0].parentNode.appendChild(bb);var db=iv?0:-1,ab=open&&stepU?Math.PI-db*(db>0?stepD:stepU)*Math.PI/180:Math.PI-db*step*Math.PI/180;bb.style.transform='translate('+(ccx+R*Math.cos(ab)).toFixed(1)+'px,'+(ccy+R*Math.sin(ab)).toFixed(1)+'px) scale('+(db===0?1:nsc)+')';bb.style.opacity=(open&&iv&&im.classList.contains('st-ready'))?1:0}
+      var bb=document.getElementById('st-bub');if(bb&&!m){if(items[0]&&bb.parentNode!==items[0].parentNode)items[0].parentNode.appendChild(bb);var db=iv?0:-1,ab=open&&stepU?Math.PI-db*(db>0?stepD:stepU)*Math.PI/180:Math.PI-db*step*Math.PI/180;var bOn=open&&iv&&im.classList.contains('st-ready'),bT='translate('+(ccx+R*Math.cos(ab)).toFixed(1)+'px,'+(ccy+R*Math.sin(ab)).toFixed(1)+'px) scale('+(db===0?1:nsc)+')';
+        /* 21 dec 11u51 (Glenn): the intro circle appears in its place and fades in; it no longer flies in across the screen */
+        if(bOn&&bb.dataset.on!=='1'){bb.style.transition='opacity .7s ease';bb.style.transform=bT;void bb.offsetWidth;bb.style.transition=''}else bb.style.transform=bT;
+        bb.dataset.on=bOn?'1':'0';bb.style.opacity=bOn?1:0}
       // the scrubber: a fine arc just left of the big photo, one dot per story, the current one white
       if(!m){var Ra=R+sz/2+40,ds=5.2*Math.PI/180,hN=(N-1)/2,a0=Math.PI-(hN+.8)*ds,a1=Math.PI+(hN+.8)*ds;/* 21 dec (Glenn): the dots stand still, first story on top; the light moves to the active dot, which grows */
         var P=function(a){return [ccx+Ra*Math.cos(a),ccy+Ra*Math.sin(a)]},p0=P(a0),p1=P(a1);
-        tr.setAttribute('d','M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+Ra+' '+Ra+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1));
-        var pa=P(Math.PI+(hN-(iv?0:cur))*ds),hl=Math.abs(p1[1]-p0[1])*.55;grad.setAttribute('y1',(pa[1]-hl).toFixed(1));grad.setAttribute('y2',(pa[1]+hl).toFixed(1));
-        dts.forEach(function(c,k){var p=P(Math.PI+(hN-k)*ds);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',k===cur&&!iv?7:3.5);c.classList.toggle('on',k===cur&&!iv);dhs[k].setAttribute('cx',p[0].toFixed(1));dhs[k].setAttribute('cy',p[1].toFixed(1))});sc.style.display=''}
+        var dd='M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A'+Ra+' '+Ra+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);tr.setAttribute('d',dd);trb.setAttribute('d',dd);
+        var hl=Math.abs(p1[1]-p0[1])*.55;
+        dts.forEach(function(c,k){var p=P(Math.PI+(hN-k)*ds);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.classList.toggle('on',k===cur&&!iv);dhs[k].setAttribute('cx',p[0].toFixed(1));dhs[k].setAttribute('cy',p[1].toFixed(1))});
+        /* 21 dec 11u52 (Glenn): the light and the big dot glide to the next story instead of jumping */
+        scG={P:P,hN:hN,ds:ds,hl:hl};scTo(iv?-1:cur);sc.style.display=''}
       else sc.style.display='none';
       hint.style.right=(m?18:40)+'px';hint.style.top=(pcy-sz/2-(m?84:104))+'px';hint.classList.remove('lo');
       // 10 dec (Glenn): on desktop the hint sits low, on the line of '2. sleep door de tijd', so the eye goes from 2 to 3; the arrow points up to the photo
@@ -3592,25 +3602,28 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
        - vertical scroll that starts on the photo while the scene is at least half in view = story by story (the page snaps into place); at the first or last story it is the page's;
        - everything else is the page's: a scroll that started elsewhere and drifts over the photo keeps scrolling the page.
        One gesture = one story: the momentum tail is swallowed; a pause (180 ms), a change of direction or a clearly new swipe starts a new gesture. */
-    var gw={own:0,t:0,s:0,acc:0,pk:0,mn:0,done:0};
+    var gw={own:0,t:0,s:0,acc:0,pk:0,mn:0,done:0,tm:0};
     function inPlace(){var r=im.getBoundingClientRect();return r.top>-innerHeight*.5&&r.top<innerHeight*.5}
     addEventListener('wheel',function(e){
       if(!open||cv||im.classList.contains('calc-on')||document.querySelector('.st-ov.on'))return;
       var dx=e.deltaX,dy=e.deltaY,k=e.deltaMode===1?33:e.deltaMode===2?innerHeight:1;dx*=k;dy*=k;
       var hz=Math.abs(dx)>Math.abs(dy)*1.2||(e.shiftKey&&!dx&&dy),d=hz?(dx||dy):dy,now=Date.now(),ad=Math.abs(d),sg=d>0?1:d<0?-1:0;if(!sg)return;
       var gap=now-gw.t;gw.t=now;
-      var fresh=gap>180||sg!==gw.s||(gw.done&&now-gw.done>450&&gw.mn<gw.pk*.7&&ad>gw.mn*1.6+2);
+      /* 21 dec 11u51 (Glenn: one scroll went two stories on): a new swipe inside a gesture only counts when the delta clearly rises above the lowest value of the tail since the step, never compared with the slow start of the swipe */
+      var fresh=gap>180||sg!==gw.s||(gw.done&&now-gw.done>400&&ad>gw.tm*1.6+4);
       if(fresh){gw.s=sg;gw.acc=0;gw.pk=gw.mn=ad;gw.done=0;
         var onScene=e.target.closest&&e.target.closest('#impact'),onPhoto=e.target.closest&&e.target.closest('.st-i');/* 21 dec (Glenn): on the photos it works both ways, also when the cursor sits between two photos or on the arc */if(!onPhoto&&onScene){var ai=items[cur],ar=ai&&ai.getBoundingClientRect();if(ar&&ar.width&&e.clientX>ar.left-140&&e.clientX<ar.right+40&&e.clientY>56&&e.clientY<innerHeight-90)onPhoto=ai}
         if(hz&&onScene)gw.own=2;
         else if(onPhoto)gw.own=1;
-        else gw.own=0}
-      else{gw.pk=Math.max(gw.pk,ad);gw.mn=Math.min(gw.mn,ad)}
+        else gw.own=0;
+        /* 21 dec (Glenn): no loop any more: past the last or before the first story the gesture belongs to the page */
+        if(gw.own&&(cur+sg<0||(!im.classList.contains('st-intro')&&cur+sg>=N)))gw.own=0}
+      else{gw.pk=Math.max(gw.pk,ad);gw.mn=Math.min(gw.mn,ad);if(gw.done)gw.tm=Math.min(gw.tm,ad)}
       if(!gw.own)return;
       e.preventDefault();e.stopPropagation();if(fresh&&window.btrSnapIm)btrSnapIm();
       if(gw.done)return;
       gw.acc+=d;if(Math.abs(gw.acc)<24)return;
-      gw.done=now;go((cur+sg+N)%N)},{passive:false,capture:true});
+      gw.done=now;gw.tm=ad;if(im.classList.contains('st-intro')&&sg>0){endIntro();lay();paint()}else go(cur+sg)},{passive:false,capture:true});
     // touch: swipe left opens the stories and goes on, swipe right goes back
     var sx=null,sy=0;im.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||im.classList.contains('calc-on')||!im.classList.contains('st-ready'))return;sx=e.clientX;sy=e.clientY},{passive:true});
     im.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
@@ -5983,7 +5996,8 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .fws-d .fw-dots{max-width:none}
 .hu-fw.fb.t1 .fws-s.a,.hu-fw.fb.t2 .fws-s.k{opacity:1;transform:none}
 .hu-fw.fb.t1 .fw-dots i.w,.hu-fw.fb.t1 .fw-dots i.k{background:rgba(245,245,247,.85)}
-.hu-fw.fb.t2 .fw-dots i.w{background:rgba(245,245,247,.32);transition-delay:0s}
+/* 21 dec 11u59 (Glenn): colour has a function: the 39 men stay white like '39%', the 1 or 2 who make it turn turquoise like '1 à 2%' */
+.hu-fw.fb.t2 .fw-dots i.w{background:rgba(245,245,247,.85);transition-delay:0s}
 .hu-fw.fb.t2 .fw-dots i.k{background:#55c7c7;transform:scale(1.2);transition-delay:.4s}
 .hu-fw.fb .hu-sb{position:absolute;top:clamp(18px,2vw,26px);right:clamp(18px,2vw,26px)}
 @media (prefers-reduced-motion:reduce){.fws-s{opacity:1;transform:none}}
@@ -6369,7 +6383,7 @@ html[data-nav="c"] .topnav .lang{background:rgba(27,35,46,.55);-webkit-backdrop-
 /* 21 dec 11u31: in C the bar is transparent, so a chapter lands at the very top: no strip of the previous chapter above it */
 html[data-nav="c"]{scroll-padding-top:0}html[data-nav="c"] .snap,html[data-nav="c"] .rk{scroll-margin-top:0}
 /* 21 dec 11u34 (Glenn): no pill behind the logo; the logo itself switches version with the background */
-.topnav .logo.full.lw{position:relative}.topnav .logo.full.lw img.lwm{transition:opacity .45s ease}.topnav .logo.full.lw img.lww{position:absolute;left:0;top:0;opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lww{opacity:1}
+.topnav .logo.full.lw{display:inline-grid;align-items:center}.topnav .logo.full.lw img.lwm{grid-area:1/1;transition:opacity .45s ease}.topnav .logo.full.lw img.lww{opacity:0}/* 21 dec 11u56: both versions share one grid cell, so the logo never shifts when it changes colour */html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lww{opacity:1}
 }
 </style>
 <script>
@@ -6561,16 +6575,16 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 .wyx-ln b{color:#f5f5f7;font-weight:700}.wyx-ln em{font-style:normal;color:#F1714D}
 .wyx-ln.t0{font-size:clamp(38px,calc(5*var(--vu,1vw)),84px);color:#f5f5f7;max-width:13em}
 .wyx-ln small{display:block;margin-top:14px;font:600 clamp(16px,calc(1.4*var(--vu,1vw)),21px)/1.4 Manrope,sans-serif;letter-spacing:0;color:rgba(245,245,247,.6)}
-.wyx-vs{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px);width:min(1100px,100%);margin-top:clamp(18px,4vh,44px)}
-.wyx-cy{flex:none;width:clamp(170px,17vw,240px);margin:0 clamp(100px,9vw,136px)}
-.wyx-gr{flex:1;min-width:0;max-width:760px}
+.wyx-vs{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,40px);width:min(1200px,100%);margin-top:clamp(18px,4vh,44px)}
+.wyx-cy{flex:none;width:clamp(130px,12vw,175px);margin:0 clamp(108px,8.5vw,128px)}/* 21 dec 11u54 (Glenn): smaller circle, the graph gets the room */
+.wyx-gr{flex:1;min-width:0;max-width:900px}
 .wyx svg{display:block;width:100%;height:auto;overflow:visible}
 .wyx .lb{font:700 13px Manrope,sans-serif;fill:rgba(245,245,247,.55)}
 .wyx .lb.on{fill:#f5f5f7}
 .wyx-gr .ax{font:600 12px Manrope,sans-serif;fill:#6f7a88}
 .wyx-gw{position:relative}.wyx-il{position:absolute;right:0;top:-8px;font:700 11px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7d8896}
-.wyx .cg{fill:rgba(245,245,247,.55);transition:opacity .3s}.wyx .lk{transition:opacity .8s ease;opacity:0}.wyx .lkt{font:700 13px Manrope,sans-serif;fill:#F1714D}.wyx-cy .lb{transition:opacity .6s ease,fill .3s}.wyx-cy .lb.s2{opacity:0}.wyx-cy svg.late .lb.s1{opacity:0}.wyx-cy svg.late .lb.s2{opacity:1}.wyx-cy .cd{transition:fill .3s}.wyx-cy svg,.wyx-gw svg{overflow:visible}.wyx-cy .lb image{opacity:.6;transition:opacity .4s}.wyx-cy .lb.on image{opacity:1}.wyx .hl{font:700 13px Manrope,sans-serif;fill:#9aa5b2;transition:opacity .4s}.wyx .tr{font:700 13px Manrope,sans-serif;fill:#F1714D;transition:opacity .4s}
-.wyx-ft{display:flex;align-items:center;justify-content:space-between;width:min(1100px,100%);margin-top:clamp(10px,2vh,20px);min-height:44px}
+.wyx .cg{fill:rgba(245,245,247,.55);transition:opacity .3s}.wyx .lk{transition:opacity .8s ease;opacity:0}.wyx .lkt{font:700 13px Manrope,sans-serif;fill:#F1714D}.wyx-cy .lb{transition:opacity .6s ease,fill .3s}.wyx-cy .lb.s2{opacity:0}.wyx-cy svg.late .lb.s1{opacity:0}.wyx-cy svg.late .lb.s2{opacity:1}.wyx-cy .cd{transition:fill .3s}.wyx-cy svg,.wyx-gw svg{overflow:visible}.wyx-cy .lb text{white-space:nowrap;font-size:16px}.wyx-cy .lb image{opacity:.6;transition:opacity .4s}.wyx-cy .lb.on image{opacity:1}.wyx .hl{font:700 13px Manrope,sans-serif;fill:#9aa5b2;transition:opacity .4s}.wyx .tr{font:700 13px Manrope,sans-serif;fill:#F1714D;transition:opacity .4s}
+.wyx-ft{position:relative;display:flex;align-items:center;justify-content:center;width:min(1200px,100%);margin-top:clamp(36px,5.5vh,60px);min-height:44px}.wyx-ft .wyx-hb{position:absolute;right:0;top:50%;transform:translateY(-50%)}/* 21 dec 11u54 (Glenn): controls centred under the whole animation, with air above */
 .wyx-ctl{display:flex;align-items:center;gap:8px}
 .wyx-pg{display:flex;align-items:center;gap:2px;height:44px;padding:0 12px;border-radius:99px;background:rgba(245,245,247,.12)}
 .wyx-pg button{border:0;background:none;padding:0 4px;height:44px;display:flex;align-items:center;cursor:pointer}
@@ -6691,8 +6705,8 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var R=82,CX=110,CY=110;
  /* 21 dec 11u35 (Glenn): no emoji — our own mascot, one figure that feels different each time, in front of each label */
  var LP=[[CX,CY-R-16,'middle'],[CX+R+16,CY+4,"start"],[CX,CY+R+24,'middle'],[CX-R-16,CY+4,"end"]];
- function lbl(set,cls){return set.map(function(it,k){var q=LP[k];return '<g class="lb '+cls+'" data-p="'+k+'" data-x="'+q[0]+'" data-a="'+q[2]+'"><image href="/img/masc/'+it[0]+'.png" width="30" height="30" y="'+(q[1]-21)+'" x="'+q[0]+'"/><text x="'+q[0]+'" y="'+q[1]+'" text-anchor="start">'+it[1]+'</text></g>'}).join('')}
- function placeLb(){[].forEach.call(wx.querySelectorAll('.wyx-cy g.lb'),function(g){var t=g.querySelector('text'),im=g.querySelector('image'),w=t.getComputedTextLength();if(!w)return;var x=+g.dataset.x,tw=30+5+w,l=g.dataset.a==='middle'?x-tw/2:g.dataset.a==='end'?x-tw:x;im.setAttribute('x',l.toFixed(1));t.setAttribute('x',(l+35).toFixed(1))})}
+ function lbl(set,cls){return set.map(function(it,k){var q=LP[k];return '<g class="lb '+cls+'" data-p="'+k+'" data-x="'+q[0]+'" data-a="'+q[2]+'"><image href="/img/masc/'+it[0]+'.png" width="34" height="34" y="'+(q[1]-24)+'" x="'+q[0]+'"/><text x="'+q[0]+'" y="'+q[1]+'" text-anchor="start">'+it[1]+'</text></g>'}).join('')}
+ function placeLb(){[].forEach.call(wx.querySelectorAll('.wyx-cy g.lb'),function(g){var t=g.querySelector('text'),im=g.querySelector('image'),w=t.getComputedTextLength();if(!w)return;var x=+g.dataset.x,tw=34+6+w,l=g.dataset.a==='middle'?x-tw/2:g.dataset.a==='end'?x-tw:x;im.setAttribute('x',l.toFixed(1));t.setAttribute('x',(l+40).toFixed(1))})}
  var cyc='<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="rgba(245,245,247,.16)" stroke-width="2"/>'+lbl(T.cy,'s1')+lbl(T.cy2,'s2')+
   '<circle class="cd" r="9" fill="#E8C547"/></svg>';
  var N=T.st.length;

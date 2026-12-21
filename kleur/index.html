@@ -6408,9 +6408,9 @@ html[data-nv="d"] .topnav .cta:hover{background:#55C7C7!important;color:#1B232E!
 }
 /* 18u07: content under the icon too: the whole logo fades */
 html[data-nav="c"][data-lgi="1"] .topnav .logo.full.lw img{opacity:0!important}
-/* 21 dec 18u11 (Glenn): EN is a round button, exactly as tall as the menu capsule; 18u21: every button on the site is 44 px, the menu too */
-@media (min-width:761px){html[data-nav="c"] .topnav .links{height:44px;box-sizing:border-box}html[data-nav="c"] .topnav a.cta{height:44px!important;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;align-items:center}}
-@media (min-width:761px){html[data-nav="c"] .topnav .lang{width:44px!important;height:44px!important;min-width:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:50%!important;align-self:center;transition:background-color .25s,color .25s}
+/* 21 dec 18u38 (Glenn): the menu keeps its own size (capsule and button on the right as they were); EN is a circle as tall as one menu item */
+
+@media (min-width:761px){html[data-nav="c"] .topnav .lang{width:var(--itemh,32px)!important;height:var(--itemh,32px)!important;min-width:0!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:50%!important;align-self:center;transition:background-color .25s,color .25s}
 html[data-nav="c"] .topnav .lang:hover{background:rgba(245,245,247,.18)!important;color:#fff!important}
 html[data-nav="c"] .topnav .links a:not(.on):hover{color:#fff!important}
 .topnav a.brand{transition:opacity .25s}.topnav a.brand:hover{opacity:.78}}
@@ -6454,6 +6454,7 @@ html[data-nav="c"] .topnav .links a:not(.on):hover{color:#fff!important}
  sw2.innerHTML='<button type="button" data-v="c">Menu C</button><button type="button" data-v="d">Menu D</button>';/* 21 dec 18u11 (Glenn): menu D is chosen; the switch is gone */
  function setNv(v){if(v==='d')H.dataset.nv='d';else delete H.dataset.nv;[].forEach.call(sw2.children,function(b){b.classList.toggle('on',b.dataset.v===v)});requestAnimationFrame(function(){measure();upd()})}
  try{localStorage.removeItem('btr-nv')}catch(e){}setNv('d');
+ function ih(){var a=links.querySelector('a');if(a&&a.offsetHeight)H.style.setProperty('--itemh',a.offsetHeight+'px')}ih();addEventListener('resize',ih);if(document.fonts)document.fonts.ready.then(ih);
  sw2.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setNv(b.dataset.v)});
  addEventListener('scroll',upd,{passive:true});new MutationObserver(function(rs){if(rs.some(function(r){return r.target.tagName==='A'&&r.target.parentNode===links}))upd()}).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',function(){measure();upd()});addEventListener('load',function(){measure();upd()});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();upd()});

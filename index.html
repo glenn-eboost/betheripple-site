@@ -1766,7 +1766,7 @@ button svg,button i,button img{pointer-events:none}
 @keyframes stIn{to{opacity:1;transform:none}}
 .st-top{padding-top:9%}
 .st-bot{padding:0 13% 10%;display:flex;flex-direction:column;align-items:center}
-.st-lab{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:rgba(20,26,34,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(245,245,247,.18);font:600 15px/1.25 Manrope,sans-serif;color:#E6EAEE}
+.st-lab{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:rgba(20,26,34,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;/* 21 dec 12u20 (Glenn): filled, no outline */font:600 15px/1.25 Manrope,sans-serif;color:#E6EAEE}
 .st-lab i{width:9px;height:9px;border-radius:50%;flex:none}
 .st-line{margin:0;font:700 clamp(26px,calc(2.3*var(--vu)),36px)/1.12 Outfit,sans-serif;letter-spacing:-.025em;color:#fff;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .st-sub{margin:10px 0 0;font:600 clamp(17px,calc(1.35*var(--vu)),20px)/1.35 Outfit,sans-serif;color:rgba(245,245,247,.78);text-wrap:balance}
@@ -3548,7 +3548,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     // 11 dec (Glenn): entering the stories, first one big line (no photo); after ~2 s it hands over to the first story by itself
     // 11 dec 16u30 (Glenn): the intro sits right inside the photo circle: a bubble in place of the first photo
     var bub=document.getElementById('st-bub');function bubAt(){var it=items[cur];if(!bub||!it)return;var op=bub.offsetParent||im,o=op.getBoundingClientRect(),r=it.getBoundingClientRect();if(!r.width)return;bub.style.left=(r.left-o.left)+'px';bub.style.top=(r.top-o.top)+'px';bub.style.width=r.width+'px';bub.style.height=r.height+'px';bub.style.fontSize=Math.round(r.width*.085)+'px'}
-    var inT=0,afT=0;function intro(){if(M())return;im.classList.add('st-intro');clearTimeout(inT)}/* 21 dec 12u11 (Glenn): the green circle is the first item of the stories; nothing moves on by itself */
+    var inT=0,afT=0;function intro(){if(M())return;im.classList.add('st-intro');clearTimeout(inT);inT=setTimeout(function(){if(im.classList.contains('st-intro')&&open&&!cv){endIntro();lay();paint()}},3200)}/* 21 dec 12u20 (Glenn): after ± 3 s the green circle moves on to the first story, the same way scrolling does *//* 21 dec 12u11 (Glenn): the green circle is the first item of the stories; nothing moves on by itself */
     function reIntro(){if(M())return;im.classList.remove('st-after');im.classList.add('st-intro');lay();paint()}
     function endIntro(){clearTimeout(inT);if(!im.classList.contains('st-intro'))return;im.classList.remove('st-intro');im.classList.add('st-after');clearTimeout(afT);afT=setTimeout(function(){im.classList.remove('st-after')},1400)}
     function shut(){setCv(false);endIntro();if(!open)return;open=false;im.classList.remove('st-on');lay();paint()}
@@ -5059,7 +5059,7 @@ html[data-rs="a"] .rs-ppl{display:none}
  if(window.btrHuText)btrHuText('n');
  function setHR(v){H.dataset.hr=v;[].forEach.call(document.querySelectorAll('.vab[data-k="hr"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-hr',v)}catch(e){}}
  function setWY(v){H.dataset.wy=v;[].forEach.call(document.querySelectorAll('.vab[data-k="wy"] button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-wy',v)}catch(e){}}
- setHR(pick('hr',['a','b','c'],'a'));setWY('a');/* 14 dec 17u08 (Glenn): willpower = version A, B and C are gone */
+ setHR('b');/* 21 dec 12u21 (Glenn): hiring = version B */setWY('a');/* 14 dec 17u08 (Glenn): willpower = version A, B and C are gone */
  [].forEach.call(document.querySelectorAll('.vab[data-k="wy"]'),function(v){v.style.display='none'});
  // 2 · the people's recovery, before "You invest in results"
  var res=document.querySelector('.ap-res');
@@ -6648,7 +6648,7 @@ html:not([data-mx="x"]) .hrx{display:none}
 .hrx-st:nth-child(1){height:52%;transition-delay:3.4s;opacity:.7}.hrx-st:nth-child(2){height:76%;transition-delay:3.7s;opacity:.85}.hrx-st:nth-child(3){height:100%;transition-delay:4s}
 .hrx-sl{display:flex;gap:clamp(10px,1.4vw,18px);justify-content:center}
 .hrx-sl span{width:clamp(56px,5.4vw,84px);font:600 clamp(12px,.95vw,14px)/1.25 Manrope,sans-serif;color:#c9d0d8;margin-top:10px;opacity:0;transition:opacity .6s ease 4.3s}
-.hrx.on .hrx-k{opacity:1}.hrx.on .hrx-b,.hrx.on .hrx-st{transform:none}.hrx.on .hrx-b.sm{box-shadow:0 0 18px 2px rgba(232,197,71,.45)}
+.hrx.on .hrx-k{opacity:1}.hrx.on .hrx-b,.hrx.on .hrx-st{transform:none}.hrx.on .hrx-b.sm{box-shadow:none}/* 21 dec 12u21 (Glenn): no glow */
 .hrx.on .hrx-f .hrx-ar{opacity:1;transform:none}
 .hrx.on .hrx-p svg{transform:none;opacity:1}.hrx.on .hrx-ch,.hrx.on .hrx-sl span{opacity:1}
 @media (max-width:760px){.hrx{--h:200px;grid-template-columns:1fr;row-gap:28px}.hrx-f{display:none}}
@@ -6665,6 +6665,8 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
 /* 21 dec 12u13 (Glenn: think like a marketer and designer): one accent per title. The set-up line is soft white, the people in it turquoise, the punch line full white */
 .hu-h:has(.tq),.hr-h:has(.tq),.hu-h:has(.tq) span,.hr-h:has(.tq) span{color:#f5f5f7!important}/* 12u18 reset: no grey; white, with the people as the one turquoise accent */
 .hu-h .tq,.hr-h em.tq{color:#55C7C7;font-style:normal;display:inline;font-size:inherit;font-weight:inherit;letter-spacing:inherit;margin:0}
+/* 21 dec 12u21 (Glenn): hiring version B chosen, the A/B/C switch is gone */
+.vab[data-k="hr"]{display:none!important}
 </style>
 <script>
 (function(){var hire=document.getElementById('hire'),hu=document.getElementById('human'),oc=document.getElementById('orgcta');if(!hire||!hu)return;

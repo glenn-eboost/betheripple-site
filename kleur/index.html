@@ -5356,12 +5356,14 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
 }
 @media (prefers-reduced-motion:reduce){.rsb-s,.rsb-s .dr,.rsb-s .pp,.rsb-s .fd,.rsb-s .tv{transition:none}}
 /* 14 dec 19u11 (Glenn): research 2 as a story: bullet, then its animation; each method is successful for its own group */
-.rsb-s.on .sg{animation:sgout .5s ease 7.6s forwards}@keyframes sgout{to{opacity:0}}
+.rsb-s.on .sg{animation:sgout .5s ease 9.2s forwards}@keyframes sgout{to{opacity:0}}
 .rsb-s .mt-c li{opacity:0}
-.rsb-s.on .mt-c li:nth-child(1){animation:rb1 11s linear forwards}.rsb-s.on .mt-c li:nth-child(2){animation:rb2 11s linear forwards}.rsb-s.on .mt-c li:nth-child(3){animation:rb3 11s linear forwards}
-@keyframes rb1{0%{opacity:0}3%{opacity:1}17%{opacity:1}20%{opacity:.38}100%{opacity:.38}}
-@keyframes rb2{0%,17%{opacity:0}20%{opacity:1}39%{opacity:1}42%{opacity:.38}100%{opacity:.38}}
-@keyframes rb3{0%,39%{opacity:0}42%{opacity:1}100%{opacity:1}}
+.rsb-s.on .mt-c li:nth-child(1){animation:rb1 13s linear forwards}.rsb-s.on .mt-c li:nth-child(2){animation:rb2 13s linear forwards}.rsb-s.on .mt-c li:nth-child(3){animation:rb3 13s linear forwards}
+/* 22 dec 17u58 (Glenn): numbered 1, 2, 3; sentence first, then the animation that explains it */
+.rsb-s .mt-c{counter-reset:mc}.rsb-s .mt-c li{counter-increment:mc;padding-left:34px}.rsb-s .mt-c li:before{content:counter(mc);left:0;top:.12em;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font:700 12px Outfit,sans-serif;color:#1b232e}
+@keyframes rb1{0%{opacity:0}2%{opacity:1}19%{opacity:1}21%{opacity:.38}100%{opacity:.38}}
+@keyframes rb2{0%,19%{opacity:0}21%{opacity:1}45%{opacity:1}47%{opacity:.38}100%{opacity:.38}}
+@keyframes rb3{0%,45%{opacity:0}47%{opacity:1}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.rsb-s .mt-c li{opacity:1;animation:none!important}}
 /* 14 dec 19u11 (Glenn, creative variant B): the four studies as quarters of one circle; the circle turns a quarter per step; the navigation is the hub */
 .rsb-st>.rsl-v{position:absolute;top:calc(var(--nav,64px) + 14px);right:var(--pad,6vw);z-index:5}
@@ -5384,18 +5386,18 @@ html[data-rsl="b"] .rsb-s.on,html[data-rsl="b"] .rsb-s.pre{transform:none}
 (function(){var rs=document.getElementById('research');if(!rs)return;var NL=/^nl/.test(document.documentElement.lang);
  function build(){var inn=rs.querySelector('.ap-in');if(!inn||rs.querySelector('.rsb'))return !!inn;
   var C=['#55C7C7','#8AD26B','#B9DD37','#E8C62E','#F3A23C','#F1714D','#DC4C63','#AE3F74','#7E5B93','#3D5D72'];
-  var T=NL?{h:'Drie jaar R&amp;D.<br><span>Eén vernieuwende aanpak.</span>',n:['Mensen','Methodes','Hun leven','Data'],
-    s:[['Onderzoek 1 · mensen','Wat doen mensen die blijvend stoppen anders?','We brachten hun bewuste en onbewuste proces in kaart. Zo vonden we tien bouwstenen.'],
-       ['Onderzoek 2 · stopmethodes','<i class="l1" style="font-style:normal">Het beste uit elke methode.</i><br><span>Eén nieuw programma.</span>',['We onderzochten de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes.','We zochten de patronen die tot succes leiden.','We brachten ze samen in één nieuw programma.'],['Elke methode werkt goed voor een bepaalde groep mensen. Nooit voor iedereen.','Elke methode spreekt ook andere mensen aan.','Samen in één programma bereiken we meer mensen.'],['We onderzochten de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes.','Elke methode is sterk op enkele bouwstenen. En succesvol voor een eigen groep mensen.','Samen in één programma: sterk op alle tien. Succesvol voor meer mensen.']],
+  var T=NL?{h:'Drie jaar R&amp;D.<br><span>Eén vernieuwende aanpak.</span>',n:['Mensen','Stopmethodes','Hun leven','Data'],
+    s:[['Onderzoek 1 · mensen','Wat doen mensen die <span>duurzaam stoppen</span> anders?','Ze gingen, bewust of onbewust, door een proces van maanden tot jaren. Wij brachten het in kaart.'],
+       ['Onderzoek 2 · stopmethodes','<i class="l1" style="font-style:normal">Het beste uit elke methode.</i><br><span>Eén nieuw programma.</span>',['We onderzochten de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes.','We zochten de patronen die tot succes leiden.','We brachten ze samen in één nieuw programma.'],['Elke methode werkt goed voor een bepaalde groep mensen. Nooit voor iedereen.','Elke methode spreekt ook andere mensen aan.','Samen in één programma bereiken we meer mensen.'],['We bestudeerden de meest doeltreffende stopmethodes.','Elke methode werkt voor een eigen groep mensen.','Samen in één programma bereiken we meer mensen.']],
        ['Onderzoek 3 · hun leven','Wat speelt mee als iemand stopt?','We brengen de factoren in kaart die ertoe doen in het stopproces: momenten, stress, gewoontes, omgeving. Zo herkennen we patronen.'],
        ['Onderzoek 4 · data','Elke deelnemer maakt het programma beter.',['We koppelen elk profiel aan de stukjes van het programma die het doorloopt.','Zo zien we welke stukjes tot succes leiden, en voor wie.','Wat beter kan, passen we aan. Telkens opnieuw.']]],
     v1:['psychologisch proces','nicotine'],b:['Overtuigingen','Motivatie','Emotieregulatie','Gewoontes','Verslaving','Faalangst','Identiteit','Omgeving','Leiderschap','Schijnvoordelen'],
     day:[['07:30','koffie'],['10:00','stress'],['12:45','na het eten'],['15:30','pauze'],['17:30','file'],['21:00','ontspannen']],
     d:['Deelnemers','Patronen','Leren','Beter programma'],gp:['Een groeipad','maanden tot jaren','Ik stop.'],rc:['Methode A','Methode B','Methode X','Samen: meer mensen bereikt'],rp:'Opnieuw afspelen',pp:['werkt voor deze groep','succesvol voor meer mensen'],ok:'succesvol voor deze groep',
     m:['Methode A','Methode B','Methode X'],np:['Nieuw','programma'],all:'sterk op alle 10 bouwstenen',ill:'Illustratief'}
-   :{h:'Three years of R&amp;D.<br><span>One new approach.</span>',n:['People','Methods','Their life','Data'],
-    s:[['Research 1 · people','What do people who quit for good do differently?','We mapped their conscious and unconscious process. That gave us ten building blocks.'],
-       ['Research 2 · quit methods','<i class="l1" style="font-style:normal">The best of every method.</i><br><span>One new programme.</span>',['We studied the most effective, scientifically backed quit methods.','We looked for the patterns that lead to success.','We brought them together in one new programme.'],['Every method works well for a certain group of people. Never for everyone.','Each method also appeals to different people.','Together in one programme we reach more people.'],['We studied the most effective, scientifically backed quit methods.','Every method is strong on a few building blocks. And successful for its own group of people.','Together in one programme: strong on all ten. Successful for more people.']],
+   :{h:'Three years of R&amp;D.<br><span>One new approach.</span>',n:['People','Quit methods','Their life','Data'],
+    s:[['Research 1 · people','What do people who <span>quit for good</span> do differently?','Consciously or not, they went through a process of months to years. We mapped it.'],
+       ['Research 2 · quit methods','<i class="l1" style="font-style:normal">The best of every method.</i><br><span>One new programme.</span>',['We studied the most effective, scientifically backed quit methods.','We looked for the patterns that lead to success.','We brought them together in one new programme.'],['Every method works well for a certain group of people. Never for everyone.','Each method also appeals to different people.','Together in one programme we reach more people.'],['We studied the most effective quit methods.','Each method works for its own group of people.','Together in one programme we reach more people.']],
        ['Research 3 · their life','What plays a part when someone quits?','We map the factors that matter in quitting: moments, stress, habits, surroundings. That is how we recognise patterns.'],
        ['Research 4 · data','Every participant makes the programme better.',['We link every profile to the pieces of the programme it goes through.','That shows which pieces lead to success, and for whom.','What can be better, we adjust. Again and again.']]],
     v1:['psychological process','nicotine'],b:['Beliefs','Motivation','Emotion regulation','Habits','Addiction','Fear of failure','Identity','Surroundings','Leadership','False benefits'],
@@ -5447,6 +5449,9 @@ html[data-rsl="b"] .rsb-s.on,html[data-rsl="b"] .rsb-s.pre{transform:none}
       h+='<g class="pp" style="transition-delay:'+(2.2+r*.45+k*.06).toFixed(2)+'s"><g class="pt" style="--dx:'+(tx-x).toFixed(1)+'px;--dy:'+(ty-yy).toFixed(1)+'px;transition-delay:'+(7.8+r*.5+k*.08).toFixed(2)+'s">'+man(x,yy,GC[r])+'</g></g>'}
       h+='<text class="fd sg" style="transition-delay:'+(2.6+r*.45).toFixed(2)+'s;font:700 12px Manrope,sans-serif" x="110" y="'+(y-50)+'" fill="'+GC[r]+'">✓ '+T.ok+'</text>'});
     h+='<text class="fd" style="transition-delay:9.6s;font:700 14px Manrope,sans-serif" x="'+cx+'" y="'+(cy+R+86)+'" text-anchor="middle" fill="#f5f5f7">'+T.pp[1]+'</text>';
+    /* 22 dec 17u58 (Glenn): in step with the sentences: rows after sentence 1, groups after sentence 2, the merge after sentence 3; no building blocks yet */
+    h=h.replace(/<text class="fd"[^>]*>[^<]*(?:bouwstenen|building blocks)<\/text>/,'');
+    h=h.replace(/transition-delay:([0-9.]+)s/g,function(m,v){v=+v;var n=v<1.5?v+.9:v<4.1?v+1.4:v<7.6?v+2.4:v+1.6;return 'transition-delay:'+n.toFixed(2)+'s'});
     return h+'</svg>'}
   function v3(){var x0=20,x1=500,y=230,hx=function(t){var p=t.split(':');return x0+(x1-x0)*((+p[0]+p[1]/60)-6)/18};
     var h='<svg viewBox="0 0 520 380" aria-hidden="true"><line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="rgba(245,245,247,.18)" stroke-width="2"/><line class="dr" pathLength="1" x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="rgba(245,245,247,.62)" stroke-width="3"/>';
@@ -5499,11 +5504,11 @@ html[data-rsl="b"] .rsb-s.on,html[data-rsl="b"] .rsb-s.pre{transform:none}
   var onT=0;function show(i){if(i===cur)return;cur=i;if(dial)dial(i);clearTimeout(onT);S.forEach(function(s,k){s.classList.remove('on');s.classList.toggle('pre',k===i);s.classList.toggle('past',k<i)});onT=setTimeout(function(){S[i].classList.add('on');if(i===0)gpRun(S[0]);if(i===1)rcRun(S[1])},1100);N.forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});d.querySelector('.rsb-st').style.setProperty('--rx',['72%','66%','62%','70%'][i])}
   /* 11 dec 18u53 (Glenn): every animation can be played again */
   d.querySelector('.rsb-rp').addEventListener('click',function(){apUser=true;var a=S[cur];clearTimeout(onT);a.classList.remove('on','gp','gpk');a.classList.add('pre');void a.offsetWidth;onT=setTimeout(function(){a.classList.add('on');if(cur===0)gpRun(a);if(cur===1)rcRun(a)},350)});
-  var tk=0;function up(){tk=0;if(!rs.classList.contains('rb')||innerWidth<761)return;var r=d.getBoundingClientRect(),run=r.height-innerHeight;if(run<=0)return;var p=Math.max(0,Math.min(.999,-r.top/run));show(Math.floor(p*4))}
+  var tk=0;function up(){tk=0;return;/* 22 dec 17u57 (Glenn): scrolling no longer switches the four */if(!rs.classList.contains('rb')||innerWidth<761)return;var r=d.getBoundingClientRect(),run=r.height-innerHeight;if(run<=0)return;var p=Math.max(0,Math.min(.999,-r.top/run));show(Math.floor(p*4))}
   addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);
   N.forEach(function(b,i){b.addEventListener('click',function(){apUser=true;show(i)})});
   /* the four studies play by themselves while in view; a click on a tab hands control to the visitor */
-  var apUser=false,apVis=false,apT=0,DW=[11000,12000,9000,9000];function apNext(){clearTimeout(apT);if(apUser||!apVis)return;apT=setTimeout(function(){if(apUser||!apVis)return;if(cur<3){show(cur+1);apNext()}},DW[cur])}
+  var apUser=true/* 22 dec 17u57 (Glenn): no autoplay, people click */,apVis=false,apT=0,DW=[11000,12000,9000,9000];function apNext(){clearTimeout(apT);if(apUser||!apVis)return;apT=setTimeout(function(){if(apUser||!apVis)return;if(cur<3){show(cur+1);apNext()}},DW[cur])}
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){apVis=es[0].isIntersecting;if(apVis)apNext();else clearTimeout(apT)},{threshold:.6}).observe(d.querySelector('.rsb-st'));
   function setV(v){rs.classList.toggle('rb',v==='b');[].forEach.call(rs.querySelectorAll('.rsb-ab button'),function(x){x.classList.toggle('on',x.dataset.v===v)});try{localStorage.setItem('btr-rs',v)}catch(e){}up()}
   rs.addEventListener('click',function(e){var b=e.target.closest('.rsb-ab button');if(b)setV(b.dataset.v)});
@@ -7329,7 +7334,7 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */
 (function(){
  var T1=['#top h1','#msl h2','#hire .hr-h','#calc h2','#challenge h2.line','#ripple .rp-h','#behind h2:not(.hl-h)'];
- var T2=['#people .big2','.imc-h','#human .hu-h','#hire .wy-h','#challenge .hl-h','#behind .hl-h','#vision .vs-h','#vision .vs-h2','#research .ap-h','#research .rsb-h','#research .rsb-st h3','.ap-h2','.u2-t','#results .res-h','#nextstep .nx-h','#qa .qa-h','#ripple .rp-h2','#partners h2','#wyx .wyx-ln'];
+ var T2=['#people .big2','.imc-h','#human .hu-h','#hire .wy-h','#challenge .hl-h','#behind .hl-h','#vision .vs-h','#vision .vs-h2','#research .ap-h','#research .rsb-h','.ap-h2','.u2-t','#results .res-h','#nextstep .nx-h','#qa .qa-h','#ripple .rp-h2','#partners h2','#wyx .wyx-ln'];
  function cl(a,v,b){return Math.max(a,Math.min(b,v))}
  function eff(e){var z=1;while(e&&e.nodeType===1){if(!e.style.zoom||e.hasAttribute('data-comp')){var v=parseFloat(getComputedStyle(e).zoom);if(v&&v!==1)z*=v}e=e.parentElement}return z}
  function size(){if(innerWidth<761)return;var vw=innerWidth/100,vh=innerHeight/100;
@@ -7402,6 +7407,14 @@ addEventListener('load',later);addEventListener('resize',later)})();
 .rsl-v{display:none!important}
 .rsb-nav button:not(#z){padding:0 14px 0 4px!important;gap:8px}
 .rsb-nav button:not(#z) i{width:24px;height:24px;font-size:12px;flex:none}</style>
+<style>/* 22 dec 17u57 (Glenn): research calmer, with structure: section title > step title > the sentence that matters; more room under the buttons, and the light fades before the edge */
+@media (min-width:761px){
+#research .rsb-st h3:not(#z){font-size:clamp(22px,min(2.15vw,3.4vh),34px);line-height:1.12;margin-top:12px}
+#research .rsb-tx p:not(#z){color:#f5f5f7;font:500 clamp(18px,min(1.5vw,2.4vh),24px)/1.45 Manrope,sans-serif;margin-top:18px;max-width:22em}
+#research .rsb-tx li:not(#z){font-size:clamp(16px,min(1.3vw,2.1vh),20px)}
+#research .rsb-st:not(#z){padding-bottom:clamp(56px,10vh,112px)}
+}
+#research .rsb-st::before{-webkit-mask:linear-gradient(#000 55%,transparent 96%);mask:linear-gradient(#000 55%,transparent 96%)}</style>
 <!--/TYP-->
 
 <style id="kp-live"></style>

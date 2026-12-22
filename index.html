@@ -2936,7 +2936,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       o.paint(st.beat,st.playing&&!calm?st.el:1e9);
     }
     /* 14 dec 18u27 (Glenn): paused stays paused, also when you pick another dot: that step plays its own animation once and then waits */
-    function go(k){st.beat=k;st.t0=performance.now();st.el=0;st.playing=true;st.once=st.held;o.enter&&o.enter(k);paint()}
+    function go(k){var same=k===st.beat;st.beat=k;st.t0=performance.now();st.el=0;st.playing=true;st.once=st.held;o.enter&&o.enter(k);if(same&&o.replay)o.replay(k);paint()}
     /* 11 dec 19u07 (Glenn): stepping with the arrows or the dots plays the step's animation, it never jumps to the end state */
     var arw=window.btrArrows?btrArrows(pp.closest('.hl-ctrl'),pp.parentNode,function(){if(st.beat>0){go(st.beat-1)}},function(){if(st.beat<L){go(st.beat+1)}}):null;
     sg.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.classList.contains('gl')){go(+b.dataset.s);return}go(bs.indexOf(b))};
@@ -3724,7 +3724,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         ['4 · Vrij zijn','Zonder sigaret is nog niet zonder stress.','De pauzes verdwijnen. De drang blijft, en met haperende focus ook het productiviteitsverlies.'],
         ['5 · Impact','De grootste kost zie je niet op de factuur.','Uren tijdens het werk wegen het zwaarst.','Potentiële winst wordt nooit gemeten.']],
       c:[null,[[5.0,'Op 100 rokers <b>willen er 39 stoppen</b>.'],[9.2,'<b>Vijf drempels</b> houden de meesten weg.'],[19.2,'Uiteindelijk <b>nemen er 12 deel</b>.']],
-        [[0.6,'<b>12 starten</b> een reeks van 8 sessies, over 14 weken.'],[3.2,'Onderweg <b>haken er 5 af</b>.'],[12.0,'Van de 7 die afronden, is <b>de helft gestopt</b>: 3,5 op 100.'],[15.6,'Wie afhaakt of nog rookt, <b>staat er alleen voor</b>.']],
+        [[0.6,'<b>12 starten</b> een reeks van 8 sessies, over 14 weken.'],[3.2,'Onderweg <b>haken er 5 af</b>.'],[7.4,'Om de twee weken een sessie. Het meeste herval valt <b>in de eerste twee weken</b> na de stopdag.'],[12.0,'Van de 7 die afronden, is <b>de helft gestopt</b>: 3,5 op 100.'],[15.6,'Wie afhaakt of nog rookt, <b>staat er alleen voor</b>.']],
         [[1.0,'Aan het einde van de reeks: het <b>mooie cijfer</b>. 50% van wie afrondt, is gestopt.'],[5.2,'Daarna stopt de begeleiding. Hooguit <b>opvolgsessies, als ze zelf komen</b>.'],[9.6,'Na een jaar is nog <b>1 op 5 van wie afrondde</b> gestopt: 1,4 op 100 rokers.']],
         [[0.6,'Stress, spanning en verveling <b>blijven</b>.'],[3.4,'Blijft de drang, dan zoekt die een <b>andere uitweg</b>: eten, suiker, slecht slapen.'],[8.0,'Daarom maken <b>opvolging en bijsturen</b> het verschil.']],
         [[0.6,'Het hele traject: van <b>100 rokers naar 1,4</b> die na een jaar gestopt zijn.'],[4.6,'De begeleiding <b>zie je op de factuur</b>. De uren tijdens het werk <b>zie je niet</b>.'],[10.6,'En het rendement? <b>Dat meet niemand.</b>'],[15.4,'Meet de ROI op <b>minstens 1 jaar</b>, liefst op 3.']]],
@@ -3734,6 +3734,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
           {n:'7',t:'maken de reeks af',l:3,p:'Van wie start, volgt 58% de meeste sessies van een groepsprogramma van 8 sessies.',calc:[['12','nemen deel'],['× 58%','volgen de meeste sessies'],['= 7','per 100 rokers']],m:[['Gemeten bij','wie startte'],['Wanneer','tijdens de reeks'],['Hoe','aanwezigheid geteld'],['Waar','Verenigde Staten, op het werk en in ziekenhuizen']],note:'Een infosessie vooraf, waarna vaak de helft afhaakt, tellen we niet mee.',src:['Groepsprogramma op het werk en in ziekenhuizen, VS (2012)']},
           {n:'3,5',t:'gestopt na de reeks',l:4,p:'De helft van wie het volledige traject afrondt, is aan het einde gestopt.',calc:[['7','maken de reeks af'],['× 50%','gestopt aan het einde'],['= 3,5','per 100 rokers']],m:[['Gemeten bij','de 12.530 mensen die het volledige traject afrondden, 2007-2023'],['Wanneer','einde begeleiding, na ± 3 maanden'],['Hoe','telefonisch, zelf gemeld'],['Waar','België, Tabakstop']],pts:[['50%','van wie afrondt'],['29%','van wie startte']],note:'Let op de basis: 50% geldt voor wie afrondt. Op wie startte is dat 3,5 van 12, of 29%. Groepsbegeleiding haalde in 2011 43% aan het einde.',src:['Stichting tegen Kanker, 20 jaar Tabakstop','Tabakstop, integratierapport 2011 (43%)']},
           {n:'1,4',t:'nog gestopt na een jaar',l:5,p:'Van wie het traject afrondt, is na een jaar nog 1 op 5 gestopt. Van wie aan het einde gestopt was, hervallen er 6 op 10 binnen het jaar, de meesten in de eerste maanden.',calc:[['7','maken de reeks af'],['× 20%','na een jaar nog gestopt'],['= 1,4','per 100 rokers']],m:[['Gemeten bij','wie het volledige traject afrondde'],['Wanneer','1 jaar na de begeleiding'],['Hoe','nagebeld, zelf gemeld'],['Waar','België, Tabakstop']],pts:[['50%','einde begeleiding'],['22%','na 6 maanden'],['20%','na 1 jaar']],note:'Hoe wie niet bereikt werd, meetelt, staat niet vermeld. Met de oudere cijfers van 2011 (16%) is het 1,1 op 100.',src:['Stichting tegen Kanker, 20 jaar Tabakstop','Tabakstop, integratierapport 2011 (16%)']},
+          {n:'2 wk',t:'Tussen de sessies',l:-2,p:'Een reeks van 8 sessies over 14 weken: gemiddeld één sessie om de twee weken. Van wie probeert te stoppen, hervalt 60 tot 70% al binnen twee weken na de stopdag. In een studie bleven meer mensen gestopt wanneer de sessies in die eerste weken dichter op elkaar lagen.',pts:[['60 à 70%','hervalt binnen 2 weken'],['1 op 2 weken','een sessie in een reeks']],src:['Hughes, Keely &amp; Naud, Addiction 2004','Studie met extra sessies in de eerste twee weken (PMC3337538)','Aanbod groepsbegeleiding in België: 8 sessies over 14 weken']},
           {n:'',t:'Stress en focus',l:-1,p:'Bij het stoppen zakt de nicotine. Prikkelbaarheid, onrust, meer eetlust, slechter slapen en concentratieproblemen horen bij de ontwenning. De rookpauzes verdwijnen, maar de focus hapert een tijd. Wie stopt, komt gemiddeld ± 4,7 kg bij in het eerste jaar, het meeste in de eerste 3 maanden.',src:['Hughes, Nicotine &amp; Tobacco Research 2007','Aubin e.a., BMJ 2012 (4,7 kg na 12 maanden)']},
           {n:'± 16 u',t:'Uren en rendement',l:-2,p:'± 16 uur per deelnemer tijdens het werk. Een reeks telt meestal 8 groepssessies van ± 2 uur, vaak tijdens de werkuren. Een eendaagse sessie vraagt één dag. Het rendement zie je pas na een jaar of langer: het meeste herval valt in het eerste jaar.',src:['Aanbod groepsbegeleiding in België, 2026','Tabakstop, integratierapport 2011']},
           {n:'± 6×',t:'Potentiële ROI',l:-2,p:'Rekenvoorbeeld voor 20 deelnemers, over 3 jaar. De investering: deelname met resultaatsgarantie, ondersteuning in jaar 2 en 3, en de activatiecampagne. De opbrengst: ± €3.300 per jaar voor elke medewerker die stopt met roken of vapen. Elke deelnemer die stopt, brengt over 3 jaar ± 6 keer zijn deel van de investering op. Vanaf ± 1 op 6 deelnemers die stoppen, is de investering terugverdiend. Wat in onze overeenkomst staat: minimaal 1,5×.',pts:[['1,5×','gegarandeerd, in onze overeenkomst'],['± 6×','per deelnemer die stopt'],['± €3.300','per stopper per jaar']],src:['Rekenmodel be the ripple, december 2026','Kost per medewerker die rookt of vapet: zie Je jaarlijkse nicotinekost']},
@@ -3762,7 +3763,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         ['4 · Being free','No cigarette is not yet no stress.','The breaks disappear. The urge stays, and with a wandering focus the lost productivity stays too.'],
         ['5 · Impact','The biggest cost is not on the invoice.','Hours during work weigh the most.','Potential gain is never measured.']],
       c:[null,[[5.0,'Of 100 smokers, <b>39 want to quit</b>.'],[9.2,'<b>Five hurdles</b> keep most of them away.'],[19.2,'In the end, <b>12 take part</b>.']],
-        [[0.6,'<b>12 start</b> a series of 8 sessions, over 14 weeks.'],[3.2,'Along the way, <b>5 drop out</b>.'],[12.0,'Of the 7 who finish, <b>half have quit</b>: 3.5 in 100.'],[15.6,'Whoever drops out or still smokes <b>is on their own</b>.']],
+        [[0.6,'<b>12 start</b> a series of 8 sessions, over 14 weeks.'],[3.2,'Along the way, <b>5 drop out</b>.'],[7.4,'One session every two weeks. Most relapse happens <b>in the first two weeks</b> after quit day.'],[12.0,'Of the 7 who finish, <b>half have quit</b>: 3.5 in 100.'],[15.6,'Whoever drops out or still smokes <b>is on their own</b>.']],
         [[1.0,'At the end of the series: the <b>nice number</b>. 50% of those who finish have quit.'],[5.2,'Then the support stops. At best <b>follow-up sessions, if they come themselves</b>.'],[9.6,'After a year, <b>1 in 5 of those who finished</b> are still quit: 1.4 in 100 smokers.']],
         [[0.6,'Stress, tension and boredom <b>stay</b>.'],[3.4,'If the urge stays, it looks for <b>another way out</b>: food, sugar, poor sleep.'],[8.0,'That is why <b>follow-up and adjusting</b> make the difference.']],
         [[0.6,'The whole journey: from <b>100 smokers to 1.4</b> who are still quit after a year.'],[4.6,'The support <b>you see on the invoice</b>. The hours during work <b>you do not see</b>.'],[10.6,'And the return? <b>Nobody measures it.</b>'],[15.4,'Measure ROI over <b>at least 1 year</b>, better 3.']]],
@@ -3772,6 +3773,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
           {n:'7',t:'finish the series',l:3,p:'Of those who start, 58% attend most sessions of an 8-session group programme.',calc:[['12','take part'],['× 58%','attend most sessions'],['= 7','per 100 smokers']],m:[['Measured in','those who started'],['When','during the series'],['How','attendance counted'],['Where','United States, at work and in hospitals']],note:'An info session beforehand, after which often half drop out, is not counted.',src:['Group programme at worksites and hospitals, US (2012)']},
           {n:'3.5',t:'quit after the series',l:4,p:'Half of those who finish the full programme have quit at the end.',calc:[['7','finish the series'],['× 50%','quit at the end'],['= 3.5','per 100 smokers']],m:[['Measured in','the 12,530 people who finished the full programme, 2007-2023'],['When','end of support, after about 3 months'],['How','by phone, self-reported'],['Where','Belgium, Tabakstop']],pts:[['50%','of those who finish'],['29%','of those who started']],note:'Mind the base: 50% is of those who finish. Of those who started, it is 3.5 of 12, or 29%. Group support reached 43% at the end in 2011.',src:['Stichting tegen Kanker, 20 years of Tabakstop','Tabakstop, integration report 2011 (43%)']},
           {n:'1.4',t:'still quit after a year',l:5,p:'Of those who finish the programme, 1 in 5 are still quit after a year. Of those who had quit at the end, 6 in 10 relapse within the year, most in the first months.',calc:[['7','finish the series'],['× 20%','still quit after a year'],['= 1.4','per 100 smokers']],m:[['Measured in','those who finished the full programme'],['When','1 year after the support'],['How','called back, self-reported'],['Where','Belgium, Tabakstop']],pts:[['50%','end of support'],['22%','after 6 months'],['20%','after 1 year']],note:'How people who could not be reached are counted is not stated. With the older 2011 figures (16%) it is 1.1 in 100.',src:['Stichting tegen Kanker, 20 years of Tabakstop','Tabakstop, integration report 2011 (16%)']},
+          {n:'2 wk',t:'Between sessions',l:-2,p:'A series of 8 sessions over 14 weeks: on average one session every two weeks. Of those who try to quit, 60 to 70% relapse within two weeks of quit day. In one study, more people stayed quit when the sessions in those first weeks were closer together.',pts:[['60 to 70%','relapse within 2 weeks'],['1 per 2 weeks','a session in a series']],src:['Hughes, Keely &amp; Naud, Addiction 2004','Study with extra sessions in the first two weeks (PMC3337538)','Group support offered in Belgium: 8 sessions over 14 weeks']},
           {n:'',t:'Stress and focus',l:-1,p:'When you quit, nicotine drops. Irritability, restlessness, more appetite, worse sleep and trouble concentrating are part of withdrawal. The smoke breaks disappear, but focus wanders for a while. People who quit gain about 4.7 kg on average in the first year, most of it in the first 3 months.',src:['Hughes, Nicotine &amp; Tobacco Research 2007','Aubin et al., BMJ 2012 (4.7 kg after 12 months)']},
           {n:'± 16 h',t:'Hours and return',l:-2,p:'About 16 hours per participant during work. A series usually has 8 group sessions of about 2 hours, often during working hours. A one-day session takes one day. You only see the return after a year or more: most relapse happens in the first year.',src:['Group support offered in Belgium, 2026','Tabakstop, integration report 2011']},
           {n:'about 6×',t:'Potential ROI',l:-2,p:'Worked example for 20 participants, over 3 years. The investment: participation with a result guarantee, support in years 2 and 3, and the activation campaign. The return: about €3,300 a year for every employee who quits smoking or vaping. Every participant who quits brings about 6 times their share of the investment over 3 years. From about 1 in 6 participants quitting, the investment is paid back. What our agreement states: at least 1.5×.',pts:[['1.5×','guaranteed, in our agreement'],['about 6×','per participant who quits'],['about €3,300','per quitter per year']],src:['be the ripple calculation model, December 2026','Cost per employee who smokes or vapes: see Your yearly nicotine cost']},
@@ -3789,7 +3791,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       ov:[['39','want to quit','Daily smokers in Belgium who want to quit in the coming year.','Sciensano, Health Interview Survey 2023-2024'],['12','take part','Participation in free workplace quit programmes, over two years. Varies a lot per company.','American Journal of Public Health'],['7','finish the series','58% attend most sessions of an 8-session group programme. An info session beforehand, after which often half drop out, is not counted.','Group programme at worksites and hospitals, US (2012)'],['3.5','quit after the series','Half of those who finish the full programme: 7 × 50% = 3.5. Of those who started, that is 29%.','Stichting tegen Kanker, 20 years of Tabakstop · Tabakstop, integration report 2011 (43%)'],['1.4','still quit after a year','1 in 5 of those who finish: 7 × 20% = 1.4. With the 2011 figures (16%): 1.1.','Stichting tegen Kanker, 20 years of Tabakstop · Tabakstop, integration report 2011 (16%)']],
       ovf:'<b>Sources:</b> hurdles and drop-out · 2 in 10 smokers are ready to quit now (Prochaska &amp; Velicer 1997) · 1 in 3 do not open an internal email (PoliteMail 2025) · night shifts and peak hours hold back taking part (Poole et al. 2023) · of those who quit, more than half relapse within a year, most in the first months (Tabakstop 2023: from 50% to 20% of those who finish; Tabakstop 2011: from 43% to 16%) · a series follows up as long as participants come; after a one-day session there is no follow-up. Numbers differ per organisation. Every step is worked out on the same 100 smokers.'
     };
-    var DURS=[7000,25000,21000,18000,13000,21000,11000];
+    var DURS=[7000,25000,24600,20100,16600,23100,11000];
     var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="#55c7c7"/></svg>';
     var MAN='<svg viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="7" r="6" fill="currentColor"/><path d="M1 31c0-8 5-13 11-13s11 5 11 13z" fill="currentColor"/></svg>';
     var LOGO='<svg viewBox="-201.7 -639 840.7 840.7" aria-hidden="true"><defs><radialGradient id="ozlg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="700"><stop offset="0" stop-color="#F29A82"/><stop offset="0.55" stop-color="#E8635A"/><stop offset="1" stop-color="#BC4A82"/></radialGradient></defs><path d="M573.9 191.5 L578.0 190.9 L582.0 189.8 L586.0 188.2 L589.5 186.4 L593.0 184.1 L596.2 181.5 L599.1 178.5 L601.9 175.0 L603.5 172.5 L605.0 169.7 L606.2 167.0 L607.2 164.0 L611.1 149.0 L614.8 133.0 L617.2 121.5 L619.3 110.0 L621.2 98.5 L623.0 87.0 L624.5 75.5 L625.7 64.0 L626.8 52.5 L627.7 40.5 L628.3 29.0 L628.8 17.0 L629.0 5.5 L629.0 -6.5 L628.7 -18.5 L628.3 -30.0 L627.6 -41.5 L626.8 -53.0 L625.1 -70.0 L623.0 -87.0 L620.3 -104.0 L617.3 -121.0 L613.7 -138.0 L609.7 -154.5 L605.3 -171.0 L600.4 -187.5 L595.5 -202.5 L590.2 -217.5 L584.5 -232.5 L578.5 -247.0 L571.4 -263.0 L563.7 -279.0 L556.6 -293.0 L547.6 -309.5 L546.1 -312.5 L544.8 -315.5 L543.6 -318.5 L542.6 -321.5 L541.7 -325.0 L540.9 -329.5 L540.4 -334.5 L540.4 -339.5 L540.8 -345.0 L541.4 -350.0 L542.4 -355.5 L546.0 -371.7 L547.0 -377.0 L547.9 -384.0 L548.4 -391.0 L548.4 -399.0 L547.8 -407.0 L546.6 -415.0 L544.9 -422.5 L543.0 -429.0 L540.5 -435.9 L537.8 -442.0 L534.5 -448.4 L530.8 -454.5 L527.0 -460.1 L522.7 -465.5 L518.0 -470.8 L512.5 -476.1 L506.5 -481.2 L500.0 -486.0 L493.5 -490.0 L486.5 -493.7 L479.5 -496.8 L472.5 -499.4 L465.0 -501.5 L458.5 -502.9 L452.0 -503.9 L445.5 -504.6 L439.0 -504.8 L434.0 -504.7 L429.0 -504.4 L414.5 -502.7 L407.5 -502.0 L401.5 -501.8 L396.5 -501.8 L391.5 -502.2 L387.0 -502.9 L382.5 -504.0 L378.5 -505.3 L375.5 -506.5 L373.0 -507.6 L368.0 -510.4 L365.0 -512.3 L349.5 -523.0 L336.0 -531.7 L321.0 -540.9 L306.1 -549.5 L291.5 -557.4 L277.0 -564.7 L262.5 -571.6 L247.5 -578.3 L231.5 -584.8 L215.0 -591.1 L198.5 -596.9 L181.5 -602.2 L164.5 -607.1 L147.5 -611.5 L130.5 -615.3 L113.0 -618.8 L103.5 -620.4 L93.5 -622.0 L84.0 -623.4 L74.0 -624.6 L64.5 -625.7 L54.5 -626.6 L44.5 -627.4 L34.5 -628.1 L25.0 -628.5 L15.0 -628.8 L5.0 -629.0 L-5.0 -629.0 L-15.0 -628.8 L-25.0 -628.5 L-35.0 -628.0 L-44.5 -627.4 L-56.0 -626.5 L-67.0 -625.4 L-78.0 -624.1 L-89.0 -622.7 L-100.5 -620.9 L-111.5 -619.0 L-122.5 -617.0 L-133.5 -614.7 L-143.0 -612.5 L-152.5 -610.2 L-163.0 -607.5 L-166.0 -606.6 L-169.7 -605.0 L-173.3 -603.0 L-176.5 -600.8 L-179.7 -598.0 L-183.0 -594.5 L-184.5 -592.5 L-186.0 -590.2 L-187.2 -588.0 L-188.4 -585.5 L-190.1 -581.0 L-190.7 -578.5 L-191.2 -576.0 L-191.5 -573.5 L-191.7 -571.0 L-191.7 -568.5 L-191.5 -566.0 L-191.2 -563.5 L-190.7 -561.0 L-190.0 -558.5 L-189.1 -556.0 L-188.1 -553.5 L-187.1 -551.5 L-185.6 -549.0 L-184.3 -547.0 L-182.7 -545.0 L-181.0 -543.1 L-179.0 -541.1 L-177.1 -539.5 L-175.0 -537.9 L-173.0 -536.6 L-171.0 -535.5 L-168.5 -534.2 L-164.0 -532.6 L-160.0 -531.6 L-156.0 -531.0 L-152.0 -530.9 L-148.0 -531.2 L-144.0 -531.9 L-128.0 -535.9 L-112.5 -539.4 L-98.0 -542.2 L-83.5 -544.6 L-68.0 -546.8 L-52.5 -548.5 L-37.0 -549.8 L-21.5 -550.6 L-7.0 -551.0 L8.0 -550.9 L22.5 -550.5 L37.0 -549.8 L51.5 -548.6 L66.0 -547.0 L80.5 -545.1 L95.0 -542.7 L110.5 -539.8 L125.5 -536.5 L140.5 -532.8 L155.8 -528.5 L170.5 -524.0 L185.5 -518.8 L200.0 -513.4 L214.5 -507.5 L229.5 -500.9 L244.0 -494.0 L258.5 -486.6 L272.3 -479.0 L280.1 -474.5 L288.0 -469.7 L296.0 -464.7 L303.5 -459.9 L313.6 -453.0 L316.7 -450.5 L319.2 -448.0 L321.0 -446.0 L322.9 -443.5 L324.2 -441.5 L325.5 -439.0 L326.6 -436.5 L327.5 -433.9 L328.3 -431.0 L328.9 -428.0 L329.4 -423.0 L329.6 -417.5 L329.4 -411.5 L328.5 -398.5 L328.5 -393.5 L328.6 -388.5 L329.1 -382.5 L329.9 -377.0 L330.9 -371.5 L332.3 -366.0 L333.9 -360.5 L335.7 -355.5 L338.0 -350.0 L340.4 -345.0 L343.0 -340.1 L345.8 -335.5 L348.8 -331.0 L352.2 -326.5 L356.9 -321.0 L361.5 -316.2 L366.6 -311.5 L372.0 -307.1 L377.5 -303.2 L383.5 -299.5 L389.5 -296.3 L396.0 -293.3 L402.0 -291.0 L408.0 -289.1 L414.0 -287.5 L420.0 -286.3 L425.0 -285.6 L430.5 -285.1 L443.0 -284.6 L449.0 -284.2 L454.0 -283.6 L458.0 -282.8 L462.5 -281.6 L466.5 -280.0 L470.0 -278.2 L473.5 -275.8 L475.1 -274.5 L477.0 -272.7 L478.6 -271.0 L480.3 -269.0 L483.0 -265.0 L486.1 -259.5 L493.0 -246.0 L499.8 -232.0 L506.0 -218.0 L511.8 -204.0 L515.9 -193.5 L519.7 -183.0 L523.3 -172.5 L526.6 -162.0 L529.8 -151.5 L532.8 -140.5 L535.6 -129.5 L538.1 -118.5 L540.4 -107.5 L542.5 -96.5 L544.3 -85.5 L546.0 -74.1 L547.4 -63.0 L548.5 -52.0 L549.5 -41.0 L550.2 -29.5 L550.7 -19.0 L550.9 -8.5 L551.0 2.5 L550.8 13.0 L550.5 23.5 L549.9 34.0 L549.2 44.5 L548.2 55.0 L547.0 66.5 L545.5 77.5 L543.8 89.0 L541.8 100.0 L539.8 110.5 L537.5 121.0 L535.0 132.0 L532.0 143.5 L531.4 146.5 L531.0 149.5 L530.9 152.5 L531.0 155.5 L531.3 158.5 L532.0 162.0 L533.1 165.5 L534.5 169.0 L536.3 172.5 L538.3 175.5 L540.6 178.5 L543.1 181.0 L546.0 183.5 L549.0 185.6 L552.0 187.4 L555.5 188.9 L559.0 190.2 L562.5 191.0 L566.5 191.6 L570.0 191.7 L573.9 191.5 Z M324.4 124.0 L327.0 123.5 L329.5 122.9 L334.0 121.3 L336.5 120.1 L338.6 119.0 L340.9 117.5 L342.9 116.0 L345.0 114.3 L346.8 112.5 L348.5 110.6 L350.0 108.8 L351.5 106.6 L352.8 104.5 L353.8 102.5 L354.9 100.0 L356.4 95.5 L359.5 83.2 L361.8 72.5 L363.8 61.5 L365.5 51.0 L366.8 40.5 L367.7 31.5 L368.5 19.0 L369.0 15.0 L369.9 9.0 L371.3 3.5 L372.3 0.0 L373.8 -4.0 L375.2 -7.5 L377.0 -11.5 L380.6 -18.5 L390.1 -36.0 L392.6 -41.0 L394.7 -45.5 L396.6 -50.0 L398.0 -54.0 L399.2 -58.0 L400.3 -62.5 L401.2 -67.0 L401.8 -72.0 L402.1 -77.0 L402.2 -82.0 L401.9 -87.0 L401.3 -92.0 L400.4 -97.0 L399.3 -101.5 L397.9 -106.0 L396.2 -110.5 L394.3 -115.0 L392.0 -119.5 L389.3 -124.0 L386.6 -128.0 L383.5 -132.0 L380.4 -135.5 L378.0 -138.0 L375.0 -140.8 L369.0 -145.8 L361.0 -151.6 L345.2 -162.0 L338.7 -166.5 L335.0 -169.3 L332.0 -171.8 L329.1 -174.5 L326.5 -177.0 L322.5 -181.5 L318.5 -186.8 L307.5 -204.0 L303.1 -210.5 L298.4 -217.0 L291.0 -226.9 L283.5 -236.2 L278.6 -242.0 L273.7 -247.5 L268.6 -253.0 L263.3 -258.5 L258.0 -263.8 L252.6 -269.0 L247.2 -274.0 L241.5 -279.0 L230.7 -288.0 L219.5 -296.6 L208.0 -304.8 L196.0 -312.6 L184.0 -319.9 L171.5 -326.7 L159.0 -333.0 L145.7 -339.0 L137.5 -342.4 L129.6 -345.5 L121.5 -348.4 L113.5 -351.1 L105.5 -353.6 L97.0 -356.0 L89.0 -358.1 L80.5 -360.1 L72.0 -361.9 L63.5 -363.5 L55.0 -364.9 L46.5 -366.1 L38.0 -367.0 L29.5 -367.8 L21.0 -368.4 L12.0 -368.8 L2.5 -369.0 L-7.0 -368.9 L-16.5 -368.6 L-25.5 -368.1 L-35.0 -367.3 L-44.5 -366.3 L-54.0 -365.0 L-63.0 -363.6 L-72.0 -361.9 L-81.0 -360.0 L-90.5 -357.7 L-97.5 -355.8 L-101.5 -354.3 L-105.0 -352.5 L-108.5 -350.2 L-112.0 -347.3 L-115.1 -344.0 L-116.7 -342.0 L-118.1 -340.0 L-120.4 -336.0 L-121.3 -334.0 L-122.3 -331.5 L-123.5 -327.0 L-124.0 -324.5 L-124.3 -322.0 L-124.4 -319.5 L-124.4 -317.0 L-123.9 -312.5 L-122.9 -308.0 L-121.3 -303.5 L-120.1 -301.0 L-119.0 -299.0 L-116.3 -295.0 L-114.7 -293.0 L-113.0 -291.2 L-109.5 -288.1 L-107.5 -286.6 L-105.5 -285.3 L-101.5 -283.2 L-97.0 -281.5 L-94.5 -280.8 L-92.0 -280.3 L-87.5 -279.8 L-85.0 -279.8 L-82.5 -279.9 L-79.5 -280.2 L-77.0 -280.7 L-65.5 -283.5 L-55.0 -285.8 L-46.0 -287.3 L-37.0 -288.6 L-27.0 -289.7 L-16.5 -290.5 L-6.5 -290.9 L4.0 -291.0 L13.5 -290.7 L22.5 -290.1 L31.5 -289.3 L40.5 -288.2 L49.5 -286.8 L58.5 -285.1 L67.5 -283.1 L76.0 -280.9 L86.0 -278.0 L95.5 -274.9 L105.0 -271.4 L114.5 -267.5 L124.0 -263.3 L133.0 -258.8 L142.0 -254.0 L150.5 -249.1 L159.0 -243.7 L167.5 -238.0 L176.0 -231.7 L183.9 -225.5 L191.6 -219.0 L199.3 -212.0 L206.5 -205.0 L213.5 -197.7 L220.5 -189.9 L227.5 -181.5 L234.0 -173.0 L240.0 -164.5 L243.7 -159.0 L245.8 -155.0 L247.7 -150.5 L248.9 -146.0 L249.4 -142.5 L249.6 -138.5 L249.5 -134.5 L248.9 -130.0 L248.1 -126.0 L247.0 -121.5 L242.1 -105.0 L240.4 -98.5 L239.1 -92.0 L238.7 -88.5 L238.4 -85.0 L238.2 -81.0 L238.3 -76.5 L238.5 -72.5 L239.0 -68.5 L239.6 -64.5 L240.5 -60.5 L241.6 -56.5 L242.9 -52.5 L244.8 -47.5 L247.2 -42.5 L249.7 -38.0 L252.5 -33.5 L255.9 -29.0 L259.2 -25.0 L263.5 -20.5 L275.2 -8.5 L278.4 -5.0 L281.2 -1.5 L283.9 2.5 L286.1 6.5 L287.8 10.5 L288.9 14.5 L289.4 17.0 L289.7 19.5 L289.9 24.5 L289.5 29.5 L288.4 38.5 L287.1 47.5 L285.6 56.0 L283.4 66.0 L280.7 77.0 L280.2 79.5 L279.9 82.0 L279.8 86.0 L280.0 90.0 L280.7 94.0 L281.8 98.0 L283.2 101.5 L284.7 104.5 L286.5 107.3 L288.5 110.0 L290.7 112.5 L293.0 114.7 L295.5 116.7 L298.5 118.7 L301.5 120.4 L304.5 121.7 L307.5 122.8 L311.0 123.6 L314.0 124.1 L317.5 124.4 L321.0 124.3 L324.4 124.0 Z" fill="url(#ozlg)"/><circle cx="0" cy="0" r="100" fill="url(#ozlg)"/></svg>';
@@ -3815,7 +3817,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         h+=E('left:'+(cx-w/2)+'px;top:'+LY[i]+'px;width:'+w+'px;height:1px;background:rgba(245,245,247,.2)'+(live?';animation:ozfo .6s ease '+f(t)+' both':''),'','oz-fx');
         h+=E('left:'+(cx+w/2+14)+'px;top:'+(LY[i]-14)+'px;width:130px;'+an,'<div style="font:800 24px/1 Outfit,sans-serif;color:'+(live&&i>0?TUR:'#e6eaee')+'">'+LVS[i]+'</div><div style="font:600 13px/1.25 Manrope,sans-serif;color:#aab3be;margin-top:3px">'+L.lv[i]+'</div>','oz-fx')});
       return h}
-    function text(b){var s=L.s[b],e=s[0].split(' · '),C=L.c[b],caps=C.map(function(c,i){return '<div class="oz-cap" style="animation:ozin .5s ease '+f(c[0])+' both'+(i<C.length-1?',ozout .3s ease '+f(C[i+1][0]-.3)+' forwards':'')+'">'+c[1]+'</div>'}).join('');
+    function text(b){var s=L.s[b],e=s[0].split(' · '),C=L.c[b],caps=C.map(function(c,i){return '<div class="oz-cap" style="animation:ozin .5s ease '+f(c[0])+' both'+(i<C.length-1?',ozout .3s ease '+f(C[i+1][0]-.3)+' forwards':'')+'">'+c[1].replace(/([.?!])(<\/(?:b|em)>)?\s+(?=<b|<em|[A-ZÀ-Ý0-9])/g,'$1$2<br>')+'</div>'}).join('');
       return '<div class="oz-t"'+(b===1?' style="animation:ozfo .8s ease 4.5s both"':'')+'><div class="oz-eb"><b style="background:'+COL[b-1]+'">'+e[0]+'</b>'+e[1]+'</div><h3'+(s[3]?' style="position:relative"':'')+'>'+(s[3]?'<span style="display:block;animation:ozout .3s ease '+f(C[C.length-2][0]-.3)+' forwards">'+s[1]+'</span><span style="position:absolute;left:0;top:0;animation:ozin .5s ease '+f(C[C.length-2][0])+' both">'+s[3]+'</span>':s[1])+'</h3><div class="oz-caps">'+caps+'</div></div>'}
     function beat(b){var h='';
       if(b===0){return '<div class="oz-photo"><picture><source type="image/webp" srcset="/org-step-960.webp 960w, /org-step.webp 1345w" sizes="(max-width:760px) 100vw, 1180px"><img src="/org-step.jpg" alt="" loading="lazy"></picture></div><div class="oz-open"><h3 style="animation:ozin .8s ease .2s both">'+L.open[0]+'</h3><h3 class="t" style="animation:ozin .8s ease 1.4s both">'+L.open[1]+'</h3>'+(L.open[2]?'<p style="animation:ozfo .8s ease 2.4s both">'+L.open[2]+'</p>':'')+'</div>'}
@@ -3860,8 +3862,8 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
            2:[[1,3.04],[3.4,3.36],[5.7,3.66],[6.9,3.96],[8.1,4.26],[9.3,4.56],[10.5,4.86],[12.0,5.16]],
            3:[[.9,5.16],[5.2,5.2],[9.6,8.02]],4:[[.9,8.02]],5:[[.9,8.02],[1.6,8.02],[3.6,11.2]]},
         GR=[[0,'#2E7D86'],[.22,'#3FA3A0'],[.36,'#5DC3AE'],[.48,'#9ACD5E'],[.6,'#C9D93A'],[.72,'#F2C230'],[.82,'#F39A33'],[.9,'#E8604A'],[1,'#A2447A']],
-        wrap=null,svg=null,path=null,dash=null,area=null,clip=null,gr=null,band=null,post=null,base=null,IT=[],cur=-1,t0=0,cam=null,camFrom=null,camTo=null,camT=0,rev=0,revK=null,raf=0,mob=false,PL=null;
-      function plot(){return mob?{x0:70,x1:590,y0:290,y1:516}:{x0:604,x1:1118,y0:74,y1:462}}
+        wrap=null,svg=null,path=null,dash=null,area=null,clip=null,gr=null,band=null,post=null,base=null,IT=[],cur=-1,t0=0,cam=null,camFrom=null,camTo=null,camT=0,camD=1200,rev=0,revK=null,raf=0,mob=false,PL=null;
+      function plot(){return mob?{x0:70,x1:590,y0:290,y1:516}:{x0:604,x1:1066,y0:74,y1:462}}
       function X(u){return PL.x0+(u-cam[0])/(cam[1]-cam[0])*(PL.x1-PL.x0)}
       function Y(v){return PL.y1-(v-cam[2])/(cam[3]-cam[2])*(PL.y1-PL.y0)}
       function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
@@ -3896,7 +3898,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         item({u:-.25,v:107,s:{1:.2},c:'ozm-per',h:L.per100,fixY:1})}
       function setCam(c){cam=c.slice()}
       function frame(now){raf=0;var tt=(now-t0)/1000;
-        if(camTo){var p=Math.min(1,(now-camT)/1200),e=ease(p);cam=camFrom.map(function(a,i){return a+(camTo[i]-a)*e});if(p>=1)camTo=null}
+        if(camTo){var p=Math.min(1,(now-camT)/camD),e=ease(p);cam=camFrom.map(function(a,i){return a+(camTo[i]-a)*e});if(p>=1)camTo=null}
         /* how far the line is drawn: keyframes of this step, starting from where it was */
         if(revK){var k=revK,r=k[0][1];if(tt<=k[0][0])r=k[0][1];else{r=k[k.length-1][1];for(var i=1;i<k.length;i++)if(tt<k[i][0]){var a=k[i-1],bq=k[i],pp=(tt-a[0])/(bq[0]-a[0]);pp=pp*pp*(3-2*pp);r=a[1]+(bq[1]-a[1])*pp;break}}rev=r}
         draw(tt);if(camTo||(revK&&tt<revK[revK.length-1][0]+.2)||tt<30)raf=requestAnimationFrame(frame)}
@@ -3916,13 +3918,15 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
           var y=o.fixY?Y(Math.min(o.v,cam[3]-.4)):Y(o.v);if(o.c.indexOf('ozm-ax')>-1)y=PL.y1+(o.y||16);if(o.c.indexOf('ozm-tag')>-1||o.c.indexOf('ozm-ses')>-1)y=PL.y0-(o.c.indexOf('ozm-ses')>-1?4:30);if(o.c.indexOf('ozm-per')>-1)y=PL.y0-30;
           o.el.style.transform='translate('+(x+(o.dx||0)).toFixed(1)+'px,'+(y+(o.dy||0)).toFixed(1)+'px)';o.el.classList.toggle('on',on&&inx)})}
       function init(oz){wrap=document.createElement('div');wrap.className='oz-mod';oz.insertBefore(wrap,oz.firstChild);mob=innerWidth<761;PL=plot();build();setCam(V[1]);rev=0;draw(0)}
-      function show(b){if(!wrap)return;var m=innerWidth<761;if(m!==mob){mob=m;PL=plot()}
+      /* 22 dec 15u41 (Glenn): a step starts from where the previous one ended: same picture, then it slides left and zooms in */
+      function prep(b){if(!wrap||b<2||b>5)return;var m=innerWidth<761;if(m!==mob){mob=m;PL=plot()}cur=b-1;setCam(V[b-1]);var k=K[b-1];rev=k[k.length-1][1];camTo=null;revK=null;wrap.classList.add('on');draw(99)}
+      function show(b,dl){if(!wrap)return;var m=innerWidth<761;if(m!==mob){mob=m;PL=plot()}
         var on=b>=1&&b<=5;wrap.classList.toggle('on',on);cur=b;if(!on){draw(0);return}
-        camFrom=cam.slice();camTo=V[b];camT=performance.now();t0=camT;
+        camD=dl?Math.max(1200,dl*1000):1200;camFrom=cam.slice();camTo=V[b];camT=performance.now();t0=camT+(dl||0)*1000;
         var k=K[b].slice();if(Math.abs(rev-k[0][1])>.01)k.unshift([0,rev]);else k[0]=[0,k[0][1]];revK=k;
         if(!raf)raf=requestAnimationFrame(frame)}
       function fit(t){if(wrap)wrap.style.transform=t}
-      return {init:init,show:show,fit:fit}})();
+      return {init:init,show:show,prep:prep,fit:fit}})();
     var SK=0;
     function sviz(k){var it=L.sx.it[k],h='';
       if(it.l>0){var sv='<svg viewBox="0 0 300 300" aria-hidden="true">',Y=[20,64,108,152,196,240],W=LV.map(function(v){return 230*Math.sqrt(v/100)});
@@ -3960,7 +3964,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       if(sam){root2=sam;sam.innerHTML='<div class="oz"><div class="oz-cv"></div><div class="oz-mt"></div></div>';canvas2=sam.querySelector('.oz-cv');mtxt2=sam.querySelector('.oz-mt');sam.classList.add('end')}
       window.addEventListener('resize',fit);setTimeout(fit,0)}
     /* 12u20: when the card slides in from Flanders, let the slide finish (0,8 s) before the first animation starts */
-    var pend=null,pt=null;
+    var pend=null,pt=null,iT1=0,iT2=0;window.OZ_INTRO=2.05;
     function show(b){if(!root||b===cur||b===pend)return;clearTimeout(pt);
       if(b>=0&&cur<0){pend=b;pt=setTimeout(function(){pend=null;show2(b)},850);return}
       pend=null;show2(b)}
@@ -3968,8 +3972,17 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       if(b===6&&root2){canvas2.innerHTML=beat(6);var o2=canvas2.querySelector('.oz-end');mtxt2.innerHTML=o2?o2.outerHTML:'';fit();return}
       if(root2){canvas2.innerHTML='';mtxt2.innerHTML=''}
       root.classList.toggle('photo',b===0);root.classList.toggle('hint',b===1);root.classList.toggle('steps',b>=1&&b<=5);root.classList.toggle('end',b===6);
+      clearTimeout(iT1);clearTimeout(iT2);root.classList.remove('ozi');var oi=root.querySelector('.oz-intro');if(oi)oi.remove();
+      var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(b>=2&&b<=5&&!calm){/* 22 dec 15u41 (Glenn): one thing at a time: the challenge's name, then the graph, then the text */
+        var nm=L.s[b][0].split(' · ');root.classList.add('ozi');canvas.innerHTML='';mtxt.innerHTML='';OZM.prep(b);
+        var d=document.createElement('div');d.className='oz-intro';d.innerHTML='<small>'+(NL?'Uitdaging ':'Challenge ')+nm[0]+'</small><b>'+nm[1]+'</b>';root.querySelector('.oz').appendChild(d);
+        requestAnimationFrame(function(){d.classList.add('on')});
+        iT1=setTimeout(function(){d.classList.remove('on');iT2=setTimeout(function(){d.remove();root.classList.remove('ozi');var mv=(b===2||b===4)?1.6:0;OZM.show(b,mv);
+          iT2=setTimeout(function(){canvas.innerHTML=beat(b);mtxt.innerHTML=text(b);fit()},mv*1000)},450)},1600);
+        fit();return}
       canvas.innerHTML=b<0?'':beat(b);OZM.show(b);var o=canvas.querySelector('.oz-open,.oz-end'),ph=canvas.querySelector('.oz-photo');mtxt.innerHTML=(b>=1&&b<=5)?text(b):((ph?ph.outerHTML:'')+(o?o.outerHTML:''));fit()}
-    return {durs:DURS,init:init,show:show,fit:fit,reset:function(){cur=-2;pend=null;clearTimeout(pt)}};
+    return {durs:DURS,init:init,show:show,fit:fit,reset:function(){cur=-2;pend=null;clearTimeout(pt)},replay:function(b){cur=-2;pend=null;clearTimeout(pt);if(b>=0){show2(b);dispatchEvent(new Event('ozreplay'))}}};
   })();
   (function(){
     var B=[
@@ -4007,6 +4020,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     // 11 dec (Glenn): 'Samen' is off the homepage; it stays on the archive page (/archief/...)
     var SAM=/\/archief\//.test(location.pathname);if(!SAM){DUR=DUR.slice(0,NF+6);if(cards[2])cards[2].style.display='none';cards=cards.slice(0,2)}
     var playMode=function(){var S=window.CHS=story({id:'challenge',pp:'fl-pp',segs:'fl-segs',durs:DUR,groups:SAM?[NF,NF+6]:[NF],glabels:SAM?(NLc?['Vlaanderen','Traditionele stopmethodes','Samen']:['Flanders','Traditional quit methods','Together']):(NLc?['Vlaanderen','Traditionele stopmethodes']:['Flanders','Traditional quit methods']),
+      replay:function(k){if(k<NF){[lns[k],phs[k]].forEach(function(e){if(e){e.classList.remove('cur');void e.offsetWidth}})}else OZC.replay(k-NF)},
       enter:function(k){showCard(k<NF?0:(k<NF+6?1:2));var im=phs[k]&&phs[k].querySelector('img,video');if(im){im.style.setProperty('--kb',(DUR[k]+1600)+'ms');im.style.animation='none';void im.offsetWidth;im.style.animation=''}phs.forEach(function(p,i){var v=p.querySelector('video');if(v){if(i===k){v.preload='auto';var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()}})},
       paint:function(k,el){var AMB=['#3f7f9e','#3f8e9e','#4a7aa0','#3f9e9e','#3f8e9e',/* 11 dec (Glenn): no yellow light on the blue background */'#3f8e9e','#3f8e9e','#3f8e9e','#3f8e9e','#3f8e9e'],am=document.getElementById('fl-amb');if(am)am.style.backgroundColor=AMB[Math.min(k,AMB.length-1)];phs.forEach(function(p,i){p.classList.toggle('cur',i===k||(k>=NF&&i===NF-1))});lns.forEach(function(l,i){l.classList.toggle('cur',i===k);l.setAttribute('aria-hidden',i!==k);var lt=l.querySelector('.late');if(lt)lt.classList.toggle('on',i===k&&el>=LATE[i])});
         var o=k-NF; OZC.show(o>=0?o:-1)}});
@@ -6091,15 +6105,15 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 #org-st.hint.dlv .oz-hint{animation-delay:1.8s}
 #org-st.hint.dlv .oz-hat{animation-delay:2.1s}
 .dlx-w{position:absolute;left:0;top:0;width:1180px;height:560px;transform-origin:0 0}
-.dlx-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;font:800 64px Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.dlx-t span{width:62px;height:62px;border-radius:50%;background:#55c7c7;color:#1b232e;display:flex;align-items:center;justify-content:center;font:800 30px Outfit,sans-serif}
+.dlx-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:800 64px Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.dlx-t small{font:700 15px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#55c7c7}
 .dlx-t.on{opacity:1;transform:none}
-.dlx-h,.dlx-l,.dlx svg{opacity:0;transition:opacity .45s ease}
+.dlx .dlx-h,.dlx .dlx-l,.dlx svg{opacity:0;transition:opacity .45s ease}
 .dlx.go .dlx-h,.dlx.go .dlx-l,.dlx.go svg{opacity:1}
 .dlx-h{position:absolute;left:64px;top:46px;width:660px;height:150px}
 .dlx-h p{position:absolute;left:0;top:0;margin:0;font:800 42px/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:rgba(245,245,247,.42);opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease}
 .dlx-h p b{color:#f5f5f7;font-weight:800}.dlx-h p em{font-style:normal;color:#55c7c7}.dlx-h p b.co{color:#F1714D}
-.dlx-h p:last-child{color:#f5f5f7}
+.dlx .dlx-h p:last-child{color:#f5f5f7}
 .dlx-h p.on{opacity:1;transform:none;transition:opacity .5s ease .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
 .dlx-l{position:absolute;right:64px;top:34px;width:340px;margin:0;padding:0;list-style:none}
 .dlx-l li{display:grid;grid-template-columns:12px 54px 1fr;align-items:center;gap:12px;padding:2px 0;font:600 14px Manrope,sans-serif;color:#c9d0d8;opacity:0;transform:translateX(10px);transition:opacity .5s ease,transform .6s ease}
@@ -6127,33 +6141,35 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 </style>
 <script>
 (function(){var NL=/^nl/.test(document.documentElement.lang);
+ /* 22 dec 15u48 (Glenn): every sentence on its own line */
+ function sb(h){return h.replace(/([.?!])(<\/(?:b|em)>)?\s+(?=<b|<em|[A-ZÀ-Ý0-9])/g,'$1$2<br>')}
  var C=['#F2B896','#E8907A','#DD6A62','#C2476B','#9A3F86'];
  var T=NL?{h:['Van <b>100 medewerkers</b> die roken of vapen…','…willen er <b>39 binnen het jaar stoppen</b>.','<b>Vijf drempels</b> houden de meesten weg.','88 op 100 activeer je zo niet. <em>Daar ligt het potentieel.</em>'],
    l:[['100','roken of vapen','#f5f5f7','tot'],['−61','nog niet klaar om te stoppen',C[0]],['−14','voelen nog weerstand',C[1]],['−7','uitnodiging voorbij gewaaid',C[2]],['−4','voelt als therapie',C[3]],['−2','ploegwerk bemoeilijkt deelname',C[4]],['12','nemen deel','#55c7c7','end']],
-   ax:['Uitnodiging','Infomoment','Inschrijving','Start'],ph:'Deelnemen',pot:'onbenut potentieel'}
+   ax:['Uitnodiging','Infomoment','Inschrijving','Start'],ph:'Deelnemen',ch:'Uitdaging 1',pot:'mensen die niet worden geholpen'}
   :{h:['Of <b>100 employees</b> who smoke or vape…','…<b>39 want to quit</b> within the year.','<b>Five hurdles</b> keep most of them away.','88 out of 100 are never activated this way. <em>That is the potential.</em>'],
    l:[['100','smoke or vape','#f5f5f7','tot'],['−61','not ready to quit yet',C[0]],['−14','still feel resistance',C[1]],['−7','invitation blown past',C[2]],['−4','feels like therapy',C[3]],['−2','shift work gets in the way',C[4]],['12','take part','#55c7c7','end']],
-   ax:['Invitation','Info session','Sign-up','Start'],ph:'Taking part',pot:'untapped potential'};
+   ax:['Invitation','Info session','Sign-up','Start'],ph:'Taking part',ch:'Challenge 1',pot:'people who get no help'};
  /* the line: plateaus and smooth drops, x in the 1180 x 560 frame */
- var SEG=[[80,240,100,100,'b'],[240,360,100,39,0],[360,430,39,39,'b'],[430,520,39,25,1],[520,600,25,25,'b'],[600,680,25,18,2],[680,760,18,18,'b'],[760,840,18,14,3],[840,880,14,14,'b'],[880,960,14,12,4],[960,1080,12,12,'e']];
+ var SEG=[[80,240,100,100,'b'],[240,360,100,39,0],[360,430,39,39,'b'],[430,520,39,25,1],[520,600,25,25,'b'],[600,680,25,18,2],[680,760,18,18,'b'],[760,840,18,14,3],[840,880,14,14,'b'],[880,960,14,12,4],[960,1020,12,12,'e']];
  var Y=function(v){return 482-v*1.62},sm=function(t){return t*t*(3-2*t)};
  function vAt(x){for(var i=0;i<SEG.length;i++){var s=SEG[i];if(x<=s[1]){var t=(x-s[0])/(s[1]-s[0]);return s[2]+(s[3]-s[2])*sm(Math.max(0,Math.min(1,t)))}}return 12}
  var COLS={b:'rgba(245,245,247,.7)',e:'#55c7c7',0:C[0],1:C[1],2:C[2],3:C[3],4:C[4]};
- var KF=[[0,80],[1.2,240],[3.4,360],[4.8,430],[6.2,520],[6.6,600],[7.8,680],[8.2,760],[9.2,840],[9.5,880],[10.4,960],[11.2,1080]];
- function xAt(t){if(t<=0)return 80;for(var i=1;i<KF.length;i++){if(t<=KF[i][0]){var a=KF[i-1],b=KF[i],u=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*u}}return 1080}
+ var KF=[[0,80],[1.2,240],[3.4,360],[4.8,430],[6.2,520],[6.6,600],[7.8,680],[8.2,760],[9.2,840],[9.5,880],[10.4,960],[11.2,1020]];
+ function xAt(t){if(t<=0)return 80;for(var i=1;i<KF.length;i++){if(t<=KF[i][0]){var a=KF[i-1],b=KF[i],u=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*u}}return 1020}
  /* times in seconds after the line starts */
- var BEAT=[[0,0],[3.4,1],[5.4,2],[12.0,3]],LI=[[0.2,0],[2.6,1],[5.0,2],[6.8,3],[8.4,4],[9.6,5],[11.2,6]],AX=[[0,0,180],[5.2,1,560],[8.2,2,800],[10.4,3,1000]],AREA=12.0,POT=12.6;
+ var BEAT=[[0,0],[3.4,1],[5.4,2],[12.0,3]],LI=[[0.2,0],[2.6,1],[5.0,2],[6.8,3],[8.4,4],[9.6,5],[11.2,6]],AX=[[0,0,180],[5.2,1,560],[8.2,2,800],[10.4,3,990]],AREA=12.0,POT=12.6;
  /* one thing at a time: title (0 - 1.5 s), the hint (1.8 - 4.4 s, gone again), then the line (from 4.6 s) */
  var T_ON=.1,T_OFF=1.5,LINE=4.6;
  function build(){var st=document.getElementById('org-st');if(!st||st.querySelector('.dlx'))return !!st;
   var d=document.createElement('div');d.className='dlx';d.setAttribute('aria-hidden','true');
   var paths=SEG.map(function(s,i){return '<path data-i="'+i+'" d="" fill="none" stroke="'+COLS[s[4]]+'" stroke-width="'+(s[4]==='b'?3:4)+'" stroke-linecap="round"/>'}).join('');
-  var areaD='M80 '+Y(100).toFixed(1);for(var x=80;x<=1080;x+=4)areaD+=' L'+x+' '+Y(vAt(x)).toFixed(1);areaD+=' L1080 '+Y(100).toFixed(1)+' Z';
-  d.innerHTML='<div class="dlx-w"><div class="dlx-t"><span>1</span>'+T.ph+'</div><div class="dlx-h">'+T.h.map(function(h){return '<p>'+h+'</p>'}).join('')+'</div><ul class="dlx-l">'+T.l.map(function(l){return '<li'+(l[3]?' class="'+l[3]+'"':'')+'><i style="background:'+l[2]+'"></i><b style="color:'+(l[3]?'':l[2])+'">'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')+'</ul>'+
+  var areaD='M80 '+Y(100).toFixed(1);for(var x=80;x<=1020;x+=4)areaD+=' L'+x+' '+Y(vAt(x)).toFixed(1);areaD+=' L1020 '+Y(100).toFixed(1)+' Z';
+  d.innerHTML='<div class="dlx-w"><div class="dlx-t"><small>'+T.ch+'</small>'+T.ph+'</div><div class="dlx-h">'+T.h.map(function(h){return '<p>'+sb(h)+'</p>'}).join('')+'</div><ul class="dlx-l">'+T.l.map(function(l){return '<li'+(l[3]?' class="'+l[3]+'"':'')+'><i style="background:'+l[2]+'"></i><b style="color:'+(l[3]?'':l[2])+'">'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')+'</ul>'+
    '<svg viewBox="0 0 1180 560"><defs><linearGradient id="dlx-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1714D" stop-opacity=".26"/><stop offset="1" stop-color="#F1714D" stop-opacity=".05"/></linearGradient></defs>'+
-   '<path class="area" d="'+areaD+'" fill="url(#dlx-g)"/><line class="area" x1="80" y1="'+Y(100)+'" x2="1080" y2="'+Y(100)+'" stroke="rgba(241,113,77,.45)" stroke-dasharray="4 6"/>'+
-   '<line x1="64" y1="'+(Y(0)+8)+'" x2="1116" y2="'+(Y(0)+8)+'" stroke="rgba(245,245,247,.12)"/>'+AX.map(function(a){return '<circle class="ax" cx="'+a[2]+'" cy="'+(Y(0)+8)+'" r="3.5" fill="#8a95a3"/><text class="ax" x="'+a[2]+'" y="'+(Y(0)+34)+'" text-anchor="middle">'+T.ax[a[1]]+'</text>'}).join('')+paths+
-   '<g class="pot"><text class="n" x="560" y="'+(Y(52)).toFixed(0)+'" text-anchor="middle">88</text><text class="s" x="560" y="'+(Y(52)+26).toFixed(0)+'" text-anchor="middle">'+T.pot+'</text></g>'+
+   '<path class="area" d="'+areaD+'" fill="url(#dlx-g)"/><line class="area" x1="80" y1="'+Y(100)+'" x2="1020" y2="'+Y(100)+'" stroke="rgba(241,113,77,.45)" stroke-dasharray="4 6"/>'+
+   '<line x1="64" y1="'+(Y(0)+8)+'" x2="1036" y2="'+(Y(0)+8)+'" stroke="rgba(245,245,247,.12)"/>'+AX.map(function(a){return '<circle class="ax" cx="'+a[2]+'" cy="'+(Y(0)+8)+'" r="3.5" fill="#8a95a3"/><text class="ax" x="'+a[2]+'" y="'+(Y(0)+34)+'" text-anchor="middle">'+T.ax[a[1]]+'</text>'}).join('')+paths+
+   '<g class="pot"><text class="n" x="830" y="'+(Y(100)+70).toFixed(0)+'" text-anchor="middle">88</text><text class="s" x="830" y="'+(Y(100)+96).toFixed(0)+'" text-anchor="middle">'+T.pot+'</text></g>'+
    '<circle class="tip" r="7" fill="#f5f5f7" cx="80" cy="'+Y(100)+'"/><text class="cnt" text-anchor="start">100</text></svg></div>';
   st.appendChild(d);st.classList.add('dlv');
   var w=d.querySelector('.dlx-w'),ttl=d.querySelector('.dlx-t'),ps=[].slice.call(d.querySelectorAll('path[data-i]')),tip=d.querySelector('.tip'),cnt=d.querySelector('.cnt'),hs=[].slice.call(d.querySelectorAll('.dlx-h p')),lis=[].slice.call(d.querySelectorAll('.dlx-l li')),axs=[].slice.call(d.querySelectorAll('text.ax')),axd=[].slice.call(d.querySelectorAll('circle.ax')),ars=[].slice.call(d.querySelectorAll('.area')),pot=d.querySelector('g.pot');
@@ -6171,6 +6187,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
   function start(){cancelAnimationFrame(raf);fit();reset();if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('go');draw(20);return}t0=performance.now()+300;raf=requestAnimationFrame(loop)}
   var was=false;new MutationObserver(function(){var on=st.classList.contains('hint');if(on&&!was)start();if(!on)cancelAnimationFrame(raf);was=on}).observe(st,{attributes:true,attributeFilter:['class']});
   if(st.classList.contains('hint')){was=true;start()}
+  addEventListener('ozreplay',function(){if(st.classList.contains('hint'))start()});
   try{if(/[?&]dl=a/.test(location.search))st.classList.remove('dlv')}catch(e){}
   return true}
  if(!build()){var k=0,tm=setInterval(function(){if(build()||++k>60)clearInterval(tm)},250)}
@@ -6194,6 +6211,8 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 </style>
 <script>
 (function(){var NL=/^nl/.test(document.documentElement.lang);
+ /* 22 dec 15u48 (Glenn): every sentence on its own line */
+ function sb(h){return h.replace(/([.?!])(<\/(?:b|em)>)?\s+(?=<b|<em|[A-ZÀ-Ý0-9])/g,'$1$2<br>')}
  var T=NL?{h:['Wie de reeks <b>afrondt</b>…','…is aan het einde <b>de helft gestopt</b>. Dat cijfer wordt gerapporteerd.','Daarna stopt de begeleiding. <b>Niemand volgt hen nog proactief op.</b>','Het meeste herval valt in de eerste maanden. <b>Na een jaar: 20.</b>','Op 100 rokers in je organisatie: <b>3,5 gestopt na de reeks, 1,4 na een jaar.</b>','Opvolging maakt het verschil. <em>Daar zetten we samen op in.</em>'],
    l:[['100','ronden de reeks af','rgba(245,245,247,.85)'],['50','gestopt aan het einde','#f5f5f7'],['−30','hervallen binnen het jaar','#F1714D'],['20','nog gestopt na een jaar','#55c7c7']],
    ax:['Einde reeks','+3 mnd','+6 mnd','+12 mnd'],ph:'Gestopt blijven',rp:'Rapportage',y1:'Per 100 die de reeks afronden',y2:'Per 100 rokers'}
@@ -6201,17 +6220,17 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
    l:[['100','finish the series','rgba(245,245,247,.85)'],['50','quit at the end','#f5f5f7'],['−30','relapse within the year','#F1714D'],['20','still quit after a year','#55c7c7']],
    ax:['End of series','+3 mo','+6 mo','+12 mo'],ph:'Staying quit',rp:'Reported',y1:'Per 100 who finish the series',y2:'Per 100 smokers'};
  /* x: 120 = finish (100), 200 = end of series (50, reported), then the relapse over 12 months (steepest early) */
- var X0=120,XR=200,X1=1060,xm=function(m){return XR+(X1-XR)*m/12};
+ var X0=120,XR=200,X1=1010,xm=function(m){return XR+(X1-XR)*m/12};
  function vAt(x){if(x<=X0+20)return 100;if(x<XR){var t=(x-X0-20)/(XR-X0-20);t=t*t*(3-2*t);return 100+(50-100)*t}var m=(x-XR)/(X1-XR)*12;return 20+30*Math.exp(-m/2.6)-30*Math.exp(-12/2.6)*m/12}
- var sc=1,Y=function(v){return 440-v*sc*2.35};
+ var sc=1,Y=function(v){return 440-v*sc*2.1};/* 22 dec 15u50: room for a headline of three lines */
  function nf(v){var r=Math.round(v*10)/10;return (r%1?r.toFixed(1):String(r)).replace('.',NL?',':'.')}
  var KF=[[0,X0],[1.2,X0+20],[2.6,XR],[6.6,XR],[9.8,xm(6)],[11.2,X1]];
  function xAt(t){if(t<=0)return X0;for(var i=1;i<KF.length;i++){if(t<=KF[i][0]){var a=KF[i-1],b=KF[i],u=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*u}}return X1}
  var BEAT=[[0,0],[2.2,1],[4.8,2],[7.4,3],[12.4,4],[15.4,5]],LI=[[0.4,0],[2.6,1],[8.4,2],[11.2,3]];
  function build(){var st=document.getElementById('org-st');if(!st||st.querySelector('.gbx'))return !!st;
   var d=document.createElement('div');d.className='gbx';d.setAttribute('aria-hidden','true');
-  d.innerHTML='<div class="dlx-w"><div class="dlx-h">'+T.h.map(function(h){return '<p>'+h+'</p>'}).join('')+'</div><ul class="dlx-l">'+T.l.map(function(l,i){return '<li'+(i===3?' class="end"':'')+'><i style="background:'+l[2]+'"></i><b style="color:'+(i===2?l[2]:'')+'">'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')+'</ul>'+
-   '<svg viewBox="0 0 1180 560"><text class="yl" x="64" y="'+(Y(100)-26)+'">'+T.y1+'</text><line x1="64" y1="448" x2="1116" y2="448" stroke="rgba(245,245,247,.12)"/>'+T.ax.map(function(a,i){return '<circle cx="'+xm([0,3,6,12][i])+'" cy="448" r="3.5" fill="#8a95a3"/><text class="ax on" x="'+xm([0,3,6,12][i])+'" y="474" text-anchor="middle">'+a+'</text>'}).join('')+
+  d.innerHTML='<div class="dlx-w"><div class="dlx-h">'+T.h.map(function(h){return '<p>'+sb(h)+'</p>'}).join('')+'</div><ul class="dlx-l">'+T.l.map(function(l,i){return '<li'+(i===3?' class="end"':'')+'><i style="background:'+l[2]+'"></i><b style="color:'+(i===2?l[2]:'')+'">'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')+'</ul>'+
+   '<svg viewBox="0 0 1180 560"><text class="yl" x="64" y="'+(Y(100)-26)+'">'+T.y1+'</text><line x1="64" y1="448" x2="1036" y2="448" stroke="rgba(245,245,247,.12)"/>'+T.ax.map(function(a,i){return '<circle cx="'+xm([0,3,6,12][i])+'" cy="448" r="3.5" fill="#8a95a3"/><text class="ax on" x="'+xm([0,3,6,12][i])+'" y="474" text-anchor="middle">'+a+'</text>'}).join('')+
    '<path class="p0" d="" fill="none" stroke="rgba(245,245,247,.7)" stroke-width="3" stroke-linecap="round"/><path class="p1" d="" fill="none" stroke="#F1714D" stroke-width="4" stroke-linecap="round"/>'+
    '<g class="rpg"><path d="" class="rpa" fill="none" stroke="#f5f5f7" stroke-width="1.6" stroke-dasharray="3 5"/><text class="rp" text-anchor="middle">'+T.rp+'</text></g><circle class="tip" r="7" fill="#f5f5f7"/><text class="cnt">100</text></svg>'+
    '<div class="ph"><span>3</span>'+T.ph+'</div></div>';
@@ -6224,7 +6243,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
   function draw(t){/* zoom out: the scale goes from per 100 who finish to per 100 smokers (7 of 100 finish) */
    var z=Math.max(0,Math.min(1,(t-12.6)/1.4));z=z*z*(3-2*z);sc=1-(1-.07)*z;yl.textContent=z>.5?T.y2:T.y1;yl.setAttribute('y',(Y(100)-26).toFixed(1));
    var X=xAt(t);p0.setAttribute('d',path(X0,Math.min(X,XR)));p1.setAttribute('d',X>XR?path(XR,X):'');
-   var v=vAt(X),y=Y(v);tip.setAttribute('cx',X.toFixed(1));tip.setAttribute('cy',y.toFixed(1));cnt.textContent=nf(v*sc);cnt.setAttribute('x',(X+16).toFixed(1));cnt.setAttribute('y',(y-14).toFixed(1));
+   var v=vAt(X),y=Y(v);tip.setAttribute('cx',X.toFixed(1));tip.setAttribute('cy',y.toFixed(1));cnt.textContent=sc>.999?String(Math.round(v)):nf(v*sc);cnt.setAttribute('x',(X+16).toFixed(1));cnt.setAttribute('y',(y-14).toFixed(1));
    /* the arrow 'Reported' points at the 45 at the end of the series */
    var ry=Y(50);rpa.setAttribute('d','M'+(XR+92)+' '+(ry-46).toFixed(1)+' L'+(XR+14)+' '+(ry-8).toFixed(1));rp.setAttribute('x',XR+120);rp.setAttribute('y',(ry-54).toFixed(1));var ron=t>=3.2&&t<12.4;rp.classList.toggle('on',ron);rpa.style.opacity=ron?1:0;
    var b=0;BEAT.forEach(function(q){if(t>=q[0])b=q[1]});if(b!==cur){cur=b;hs.forEach(function(p,k){p.classList.toggle('on',k===b)})}
@@ -6232,10 +6251,11 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
    if(z>0){lis[0].querySelector('b').textContent=nf(100*sc);lis[1].querySelector('b').textContent=nf(50*sc);lis[2].querySelector('b').textContent='−'+nf(30*sc);lis[3].querySelector('b').textContent=nf(20*sc)}
    else{lis[0].querySelector('b').textContent='100';lis[1].querySelector('b').textContent='50';lis[2].querySelector('b').textContent='−30';lis[3].querySelector('b').textContent='20'}}
   function loop(now){var t=(now-t0)/1000;draw(t);raf=t<18?requestAnimationFrame(loop):0}
-  function start(){cancelAnimationFrame(raf);cur=-1;fit();if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(20);return}t0=performance.now()+300;raf=requestAnimationFrame(loop)}
+  function start(){cancelAnimationFrame(raf);cur=-1;fit();if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(20);return}t0=performance.now()+300+(window.OZ_INTRO||0)*1000;raf=requestAnimationFrame(loop)}
   /* active when the 'staying quit' step of the challenge is selected */
   var segs=document.getElementById('fl-segs'),was=false;function idx(){var bs=segs?segs.querySelectorAll('button[role=tab]'):[];for(var i=0;i<bs.length;i++)if(bs[i].getAttribute('aria-selected')==='true')return i;return -1}
   function chk(){var on=idx()===7&&!/[?&]gb=a/.test(location.search);st.classList.toggle('gbv',on);if(on&&!was)start();if(!on)cancelAnimationFrame(raf);was=on}
+  addEventListener('ozreplay',function(){if(was)start()});
   if(segs)new MutationObserver(chk).observe(segs,{subtree:true,attributes:true,attributeFilter:['aria-selected']});chk();
   return true}
  if(!build()){var k=0,tm=setInterval(function(){if(build()||++k>60)clearInterval(tm)},250)}
@@ -6270,6 +6290,8 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 </style>
 <script>
 (function(){var NL=/^nl/.test(document.documentElement.lang);
+ /* 22 dec 15u48 (Glenn): every sentence on its own line */
+ function sb(h){return h.replace(/([.?!])(<\/(?:b|em)>)?\s+(?=<b|<em|[A-ZÀ-Ý0-9])/g,'$1$2<br>')}
  var T=NL?{h:['Het hele traject…','…van <b>100 rokers naar 1,4</b> die na een jaar gestopt zijn.','Dat traject heeft <b>een prijs</b>. Een deel staat op de factuur.','Het grootste deel <b>zie je niet</b>: de uren tijdens het werk.','En het rendement? <b>Dat meet bijna niemand.</b>','Meet de ROI op minstens 1 jaar, liefst op 3. <em>Samen maken we het zichtbaar.</em>'],
    ax:['Uitnodiging','Start','Einde reeks','+12 mnd'],ph:'Impact',inv:'De factuur',r:[['Begeleiding','zichtbaar'],['HR en organisatie','zichtbaar']],sep:'Niet op de factuur',hid:['Uren tijdens het werk','± 16 u per deelnemer'],roi:['Rendement','?'],il:'ILLUSTRATIEF'}
   :{h:['The whole journey…','…from <b>100 smokers to 1.4</b> who have quit after a year.','That journey has <b>a price</b>. Part of it is on the invoice.','The biggest part <b>you do not see</b>: the hours during work.','And the return? <b>Hardly anyone measures it.</b>','Measure the ROI over at least 1 year, ideally 3. <em>Together we make it visible.</em>'],
@@ -6282,7 +6304,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
  var BEAT=[[0,0],[2.4,1],[5.2,2],[8.6,3],[11.6,4],[14.2,5]];
  function build(){var st=document.getElementById('org-st');if(!st||st.querySelector('.chimx'))return !!st;
   var d=document.createElement('div');d.className='chimx';d.setAttribute('aria-hidden','true');
-  d.innerHTML='<div class="dlx-w"><div class="dlx-h" style="width:1000px">'+T.h.map(function(h){return '<p>'+h+'</p>'}).join('')+'</div>'+
+  d.innerHTML='<div class="dlx-w"><div class="dlx-h" style="width:1000px">'+T.h.map(function(h){return '<p>'+sb(h)+'</p>'}).join('')+'</div>'+
    '<svg viewBox="0 0 1180 560" style="position:absolute;left:0;top:0;width:1180px;height:560px;overflow:visible"><line x1="64" y1="448" x2="710" y2="448" stroke="rgba(245,245,247,.12)"/>'+[[80,0],[360,1],[500,2],[665,3]].map(function(a){return '<circle class="ax" cx="'+a[0]+'" cy="448" r="3.5" fill="#8a95a3"/><text class="ax" x="'+a[0]+'" y="474" text-anchor="middle">'+T.ax[a[1]]+'</text>'}).join('')+
    '<path class="pl" d="" fill="none" stroke="rgba(245,245,247,.7)" stroke-width="3" stroke-linecap="round"/><circle class="tip" r="7" fill="#f5f5f7"/><text class="cnt">100</text><text class="il" x="1116" y="196" text-anchor="end">'+T.il+'</text></svg>'+
    '<div class="chimx-inv"><div class="k">'+T.inv+'</div>'+T.r.map(function(r,i){return '<div class="chimx-r v'+i+'"><span>'+r[0]+'</span><em></em><i style="width:'+(i?38:62)+'%"></i></div>'}).join('')+
@@ -6298,9 +6320,10 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
    var b=0;BEAT.forEach(function(q){if(t>=q[0])b=q[1]});if(b!==cur){cur=b;hs.forEach(function(p,k){p.classList.toggle('on',k===b)})}
    inv.classList.toggle('on',t>=5.4);v0.classList.toggle('on',t>=6.0);v1.classList.toggle('on',t>=6.8);sep.classList.toggle('on',t>=8.8);hid.classList.toggle('on',t>=9.2);roi.classList.toggle('on',t>=11.8)}
   function loop(now){var t=(now-t0)/1000;draw(t);raf=t<17?requestAnimationFrame(loop):0}
-  function start(){cancelAnimationFrame(raf);cur=-1;fit();if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(20);return}t0=performance.now()+300;raf=requestAnimationFrame(loop)}
+  function start(){cancelAnimationFrame(raf);cur=-1;fit();if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(20);return}t0=performance.now()+300+(window.OZ_INTRO||0)*1000;raf=requestAnimationFrame(loop)}
   var segs=document.getElementById('fl-segs'),was=false;function idx(){var bs=segs?segs.querySelectorAll('button[role=tab]'):[];for(var i=0;i<bs.length;i++)if(bs[i].getAttribute('aria-selected')==='true')return i;return -1}
   function chk(){var on=idx()===9&&!/[?&]im=a/.test(location.search);st.classList.toggle('imv',on);if(on&&!was)start();if(!on)cancelAnimationFrame(raf);was=on}
+  addEventListener('ozreplay',function(){if(was)start()});
   if(segs)new MutationObserver(chk).observe(segs,{subtree:true,attributes:true,attributeFilter:['aria-selected']});chk();
   return true}
  if(!build()){var k=0,tm=setInterval(function(){if(build()||++k>60)clearInterval(tm)},250)}
@@ -7275,6 +7298,12 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 .ozs2-note{margin:16px 0 0;padding:8px 0 8px 14px;border-left:3px solid #E8C547;font:500 14.5px/1.45 Manrope,sans-serif;color:#c9d0d8}
 /* 22 dec 15u30 (Glenn): the hint arrow keeps a little air from the sources button */
 .oz-hint:not(#z){right:calc(2.4% + 60px)}
+/* 22 dec 15u41 (Glenn): every challenge opens with its own name, in the middle, before anything else moves */
+.oz-intro{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;font:800 64px Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.oz-intro small{font:700 15px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#55c7c7}
+.oz-intro.on{opacity:1;transform:none}
+#org-st.ozi .oz-cv,#org-st.ozi .oz-mt,#org-st.ozi .oz-mod,#org-st.ozi .gbx,#org-st.ozi .chimx{visibility:hidden!important}
+.gbx .ph,.chimx .ph{display:none!important}
 </style>
 <script>
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */

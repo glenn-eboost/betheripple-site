@@ -1930,6 +1930,15 @@ button svg,button i,button img{pointer-events:none}
 .vs-wave{position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;pointer-events:none}
 .vs.in .vs-wave{animation:vsW 3.2s cubic-bezier(.2,.6,.3,1) 1.8s 1 both}.vs.in .vs-wave.w2{animation-delay:2.5s}
 @keyframes vsW{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.6);opacity:0}}
+/* 22 dec 17u44 (Glenn): sturdier lines, and the three rings ripple out from the centre like the waves */
+.vs-ring.r2,.vs-ring.r3,.vs-ring.r4{border-width:2.5px}
+.vs-ring.r2{border-color:rgba(255,255,255,.72)}.vs-ring.r3{border-color:rgba(255,255,255,.55)}.vs-ring.r4{border-color:rgba(255,255,255,.4)}
+.vs.in .vs-ring.r2{animation:vsR 1.7s cubic-bezier(.2,.6,.3,1) .35s both;--s:.58}
+.vs.in .vs-ring.r3{animation:vsR 1.7s cubic-bezier(.2,.6,.3,1) .85s both;--s:.41}
+.vs.in .vs-ring.r4{animation:vsR 1.7s cubic-bezier(.2,.6,.3,1) 1.35s both;--s:.31}
+@keyframes vsR{0%{transform:translate(-50%,-50%) scale(var(--s));opacity:0}12%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.vs.in .vs-wave{animation-delay:2.6s}.vs.in .vs-wave.w2{animation-delay:3.3s}
+@media (prefers-reduced-motion:reduce){.vs.in .vs-ring.r2,.vs.in .vs-ring.r3,.vs.in .vs-ring.r4{animation:none}}
 @media (prefers-reduced-motion:reduce){.vs-ring{transition:none}.vs.in .vs-wave{animation:none}}
 @media (max-width:860px){.vs{min-height:0;padding:96px 22px 72px}.vs-in{grid-template-columns:1fr}.vs-rp{order:-1;width:min(86vw,360px)}.vs-g{grid-template-columns:1fr}.vs-ring b{font-size:12px;padding:5px 10px}}
 
@@ -5253,7 +5262,7 @@ gtag('js',new Date());gtag('config','G-73QVY4W9CE',{anonymize_ip:true});
     var span=Math.max(1,a-b),p=Math.max(0,Math.min(1,-a/span));if(b<=0)p=1;p=p*p*(3-2*p);
     sc.style.setProperty('--gx',(50+21*p).toFixed(2)+'%');sc.style.setProperty('--gy',(50-6*p).toFixed(2)+'%');
     /* strength follows the focus: full while the slogan or the numbers page sits in the middle, faint in between and as the page scrolls away */
-    var fs=1-Math.min(1,Math.abs(a)/(vh*.32)),fn=1-Math.min(1,Math.abs(b)/(vh*.4)),gi=Math.pow(Math.max(fs,fn),1.3);/* 14 dec 16u02: fades out fully in between */sc.style.setProperty('--gi',gi.toFixed(3))}
+    var fs=1-Math.min(1,Math.abs(a)/(vh*.32)),fn=1-Math.min(1,Math.abs(b)/(vh*(b<0?.12:.4))),gi=Math.pow(Math.max(fs,fn),1.3);/* 14 dec 16u02: fades out fully in between; 22 dec 17u31 (Glenn): gone quickly once the screen scrolls away, so the gap below never cuts it */sc.style.setProperty('--gi',gi.toFixed(3))}
   /* 14 dec (Glenn): the title starts white; once the 1 is changed it steps back to the colour of the chosen bars and the light lifts the numbers on the right */
   var q=im.querySelector('input.qty');function chk(){if(q&&+q.value!==1){im.classList.add('qchg');sc.classList.add('boost')}}
   if(q){q.addEventListener('input',chk);q.addEventListener('change',chk);im.addEventListener('click',function(e){if(e.target.closest('.step,.stepper'))setTimeout(chk,60)})}
@@ -5375,7 +5384,7 @@ html[data-rsl="b"] .rsb-s.on,html[data-rsl="b"] .rsb-s.pre{transform:none}
 (function(){var rs=document.getElementById('research');if(!rs)return;var NL=/^nl/.test(document.documentElement.lang);
  function build(){var inn=rs.querySelector('.ap-in');if(!inn||rs.querySelector('.rsb'))return !!inn;
   var C=['#55C7C7','#8AD26B','#B9DD37','#E8C62E','#F3A23C','#F1714D','#DC4C63','#AE3F74','#7E5B93','#3D5D72'];
-  var T=NL?{h:'Drie jaar onderzoek.<br><span>Eén vernieuwende aanpak.</span>',n:['Mensen','Methodes','Hun leven','Data'],
+  var T=NL?{h:'Drie jaar R&amp;D.<br><span>Eén vernieuwende aanpak.</span>',n:['Mensen','Methodes','Hun leven','Data'],
     s:[['Onderzoek 1 · mensen','Wat doen mensen die blijvend stoppen anders?','We brachten hun bewuste en onbewuste proces in kaart. Zo vonden we tien bouwstenen.'],
        ['Onderzoek 2 · stopmethodes','<i class="l1" style="font-style:normal">Het beste uit elke methode.</i><br><span>Eén nieuw programma.</span>',['We onderzochten de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes.','We zochten de patronen die tot succes leiden.','We brachten ze samen in één nieuw programma.'],['Elke methode werkt goed voor een bepaalde groep mensen. Nooit voor iedereen.','Elke methode spreekt ook andere mensen aan.','Samen in één programma bereiken we meer mensen.'],['We onderzochten de meest doeltreffende, wetenschappelijk onderbouwde stopmethodes.','Elke methode is sterk op enkele bouwstenen. En succesvol voor een eigen groep mensen.','Samen in één programma: sterk op alle tien. Succesvol voor meer mensen.']],
        ['Onderzoek 3 · hun leven','Wat speelt mee als iemand stopt?','We brengen de factoren in kaart die ertoe doen in het stopproces: momenten, stress, gewoontes, omgeving. Zo herkennen we patronen.'],
@@ -5384,7 +5393,7 @@ html[data-rsl="b"] .rsb-s.on,html[data-rsl="b"] .rsb-s.pre{transform:none}
     day:[['07:30','koffie'],['10:00','stress'],['12:45','na het eten'],['15:30','pauze'],['17:30','file'],['21:00','ontspannen']],
     d:['Deelnemers','Patronen','Leren','Beter programma'],gp:['Een groeipad','maanden tot jaren','Ik stop.'],rc:['Methode A','Methode B','Methode X','Samen: meer mensen bereikt'],rp:'Opnieuw afspelen',pp:['werkt voor deze groep','succesvol voor meer mensen'],ok:'succesvol voor deze groep',
     m:['Methode A','Methode B','Methode X'],np:['Nieuw','programma'],all:'sterk op alle 10 bouwstenen',ill:'Illustratief'}
-   :{h:'Three years of research.<br><span>One new approach.</span>',n:['People','Methods','Their life','Data'],
+   :{h:'Three years of R&amp;D.<br><span>One new approach.</span>',n:['People','Methods','Their life','Data'],
     s:[['Research 1 · people','What do people who quit for good do differently?','We mapped their conscious and unconscious process. That gave us ten building blocks.'],
        ['Research 2 · quit methods','<i class="l1" style="font-style:normal">The best of every method.</i><br><span>One new programme.</span>',['We studied the most effective, scientifically backed quit methods.','We looked for the patterns that lead to success.','We brought them together in one new programme.'],['Every method works well for a certain group of people. Never for everyone.','Each method also appeals to different people.','Together in one programme we reach more people.'],['We studied the most effective, scientifically backed quit methods.','Every method is strong on a few building blocks. And successful for its own group of people.','Together in one programme: strong on all ten. Successful for more people.']],
        ['Research 3 · their life','What plays a part when someone quits?','We map the factors that matter in quitting: moments, stress, habits, surroundings. That is how we recognise patterns.'],
@@ -6867,7 +6876,7 @@ var t=0;function q(){clearTimeout(t);t=setTimeout(place,80)}addEventListener('re
 /* 14 dec 18u29 (Glenn): more room between the two sentences of the first challenge screen */
 .oz-open h3.t{margin-top:clamp(28px,6vh,64px)!important}
 /* 14 dec 18u55 (Glenn): no more cream yellow text: the transparent white instead */
-.vs-h span,.vs-h2 span{color:#fff!important}.vs-ratio span:nth-of-type(2) b{color:rgba(255,255,255,.62)!important}
+.vs-h span,.vs-h2 span{color:#fff!important}/* 22 dec 17u44 (Glenn): turned around: 90% white, 10% semi-transparent */.vs-ratio span:nth-of-type(1) b{color:rgba(255,255,255,.62)!important}.vs-ratio span:nth-of-type(2) b{color:#fff!important}
 /* 14 dec 19u29 (Glenn): numbers variant C: the four numbers in one horizontal block, thin vertical lines between them; the heading stays above the block */
 .impact.tgc .org-loss{gap:0!important}
 .impact.tgc .ol-r{background:rgba(245,245,247,.05)!important;border:1px solid rgba(245,245,247,.08)!important;border-left:0!important;border-right:0!important;border-radius:0!important;padding:clamp(18px,3vh,28px) clamp(18px,1.8vw,28px)!important;min-height:0!important;position:relative}
@@ -7371,12 +7380,12 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 <script>
 /* 22 dec 14u08 / 14u40 (Glenn): breathing room between screens. A spacer after each screen shows the last strip of that screen's own
    background, mirrored, so the colour runs on without a seam; nothing inside the screens moves */
-(function(){var IDS=['iscene','msl','wyx','human','hire','orgcta','challenge','vision','approach','results','qa','behind'];
+(function(){var IDS=['iscene','msl','wyx','human','hire','orgcta','challenge','vision','research','approach','results','nextstep','qa','behind','ripple'];
 function G(){return innerWidth<761?56:Math.round(Math.max(96,Math.min(180,innerHeight*.15)))}
 function put(){var g=G();IDS.forEach(function(id){var e=document.getElementById(id);if(!e)return;var s=document.getElementById('gap-'+id);
   if(!s){s=document.createElement('div');s.className='sgap';s.id='gap-'+id;s.setAttribute('aria-hidden','true');e.parentNode.insertBefore(s,e.nextSibling)}
   var src=e,cs=getComputedStyle(e);if(cs.backgroundImage==='none'&&/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor)){var k=e.querySelector('.stick');if(k)src=k}
-  cs=getComputedStyle(src);var W=src.offsetWidth,H=src.offsetHeight,img=/linear-gradient/.test(cs.backgroundImage)?cs.backgroundImage:'none';
+  cs=getComputedStyle(src);var W=src.offsetWidth,H=src.offsetHeight,img=/gradient/.test(cs.backgroundImage)&&!/url\(/.test(cs.backgroundImage)?cs.backgroundImage:'none';/* 22 dec 17u31 (Glenn): the lights run on into the gap too */
   s.style.cssText='height:'+g+'px;transform:scaleY(-1);pointer-events:none;background-color:'+cs.backgroundColor+';background-image:'+img+';background-repeat:no-repeat;background-size:'+W+'px '+H+'px;background-position:0 '+(g-H)+'px'})}
 var tm=0;function later(){clearTimeout(tm);tm=setTimeout(put,150)}
 if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later);
@@ -7385,6 +7394,10 @@ addEventListener('load',later);addEventListener('resize',later)})();
 <style>/* 22 dec 17u36 (Glenn): the opening of the challenge was too loud: smaller, calmer */
 .oz-open:not(#z) h3{font-size:clamp(30px,3.1vw,44px);line-height:1.12;letter-spacing:-.025em}
 .oz-open:not(#z) h3+h3{margin-top:22px}</style>
+<style>/* 22 dec 17u45 (Glenn): more pink above the vision, room for everything */
+@media (min-width:861px){.vs:not(#z){padding-top:calc(var(--nav,64px) + var(--navgap,64px) + clamp(48px,8vh,110px))}}
+/* 22 dec 17u48 (Glenn): more room between the line and the heading below it */
+@media (min-width:861px){.vs-org:not(#z){padding-top:clamp(72px,11vh,130px)}}</style>
 <!--/TYP-->
 
 <style id="kp-live"></style>

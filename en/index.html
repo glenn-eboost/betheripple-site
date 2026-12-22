@@ -2749,6 +2749,37 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     say(NL?'Fijn. In 30 minuten overlopen we jullie cijfers en tonen we wat jullie terugwinnen, met een minimale ROI in onze overeenkomst.':'Great. In 30 minutes we go through your numbers and show what you win back, with a minimum ROI in our agreement.');
     say(NL?'Kies hieronder hoe je wil plannen. Rechts zie je je rapport, dat nemen we mee in het gesprek.':'Choose below how you want to book. On the right you see your report; we bring it into the call.');
     ops([['meet',NL?'Plan een gesprek':'Book a call'],['ask',NL?'Ik heb eerst een vraag':'I have a question first']])};
+  /* 22 dec 19u28 (Glenn): passing the ripple on. The link, then why we keep track of who makes impact, then a personal link, then the tip to send it to more organisations */
+  (function(){var SL=function(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)};
+   function ref(){try{return JSON.parse(localStorage.getItem('btr-ref'))||null}catch(e){return null}}
+   function link(){var r=ref();return 'https://www.betheripple.be'+(NL?'/':'/en/')+(r?'?via='+r.code:'')}
+   var Q=NL?{me:'Ik wil de rimpel doorgeven.',l1:'Fijn! Hier is de link. Stuur hem naar een organisatie die hier klaar voor is:',cp:'Kopieer link',cpd:'Gekopieerd ✓',ml:'Stuur via mail',
+     why:'Nog één ding. We houden bij wie rechtstreeks of onrechtstreeks impact maakt. Geef je naam en e-mail, dan krijg je een persoonlijke link. Af en toe mailen we je hoeveel mensen je met deze ene actie in beweging zette.',
+     fn:'Voornaam',ln:'Naam',em:'E-mail',ok:'Ik ga akkoord dat be the ripple deze gegevens hiervoor bewaart.',go:'Maak mijn persoonlijke link',skip:'Liever niet',e1:'Vul je voornaam, naam en een geldig e-mailadres in.',e2:'Vink het akkoord aan.',
+     done:function(f){return 'Dank je, '+f+'. Dit is jouw persoonlijke link:'},mail:'Je mailprogramma opent met je gegevens. Klik op verzenden, dan houden wij je rimpel bij.',
+     more:'Tip: stuur je link naar meerdere organisaties. Elke organisatie die via jou start, telt mee in jouw rimpel.',noreg:'Geen probleem. De link hierboven werkt ook zo.',
+     fs:'Misschien iets voor jullie: stoppen met roken of vapen op het werk',fb:function(l,f){return 'Hoi,\n\nIk kwam be the ripple tegen. Zij helpen medewerkers duurzaam stoppen met roken of vapen, met een ROI-garantie voor de werkgever. Misschien iets voor jullie?\n\n'+l+'\n\nGroet'+(f?',\n'+f:'')},rs:'Nieuwe rimpelstarter'}
+    :{me:'I want to pass the ripple on.',l1:'Great! Here is the link. Send it to an organisation that is ready for this:',cp:'Copy link',cpd:'Copied ✓',ml:'Send by email',
+     why:'One more thing. We keep track of who makes an impact, directly or indirectly. Leave your name and email and you get a personal link. Now and then we email you how many people you set in motion with this one action.',
+     fn:'First name',ln:'Last name',em:'Email',ok:'I agree that be the ripple keeps these details for this.',go:'Make my personal link',skip:'Rather not',e1:'Fill in your first name, last name and a valid email address.',e2:'Please tick the agreement.',
+     done:function(f){return 'Thank you, '+f+'. This is your personal link:'},mail:'Your email app opens with your details. Press send and we keep track of your ripple.',
+     more:'Tip: send your link to more organisations. Every organisation that starts through you counts in your ripple.',noreg:'No problem. The link above works as it is.',
+     fs:'Maybe something for you: quitting smoking or vaping at work',fb:function(l,f){return 'Hi,\n\nI came across be the ripple. They help employees quit smoking or vaping for good, with an ROI guarantee for the employer. Maybe something for you?\n\n'+l+'\n\nBest'+(f?',\n'+f:'')},rs:'New ripple starter'};
+   function lnk(){return '<div class="sh-l"><code>'+esc(link().replace('https://',''))+'</code></div>'}
+   function btns(){return ops([['shcp',Q.cp],['shml',Q.ml]])}
+   window.btrShareChat=function(){showChat();started=true;me(Q.me);say(Q.l1+lnk());btns();
+     if(ref()){say(Q.more);return}
+     say(Q.why);put('<div class="sh-f"><input id="sh-fn" autocomplete="given-name" placeholder="'+Q.fn+'"><input id="sh-ln" autocomplete="family-name" placeholder="'+Q.ln+'"><input id="sh-em" type="email" autocomplete="email" placeholder="'+Q.em+'"><label><input type="checkbox" id="sh-ok"> '+Q.ok+'</label><p class="sh-err" id="sh-err" hidden></p><div class="ops"><button type="button" class="p" data-sh="reg">'+Q.go+'</button><button type="button" data-sh="skip">'+Q.skip+'</button></div></div>','wg sh-w')};
+   cb.addEventListener('click',function(e){var b=e.target.closest('[data-o="shcp"],[data-o="shml"],[data-sh]');if(!b)return;e.stopPropagation();var r=ref();
+     if(b.dataset.o==='shcp'){var L2=link();function ok(){var t=b.textContent;b.textContent=Q.cpd;setTimeout(function(){b.textContent=Q.cp},2200)}if(navigator.clipboard)navigator.clipboard.writeText(L2).then(ok,function(){prompt('',L2)});else prompt('',L2);return}
+     if(b.dataset.o==='shml'){location.href='mailto:?subject='+encodeURIComponent(Q.fs)+'&body='+encodeURIComponent(Q.fb(link(),r&&r.fn));return}
+     if(b.dataset.sh==='skip'){me(b.textContent);b.closest('.wg').remove();say(Q.noreg);return}
+     if(b.dataset.sh==='reg'){var fn=$('sh-fn').value.trim(),ln=$('sh-ln').value.trim(),em=$('sh-em').value.trim(),er=$('sh-err');
+       if(!fn||!ln||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent=Q.e1;er.hidden=false;return}if(!$('sh-ok').checked){er.textContent=Q.e2;er.hidden=false;return}
+       var code=SL(fn+'-'+ln)+'-'+Math.random().toString(36).slice(2,6);try{localStorage.setItem('btr-ref',JSON.stringify({code:code,fn:fn}))}catch(x){}
+       b.closest('.wg').remove();me(fn+' '+ln+' · '+em);
+       location.href='mailto:glenn@joneshumaninnovation.be?subject='+encodeURIComponent(Q.rs+': '+fn+' '+ln)+'&body='+encodeURIComponent((NL?['Voornaam: '+fn,'Naam: '+ln,'E-mail: '+em,'Persoonlijke link: '+link(),'Akkoord om bij te houden: ja']:['First name: '+fn,'Last name: '+ln,'Email: '+em,'Personal link: '+link(),'Agreed to tracking: yes']).join('\n'));
+       say(Q.done(esc(fn))+lnk());say(Q.mail);say(Q.more);btns();return}},true)})();
   window.btrOpenRep=function(){if(window.btrTake){btrTake(null,'rep');return}if(started&&cb.children.length)showChat();else chatStart()};
   window.btrChatStart=function(){if(started&&cb.children.length)showChat();else chatStart()};window.btrFold=function(){foldChat();saveState()};
   // values are kept in this browser: a later visit shows the visitor's own numbers again
@@ -3374,7 +3405,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       aem:'Help ons 1.000 mensen te bereiken.',ah:'Zo help je mee.',
       c1:['Begin bij je eigen mensen','Bereken je impactrapport. In een paar minuten, met je eigen cijfers.','Start de berekening'],
       c1d:['Bespreek jouw cijfers','In 30 minuten tonen we wat je organisatie terugwint.','Plan een gesprek'],
-      c2:['Stuur ons door','Ken je een bedrijf dat we kunnen helpen? Stuur deze pagina door.','Stuur door'],cp:'Kopieer link',cpd:'Gekopieerd ✓',
+      c2:['Geef de rimpel door','Ken je een organisatie die hier klaar voor is? Breng ons in contact en volg wat jouw rimpel teweegbrengt.','Geef de rimpel door'],cp:'Kopieer link',cpd:'Gekopieerd ✓',
       c3:['Stel ons voor','Ken je iemand bij HR of de directie? Een korte introductie opent deuren.','Schrijf een introductie'],
       fs:'Misschien iets voor jullie: stoppen met roken op het werk',
       fb:'Hoi,\n\nIk kwam Be the Ripple tegen. Zij helpen medewerkers duurzaam stoppen met roken of vapen, met een ROI-garantie voor de werkgever. Misschien iets voor jullie?\n\n'+LINK+'\n\nGroet'+(fn?',\n'+fn:''),
@@ -3390,7 +3421,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
       aem:'Help us reach 1,000 people.',ah:'How you can help.',
       c1:['Start with your own people','Run your impact report. In a few minutes, with your own numbers.','Start the calculation'],
       c1d:['Discuss your numbers','In 30 minutes we show what your organisation wins back.','Plan a call'],
-      c2:['Pass us on','Know a company we could help? Send them this page.','Pass it on'],cp:'Copy link',cpd:'Copied ✓',
+      c2:['Pass the ripple on','Know an organisation that is ready for this? Connect us and follow what your ripple sets in motion.','Pass the ripple on'],cp:'Copy link',cpd:'Copied ✓',
       c3:['Introduce us','Know someone in HR or management? A short introduction opens doors.','Write an introduction'],
       fs:'Maybe something for you: quitting smoking at work',
       fb:'Hi,\n\nI came across Be the Ripple. They help employees quit smoking or vaping for good, with an ROI guarantee for the employer. Maybe something for you?\n\n'+LINK+'\n\nBest'+(fn?',\n'+fn:''),
@@ -3414,14 +3445,11 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     function cards(){var oc=co;mk();if(co!==oc){var ce=sec.querySelector('.rp-core');if(ce)ce.innerHTML=coreH()}var R=window.btrRep?btrRep():{done:false},a;
       if(R.done)a='<a class="rp-c w" href="mailto:'+GL+'?subject='+encodeURIComponent(T.ms)+'&body='+encodeURIComponent(T.mb(R))+'"><i>'+IC.me+'</i><b>'+T.c1d[0]+'</b><span>'+T.c1d[1]+'</span><em>'+T.c1d[2]+' →</em></a>';
       else a='<a class="rp-c w" href="#impact" id="rp-calc"><i>'+IC.me+'</i><b>'+T.c1[0]+'</b><span>'+T.c1[1]+'</span><em>'+T.c1[2]+' →</em></a>';
-      var h=a+'<div class="rp-c rp-cw"><i>'+IC.fw+'</i><b>'+T.c2[0]+'</b><span>'+T.c2[1]+'</span><div class="rp-row"><a href="mailto:?subject='+encodeURIComponent(T.fs)+'&body='+encodeURIComponent(T.fb)+'" id="rp-fw"><em>'+T.c2[2]+' →</em></a><button type="button" class="rp-cp" id="rp-cp">'+T.cp+'</button></div></div>'+
-        '<a class="rp-c" href="mailto:?cc='+GL+'&subject='+encodeURIComponent(T.is)+'&body='+encodeURIComponent(T.ib)+'"><i>'+IC.in+'</i><b>'+T.c3[0]+'</b><span>'+T.c3[1]+'</span><em>'+T.c3[2]+' →</em></a>';
+      /* 22 dec 19u29 (Glenn): passing on and introducing are one action, with a name that fits us; the button opens the conversation */
+      var h=a+'<div class="rp-c rp-cw"><i>'+IC.fw+'</i><b>'+T.c2[0]+'</b><span>'+T.c2[1]+'</span><em><button type="button" class="rp-sh" id="rp-sh">'+T.c2[2]+' →</button></em></div>';
       var g=document.getElementById('rp-g');if(g.getAttribute('data-h')===h)return;g.setAttribute('data-h',h);g.innerHTML=h;
       var c=document.getElementById('rp-calc');if(c)c.addEventListener('click',function(e){e.preventDefault();document.getElementById('impact').scrollIntoView({behavior:'smooth'});setTimeout(function(){if(window.openCalc)openCalc()},650)});
-      document.getElementById('rp-cp').addEventListener('click',function(){var b=this;function ok(){b.textContent=T.cpd;setTimeout(function(){b.textContent=T.cp},2200)}
-        if(navigator.clipboard)navigator.clipboard.writeText(LINK).then(ok,function(){prompt('',LINK)});else prompt('',LINK)});
-      document.getElementById('rp-fw').addEventListener('click',function(e){if(navigator.share&&matchMedia('(pointer:coarse)').matches){e.preventDefault();navigator.share({title:'Be the Ripple',text:T.st,url:LINK}).catch(function(){})}});
-      var wrap=sec.querySelector('.rp-cw');wrap.addEventListener('click',function(e){if(e.target.closest('button,a'))return;document.getElementById('rp-fw').click()})}
+      var wrap=sec.querySelector('.rp-cw');wrap.addEventListener('click',function(e){if(window.btrTake)btrTake(document.getElementById('rp-sh'),'share');else if(window.btrShareChat)btrShareChat()})}
     cards();
     // geometry
     var W=0,H=0,cx=0,cy=0,R0=[],dpr=Math.min(2,window.devicePixelRatio||1);
@@ -4453,7 +4481,7 @@ requestAnimationFrame(tick);
   window.btrTake=function(btn,mode,q){if(!btn)btn=document.querySelector('.topnav>.cta')||document.body;
     L.appendChild(chat);chat.classList.add('in-rip','on');chat.classList.remove('min');chat.setAttribute('aria-hidden','false');
     draw();clearInterval(tmr);tmr=setInterval(draw,1200);TK.classList.remove('show-r');
-    hi();openRip(btn);setTimeout(function(){if(mode==='ask'&&q&&window.askChat)askChat(q);else if(mode==='pot'&&window.btrPotChat)btrPotChat();else if(mode==='meet'&&window.btrMeetChat)btrMeetChat();else if(window.btrChatStart)btrChatStart()},700)};
+    hi();openRip(btn);setTimeout(function(){if(mode==='ask'&&q&&window.askChat)askChat(q);else if(mode==='pot'&&window.btrPotChat)btrPotChat();else if(mode==='meet'&&window.btrMeetChat)btrMeetChat();else if(mode==='share'&&window.btrShareChat)btrShareChat();else if(window.btrChatStart)btrChatStart()},700)};
   // 11 dec (Glenn): the conversation opens once with 'Hey! Goeiemiddag' and Glenn's face, then the answer follows at once.
   // Not again for a next question; once the greeting has scrolled up, the small header (face, name, AI assistant) takes its place at the top
   var hiObs=null;
@@ -7680,7 +7708,7 @@ html.cvc #challenge .hl-card.org.cv-l{animation:cvInL .7s cubic-bezier(.2,.8,.2,
   var b=k-4;function fill(g,j){if(j<0||j>5){g.classList.remove('on');return}g.innerHTML=(NM[j][0]?'<small>'+NM[j][0]+'</small>':'')+'<b>'+NM[j][1]+'</b>';g.classList.add('on')}
   if(!on||k<4){gL.classList.remove('on');gR.classList.remove('on');return}
   fill(gL,b>0?b-1:-1);fill(gR,b<5?b+1:-1);
-  if(last>=4&&last!==k){org.classList.remove('cv-l','cv-r');void org.offsetWidth;org.classList.add(k>last?'cv-r':'cv-l')}last=k}
+  if(last>=4&&last!==k){/* 22 dec 19u33 (Glenn): the whole row slides, neighbours included, like real separate cards */var tr=org.parentElement,d=(k>last?1:-1)*(w+24);try{tr.animate([{translate:d+'px 0'},{translate:'0 0'}],{duration:650,easing:'cubic-bezier(.22,.8,.25,1)'})}catch(e){}}last=k}
  setInterval(place,250);addEventListener('resize',place);addEventListener('cvchange',function(){last=-1;place()})})();</script>
 <style>/* 22 dec 19u14 (Glenn): "Neem actie" rebuilt. Slogan, then the calls to action with a ripple, then how sure we are, then the impact: your people, your organisation, Flanders */
 #results .res-h,#results .res-k,#results .ovt,#results .ov,#results .res-p[data-i="1"] .res-bento,#nextstep .nvt{display:none!important}
@@ -7754,7 +7782,7 @@ html.cvc #challenge .hl-card.org.cv-l{animation:cvInL .7s cubic-bezier(.2,.8,.2,
    var big=done?'<div class="og-t big"><span class="og-k">'+L.k+'</span><div><b>€ '+fmt(R.total)+'</b><span>'+L.y+'</span><br><button type="button" class="og-go l" data-ov-go="how">'+L.how+' ›</button></div></div>':'<div class="og-t big"><span class="og-k">'+L.k+'</span><div><b>€ ?</b><span>'+L.ct2+'</span><br><button type="button" class="og-go" data-ov-go="calc">'+L.cta+' →</button></div></div>';
    og.innerHTML=big+'<div class="og-t"><b>'+(done?'€ '+fmt(R.total/220):'—')+'</b><span>'+L.wd+'</span></div><div class="og-t"><b>'+(done?R.f1(R.fte):'—')+'</b><span>'+L.fte+'</span></div><div class="og-t"><b>'+(done?fmt(R.sick):'—')+'</b><span>'+L.sd+'</span></div><div class="og-t"><b>'+(done?fmt(R.pause):'—')+'</b><span>'+L.pa+'</span></div>'}
   var sc=rs.querySelector('.na-sc');if(sc){var n=done?R.n:52,q=Math.round(n*.8),key=n+'';if(sc.dataset.k!==key){sc.dataset.k=key;
-   sc.innerHTML=done?(NL?'Stel: 80% van je '+n+' rokers en vapers stopt. Dan zet jouw organisatie alleen al dit in beweging:':'Suppose 80% of your '+n+' smokers and vapers quit. Then your organisation alone sets this in motion:'):(NL?'Stel: in een bedrijf van 250 medewerkers stopt 80% van de 52 rokers en vapers. Dan zet die organisatie alleen al dit in beweging:':'Suppose 80% of the 52 smokers and vapers in a company of 250 quit. Then that organisation alone sets this in motion:');
+   sc.innerHTML=(NL?'<small class="na-k">Potentiële impact</small>':'<small class="na-k">Potential impact</small>')+(done?(NL?'Stel: 80% van je '+n+' rokers en vapers stopt. Dan zet jouw organisatie alleen al dit in beweging:':'Suppose 80% of your '+n+' smokers and vapers quit. Then your organisation alone sets this in motion:'):(NL?'Stel: in een bedrijf van 250 medewerkers stopt 80% van de 52 rokers en vapers. Dan zet die organisatie alleen al dit in beweging:':'Suppose 80% of the 52 smokers and vapers in a company of 250 quit. Then that organisation alone sets this in motion:'));
    rs.querySelector('.na-ly').textContent=fmt(q*6);var k=q*235*12*30;rs.querySelector('.na-kk').textContent='€ '+(k>=1e6?(k/1e6).toFixed(1).replace('.',NL?',':'.')+(NL?' miljoen':' million'):fmt(k))}}}
  var t=setInterval(function(){if(go()){clearInterval(t);fill();setInterval(fill,1000)}},200)})();</script>
 <style>/* 22 dec 19u14 (Glenn): your people: the title sits inside the white card, win for life near the arrow, more air around */
@@ -7782,6 +7810,18 @@ html.cvc #challenge .hl-card.org.cv-l{animation:cvInL .7s cubic-bezier(.2,.8,.2,
 <script>(function(){var NL=/^nl/.test(document.documentElement.lang);function fix(){var c=document.querySelector('#ripple .rp-core');if(c&&!c.querySelector('.rp-orbs')){c.insertAdjacentHTML('beforeend','<div class="rp-orbs" aria-hidden="true"><span class="y">'+(NL?'jij':'you')+'</span><span class="w">'+(NL?'wij':'us')+'</span></div>')}
   var b=document.querySelector('#ripple .rp-bars');if(b&&!b.dataset.io&&'IntersectionObserver' in window){b.dataset.io=1;new IntersectionObserver(function(es){if(es[0].isIntersecting)b.classList.add('dn')},{threshold:.6}).observe(b)}}
  setInterval(fix,800);fix()})();</script>
+<style>.res-fl .na-k{display:block;font:700 13px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:8px}
+/* 22 dec 19u29 (Glenn): two cards, every link a real button */
+#ripple .rp-g:not(#z){grid-template-columns:repeat(2,1fr);max-width:760px;margin-left:auto;margin-right:auto}
+@media (max-width:760px){#ripple .rp-g:not(#z){grid-template-columns:1fr}}
+#ripple .rp-c em:not(#z){align-self:flex-start;display:inline-flex;align-items:center;height:44px;padding:0 20px;margin-top:auto;border-radius:99px;background:#55C7C7;color:#1b232e;font:700 15px Manrope,sans-serif}
+#ripple .rp-c.w em:not(#z){background:#1b232e;color:#fff}
+#ripple .rp-c em button.rp-sh{all:unset;cursor:pointer}
+#ripple .rp-c em{margin-top:14px}
+.sh-l{margin-top:10px}.sh-l code{display:block;padding:10px 12px;border-radius:10px;background:rgba(85,199,199,.1);border:1px solid rgba(85,199,199,.3);font:600 13.5px/1.35 ui-monospace,Menlo,monospace;word-break:break-all;color:inherit}
+.sh-f{display:flex;flex-direction:column;gap:8px}.sh-f input:not([type=checkbox]){height:42px;padding:0 12px;border-radius:10px;border:1px solid rgba(27,35,46,.18);font:500 15px Manrope,sans-serif;background:#fff;color:#1b232e}
+.sh-f label{font:500 13px/1.4 Manrope,sans-serif;display:flex;gap:8px;align-items:flex-start;color:#1b232e}
+.sh-w .ops button:not(.p){color:#1b232e!important;border-color:rgba(27,35,46,.25)!important;background:none!important}.sh-w .ops button.p{background:#1b232e!important;color:#fff!important;border-color:#1b232e!important}.sh-err{margin:0;color:#D2445F;font:600 13px Manrope,sans-serif}</style>
 <!--/TYP-->
 </body>
 </html>

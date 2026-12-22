@@ -6743,6 +6743,14 @@ html[data-cl="h"] .impact.vb.v4 .org-how .chev:not(#z){display:none!important}
 :is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2) .og-ci:not(#z){color:#fff!important}
 .on-grad :is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2,.org-go,.mis-b):not(#z):not(#z){background:#fff!important;color:#B0427A!important}
 .on-grad :is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2,.org-go,.mis-b) .og-ar:not(#z):not(#z){background:linear-gradient(90deg,#DB5A52,#B0427A)!important;color:#fff!important}
+
+/* 22 dec 10u29 (Glenn): Jouw mensen — the photo fills the whole card, the number and text sit on a soft dark fade at the bottom */
+#human .hu-t:has(>.hu-ph){position:relative;background:#141a22}
+#human .hu-t>.hu-ph{background:none}
+#human .hu-t>.hu-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+#human .hu-t:has(>.hu-ph)>.hu-b{position:relative;z-index:1;margin-top:-56px;padding-top:56px!important;background:linear-gradient(to top,rgba(16,21,28,.94) 0%,rgba(16,21,28,.86) 58%,rgba(16,21,28,0) 100%)}
+#human .hu-t:has(>.hu-ph) .hu-l{color:#c3cbd4}
+html[data-mx="x"] #human.hu:not(#z){padding-top:calc(var(--nav,64px) + clamp(24px,4.5vh,52px))!important;padding-bottom:clamp(28px,5vh,64px)!important}
 </style>
 <script>
 (function(){var H=document.documentElement,im=document.getElementById('impact');if(!im)return;

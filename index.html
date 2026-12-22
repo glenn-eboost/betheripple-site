@@ -7224,6 +7224,10 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 .hl-fx .hl-ar.prv:not(#z){margin-left:0!important}
 /* 22 dec 13u52 (Glenn): a subtitle that completes a statement has one style everywhere: Outfit semibold, one size */
 :is(#msl p,.wyx-ln small,#hire .wy-p):not(#z):not(#z){font-family:Outfit,sans-serif!important;font-weight:600!important;font-size:clamp(19px,min(1.6vw,2.6vh),26px)!important;line-height:1.35!important;letter-spacing:-.005em!important}
+/* 22 dec 13u59 (Glenn, from the colour proof): De uitdaging on #0D141C with a soft glow, cards #162029; the photos come out brighter */
+#challenge.hl:not(#z),#challenge .stick:not(#z){background:radial-gradient(900px 420px at 50% 14%,#15212D 0%,rgba(21,33,45,0) 74%),#0D141C!important}
+#challenge .hl-card:not(#z),#challenge .group:not(#z),#challenge .seg:not(#z){background-color:#162029!important}
+#challenge img:not(#z),#challenge video:not(#z){filter:brightness(1) contrast(1.05) saturate(1.08)!important}
 </style>
 <script>
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */

@@ -3012,9 +3012,9 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         {img:'hu-stress',n:'Voelt als rust.',big:1,t:'Is de onrust.',m:'Stoppen verlaagt stress en angst.',src:['Bron:','Taylor e.a., BMJ 2014']},
         {art:'plan',n:'Altijd plannen.',big:1,t:'De volgende pauze.',m:'Na 2 uur is de nicotine half weg.',src:['Bron:','Benowitz e.a., Handbook of Experimental Pharmacology 2009']},
         {img:'mind-800',n:'Focus',big:1,t:'hapert als de nicotine zakt.',m:'Tot de volgende sigaret.',src:['Bron:','Hughes, Nicotine &amp; Tobacco Research 2007']},
-        {img:'hu-sleep',n:'4×',t:'vaker niet uitgerust wakker.',m:'Rokers slapen lichter.',src:['Bron:','Zhang e.a., American Journal of Epidemiology 2006']},
-        {img:'hu-taste',n:'48 uur',t:'na de laatste sigaret',m:'herstellen smaak en geur.',src:['Bron:','NHS, voordelen van stoppen met roken']},
-        {img:'hu-love',n:'+50%',t:'kans op erectieproblemen',m:'bij rokers. Stoppen helpt.',src:['Bron:','Cao e.a., PLOS ONE 2013 (meta-analyse)']},
+        {img:'hu-sleep',n:'Moe wakker.',big:1,t:'4× vaker niet uitgerust.',m:'Rokers slapen lichter.',src:['Bron:','Zhang e.a., American Journal of Epidemiology 2006']},
+        {img:'hu-taste',n:'Smaak en geur',big:1,t:'herstellen binnen 48 uur',m:'na de laatste sigaret.',src:['Bron:','NHS, voordelen van stoppen met roken']},
+        {img:'hu-love',n:'Erectieproblemen',big:1,t:'+50% kans bij rokers.',m:'Stoppen helpt.',src:['Bron:','Cao e.a., PLOS ONE 2013 (meta-analyse)']},
         {art:'breath',n:'Adem',big:1,t:'en energie komen terug.',m:'Binnen 1 tot 12 maanden.',src:['Bron:','American Cancer Society']}
       ],
       few:[['39','op 100','wil stoppen binnen het jaar.'],['1 à 2','op 100','houdt het op eigen kracht een jaar vol.']],fewsub:'Een stoppoging zonder hulp slaagt maar 3 à 5 keer op 100.',fewsrc:['Bronnen:','Sciensano, Gezondheidsenquête 2023-24 · Hughes e.a., Addiction 2004'],
@@ -3030,9 +3030,9 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         {img:'hu-stress',n:'Feels like calm.',big:1,t:'Is the unrest.',m:'Quitting lowers stress and anxiety.',src:['Source:','Taylor et al., BMJ 2014']},
         {art:'plan',n:'Always planning.',big:1,t:'The next break.',m:'After 2 hours, half the nicotine is gone.',src:['Source:','Benowitz et al., Handbook of Experimental Pharmacology 2009']},
         {img:'mind-800',n:'Focus',big:1,t:'slips as nicotine drops.',m:'Until the next cigarette.',src:['Source:','Hughes, Nicotine &amp; Tobacco Research 2007']},
-        {img:'hu-sleep',n:'4×',t:'more often wake up unrested.',m:'Smokers sleep lighter.',src:['Source:','Zhang et al., American Journal of Epidemiology 2006']},
-        {img:'hu-taste',n:'48 hours',t:'after the last cigarette',m:'taste and smell recover.',src:['Source:','NHS, benefits of quitting smoking']},
-        {img:'hu-love',n:'+50%',t:'risk of erection problems',m:'in smokers. Quitting helps.',src:['Source:','Cao et al., PLOS ONE 2013 (meta-analysis)']},
+        {img:'hu-sleep',n:'Tired mornings.',big:1,t:'4× more often unrested.',m:'Smokers sleep lighter.',src:['Source:','Zhang et al., American Journal of Epidemiology 2006']},
+        {img:'hu-taste',n:'Taste and smell',big:1,t:'recover within 48 hours',m:'after the last cigarette.',src:['Source:','NHS, benefits of quitting smoking']},
+        {img:'hu-love',n:'Erection problems',big:1,t:'+50% risk in smokers.',m:'Quitting helps.',src:['Source:','Cao et al., PLOS ONE 2013 (meta-analysis)']},
         {art:'breath',n:'Breath',big:1,t:'and energy come back.',m:'Within 1 to 12 months.',src:['Source:','American Cancer Society']}
       ],
       few:[['39','in 100','want to quit within the year.'],['1 to 2','in 100','make it a year on their own.']],fewsub:'A quit attempt without help succeeds only 3 to 5 times in 100.',fewsrc:['Sources:','Sciensano, Health Interview Survey 2023-24 · Hughes et al., Addiction 2004'],
@@ -3472,7 +3472,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     st.innerHTML='<svg class="st-sc" aria-hidden="true"><defs><linearGradient id="stTr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F5F7" stop-opacity="0"/><stop offset=".5" stop-color="#F5F5F7" stop-opacity=".28"/><stop offset="1" stop-color="#F5F5F7" stop-opacity="0"/></linearGradient></defs><path class="trb"/><path class="tr"/>'+S.map(function(o,k){return '<circle class="dh" data-k="'+k+'" r="14"/><circle class="dt" data-k="'+k+'" r="3.5"/>'}).join('')+'</svg>'+
       '<div class="st-w">'+S.map(function(o,k){return '<button type="button" class="st-i" data-k="'+k+'" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"><picture><source type="image/webp" srcset="'+o.img+'-600.webp 600w, '+o.img+'.webp 1000w" sizes="(max-width:760px) 90vw, 760px"><img src="'+o.img+'.jpg" alt="" loading="lazy" decoding="async"></picture></button>'}).join('')+'</div>'+
       '<div class="st-hint"><span>'+T.hint+'</span>'+arrow+'</div>'+
-      '<h3 class="st-title"><em>'+T.em+'</em>'+T.t+'</h3><p class="st-big" id="st-big"><span class="sbi">'+T.big+'</span></p><div class="st-bub" id="st-bub" aria-hidden="true"><b>'+N+(NL?' echte verhalen':' real stories')+'</b><span>'+(NL?'vanop de werkvloer.':'from the workplace.')+'</span></div>'+
+      '<h3 class="st-title"><em>'+T.em+'</em>'+T.t+'</h3><p class="st-big" id="st-big"><span class="sbi">'+T.big+'</span></p><div class="st-bub" id="st-bub" aria-hidden="true"><b>'+(NL?'Niet elk verlies':'Not every loss')+'</b><span>'+(NL?'staat in je cijfers.':'shows in your numbers.')+'</span><small class="sbb-s">'+N+(NL?' verhalen vanop de werkvloer':' stories from the workplace')+'</small></div>'+
       '<div class="st-tx" id="st-tx" aria-live="polite"></div><div class="st-q" id="st-q"></div>'+
       '<div class="hl-ctrl st-nav" id="st-nav"><div class="s-segs gs" role="tablist" aria-label="'+T.t+'"><div class="grp cij on"><button type="button" class="gl" data-g="0">'+T.cij+'</button><span class="gd"></span></div><div class="grp ver"><button type="button" class="gl" data-g="1">'+T.ver+'</button><span class="gd">'+S.map(function(o,k){return '<button type="button" data-k="'+k+'" role="tab" aria-label="'+T.ver+' '+(k+1)+T.of+N+'"></button>'}).join('')+'</span></div><div class="grp orga"><button type="button" class="gl" data-g="2">'+T.org+'</button><span class="gd"></span></div></div></div>'+
       '<div class="im-c" id="im-c" aria-hidden="true"><div class="imc-l"><p class="imc-k">'+T.ck+'</p><h3 class="imc-h">'+T.ch+'</h3><button type="button" class="imc-btn" id="imc-btn">'+T.cb+' <i aria-hidden="true">→</i></button></div>'+
@@ -7179,14 +7179,29 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
 })();
 </script>
 <!--/FIT-->
+<style>
+#st-bub .sbb-s{display:block;margin-top:.9em;font:600 clamp(14px,1.15vw,18px)/1.35 Manrope,sans-serif;letter-spacing:0;color:rgba(245,245,247,.72)}
+#hire.hr:not(#z){border-top:0!important}
+</style>
 <!--TYP-->
+<style>
+/* 22 dec (Glenn): the question and the report belong together: columns hug their content and sit centred */
+@media (min-width:761px){#orgcta .oc-in:not(#z){grid-template-columns:auto auto!important;justify-content:center!important;gap:clamp(48px,5vw,88px)!important;max-width:none!important}#orgcta .oc-in>*:first-child{max-width:560px}}
+/* 22 dec (Glenn): slider cards — every title on one line, one size for all cards; one colour grade over every photo */
+#human .hu-t:not(.hu-fw){container-type:inline-size}
+@media (min-width:761px){#human .hu-t:not(.hu-fw) .hu-n:not(#z):not(#z){white-space:nowrap!important;font-size:min(clamp(36px,3.4vw,54px),9.4cqw)!important;line-height:1.05!important}}
+@media (max-width:760px){#human .hu-t:not(.hu-fw) .hu-n:not(#z):not(#z){white-space:nowrap!important;font-size:min(40px,9.4cqw)!important}}
+#human .hu-ph{position:relative}
+#human .hu-ph img{filter:saturate(.82) contrast(1.04) brightness(.94)}
+#human .hu-t>.hu-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(70,48,120,.16),rgba(20,26,34,.22));mix-blend-mode:multiply}
+</style>
 <script>
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */
 (function(){
  var T1=['#top h1','#msl h2','#calc h2','#challenge h2.line','#ripple .rp-h','#behind h2:not(.hl-h)'];
- var T2=['#people .big2','.imc-h','#human .hu-h','#hire .hr-h','#hire .wy-h','#orgcta .oc-h','#challenge .hl-h','#behind .hl-h','#vision .vs-h','#vision .vs-h2','#research .ap-h','#research .rsb-h','#research .rsb-st h3','.ap-h2','.u2-t','#results .res-h','#nextstep .nx-h','#qa .qa-h','#ripple .rp-h2','#partners h2','#wyx .wyx-ln'];
+ var T2=['#people .big2','.imc-h','#human .hu-h','#hire .hr-h','#hire .wy-h','#challenge .hl-h','#behind .hl-h','#vision .vs-h','#vision .vs-h2','#research .ap-h','#research .rsb-h','#research .rsb-st h3','.ap-h2','.u2-t','#results .res-h','#nextstep .nx-h','#qa .qa-h','#ripple .rp-h2','#partners h2','#wyx .wyx-ln'];
  function cl(a,v,b){return Math.max(a,Math.min(b,v))}
- function eff(e){var z=1;while(e&&e.nodeType===1){if(!e.style.zoom){var v=parseFloat(getComputedStyle(e).zoom);if(v&&v!==1)z*=v}e=e.parentElement}return z}
+ function eff(e){var z=1;while(e&&e.nodeType===1){if(!e.style.zoom||e.hasAttribute('data-comp')){var v=parseFloat(getComputedStyle(e).zoom);if(v&&v!==1)z*=v}e=e.parentElement}return z}
  function size(){if(innerWidth<761)return;var vw=innerWidth/100,vh=innerHeight/100;
   var p1=cl(40,Math.min(5.1*vw,7.9*vh),88),p2=cl(30,Math.min(3.45*vw,5.4*vh),60);
   [[T1,p1,1.04,'-.035em'],[T2,p2,1.06,'-.03em']].forEach(function(g){g[0].forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){
@@ -7195,7 +7210,13 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   if(innerWidth<761||!o.getClientRects().length)return;var n=document.querySelector('.topnav'),nh=n?n.offsetHeight:56;
   var sr=s.getBoundingClientRect(),r=o.getBoundingClientRect(),z=eff(o)||1;if(r.height<20)return;
   var want=nh+(innerHeight-nh-r.height)/2,cur=r.top-sr.top;o.style.top=((want-cur)/z).toFixed(1)+'px'}
- function all(){size();centre()}
+ /* compositions scale as one whole (layout frozen), down on small screens and up to 125% on large ones, within the De cijfers frame */
+ var COMP=['#orgcta .oc-in'];
+ function comp(){if(innerWidth<761)return;var n=document.querySelector('.topnav'),nh=n?n.offsetHeight:56,F=Math.min(112,Math.max(28,innerHeight*.08)),S=Math.min(128,Math.max(88,innerWidth*.089));
+  COMP.forEach(function(sel){var e=document.querySelector(sel);if(!e||!e.getClientRects().length)return;e.setAttribute('data-comp','');
+   e.style.setProperty('zoom','1','important');e.style.setProperty('width','max-content','important');e.style.setProperty('max-width','none','important');var w=e.getBoundingClientRect().width;e.style.setProperty('width',w+'px','important');e.style.setProperty('max-width','none','important');
+   var r=e.getBoundingClientRect();if(r.height<20)return;var z=Math.max(.6,Math.min(1.25,(innerHeight-nh-2*F)/r.height,Math.min(1184,innerWidth-2*S)/r.width));e.style.setProperty('zoom',z.toFixed(3),'important')})}
+ function all(){comp();size();comp();size();centre()}
  var t=0;function q(){clearTimeout(t);t=setTimeout(all,120)}
  addEventListener('resize',q);if(document.fonts)document.fonts.ready.then(q);
  if(document.readyState==='complete')setTimeout(all,200);else addEventListener('load',function(){setTimeout(all,200);setTimeout(all,1500)});

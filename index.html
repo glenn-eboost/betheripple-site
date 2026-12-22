@@ -6577,8 +6577,8 @@ html.mis-lock,html.mis-lock body{overflow:hidden}
 <script>
 (function(){
  var NL=(document.documentElement.lang||'').toLowerCase().indexOf('nl')===0;
- var T=NL?{b:'Wij doen mee',h:'Samen naar <span>1.000 mensen</span> vrij van nicotine.',p:'Hier start binnenkort het gesprek over hoe jij mee de rimpel maakt.',x:'Sluiten'}
-        :{b:'Count us in',h:'Together to <span>1,000 people</span> free from nicotine.',p:'This is where the conversation about how you help make the ripple will start soon.',x:'Close'};
+ var T=NL?{b:'Wij willen meedoen',h:'Samen naar <span>1.000 mensen</span> vrij van nicotine.',p:'Hier start binnenkort het gesprek over hoe jij mee de rimpel maakt.',x:'Sluiten'}
+        :{b:'We want to join',h:'Together to <span>1,000 people</span> free from nicotine.',p:'This is where the conversation about how you help make the ripple will start soon.',x:'Close'};
  var txt=document.querySelector('.hero .txt');if(!txt)return;
  var b=document.createElement('button');b.type='button';b.className='mis-b';b.setAttribute('aria-haspopup','dialog');
  b.innerHTML='<span>'+T.b+'</span><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
@@ -7228,6 +7228,8 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 #challenge.hl:not(#z),#challenge .stick:not(#z){background:radial-gradient(900px 420px at 50% 14%,#15212D 0%,rgba(21,33,45,0) 74%),#0D141C!important}
 #challenge .hl-card:not(#z),#challenge .group:not(#z),#challenge .seg:not(#z){background-color:#162029!important}
 #challenge img:not(#z),#challenge video:not(#z){filter:brightness(1) contrast(1.05) saturate(1.08)!important}
+/* 22 dec 14u02 (Glenn): title + slider layouts: the title sits close to its slider (like Apple), the free space goes above the title */
+@media (min-width:761px){.hl>.hl-h:not(#z){margin-top:auto!important;margin-bottom:clamp(30px,4.2vh,52px)!important}.hl>.hl-vp:not(#z){margin-top:0!important}}
 </style>
 <script>
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */

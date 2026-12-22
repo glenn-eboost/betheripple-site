@@ -6907,38 +6907,39 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 /* 14 dec 18u24 (Glenn): the investment as a concept, Apple style: size shows the investment, readable without reading, uses the screen */
 html[data-mx="x"] #hire .hr-b .hr-fk,html[data-mx="x"] #hire .hr-b .hr-p{display:none}
 html:not([data-mx="x"]) .hrx{display:none}
-.hrx{--h:clamp(220px,40vh,400px);display:grid;grid-template-columns:auto minmax(60px,1fr) auto minmax(60px,1fr) auto;align-items:end;width:min(1180px,100%);margin:clamp(36px,7vh,72px) auto 0;column-gap:clamp(12px,2vw,28px)}
-.hrx-c{display:flex;flex-direction:column;align-items:center;text-align:center}
-.hrx-k{font:700 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:18px;opacity:0;transition:opacity .6s ease}
-.hrx-v{height:var(--h);display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.4vw,18px)}
-.hrx-l{font:600 clamp(13px,1.05vw,15px)/1.3 Manrope,sans-serif;color:#c9d0d8;margin-top:10px;max-width:11em}
-/* you invest: one big block and one small one */
-.hrx .inv .hrx-k{color:#E8C547}
-.hrx-b{width:clamp(70px,7.4vw,112px);border-radius:14px;background:#E8C547;transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.hrx-b.big{height:100%;opacity:.32}
-.hrx-b.sm{height:9%;min-height:20px;transition:transform .7s cubic-bezier(.2,.8,.2,1) 1.2s,box-shadow 1s ease 1.6s}
-.hrx-bw{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
-.hrx-bw .hrx-l{min-height:2.6em}
-/* the flow: from the small block to what it brings */
-.hrx-f{height:var(--h);display:flex;align-items:center;justify-content:center;align-self:end}
-.hrx-f .hrx-ar{width:34px;height:34px;fill:none;stroke:rgba(245,245,247,.45);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-8px);transition:opacity .5s ease 2.1s,transform .6s ease 2.1s}
-.hrx-f .hrx-ar.a2{transition-delay:3.2s}
-/* your employee */
-.hrx .me .hrx-k{color:#55c7c7}
-.hrx-p{height:var(--h);display:flex;align-items:flex-end;justify-content:center;position:relative}
-.hrx-p svg{height:86%;width:auto;fill:#55c7c7;transform:scale(.6);opacity:0;transform-origin:bottom;transition:transform 1s cubic-bezier(.2,.8,.2,1) 2.4s,opacity .6s ease 2.4s}
-.hrx-ch{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px;opacity:0;transition:opacity .6s ease 3s}
-.hrx-ch b{font:700 13px Manrope,sans-serif;color:#f5f5f7;padding:6px 12px;border-radius:99px;background:rgba(85,199,199,.16)}
-/* your organisation: three steps that rise */
-.hrx .or .hrx-k{color:#8AD26B}
-.hrx-st{width:clamp(56px,5.4vw,84px);border-radius:12px;background:#8AD26B;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.hrx-st:nth-child(1){height:52%;transition-delay:3.4s;opacity:.7}.hrx-st:nth-child(2){height:76%;transition-delay:3.7s;opacity:.85}.hrx-st:nth-child(3){height:100%;transition-delay:4s}
-.hrx-sl{display:flex;gap:clamp(10px,1.4vw,18px);justify-content:center}
-.hrx-sl span{width:clamp(56px,5.4vw,84px);font:600 clamp(12px,.95vw,14px)/1.25 Manrope,sans-serif;color:#c9d0d8;margin-top:10px;opacity:0;transition:opacity .6s ease 4.3s}
-.hrx.on .hrx-k{opacity:1}.hrx.on .hrx-b,.hrx.on .hrx-st{transform:none}.hrx.on .hrx-b.sm{box-shadow:none}/* 21 dec 12u21 (Glenn): no glow */
+/* 22 dec 11u54 (Glenn): the investment story, Apple style — three equal stages, one heading size, one label size, the mascot as your employee */
+.hrx{--h:clamp(170px,26vh,280px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;width:min(1080px,84vw);position:relative;left:50%;translate:-50% 0;margin:clamp(32px,6vh,64px) 0 0;column-gap:clamp(10px,1.4vw,20px)}
+.hrx-c{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(22px,3vh,34px) clamp(16px,1.8vw,28px) clamp(20px,2.8vh,30px);border-radius:28px;background:linear-gradient(180deg,rgba(245,245,247,.06),rgba(245,245,247,.025));border:1px solid rgba(245,245,247,.08);opacity:0;transform:translateY(16px);transition:opacity .8s ease var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.hrx-k{order:-1;margin:0 0 clamp(16px,2.6vh,28px);font:700 clamp(20px,1.7vw,26px)/1.15 Outfit,sans-serif;letter-spacing:-.015em;text-transform:none}
+.hrx .inv .hrx-k{color:#E8C547}.hrx .me .hrx-k{color:#55c7c7}.hrx .or .hrx-k{color:#8AD26B}
+.hrx-v{height:var(--h);width:100%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,1.4vw,20px)}
+.hrx-lr{display:flex;justify-content:center;gap:clamp(12px,1.4vw,20px);width:100%;margin-top:14px}
+.hrx-l{flex:0 0 clamp(64px,6.4vw,96px);font:600 clamp(14px,1.1vw,16px)/1.3 Manrope,sans-serif;color:#c9d0d8}
+.hrx-l.hrx-y{color:#E8C547}
+.hrx-b{width:clamp(64px,6.4vw,96px);border-radius:16px;background:#E8C547;transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .5s}
+.hrx-b.big{height:100%;opacity:.28}
+.hrx-b.sm{height:12%;min-height:22px;transition-delay:1.5s}
+.hrx-bw{display:flex;align-items:flex-end;height:100%}
+.hrx-f{display:flex;align-items:center;justify-content:center}
+.hrx-f .hrx-ar{width:30px;height:30px;fill:none;stroke:rgba(245,245,247,.5);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-8px);transition:opacity .5s ease 2.1s,transform .6s ease 2.1s}
+.hrx-f .hrx-ar.a2{transition-delay:3.3s}
+.hrx-p{height:var(--h);width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.hrx-p:before{content:"";position:absolute;width:calc(var(--h)*.82);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(85,199,199,.32),rgba(85,199,199,0));opacity:0;transform:scale(.7);transition:opacity 1s ease 2.6s,transform 1.4s cubic-bezier(.2,.8,.2,1) 2.6s}
+.hrx-p img{position:relative;width:calc(var(--h)*.62);height:auto;transform:scale(.6) translateY(12px);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1) 2.5s,opacity .6s ease 2.5s}
+.hrx-ch{display:flex;gap:8px;flex-wrap:nowrap;justify-content:center;margin-top:14px;opacity:0;transition:opacity .6s ease 3.1s}
+.hrx-ch b{white-space:nowrap;font:600 clamp(14px,1.1vw,16px)/1 Manrope,sans-serif;color:#f5f5f7;padding:8px 14px;border-radius:99px;background:rgba(85,199,199,.16)}
+.hrx-ch b:before{content:"↑ ";color:#55c7c7}
+.hrx-st{width:clamp(48px,4.6vw,72px);border-radius:14px;background:#8AD26B;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hrx-st:nth-child(1){height:52%;transition-delay:3.6s;opacity:.7}.hrx-st:nth-child(2){height:76%;transition-delay:3.9s;opacity:.85}.hrx-st:nth-child(3){height:100%;transition-delay:4.2s}
+.hrx .or .hrx-l{flex-basis:clamp(48px,4.6vw,72px)}
+.hrx-l.hrx-o{opacity:0;transition:opacity .6s ease 4.5s}
+.hrx.on .hrx-c{opacity:1;transform:none}
+.hrx.on .hrx-b,.hrx.on .hrx-st{transform:none}
 .hrx.on .hrx-f .hrx-ar{opacity:1;transform:none}
-.hrx.on .hrx-p svg{transform:none;opacity:1}.hrx.on .hrx-ch,.hrx.on .hrx-sl span{opacity:1}
-@media (max-width:760px){.hrx{--h:200px;grid-template-columns:1fr;row-gap:28px}.hrx-f{display:none}}
+.hrx.on .hrx-p:before{opacity:1;transform:none}
+.hrx.on .hrx-p img{transform:none;opacity:1}
+.hrx.on .hrx-ch,.hrx.on .hrx-l.hrx-o{opacity:1}
+@media (max-width:760px){.hrx{--h:170px;grid-template-columns:1fr;row-gap:14px;width:100%;left:0;translate:none}.hrx-ch{flex-wrap:wrap}.hrx-f{display:none}}
 @media (prefers-reduced-motion:reduce){.hrx *{transition:none!important}}
 /* X: titles centred, more air */
 html[data-mx="x"] #hire .hr-chap{display:none}
@@ -7071,12 +7072,12 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   :{inv:'You invest',big:'Hiring and onboarding',sm:'A small extra',me:'Your employee',chips:['Health','Energy','Budget'],or:'Your organisation',st:['Performance','Loyalty','Stability']};
  var MAN='<svg viewBox="0 0 24 30" aria-hidden="true"><circle cx="12" cy="7" r="6"/><path d="M1 30a11 11.5 0 0 1 22 0z"/></svg>';
  var hrx=document.createElement('div');hrx.className='hrx';hrx.setAttribute('aria-hidden','true');
- hrx.innerHTML='<div class="hrx-c inv"><div class="hrx-v"><div class="hrx-bw"><div class="hrx-b big"></div></div><div class="hrx-bw"><div class="hrx-b sm"></div></div></div>'+
-  '<div style="display:flex;gap:clamp(10px,1.4vw,18px)"><span class="hrx-l" style="width:clamp(70px,7.4vw,112px)">'+HX.big+'</span><span class="hrx-l" style="width:clamp(70px,7.4vw,112px);color:#E8C547">'+HX.sm+'</span></div><div class="hrx-k">'+HX.inv+'</div></div>'+
+ hrx.innerHTML='<div class="hrx-c inv" style="--d:.1s"><div class="hrx-v"><div class="hrx-bw"><div class="hrx-b big"></div></div><div class="hrx-bw"><div class="hrx-b sm"></div></div></div>'+
+  '<div class="hrx-lr"><span class="hrx-l">'+HX.big+'</span><span class="hrx-l hrx-y">'+HX.sm+'</span></div><div class="hrx-k">'+HX.inv+'</div></div>'+
   '<div class="hrx-f"><svg class="hrx-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>'+
-  '<div class="hrx-c me"><div class="hrx-p">'+MAN+'</div><div class="hrx-ch">'+HX.chips.map(function(c){return '<b>'+c+'</b>'}).join('')+'</div><div class="hrx-k">'+HX.me+'</div></div>'+
+  '<div class="hrx-c me" style="--d:.3s"><div class="hrx-p"><img src="/img/masc/rustig.png" alt="" width="128" height="128"></div><div class="hrx-ch">'+HX.chips.map(function(c){return '<b>'+c+'</b>'}).join('')+'</div><div class="hrx-k">'+HX.me+'</div></div>'+
   '<div class="hrx-f"><svg class="hrx-ar a2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>'+
-  '<div class="hrx-c or"><div class="hrx-v hrx-stw" style="gap:clamp(10px,1.4vw,18px)"><div class="hrx-st"></div><div class="hrx-st"></div><div class="hrx-st"></div></div><div class="hrx-sl">'+HX.st.map(function(c){return '<span>'+c+'</span>'}).join('')+'</div><div class="hrx-k">'+HX.or+'</div></div>';
+  '<div class="hrx-c or" style="--d:.5s"><div class="hrx-v"><div class="hrx-st"></div><div class="hrx-st"></div><div class="hrx-st"></div></div><div class="hrx-lr">'+HX.st.map(function(c){return '<span class="hrx-l hrx-o">'+c+'</span>'}).join('')+'</div><div class="hrx-k">'+HX.or+'</div></div>';
  var hrB=hire.querySelector('.hr-s.hr-b'),hrF=hrB&&hrB.querySelector('.hr-fk');if(hrF)hrF.parentNode.insertBefore(hrx,hrF);
  if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){hrx.classList.add('on');o.disconnect()}},{threshold:.35}).observe(hrx);else hrx.classList.add('on');
  /* the switch X / Y for the whole chapter (?mx=x|y) */

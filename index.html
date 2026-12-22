@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="nl-BE">
 <head>
+<style id="cta0">/* 22 dec 13u31 (Glenn): the menu button never shows on load and then hides; it stays hidden until the page knows whether a button is in view */html:not(.cta-ready) .topnav a.cta{opacity:0!important;pointer-events:none!important;transition:none!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Be the Ripple · 1.000 mensen vrij van nicotine</title>
@@ -7230,7 +7231,8 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
  var BTN=['.btr-cta','.org-go','.org-how','.oc-btn','.imc-btn','.hc-cta','.mis-b'];
  function btns(){if(innerWidth<761)return;BTN.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){var z=eff(e);if(Math.abs(z-1)<.01)return;e.style.setProperty('font-size',(15/z).toFixed(2)+'px','important');e.style.setProperty('height',(44/z).toFixed(2)+'px','important');e.style.setProperty('min-height',(44/z).toFixed(2)+'px','important');var a=e.querySelector('.og-ar');if(a){a.style.setProperty('width',(32/z).toFixed(1)+'px','important');a.style.setProperty('height',(32/z).toFixed(1)+'px','important')}})})}
  /* the menu button fades out while a button on the page is in view: one call to action at a time */
- if('IntersectionObserver' in window){var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)seen.add(x.target);else seen.delete(x.target)});document.documentElement.classList.toggle('cta-hide',seen.size>0)},{threshold:.6});
+ if(!('IntersectionObserver' in window))document.documentElement.classList.add('cta-ready');
+ if('IntersectionObserver' in window){var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)seen.add(x.target);else seen.delete(x.target)});var H=document.documentElement;H.classList.toggle('cta-hide',seen.size>0);if(!H.classList.contains('cta-ready'))requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('cta-ready')})})},{threshold:.6});
   var watch=function(){BTN.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){if(!e.closest('.topnav'))io.observe(e)})})};if(document.readyState==='complete')setTimeout(watch,300);else addEventListener('load',function(){setTimeout(watch,300)})}
  function all(){comp();size();btns();comp();size();centre()}
  var t=0;function q(){clearTimeout(t);t=setTimeout(all,120)}

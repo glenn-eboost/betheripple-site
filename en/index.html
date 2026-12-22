@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="cta0">/* 22 dec 13u31 (Glenn): the menu button never shows on load and then hides; it stays hidden until the page knows whether a button is in view */html:not(.cta-ready) .topnav a.cta{opacity:0!important;pointer-events:none!important;transition:none!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Be the Ripple · Helping 1,000 people break free from nicotine</title>
@@ -6970,7 +6971,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
  var T=NL?{
   sl:['Moet <em class="co">jij investeren</em> in <em class="tq">mensen</em>','<em class="tq">die kiezen</em> om te roken of te vapen?'],ss:'Eerlijke vraag. <em>Maar nicotine is geen keuze.</em>',
-  st:[['Stoppen is geen kwestie van wilskracht.','Sigaret en vape zijn <span class="wx-c">ontworpen om mensen ver<em>slaaf</em>d te maken</span> <span class="wx-c">van de tabaksindustrie.</span>'],
+  st:[['Stoppen is geen kwestie van wilskracht.','Sigaret en vape zijn <span class="wx-c">ontworpen om mensen <i class="wx-s">ver</i><em>slaaf</em><i class="wx-s">d</i> te maken van de tabaksindustrie.</span>'],
    ['De eerste sigaret: <b>een kick.</b> Een vrije keuze.'],
    ['Ze willen die kick terug. <b>Hij komt, maar minder hoog.</b>'],
    ['Daarna roken ze om zich <b>gewoon weer normaal</b> te voelen.'],
@@ -6982,7 +6983,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   oc:['Start bij wat vandaag belangrijk is.','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
   hr:'Vanaf nu <em class="tq">sterke sollicitanten</em> links laten liggen omdat ze roken?<span class="tq hr-da">Denk anders.</span>'}
  :{sl:['Should <em class="co">you invest</em> in <em class="tq">people</em>','<em class="tq">who choose</em> to smoke or vape?'],ss:'Fair question. <em>But nicotine is not a choice.</em>',
-  st:[['Quitting is not a matter of willpower.','Cigarettes and vapes are <span class="wx-c">designed to <em>enslave</em> people</span>, <span class="wx-c">by the tobacco industry.</span>'],
+  st:[['Quitting is not a matter of willpower.','Cigarettes and vapes are <span class="wx-c">designed to <em>enslave</em> people, by the tobacco industry.</span>'],
    ['The first cigarette: <b>a kick.</b> A free choice.'],
    ['They want that kick back. <b>It comes, but less high.</b>'],
    ['Then they smoke <b>just to feel normal</b> again.'],
@@ -7202,7 +7203,8 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 #human .hu-t:has(>.hu-ph)>.hu-b:not(#z){padding-top:calc(56px + 22px)!important}
 /* the addiction line: two colours, 'slaaf' stands out, bigger like an Apple subtitle */
 .wyx-ln small:not(#z){font-size:clamp(19px,1.75vw,28px)!important;line-height:1.35!important;max-width:30em;margin-left:auto;margin-right:auto}
-.wyx-ln small .wx-c{color:rgba(241,113,77,.66)}
+.wyx-ln small .wx-c{color:#F1714D}
+.wyx-ln small .wx-s{font-style:normal;color:rgba(241,113,77,.5)}
 .wyx-ln small .wx-c em{color:#F1714D;font-style:normal}
 </style>
 <script>
@@ -7230,7 +7232,8 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
  var BTN=['.btr-cta','.org-go','.org-how','.oc-btn','.imc-btn','.hc-cta','.mis-b'];
  function btns(){if(innerWidth<761)return;BTN.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){var z=eff(e);if(Math.abs(z-1)<.01)return;e.style.setProperty('font-size',(15/z).toFixed(2)+'px','important');e.style.setProperty('height',(44/z).toFixed(2)+'px','important');e.style.setProperty('min-height',(44/z).toFixed(2)+'px','important');var a=e.querySelector('.og-ar');if(a){a.style.setProperty('width',(32/z).toFixed(1)+'px','important');a.style.setProperty('height',(32/z).toFixed(1)+'px','important')}})})}
  /* the menu button fades out while a button on the page is in view: one call to action at a time */
- if('IntersectionObserver' in window){var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)seen.add(x.target);else seen.delete(x.target)});document.documentElement.classList.toggle('cta-hide',seen.size>0)},{threshold:.6});
+ if(!('IntersectionObserver' in window))document.documentElement.classList.add('cta-ready');
+ if('IntersectionObserver' in window){var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)seen.add(x.target);else seen.delete(x.target)});var H=document.documentElement;H.classList.toggle('cta-hide',seen.size>0);if(!H.classList.contains('cta-ready'))requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('cta-ready')})})},{threshold:.6});
   var watch=function(){BTN.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){if(!e.closest('.topnav'))io.observe(e)})})};if(document.readyState==='complete')setTimeout(watch,300);else addEventListener('load',function(){setTimeout(watch,300)})}
  function all(){comp();size();btns();comp();size();centre()}
  var t=0;function q(){clearTimeout(t);t=setTimeout(all,120)}

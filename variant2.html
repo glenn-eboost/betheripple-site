@@ -6010,7 +6010,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 </style>
 <script>
 (function(){var c=document.querySelector('.hu-fw.fb');if(!c)return;var NL=/^nl/.test(document.documentElement.lang);
- var A=NL?['39%','wil stoppen binnen het jaar.']:['39%','want to quit within the year.'],B=NL?['2%','of minder houdt het op eigen kracht een jaar vol.']:['2%','or fewer make it a year on their own.'];
+ var A=NL?['39%','wil stoppen binnen het jaar.']:['39%','want to quit within the year.'],B=NL?['&lt;2%','houdt het alleen een jaar vol.']:['&lt;2%','make it a year alone.'];
  var dots=c.querySelector('.fw-dots'),hat=c.querySelector('.hu-sb');
  /* the men fill row by row in the 10 x 10 grid */
  [].forEach.call(dots.children,function(d,i){d.style.setProperty('--d',((i%10)*.02+Math.floor(i/10)*.05).toFixed(2)+'s')});
@@ -7207,6 +7207,10 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 .wyx-ln small .wx-c{color:#F1714D}
 .wyx-ln small .wx-s{font-style:normal;color:rgba(241,113,77,.5)}
 .wyx-ln small .wx-c em{color:#F1714D;font-style:normal}
+/* 22 dec 13u36 (Glenn): first card — number and sentence on one line, the science button where it sits on every other card */
+@media (min-width:761px){#human .hu-fw .fws-s:not(#z){flex-wrap:nowrap!important}#human .hu-fw .fws-s span:not(#z){white-space:nowrap;min-width:0!important}
+#human .hu-fw>.hu-sb:not(#z):not(#z){position:absolute!important;top:auto!important;bottom:37px!important;right:29px!important;left:auto!important;margin:0!important}
+#human .hu-fw .fws-s.k:not(#z){padding-right:56px!important}}
 </style>
 <script>
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */

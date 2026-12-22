@@ -7204,7 +7204,7 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 #human .hu-t:has(>.hu-art)>.hu-b:not(#z){background:#141a22!important}
 #human .hu-t:has(>.hu-ph)>.hu-b:not(#z){padding-top:calc(56px + 22px)!important}
 /* the addiction line: two colours, 'slaaf' stands out, bigger like an Apple subtitle */
-.wyx-ln small:not(#z){font-size:clamp(19px,1.75vw,28px)!important;line-height:1.35!important;max-width:30em;margin-left:auto;margin-right:auto}
+.wyx-ln small:not(#z){max-width:30em;margin-left:auto;margin-right:auto}
 .wyx-ln small .wx-c{color:#F1714D}
 .wyx-ln small .wx-s{font-style:normal;color:rgba(241,113,77,.5)}
 .wyx-ln small .wx-c em{color:#F1714D;font-style:normal}
@@ -7219,6 +7219,11 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 .hrx .me .hrx-ch b:first-child{grid-column:1/-1;background:#55c7c7!important;color:#10202a!important}
 .hrx .me .hrx-ch b:last-child{grid-column:1/-1}
 .hrx .me .hrx-ch b:before{color:inherit!important;opacity:.75}
+/* 22 dec 13u51 (Glenn): navigation controls are one size everywhere; the pause sits evenly between the arrows */
+.hl-fx .hl-ppw:not(#z){width:auto!important;min-width:0!important}
+.hl-fx .hl-ar.prv:not(#z){margin-left:0!important}
+/* 22 dec 13u52 (Glenn): a subtitle that completes a statement has one style everywhere: Outfit semibold, one size */
+:is(#msl p,.wyx-ln small,#hire .wy-p):not(#z):not(#z){font-family:Outfit,sans-serif!important;font-weight:600!important;font-size:clamp(19px,min(1.6vw,2.6vh),26px)!important;line-height:1.35!important;letter-spacing:-.005em!important}
 </style>
 <script>
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */
@@ -7248,7 +7253,15 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
  if(!('IntersectionObserver' in window))document.documentElement.classList.add('cta-ready');
  if('IntersectionObserver' in window){var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)seen.add(x.target);else seen.delete(x.target)});var H=document.documentElement;H.classList.toggle('cta-hide',seen.size>0);if(!H.classList.contains('cta-ready'))requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('cta-ready')})})},{threshold:.6});
   var watch=function(){BTN.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){if(!e.closest('.topnav'))io.observe(e)})})};if(document.readyState==='complete')setTimeout(watch,300);else addEventListener('load',function(){setTimeout(watch,300)})}
- function all(){comp();size();btns();comp();size();centre()}
+ /* navigation controls (tabs, arrows, play) keep 32px and 13.5px text, also inside scaled blocks */
+ var NAV=['.gl','.hl-ar','.pp','.u2-pp','.hu-a','.wyx-ar','.wyx-pp'];
+ function navs(){if(innerWidth<761)return;NAV.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){if(e.closest('.topnav'))return;var z=eff(e);if(Math.abs(z-1)<.01)return;var r=e.getBoundingClientRect(),round=Math.abs(r.width-r.height)<3;
+  e.style.setProperty('height',(32/z).toFixed(2)+'px','important');e.style.setProperty('min-height',(32/z).toFixed(2)+'px','important');if(round){e.style.setProperty('width',(32/z).toFixed(2)+'px','important');e.style.setProperty('min-width',(32/z).toFixed(2)+'px','important')}else e.style.setProperty('font-size',(13.5/z).toFixed(2)+'px','important');
+  var sv=e.querySelector('svg');if(sv&&round){sv.style.setProperty('width',(18/z).toFixed(1)+'px','important');sv.style.setProperty('height',(18/z).toFixed(1)+'px','important')}})})}
+ /* the control groups at the bottom end where the menu button ends, so both edges line up */
+ function navAlign(){if(innerWidth<761)return;var c=[].filter.call(document.querySelectorAll('.topnav a.cta'),function(e){return e.offsetParent})[0];if(!c)return;var R=c.getBoundingClientRect().right;
+  [].forEach.call(document.querySelectorAll('.hl-fx'),function(f){if(getComputedStyle(f).position!=='absolute')return;var p=f.offsetParent;if(!p)return;var pr=p.getBoundingClientRect(),z=eff(p)||1;f.style.setProperty('right',((pr.right-R)/z).toFixed(1)+'px','important');f.style.setProperty('left','auto','important')})}
+ function all(){comp();size();btns();navs();comp();size();centre();navAlign()}
  var t=0;function q(){clearTimeout(t);t=setTimeout(all,120)}
  addEventListener('resize',q);if(document.fonts)document.fonts.ready.then(q);
  if(document.readyState==='complete')setTimeout(all,200);else addEventListener('load',function(){setTimeout(all,200);setTimeout(all,1500)});

@@ -6434,8 +6434,8 @@ html[data-nv="d"] .topnav.clear .logo.full.lw img.lwm:not(#z){opacity:1!importan
 html[data-nv="d"] .topnav.clear .logo.full.lw img.lww:not(#z),html[data-nv="d"] .topnav.clear .logo.full.lw img.liw:not(#z),html[data-nv="d"] .topnav.clear .logo.full.lw img.lic:not(#z){opacity:0!important}
 /* 21 dec 23u07 (Glenn): the menu button as in "Menuknop 1": the coral-pink gradient in the letters, a thin border; on hover the gradient becomes the background with white letters */
 @media (min-width:761px){
-html[data-nv="d"] .topnav a.cta:not(#z){background:transparent!important;border:1px solid rgba(255,255,255,.18)!important;box-sizing:border-box;transition:background .25s,border-color .25s,color .25s}
-html[data-nv="d"] .topnav a.cta:not(#z){background-image:linear-gradient(90deg,#F7A68E,#EF7468 50%,#D65E9C)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+html[data-nv="d"] .topnav a.cta:not(#z){background-color:#141a22!important;border:1px solid rgba(255,255,255,.08)!important;box-sizing:border-box;transition:background .25s,border-color .25s,color .25s}
+html[data-nv="d"] .topnav a.cta:not(#z){background-image:linear-gradient(90deg,#F7A68E,#EF7468 50%,#D65E9C),linear-gradient(#141a22,#141a22)!important;-webkit-background-clip:text,padding-box!important;background-clip:text,padding-box!important;color:transparent!important;-webkit-text-fill-color:transparent}
 html[data-nv="d"] .topnav a.cta:hover:not(#z){background-image:linear-gradient(90deg,#DB5A52,#B0427A)!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff;border-color:transparent!important}
 }
 </style>
@@ -6734,6 +6734,14 @@ html[data-cl="h"] .impact.vb.v4 .org-how .chev:not(#z){display:none!important}
 @media (min-width:761px){html{--imz:.85}}
 /* 21 dec 22u48 (Glenn): no calculator icons in buttons anywhere; the text says it */
 .og-ci,i.cic,.topnav .cta svg.ci,a.cta>svg.ci{display:none!important}
+
+/* 22 dec 10u24 (Glenn): every CTA in the coral-pink gradient with white text; on a gradient background the CTA turns white */
+:is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2):not(#z):not(#z){background:linear-gradient(90deg,#DB5A52,#B0427A)!important;color:#fff!important;transition:background .25s,color .25s!important}
+:is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2):hover:not(#z):not(#z){background:linear-gradient(90deg,#C4463F,#962F64)!important}
+:is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2) .og-ar:not(#z):not(#z){background:#fff!important;color:#B0427A!important}
+:is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2) .og-ci:not(#z){color:#fff!important}
+.on-grad :is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2,.org-go,.mis-b):not(#z):not(#z){background:#fff!important;color:#B0427A!important}
+.on-grad :is(.btr-cta,.imc-btn,.oc-btn,.hc-cta,.rk-cta2,.org-go,.mis-b) .og-ar:not(#z):not(#z){background:linear-gradient(90deg,#DB5A52,#B0427A)!important;color:#fff!important}
 </style>
 <script>
 (function(){var H=document.documentElement,im=document.getElementById('impact');if(!im)return;
@@ -6755,7 +6763,7 @@ var t=0;function q(){clearTimeout(t);t=setTimeout(place,80)}addEventListener('re
 <style>
 /* 14 dec 18u05 (Glenn): no menu bar background over the first screen; the active menu item clearly marked, quietly */
 .topnav{transition:background-color .4s ease,border-color .4s ease,-webkit-backdrop-filter .4s ease,backdrop-filter .4s ease}
-.topnav.clear{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+.topnav.clear.atop{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
 @media (min-width:761px){
  .topnav .links{position:relative}
  .topnav .links a.on{color:#fff}
@@ -6801,7 +6809,7 @@ var t=0;function q(){clearTimeout(t);t=setTimeout(place,80)}addEventListener('re
 <script>
 (function(){var nav=document.querySelector('.topnav'),links=nav&&nav.querySelector('.links'),top=document.getElementById('top');if(!nav)return;
  /* clear over the first screen, frosted again once you scroll on */
- function bg(){var r=top&&top.getBoundingClientRect(),clear=r?r.bottom>nav.offsetHeight+4:scrollY<40;nav.classList.toggle('clear',clear)}
+ function bg(){var r=top&&top.getBoundingClientRect(),clear=r?r.bottom>nav.offsetHeight+4:scrollY<40;nav.classList.toggle('clear',clear);nav.classList.toggle('atop',scrollY<6)}
  bg();addEventListener('scroll',bg,{passive:true});addEventListener('resize',bg);
  [].forEach.call(document.querySelectorAll('.hu-nav .hu-a'),function(b){b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+(b.dataset.d==='-1'?'M14.5 6 8.5 12l6 6':'M9.5 6l6 6-6 6')+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'});
 
@@ -6953,7 +6961,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
  var T=NL?{
   sl:['Moet <em class="co">jij investeren</em> in <em class="tq">mensen</em>','<em class="tq">die kiezen</em> om te roken of te vapen?'],ss:'Eerlijke vraag. <em>Maar nicotine is geen keuze.</em>',
-  st:[['Stoppen is geen kwestie van wilskracht.','Sigaret en vape zijn <em>ontworpen om</em> mensen ver<em>slaaf</em>d <em>te maken van de tabaksindustrie.</em>'],
+  st:[['Stoppen is geen kwestie van wilskracht.','Sigaret en vape zijn <em>ontworpen om mensen</em> ver<em>slaaf</em>d <em>te maken van de tabaksindustrie.</em>'],
    ['De eerste sigaret: <b>een kick.</b> Een vrije keuze.'],
    ['Ze willen die kick terug. <b>Hij komt, maar minder hoog.</b>'],
    ['Daarna roken ze om zich <b>gewoon weer normaal</b> te voelen.'],
@@ -6965,7 +6973,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   oc:['Maar dit is vandaag belangrijk.','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
   hr:'Of <em class="tq">sterke sollicitanten</em> links laten liggen omdat ze roken?<br><span class="tq">Denk anders.</span>'}
  :{sl:['Should <em class="co">you invest</em> in <em class="tq">people</em>','<em class="tq">who choose</em> to smoke or vape?'],ss:'Fair question. <em>But nicotine is not a choice.</em>',
-  st:[['Quitting is not a matter of willpower.','Cigarettes and vapes are <em>designed to enslave</em> people, <em>by the tobacco industry.</em>'],
+  st:[['Quitting is not a matter of willpower.','Cigarettes and vapes are <em>designed to enslave people</em>, <em>by the tobacco industry.</em>'],
    ['The first cigarette: <b>a kick.</b> A free choice.'],
    ['They want that kick back. <b>It comes, but less high.</b>'],
    ['Then they smoke <b>just to feel normal</b> again.'],

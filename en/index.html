@@ -4804,7 +4804,7 @@ requestAnimationFrame(tick);
 <script>
 /* 10 dec (Glenn): pages snap, subtly. Only after the scroll has come to rest, only when a page is already close, never while a takeover or the chat is busy. A page smaller than the screen is centred, a bigger one aligns to the top. */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var SEL='#challenge,#vision,#hire .hr-s,#wy,#human,#orgcta,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#results,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
+  var SEL='.brk,#challenge,#vision,#hire .hr-s,#wy,#human,#orgcta,.rs-ppl,#research .ap-in>.ap-rs,#research .ap-b,#ap-j,#usp,.ap-res,#results,#nextstep,#behind',tm=0,busy=false,lastY=scrollY,userAt=0;
   ['wheel','touchmove','keydown','pointerdown'].forEach(function(ev){addEventListener(ev,function(){userAt=performance.now()},{passive:true})});
   function target(){var vh=innerHeight,best=null,bd=1e9;[].forEach.call(document.querySelectorAll(SEL),function(el){var r=el.getBoundingClientRect();if(!r.height)return;
       var t=r.height<vh*.92?r.top-(vh-r.height)/2:r.top;if(r.height>=vh*.92&&el.id!=='impact'&&el.id!=='challenge'&&el.id!=='behind'&&el.id!=='usp'&&el.id!=='ap-j')t=r.top;var d=Math.abs(t);if(d<bd){bd=d;best=t}});
@@ -7333,7 +7333,7 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 <script>
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */
 (function(){
- var T1=['#top h1','#msl h2','#hire .hr-h','#calc h2','#challenge h2.line','#ripple .rp-h','#behind h2:not(.hl-h)'];
+ var T1=['#top h1','#msl h2','.brk h2','#hire .hr-h','#calc h2','#challenge h2.line','#ripple .rp-h','#behind h2:not(.hl-h)'];
  var T2=['#people .big2','.imc-h','#human .hu-h','#hire .wy-h','#challenge .hl-h','#behind .hl-h','#vision .vs-h','#vision .vs-h2','#research .ap-h','#research .rsb-h','.ap-h2','.u2-t','#results .res-h','#nextstep .nx-h','#qa .qa-h','#ripple .rp-h2','#partners h2','#wyx .wyx-ln'];
  function cl(a,v,b){return Math.max(a,Math.min(b,v))}
  function eff(e){var z=1;while(e&&e.nodeType===1){if(!e.style.zoom||e.hasAttribute('data-comp')){var v=parseFloat(getComputedStyle(e).zoom);if(v&&v!==1)z*=v}e=e.parentElement}return z}
@@ -7427,6 +7427,34 @@ addEventListener('load',later);addEventListener('resize',later)})();
 .pn-b.on:not(#z) i{background:#55c7c7;color:#1b232e}
 .pn-b.done:not(#z) i{background:rgba(245,245,247,.08);color:#c9d0d8}
 @media (min-width:761px){#ap-j .ap-js:not(#z){padding-top:calc(var(--nav,64px) + clamp(36px,6vh,72px))!important;padding-bottom:clamp(48px,8vh,96px)!important}}</style>
+<style>/* 22 dec 18u12 (Glenn): every menu chapter opens with a break screen: one strong line, lots of air (like the willpower slogan) */
+.brk h2 span{color:#55c7c7}
+.brk.pk h2{color:rgba(255,255,255,.62)}.brk.pk h2 span{color:#fff}
+.brk h2 br{display:none}
+#vision .vs-h{display:none!important}
+#vision .vs-lead:not(#z){font:600 clamp(22px,min(2.3vw,3.6vh),36px)/1.3 Outfit,sans-serif!important;color:#fff!important;max-width:18em;margin-top:14px}
+#research .rsb-h{display:none!important}</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var B=[['challenge',NL?'Waarom rookstopbeleid<span>zo vaak vastloopt.</span>':'Why quit-smoking policies<span>so often stall.</span>',NL?'Vijf uitdagingen die je niet ziet, maar wel betaalt.':'Five challenges you do not see, but do pay for.'],
+  ['vision','#vs-h',''],['research','.rsb-h',''],
+  ['approach',NL?'Een nieuw programma<span>is geboren.</span>':'A new programme<span>is born.</span>',NL?'Een persoonlijke reis naar mentale vrijheid: op maat, als beleving, samen in groep.':'A personal journey to mental freedom: tailored, as an experience, together in a group.']];
+ function make(){B.forEach(function(b){var sec=document.getElementById(b[0]);if(!sec||document.getElementById('brk-'+b[0]))return;
+   var h=b[1];if(h.charAt(0)==='#'||h.charAt(0)==='.'){var src=document.querySelector((b[0]==='research'?'#research ':'')+h);if(!src)return;h=src.innerHTML}
+   var s=document.createElement('section');s.className='msl brk'+(b[0]==='vision'?' pk':'');s.id='brk-'+b[0];s.setAttribute('aria-label',h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());
+   s.innerHTML='<div><h2 data-m>'+h+'</h2>'+(b[2]?'<p data-m style="transition-delay:.5s">'+b[2]+'</p>':'')+'</div>';
+   var cs=getComputedStyle(sec);s.style.backgroundColor=cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#1b232e':cs.backgroundColor;if(cs.backgroundImage!=='none')s.style.backgroundImage=cs.backgroundImage;
+   sec.parentNode.insertBefore(s,sec);
+   [].forEach.call(document.querySelectorAll('a[href="#'+b[0]+'"]'),function(a){a.setAttribute('href','#brk-'+b[0])});
+   if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.4}).observe(s);else s.classList.add('in')})}
+ function go(){make();setTimeout(make,600)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();addEventListener('load',make)})();
+</script>
+<style>/* 22 dec 18u16 (Glenn): the event photo from the first page behind the new programme, in a pink-purple light */
+#brk-approach{background:linear-gradient(120deg,rgba(110,36,92,.78),rgba(18,26,38,.86) 70%),url(/hero.jpg) center/cover no-repeat!important}
+#brk-approach p{max-width:30em}
+/* 22 dec 18u17 (Glenn): the arrows in the results are round again */
+#results :is(.prv,.nxt):not(#z):not(#z){width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;border-radius:50%!important}</style>
 <!--/TYP-->
 </body>
 </html>

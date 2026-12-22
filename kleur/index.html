@@ -870,7 +870,7 @@ section[hidden]{display:none!important}
   body.chat-on .topnav .lang,body.chat-on .topnav>.cta{display:none}
 }
 .logo.full.lw{display:flex;align-items:center;gap:8px;height:38px;width:auto;color:#F4F2ED;font:400 18px/1 Outfit,sans-serif;letter-spacing:-.01em;white-space:nowrap}
-.logo.full.lw img{height:26px;width:auto;display:block}.logo.full.lw img.lwm{height:30px}   /* 11 dec (Glenn): back to the size of the original logo (± 137 px wide) */
+.logo.full.lw img{height:26px;width:auto;display:block}.logo.full.lw img.lwm{height:26px}   /* 11 dec (Glenn): back to the size of the original logo (± 137 px wide) */
 .logo.full.lw b{font-weight:700}
 @media (max-width:760px){.logo.full.lw{display:none}}
 /* ambient light: soft mask instead of blur (no bands, no hard edge at the top or bottom of the slide), a fine grain against banding */
@@ -2072,7 +2072,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
 
 <nav class="topnav" aria-label="Pagina">
   <div class="prog" aria-hidden="true"></div>
-  <a class="brand" href="#top" aria-label="Be the Ripple, terug naar boven"><span class="logo full lw"><img class="lwm" src="/logo.svg" alt="" width="145" height="30"></span><img class="logo icon" src="/logo-icon-white.svg" alt="" width="38" height="38"></a>
+  <a class="brand" href="#top" aria-label="Be the Ripple, terug naar boven"><span class="logo full lw"><img class="lwm" src="/logo.svg" alt="" width="125" height="26"></span><img class="logo icon" src="/logo-icon-white.svg" alt="" width="38" height="38"></a>
   <button type="button" class="mnav" id="mnav" aria-expanded="false" aria-controls="mlinks"><span id="mnav-t">menu</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="links" id="mlinks">
     <a href="#impact" data-s="impact">Impact</a>
@@ -6414,7 +6414,7 @@ html[data-nav="c"] .topnav .lang{background:rgba(27,35,46,.55);-webkit-backdrop-
 /* 21 dec 11u31: in C the bar is transparent, so a chapter lands at the very top: no strip of the previous chapter above it */
 html[data-nav="c"]{scroll-padding-top:0}html[data-nav="c"] .snap,html[data-nav="c"] .rk{scroll-margin-top:0}
 /* 21 dec 11u34 (Glenn): no pill behind the logo; the logo itself switches version with the background */
-.topnav .logo.full.lw{display:inline-grid;align-items:center}.topnav .logo.full.lw img.lwm{grid-area:1/1;transition:opacity .45s ease}.topnav .logo.full.lw img.lww{opacity:0}/* 21 dec 11u56: both versions share one grid cell, so the logo never shifts when it changes colour */.topnav .logo.full.lw img.lwi{grid-area:1/1;justify-self:start;width:30px;height:30px;opacity:0;transition:opacity .45s ease}
+.topnav .logo.full.lw{display:inline-grid;align-items:center}.topnav .logo.full.lw img.lwm{grid-area:1/1;transition:opacity .45s ease}.topnav .logo.full.lw img.lww{opacity:0}/* 21 dec 11u56: both versions share one grid cell, so the logo never shifts when it changes colour */.topnav .logo.full.lw img.lwi{grid-area:1/1;justify-self:start;width:26px;height:26px;opacity:0;transition:opacity .45s ease}
 html[data-nav="c"][data-lgt="1"] .topnav .logo.full.lw img.lwm{opacity:0!important}html[data-nav="c"][data-lgt="1"]:not([data-lg="w"]) .topnav .logo.full.lw img.lic,html[data-nav="c"][data-lgt="1"][data-lg="w"] .topnav .logo.full.lw img.liw{opacity:1}
 html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lwm:not(.lww){opacity:0}html[data-nav="c"][data-lg="w"] .topnav .logo.full.lw img.lww{opacity:1}
 }

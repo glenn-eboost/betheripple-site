@@ -7230,12 +7230,27 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 #challenge img:not(#z),#challenge video:not(#z){filter:brightness(1) contrast(1.05) saturate(1.08)!important}
 /* 22 dec 14u02 (Glenn): title + slider layouts: the title sits close to its slider (like Apple), the free space goes above the title */
 @media (min-width:761px){.hl>.hl-h:not(#z){margin-top:auto!important;margin-bottom:clamp(30px,4.2vh,52px)!important}.hl>.hl-vp:not(#z){margin-top:0!important}}
+/* 22 dec 14u08 (Glenn): breathing room between screens — a band in the colour of the screen above, off screen when the section fills the view, seen while scrolling */
+.sgap{height:clamp(96px,15vh,180px);background:var(--gc,#1B232E);pointer-events:none}
+@media (max-width:760px){.sgap{height:56px}}
+#gap-msl{background:linear-gradient(90deg,#1B232E,#1B232E,#1C242F,#1C2531,#1B232E)}
+#gap-wyx{background:linear-gradient(90deg,#1B455B,#18435A,#16435A,#16435A,#16435A)}
+#gap-human{background:linear-gradient(90deg,#1B455B,#18435A,#16435A,#16435A,#16435A)}
+#gap-hire{background:linear-gradient(90deg,#1B455B,#18445A,#16435A,#16435A,#16435A)}
+#gap-orgcta{background:linear-gradient(90deg,#1C455B,#18445A,#16435A,#16435A,#16435A)}
+#gap-challenge{background:linear-gradient(90deg,#1C455B,#18445A,#16435A,#16435A,#16435A)}
+#gap-vision{background:#0E151D}
+#gap-research{background:linear-gradient(90deg,#B74674,#CB5574,#DB606D,#E6685D,#F1714E)}
+#gap-results{background:#14212A}
+#gap-nextstep{background:linear-gradient(90deg,#B1446F,#C24D6F,#CE5667,#D85F5B,#E26950)}
+#gap-behind{background:#1B232E}
+#gap-ripple{background:#1B232E}
 </style>
 <script>
 /* 22 dec 11u54 (Glenn): one size per function. Every statement (one sentence that owns the screen) shares one size, every section title another, also inside zoomed blocks, so they read alike side by side. And De cijfers sits centred between the menu and the bottom of the screen; the tabs at the bottom do not count. */
 (function(){
- var T1=['#top h1','#msl h2','#calc h2','#challenge h2.line','#ripple .rp-h','#behind h2:not(.hl-h)'];
- var T2=['#people .big2','.imc-h','#human .hu-h','#hire .hr-h','#hire .wy-h','#challenge .hl-h','#behind .hl-h','#vision .vs-h','#vision .vs-h2','#research .ap-h','#research .rsb-h','#research .rsb-st h3','.ap-h2','.u2-t','#results .res-h','#nextstep .nx-h','#qa .qa-h','#ripple .rp-h2','#partners h2','#wyx .wyx-ln'];
+ var T1=['#top h1','#msl h2','#hire .hr-h','#calc h2','#challenge h2.line','#ripple .rp-h','#behind h2:not(.hl-h)'];
+ var T2=['#people .big2','.imc-h','#human .hu-h','#hire .wy-h','#challenge .hl-h','#behind .hl-h','#vision .vs-h','#vision .vs-h2','#research .ap-h','#research .rsb-h','#research .rsb-st h3','.ap-h2','.u2-t','#results .res-h','#nextstep .nx-h','#qa .qa-h','#ripple .rp-h2','#partners h2','#wyx .wyx-ln'];
  function cl(a,v,b){return Math.max(a,Math.min(b,v))}
  function eff(e){var z=1;while(e&&e.nodeType===1){if(!e.style.zoom||e.hasAttribute('data-comp')){var v=parseFloat(getComputedStyle(e).zoom);if(v&&v!==1)z*=v}e=e.parentElement}return z}
  function size(){if(innerWidth<761)return;var vw=innerWidth/100,vh=innerHeight/100;
@@ -7273,6 +7288,20 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
  if(document.readyState==='complete')setTimeout(all,200);else addEventListener('load',function(){setTimeout(all,200);setTimeout(all,1500)});
  new MutationObserver(function(m){m.forEach(function(x){if(x.target.id==='impact'||x.target.id==='hire')q()})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
+</script>
+<!--/TYP-->
+<script>
+/* 22 dec 14u08: breathing room between screens */
+(function(){var IDS=['msl','wyx','human','hire','orgcta','challenge','vision','research','results','nextstep','behind','ripple'];
+function put(){IDS.forEach(function(id){var s=document.getElementById(id);if(!s||document.getElementById('gap-'+id))return;var g=document.createElement('div');g.className='sgap';g.id='gap-'+id;g.setAttribute('aria-hidden','true');s.parentNode.insertBefore(g,s)})}
+put();document.addEventListener('DOMContentLoaded',put);addEventListener('load',put)})();
+</script>
+<!--/TYP-->
+<script>
+/* 22 dec 14u08: breathing room between screens */
+(function(){var IDS=['msl','wyx','human','hire','orgcta','challenge','vision','research','results','nextstep','behind','ripple'];
+function put(){IDS.forEach(function(id){var s=document.getElementById(id);if(!s||document.getElementById('gap-'+id))return;var g=document.createElement('div');g.className='sgap';g.id='gap-'+id;g.setAttribute('aria-hidden','true');s.parentNode.insertBefore(g,s)})}
+put();document.addEventListener('DOMContentLoaded',put);addEventListener('load',put)})();
 </script>
 <!--/TYP-->
 </body>

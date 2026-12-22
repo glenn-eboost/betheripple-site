@@ -3873,7 +3873,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
            3:[[.9,5.16],[5.2,5.2],[9.6,8.02]],4:[[.9,8.02]],5:[[.9,8.02],[1.6,8.02],[3.6,11.2]]},
         GR=[[0,'#2E7D86'],[.22,'#3FA3A0'],[.36,'#5DC3AE'],[.48,'#9ACD5E'],[.6,'#C9D93A'],[.72,'#F2C230'],[.82,'#F39A33'],[.9,'#E8604A'],[1,'#A2447A']],
         C100=null,camE=1,wrap=null,svg=null,path=null,dash=null,area=null,clip=null,gr=null,band=null,post=null,base=null,IT=[],cur=-1,t0=0,cam=null,camFrom=null,camTo=null,camT=0,camD=1200,rev=0,revK=null,raf=0,mob=false,PL=null;
-      function plot(){return mob?{x0:70,x1:590,y0:290,y1:516}:{x0:604,x1:1066,y0:74,y1:462}}
+      function plot(){if(mob)return {x0:70,x1:590,y0:290,y1:516};/* 22 dec 18u47 (Glenn): variant B, every graph in the same place as the first one, full width under the title */if(document.documentElement.classList.contains('cvb'))return {x0:96,x1:1096,y0:262,y1:478};return {x0:604,x1:1066,y0:74,y1:462}}
       function X(u){return PL.x0+(u-cam[0])/(cam[1]-cam[0])*(PL.x1-PL.x0)}
       function Y(v){return PL.y1-(v-cam[2])/(cam[3]-cam[2])*(PL.y1-PL.y0)}
       function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
@@ -3930,7 +3930,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         band.setAttribute('x',X(3).toFixed(1));band.setAttribute('width',Math.max(0,X(5.15)-X(3)).toFixed(1));band.setAttribute('y',PL.y0-6);band.setAttribute('height',PL.y1-PL.y0+6);
         post.setAttribute('x',X(5.15).toFixed(1));post.setAttribute('width',Math.max(0,X(8)-X(5.15)).toFixed(1));post.setAttribute('y',PL.y0-6);post.setAttribute('height',PL.y1-PL.y0+6);
         base.setAttribute('x1',PL.x0-12);base.setAttribute('x2',PL.x1+12);base.setAttribute('y1',PL.y1);base.setAttribute('y2',PL.y1);
-        band.style.opacity=(cur>=2&&cur<=5)?1:0;post.style.opacity=(cur===3||cur===4)?1:0;
+        var cvb=document.documentElement.classList.contains('cvb');band.style.opacity=(!cvb&&cur>=2&&cur<=5)?1:0;post.style.opacity=(!cvb&&(cur===3||cur===4))?1:0;
         IT.forEach(function(o){var s=o.s[cur],on=s!=null&&tt>=s&&(o.svg||o.c.indexOf('ozm-ax')>-1||o.fixY||o.c.indexOf('ozm-roi')>-1||o.c.indexOf('ozm-crv')>-1||o.c.indexOf('ozm-flag')>-1||o.u<=rev+.02);
           var x=X(o.u),inx=x>=PL.x0-24&&x<=PL.x1+24;
           if(o.svg){var w=Math.max(4,X(o.u+o.w)-X(o.u)),y1=Y(o.v1),y0=Y(o.v);o.el.setAttribute('x',(x-w/2).toFixed(1));o.el.setAttribute('width',w.toFixed(1));o.el.setAttribute('y',y1.toFixed(1));o.el.setAttribute('height',Math.max(0,y0-y1).toFixed(1));o.el.style.opacity=on&&inx?.9:0;return}
@@ -3938,8 +3938,8 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
           o.el.style.transform='translate('+(x+(o.dx||0)).toFixed(1)+'px,'+(y+(o.dy||0)).toFixed(1)+'px)';o.el.classList.toggle('on',on&&inx)})}
       function init(oz){wrap=document.createElement('div');wrap.className='oz-mod';oz.insertBefore(wrap,oz.firstChild);mob=innerWidth<761;PL=plot();build();setCam(V[1]);rev=0;draw(0)}
       /* 22 dec 15u41 (Glenn): a step starts from where the previous one ended: same picture, then it slides left and zooms in */
-      function prep(b){if(!wrap||b<2||b>5)return;var m=innerWidth<761;if(m!==mob){mob=m;PL=plot()}cur=b-1;setCam(V[b-1]);var k=K[b-1];rev=k[k.length-1][1];camTo=null;revK=null;wrap.classList.add('on');draw(99)}
-      function show(b,dl){if(!wrap)return;var m=innerWidth<761;if(m!==mob){mob=m;PL=plot()}
+      function prep(b){if(!wrap||b<2||b>5)return;mob=innerWidth<761;PL=plot();cur=b-1;setCam(V[b-1]);var k=K[b-1];rev=k[k.length-1][1];camTo=null;revK=null;wrap.classList.add('on');draw(99)}
+      function show(b,dl){if(!wrap)return;mob=innerWidth<761;PL=plot();
         var on=b>=1&&b<=5;wrap.classList.toggle('on',on);cur=b;if(!on){draw(0);return}
         camD=dl?Math.max(1200,dl*1000):1200;camFrom=cam.slice();camTo=V[b];camT=performance.now();t0=camT+(dl||0)*1000;
         var k=K[b].slice();if(Math.abs(rev-k[0][1])>.01)k.unshift([0,rev]);else k[0]=[0,k[0][1]];revK=k;
@@ -6384,6 +6384,9 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .chimx .ph span{width:36px;height:36px;border-radius:50%;background:#55c7c7;color:#1b232e;display:flex;align-items:center;justify-content:center;font:800 17px Outfit,sans-serif}
 .chimx-inv{position:absolute;left:770px;top:210px;width:346px;padding:22px 24px;border-radius:22px;background:rgba(245,245,247,.05);border:1px solid rgba(245,245,247,.1);opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .7s ease}
 .chimx-inv.on{opacity:1;transform:none}
+html.cvb .chimx-inv{top:24px;left:740px;width:360px;padding:14px 0 0;background:none;border:0;border-radius:0}
+html.cvb .chimx .dlx-h{max-width:640px}
+html.cvb .chimx .il{display:none}
 .chimx-inv .k{font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a95a3;margin-bottom:14px}
 .chimx-r{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-bottom:12px;opacity:0;transition:opacity .5s ease}
 .chimx-r.on{opacity:1}
@@ -6409,12 +6412,14 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
  function nf(v){var r=Math.round(v*10)/10;return (r%1?r.toFixed(1):String(r)).replace('.',NL?',':'.')}
  var Y=function(v){return 440-v*2.1},sm=function(t){return t*t*(3-2*t)};
  function vAt(x){for(var i=0;i<SEG.length;i++){var s=SEG[i];if(x<=s[1]){var t=(x-s[0])/(s[1]-s[0]);return s[2]+(s[3]-s[2])*sm(Math.max(0,Math.min(1,t)))}}return 1.4}
+ /* 22 dec 18u47 (Glenn): variant B stretches the graph over the full width, like the first graph */
+ function KX(){return document.documentElement.classList.contains('cvb')?(1050-80)/(690-80):1}function SX(x){return 80+(x-80)*KX()}
  function xAt(t){var a=80,b=690,u=Math.max(0,Math.min(1,(t-.3)/3.6));return a+(b-a)*u}
  var BEAT=[[0,0],[2.4,1],[5.2,2],[8.6,3],[11.6,4],[14.2,5]];
  function build(){var st=document.getElementById('org-st');if(!st||st.querySelector('.chimx'))return !!st;
   var d=document.createElement('div');d.className='chimx';d.setAttribute('aria-hidden','true');
   d.innerHTML='<div class="dlx-w"><div class="dlx-h" style="width:1000px">'+T.h.map(function(h){return '<p>'+sb(h)+'</p>'}).join('')+'</div>'+
-   '<svg viewBox="0 0 1180 560" style="position:absolute;left:0;top:0;width:1180px;height:560px;overflow:visible"><line x1="64" y1="448" x2="710" y2="448" stroke="rgba(245,245,247,.12)"/>'+[[80,0],[360,1],[500,2],[665,3]].map(function(a){return '<circle class="ax" cx="'+a[0]+'" cy="448" r="3.5" fill="#8a95a3"/><text class="ax" x="'+a[0]+'" y="474" text-anchor="middle">'+T.ax[a[1]]+'</text>'}).join('')+
+   '<svg viewBox="0 0 1180 560" style="position:absolute;left:0;top:0;width:1180px;height:560px;overflow:visible"><line class="bl" x1="64" y1="448" x2="710" y2="448" stroke="rgba(245,245,247,.12)"/>'+[[80,0],[360,1],[500,2],[665,3]].map(function(a){return '<circle class="ax" data-x="'+a[0]+'" cx="'+a[0]+'" cy="448" r="3.5" fill="#8a95a3"/><text class="ax" data-x="'+a[0]+'" x="'+a[0]+'" y="474" text-anchor="middle">'+T.ax[a[1]]+'</text>'}).join('')+
    '<path class="pl" d="" fill="none" stroke="rgba(245,245,247,.7)" stroke-width="3" stroke-linecap="round"/><circle class="tip" r="7" fill="#f5f5f7"/><text class="cnt">100</text><text class="il" x="1116" y="196" text-anchor="end">'+T.il+'</text></svg>'+
    '<div class="chimx-inv"><div class="k">'+T.inv+'</div>'+T.r.map(function(r,i){return '<div class="chimx-r v'+i+'"><span>'+r[0]+'</span><em></em><i style="width:'+(i?38:62)+'%"></i></div>'}).join('')+
    '<div class="chimx-sep">'+T.sep+'</div><div class="chimx-r hid"><span>'+T.hid[0]+'</span><em>'+T.hid[1]+'</em><i></i></div><div class="chimx-r roi"><span>'+T.roi[0]+'</span><em>'+T.roi[1]+'</em></div></div>'+
@@ -6424,8 +6429,9 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
   function fit(){var sw=st.clientWidth,sh=st.clientHeight||560,k=Math.min(sw/1180,sh/560);w.style.transform='translate('+((sw-1180*k)/2).toFixed(1)+'px,'+((sh-560*k)/2).toFixed(1)+'px) scale('+k.toFixed(4)+')'}
   fit();addEventListener('resize',fit);if('ResizeObserver' in window)new ResizeObserver(fit).observe(st);
   var raf=0,t0=0,cur=-1;
-  function draw(t){var X=xAt(t),s='';for(var x=80;x<=X;x+=4)s+=(s?' L':'M')+x+' '+Y(vAt(x)).toFixed(1);s+=' L'+X.toFixed(1)+' '+Y(vAt(X)).toFixed(1);pl.setAttribute('d',s);
-   var v=vAt(X),y=Y(v);tip.setAttribute('cx',X.toFixed(1));tip.setAttribute('cy',y.toFixed(1));tip.setAttribute('fill',X>=690?'#55c7c7':'#f5f5f7');cnt.textContent=nf(v);cnt.setAttribute('x',(X+16).toFixed(1));cnt.setAttribute('y',(y-14).toFixed(1));
+  function axes(){[].forEach.call(d.querySelectorAll('[data-x]'),function(e){e.setAttribute(e.tagName==='text'?'x':'cx',SX(+e.getAttribute('data-x')).toFixed(1))});var bl=d.querySelector('.bl');bl.setAttribute('x2',(SX(690)+20).toFixed(1))}
+  function draw(t){axes();var X=xAt(t),s='';for(var x=80;x<=X;x+=4)s+=(s?' L':'M')+SX(x).toFixed(1)+' '+Y(vAt(x)).toFixed(1);s+=' L'+SX(X).toFixed(1)+' '+Y(vAt(X)).toFixed(1);pl.setAttribute('d',s);
+   var v=vAt(X),y=Y(v);tip.setAttribute('cx',SX(X).toFixed(1));tip.setAttribute('cy',y.toFixed(1));tip.setAttribute('fill',X>=690?'#55c7c7':'#f5f5f7');cnt.textContent=nf(v);cnt.setAttribute('x',(SX(X)+16).toFixed(1));cnt.setAttribute('y',(y-14).toFixed(1));
    var b=0;BEAT.forEach(function(q){if(t>=q[0])b=q[1]});if(b!==cur){cur=b;hs.forEach(function(p,k){p.classList.toggle('on',k===b)})}
    inv.classList.toggle('on',t>=5.4);v0.classList.toggle('on',t>=6.0);v1.classList.toggle('on',t>=6.8);sep.classList.toggle('on',t>=8.8);hid.classList.toggle('on',t>=9.2);roi.classList.toggle('on',t>=11.8)}
   function loop(now){var t=(now-t0)/1000;draw(t);raf=t<17?requestAnimationFrame(loop):0}
@@ -7606,8 +7612,7 @@ addEventListener('load',later);addEventListener('resize',later)})();
 </style>
 <style>/* 22 dec 18u42 (Glenn): backgrounds that belong together flow on: one background fixed to the screen per group, so no seam between slogan, section and breathing room */
 @media (min-width:761px){
-#msl,#gap-msl,#wyx,#gap-wyx,#human,#gap-human,#hire,#gap-hire,#orgcta,#gap-orgcta,
-#brk-challenge,#challenge,#gap-challenge,#brk-vision,#vision,#gap-vision{background-attachment:fixed!important}
+#msl:not(#z):not(#z),#gap-msl:not(#z):not(#z),#wyx:not(#z):not(#z),#gap-wyx:not(#z):not(#z),#human:not(#z):not(#z),#gap-human:not(#z):not(#z),#hire:not(#z):not(#z),#gap-hire:not(#z):not(#z),#orgcta:not(#z):not(#z),#gap-orgcta:not(#z):not(#z),#brk-challenge:not(#z):not(#z),#challenge:not(#z):not(#z),#gap-challenge:not(#z):not(#z),#brk-vision:not(#z):not(#z),#vision:not(#z):not(#z),#gap-vision:not(#z):not(#z){background-attachment:fixed!important}
 #gap-msl,#gap-wyx,#gap-human,#gap-hire,#gap-orgcta,#gap-challenge,#gap-vision,#gap-results{background-size:auto!important;background-position:0 0!important;transform:none!important}}
 #brk-approach{background:linear-gradient(180deg,rgba(20,33,42,0) 62%,#14212a 100%),linear-gradient(120deg,rgba(110,36,92,.78),rgba(18,26,38,.86) 70%),url(/hero.jpg) center/cover!important}
 /* 22 dec 18u40 (Glenn): the About slider in the house style: title that fits, body text in Manrope, white */
@@ -7638,6 +7643,45 @@ main :is(button,a[href]):focus-visible{outline:2px solid #fff;outline-offset:2px
 #research .rsb-tx p:not(#z):not(#z){font:600 clamp(19px,min(1.65vw,2.7vh),25px)/1.42 Manrope,sans-serif!important;color:#fff!important;max-width:21em}
 #research .rsb-tx li:not(#z):not(#z){font:600 clamp(18px,min(1.5vw,2.45vh),22px)/1.42 Manrope,sans-serif!important;color:#fff!important}
 #research .rsb-k:not(#z){font-size:14px!important}</style>
+<style>/* 22 dec 19u04 (Glenn): a break slogan stands alone for a moment, then the content below is already in view: less space under it */
+@media (min-width:761px){section.msl.brk:not(#z){height:auto!important;min-height:0!important;padding-top:calc(var(--nav,64px) + 18vh)!important;padding-bottom:14vh!important}#brk-vision:not(#z),#brk-research:not(#z){padding-bottom:6vh!important}}</style>
+<style>/* 22 dec 18u47 (Glenn): challenge variants. A = now. B = every graph in the place of the first one, full width under the title, no square block */
+#challenge>.cvt{position:absolute;top:calc(var(--nav,64px) + 14px);right:clamp(16px,3vw,40px);z-index:8}
+@media (max-width:760px){#challenge>.cvt{display:none!important}}
+html.cvb #org-st:not(.m) .oz-cv .oz-t{width:1068px!important}
+html.cvb #org-st:not(.m) .oz-cv .oz-t h3{max-width:620px}
+html.cvb #org-st:not(.m) .oz-cv .oz-caps{position:absolute;left:720px;top:34px;width:348px;margin:0}
+html.cvb #org-st:not(.m) .oz-cv .oz-fx{translate:560px -40px}</style>
+<script>(function(){var sec=document.getElementById('challenge');if(!sec)return;var H=document.documentElement;
+ var tg=document.createElement('div');tg.className='vab cvt';tg.setAttribute('role','group');tg.setAttribute('aria-label','Variant');tg.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button>';sec.appendChild(tg);
+ function replay(){var a=sec.querySelector('.hl-ctrl .gl.on')||null;var dots=[].slice.call(sec.querySelectorAll('.hl-ctrl button')).filter(function(b){return !b.classList.contains('gl')&&!b.classList.contains('hl-ar')&&!b.classList.contains('pp')});var on=dots.filter(function(b){return b.classList.contains('on')||b.getAttribute('aria-current')==='true'})[0];if(on)on.click()}
+ function set(v,re){H.classList.toggle('cvb',v==='b');H.classList.toggle('cvc',v==='c');H.dataset.cv=v;[].forEach.call(tg.children,function(b){b.classList.toggle('on',b.dataset.v===v)});dispatchEvent(new Event('cvchange'));if(re)replay()}
+ tg.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.v,1)});
+ var v='a';try{v=(location.search.match(/[?&]cv=(a|b|c)/)||[])[1]||'a'}catch(e){}set(v,0)})();</script>
+<style>/* 22 dec 18u45 (Glenn): variant C, the five challenges as separate slides side by side: neighbours peek in, every step slides in like its own card */
+.cv-gh{position:absolute;top:0;display:none;box-sizing:border-box;border-radius:var(--r,28px);background:linear-gradient(160deg,#1c2733,#141d27);border:1px solid rgba(245,245,247,.08);pointer-events:auto;cursor:pointer;z-index:3;overflow:hidden;align-items:center;justify-content:center;flex-direction:column;text-align:center;transition:opacity .45s ease}
+html.cvc .cv-gh.on{display:flex}
+.cv-gh small{font:700 13px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#55c7c7;margin-bottom:14px}
+.cv-gh b{font:700 clamp(30px,3vw,46px)/1.05 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7}
+.cv-gh:hover{filter:brightness(1.15)}
+@keyframes cvInR{from{transform:translateX(calc(100% + 24px));opacity:.4}to{transform:none;opacity:1}}
+@keyframes cvInL{from{transform:translateX(calc(-100% - 24px));opacity:.4}to{transform:none;opacity:1}}
+html.cvc #challenge .hl-card.org.cv-r{animation:cvInR .7s cubic-bezier(.2,.8,.2,1) both}
+html.cvc #challenge .hl-card.org.cv-l{animation:cvInL .7s cubic-bezier(.2,.8,.2,1) both}</style>
+<script>(function(){var sec=document.getElementById('challenge');if(!sec)return;var NL=/^nl/.test(document.documentElement.lang);
+ var NM=NL?[['','Vijf uitdagingen'],['Uitdaging 1','Deelnemen'],['Uitdaging 2','Stoppen'],['Uitdaging 3','Gestopt blijven'],['Uitdaging 4','Vrij zijn'],['Uitdaging 5','Impact']]:[['','Five challenges'],['Challenge 1','Taking part'],['Challenge 2','Quitting'],['Challenge 3','Staying quit'],['Challenge 4','Being free'],['Challenge 5','Impact']];
+ var gL=null,gR=null,last=-1;
+ function tabs(){var s=document.getElementById('fl-segs');return s?[].slice.call(s.querySelectorAll('button[role=tab]')):[]}
+ function idx(){var b=tabs();for(var i=0;i<b.length;i++)if(b[i].getAttribute('aria-selected')==='true')return i;return -1}
+ function mk(){var org=sec.querySelector('.hl-card.org:not(.sam)');if(!org)return null;var tr=org.parentElement;if(!gL){gL=document.createElement('div');gR=document.createElement('div');gL.className=gR.className='cv-gh';tr.appendChild(gL);tr.appendChild(gR);
+   gL.addEventListener('click',function(){var k=idx();var b=tabs();if(k>4&&b[k-1])b[k-1].click()});gR.addEventListener('click',function(){var k=idx();var b=tabs();if(k>=4&&k<9&&b[k+1])b[k+1].click()})}return org}
+ function place(){var org=mk();if(!org)return;var on=document.documentElement.classList.contains('cvc'),k=idx(),w=org.offsetWidth,h=org.offsetHeight,x=org.offsetLeft,r=getComputedStyle(org).borderRadius;
+  [gL,gR].forEach(function(g){g.style.width=w+'px';g.style.height=h+'px';g.style.borderRadius=r});gL.style.left=(x-w-24)+'px';gR.style.left=(x+w+24)+'px';
+  var b=k-4;function fill(g,j){if(j<0||j>5){g.classList.remove('on');return}g.innerHTML=(NM[j][0]?'<small>'+NM[j][0]+'</small>':'')+'<b>'+NM[j][1]+'</b>';g.classList.add('on')}
+  if(!on||k<4){gL.classList.remove('on');gR.classList.remove('on');return}
+  fill(gL,b>0?b-1:-1);fill(gR,b<5?b+1:-1);
+  if(last>=4&&last!==k){org.classList.remove('cv-l','cv-r');void org.offsetWidth;org.classList.add(k>last?'cv-r':'cv-l')}last=k}
+ setInterval(place,250);addEventListener('resize',place);addEventListener('cvchange',function(){last=-1;place()})})();</script>
 <!--/TYP-->
 
 <style id="kp-live"></style>

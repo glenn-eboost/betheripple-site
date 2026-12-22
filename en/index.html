@@ -2285,7 +2285,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     </svg></div>
     <div class="vis" data-b="2"><div class="tl" id="br-tl" tabindex="0" aria-label="Our road so far, and where we are going"><div class="tl-in" id="br-tl-in"></div></div></div>
     <div class="vis" data-b="3"><div class="stds">
-      <div class="std" data-b="3" data-r="0"><b style="color:#55C7C7">Measurable.</b><span>We measure before, on the day and a year later.</span></div>
+      <div class="std" data-b="3" data-r="0"><b style="color:#55C7C7">Measurable.</b><span>We measure before, on the day and three years later.</span></div>
       <div class="std" data-b="3" data-r=".22"><b style="color:#F0C82F">Lasting.</b><span>Three years of support, not just one day.</span></div>
       <div class="std" data-b="3" data-r=".44"><b style="color:#F1714D">Impact.</b><span>For your people, your organisation and Flanders.</span></div>
       <a class="cta" data-b="3" data-r=".75" href="mailto:glenn@joneshumaninnovation.be?subject=Our%20Nicotine%20Impact%20Report">Run your Nicotine Impact Report</a>
@@ -3432,12 +3432,12 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     geo();addEventListener('resize',function(){geo();if(!run)draw(performance.now())});
     // ripples
     var rings=[],pal=['#55C7C7','#A8C355','#F0C82F','#F1714D','#AE3F74'],pk=0,lastEmit=0,act=-1,actT=0,run=false,vis=false,lastMv=0;
-    function emit(x,y,big){var n=big?3:1;for(var j=0;j<n;j++)rings.push({x:x,y:y,r:big?6:18,t0:performance.now()+j*170,v:big?.16:.09,a:big?.75:.35,c:pal[pk++%5],w:big?2:1.4,core:false})}
+    function emit(x,y,big){/* 22 dec 19u24 (Glenn): calmer, thicker, fewer */if(!big)return;var n=2;for(var j=0;j<n;j++)rings.push({x:x,y:y,r:40,t0:performance.now()+j*900,v:.09,a:.22,c:'#f5f5f7',w:3.5,core:false})}
     function draw(now){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
       if(sec.classList.contains('c-in')){for(var k=0;k<3;k++){var on=k===act,was=k<act;ctx.beginPath();ctx.arc(cx,cy,R0[k],0,6.2832);ctx.strokeStyle=COL[k];
-        ctx.globalAlpha=on?.55:was?.25:.08;ctx.lineWidth=on?2:1.2;ctx.stroke()}}
-      if(!RM&&vis&&sec.classList.contains('c-in')&&now-lastEmit>1500){lastEmit=now;rings.push({x:cx,y:cy,r:sec.querySelector('.rp-core').offsetWidth/2,t0:now,v:.07,a:.5,c:pal[pk++%5],w:1.6,core:true})}
-      var maxR=Math.hypot(W,H);rings=rings.filter(function(g){var dt=now-g.t0;if(dt<0)return true;var r=g.r+dt*g.v,life=g.core?Math.max(W,H)*.75:(g.w>1.5?420:160),f=1-(r-g.r)/life;
+        ctx.globalAlpha=on?.38:was?.16:.06;ctx.lineWidth=3;ctx.stroke()}}
+      if(!RM&&vis&&sec.classList.contains('c-in')&&now-lastEmit>5200){lastEmit=now;rings.push({x:cx,y:cy,r:sec.querySelector('.rp-core').offsetWidth/2,t0:now,v:.045,a:.16,c:'#f5f5f7',w:3.5,core:true})}
+      var maxR=Math.hypot(W,H);rings=rings.filter(function(g){var dt=now-g.t0;if(dt<0)return true;var r=g.r+dt*g.v,life=g.core?Math.max(W,H)*.6:420,f=1-(r-g.r)/life;
         if(f<=0||r>maxR)return false;ctx.beginPath();ctx.arc(g.x,g.y,r,0,6.2832);ctx.strokeStyle=g.c;ctx.globalAlpha=g.a*f*f;ctx.lineWidth=g.w;ctx.stroke();return true});
       ctx.globalAlpha=1}
     function loop(now){draw(now);if(vis&&!document.hidden)requestAnimationFrame(loop);else run=false}
@@ -5649,6 +5649,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .res-m .eur.lo{top:auto;bottom:0;transform:translateY(78%)}
 /* 22 dec 18u40 (Glenn): every amount on top; this one on the left so it stays clear of the 10-year box */
 .res-m .eur.lt{right:auto;left:1.4em}
+.res-m .eur.r2{right:2.6em}
 .res-m .eur{position:absolute;right:1.4em;top:0;transform:translateY(-78%);padding:.18em .75em;border-radius:99px;background:#1b232e;color:#fff;font:800 .95em/1.3 Manrope,sans-serif;white-space:nowrap}
 .res-sl{position:absolute;right:3.5%;top:59%;font:800 calc(var(--fs)*1.15)/1 Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1b232e;opacity:0;transition:opacity .5s}
 .res-win{position:absolute;right:24%;top:2%;font:800 calc(var(--fs)*1.9)/1 Outfit,sans-serif;letter-spacing:.02em;text-transform:uppercase;background:linear-gradient(115deg,#D2445F,#A2447A);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity .6s ease}
@@ -5784,12 +5785,12 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
    p3:'Flanders. Together we start the ripple.',fl:'people helped to quit in 2027.',fl2:'You help us with our mission. Every quitter inspires colleagues, partners and friends. That is how the ripple grows.',you:'you'};
  /* 1 · the road, in a 1000 × 420 space: a hook down from "after the last cigarette", the bottom row right to left, a U-turn, then up to "win for life" */
  /* 22 dec 18u20 (Glenn): the line starts right under "after the last cigarette" and drops into the top centre of the 20 min box */
- var ROAD='M840 222 L840 290 L100 290 C42 290 42 200 100 200 L690 200 Q722 200 745 180 L935 23';
+ var ROAD='M840 246 L840 290 L100 290 C42 290 42 200 100 200 L690 200 Q722 200 745 180 L935 23';
  var MP=[[840,290],[620,290],[400,290],[180,290],[170,200],[390,200],[610,200],[790,143],[880,69]];
  var CS=[[46,125,134],[63,163,160],[93,195,174],[154,205,94],[201,217,58],[242,194,48],[243,154,51],[232,96,74],[210,68,95],[162,68,122]];
  function col(t){t=Math.max(0,Math.min(1,t));var k=Math.min(CS.length-2,Math.floor(t*(CS.length-1))),f=t*(CS.length-1)-k,a=CS[k],b=CS[k+1];return 'rgb('+[0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*f)}).join(',')+')'}
  var p1='<article class="res-p on" data-i="0"><div class="res-ph"><span>'+T.p1+'</span>'+hat2(11,T.src)+'</div><div class="res-card"><div class="res-sn"><svg viewBox="0 0 1000 330" aria-hidden="true"><g class="rd"></g></svg>'+
-   T.tl.map(function(m,i){return '<div class="res-m" data-i="'+i+'" style="left:'+(MP[i][0]/10)+'%;top:'+(MP[i][1]/3.3).toFixed(2)+'%">'+(m[3]?'<span class="eur'+(i===6?' lt':'')+'">'+m[3]+'</span>':'')+'<span class="mn">'+m[0]+'<small>'+m[1]+'</small></span><span class="mt">'+m[2]+'</span></div>'}).join('')+
+   T.tl.map(function(m,i){return '<div class="res-m" data-i="'+i+'" style="left:'+(MP[i][0]/10)+'%;top:'+(MP[i][1]/3.3).toFixed(2)+'%">'+(m[3]?'<span class="eur'+(i===6?' r2':'')+'">'+m[3]+'</span>':'')+'<span class="mn">'+m[0]+'<small>'+m[1]+'</small></span><span class="mt">'+m[2]+'</span></div>'}).join('')+
    '<div class="res-sl">'+T.start+'</div><div class="res-win">'+T.win+'</div></div><div class="res-leg"><i>€</i>'+T.leg+hat2(0,T.src)+'</div><ul class="res-tll">'+T.tl.map(function(m,i){return '<li style="--c:'+col(i/8)+'"><b>'+m[0]+' '+m[1]+'</b><span>'+m[2]+(m[3]?'<br><span class="eur">'+m[3]+'</span>':'')+'</span></li>'}).join('')+'</ul></div></article>';
  /* 2 · the bento */
  var B=T.b;function bx(i,cls,inner){return '<div class="res-bx res-b'+(i+1)+'" style="transition-delay:'+[0,.25,.5,.65,.8][i]+'s">'+inner+'</div>'}
@@ -5852,7 +5853,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 
 /* 22 dec 18u20: the label sits centred above the start of the line, wherever the drawing is scaled */
 (function(){var sec=document.getElementById('results');if(!sec)return;var sn=sec.querySelector('.res-sn'),svg=sn&&sn.querySelector('svg'),sl=sn&&sn.querySelector('.res-sl');if(!svg||!sl)return;
- function put(){var m=svg.getScreenCTM();if(!m||!sn.offsetWidth)return;var r=sn.getBoundingClientRect(),p=svg.createSVGPoint();p.x=840;p.y=210;p=p.matrixTransform(m);
+ function put(){var m=svg.getScreenCTM();if(!m||!sn.offsetWidth)return;var r=sn.getBoundingClientRect(),p=svg.createSVGPoint();p.x=840;p.y=236;p=p.matrixTransform(m);
   var z=r.width/sn.offsetWidth||1;sl.style.right='auto';sl.style.left=((p.x-r.left)/z).toFixed(1)+'px';sl.style.top=((p.y-r.top)/z).toFixed(1)+'px';sl.style.transform='translate(-50%,-100%)';sl.style.whiteSpace='nowrap'}
  if('ResizeObserver' in window)new ResizeObserver(put).observe(sn);addEventListener('resize',put);addEventListener('load',put);setTimeout(put,300);setTimeout(put,1500)})();
 
@@ -7527,7 +7528,7 @@ addEventListener('load',later);addEventListener('resize',later)})();
 (function(){var NL=/^nl/.test(document.documentElement.lang);
  var B=[['challenge',NL?'Waarom rookstopbeleid<span>zo vaak vastloopt.</span>':'Why quit-smoking policies<span>so often stall.</span>',NL?'Vijf uitdagingen die je niet ziet, maar wel betaalt.':'Five challenges you do not see, but do pay for.'],
   ['vision','#vs-h',''],['research','.rsb-h',''],
-  ['results',NL?'De impact van één organisatie<span>is immens.</span>':'The impact of one organisation<span>is immense.</span>',''],
+  ['results',NL?'Neem jij actie,<span>dan is je impact immens.</span>':'Take action,<span>and your impact is immense.</span>',NL?'Eerst voor je mensen. Dan voor je organisatie. En voor heel Vlaanderen.':'First for your people. Then for your organisation. And for all of Flanders.'],
   ['approach',NL?'Een nieuw programma<span>is geboren.</span>':'A new programme<span>is born.</span>',NL?'Wat duurzame stoppers anders doen, nu voor iedereen. Op maat, als beleving, samen in groep.':'What lasting quitters do differently, now for everyone. Tailored, as an experience, together in a group.']];
  function make(){B.forEach(function(b){var sec=document.getElementById(b[0]);if(!sec||document.getElementById('brk-'+b[0]))return;
    var h=b[1];if(h.charAt(0)==='#'||h.charAt(0)==='.'){var src=document.querySelector((b[0]==='research'?'#research ':'')+h);if(!src)return;h=src.innerHTML}
@@ -7681,6 +7682,106 @@ html.cvc #challenge .hl-card.org.cv-l{animation:cvInL .7s cubic-bezier(.2,.8,.2,
   fill(gL,b>0?b-1:-1);fill(gR,b<5?b+1:-1);
   if(last>=4&&last!==k){org.classList.remove('cv-l','cv-r');void org.offsetWidth;org.classList.add(k>last?'cv-r':'cv-l')}last=k}
  setInterval(place,250);addEventListener('resize',place);addEventListener('cvchange',function(){last=-1;place()})})();</script>
+<style>/* 22 dec 19u14 (Glenn): "Neem actie" rebuilt. Slogan, then the calls to action with a ripple, then how sure we are, then the impact: your people, your organisation, Flanders */
+#results .res-h,#results .res-k,#results .ovt,#results .ov,#results .res-p[data-i="1"] .res-bento,#nextstep .nvt{display:none!important}
+#nextstep{position:relative;overflow:hidden}
+.nx-rip{position:absolute;left:50%;top:var(--ry,60%);width:0;height:0;pointer-events:none;z-index:0}
+.nx-rip i{position:absolute;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;border:4px solid rgba(255,255,255,.22);opacity:0;animation:nxRip 12s cubic-bezier(.25,.6,.35,1) infinite}
+.nx-rip i:nth-child(2){animation-delay:4s}.nx-rip i:nth-child(3){animation-delay:8s}.nx-rip i:nth-child(4){display:none}
+@keyframes nxRip{0%{transform:scale(.7);opacity:0}15%{opacity:1}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.nx-rip i{animation:none;opacity:.25}}
+#nextstep .nx-in{position:relative;z-index:1}
+#zeker{--ink:#1b232e;--inkm:#5b6673;--sh:0 24px 60px rgba(70,10,45,.22);--fg:#fff;position:relative;box-sizing:border-box;min-height:100vh;padding:calc(var(--nav,64px) + clamp(40px,8vh,90px)) var(--pad2,6vw) clamp(56px,10vh,110px);color:#fff;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(115deg,#9C3A70 0%,#C9516F 50%,#E2694F 100%)}
+@media (min-width:761px){#zeker{background-attachment:fixed}}
+#zeker .zk-in{max-width:1180px;width:100%;margin:0 auto}
+#zeker .zk-h{margin:0;font:700 clamp(30px,min(3.4vw,5.6vh),52px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;color:#fff}
+#zeker .zk-h span{display:block;color:rgba(255,255,255,.62)}
+#zeker .res-bento{height:min(480px,54vh);max-height:none;margin-top:clamp(24px,4vh,44px)}
+/* your organisation: your own numbers, or empty boxes with one strong call */
+.og{flex:1;min-height:0;margin-top:clamp(14px,2.4vh,26px);display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(10px,1.3vw,18px)}
+.og-t{border-radius:24px;padding:clamp(16px,2.4vh,28px) clamp(18px,1.8vw,28px);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:#fff}
+.og-t b{font:700 clamp(28px,min(3vw,5vh),46px)/1 Outfit,sans-serif;letter-spacing:-.03em}
+.og-t span{font:600 15px/1.35 Manrope,sans-serif;color:#fff}
+.og-t.big{grid-row:span 2;background:#fff;color:#1b232e;border:0;justify-content:space-between}
+.og-t.big b{font-size:clamp(40px,min(4.6vw,7.4vh),72px);color:#AE3F74}
+.og-t.big span{color:#1b232e}
+.og-t.big .og-k{font:700 13px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#AE3F74}
+.og.blank .og-t:not(.big){background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.45)}
+.og.blank .og-t:not(.big) b{color:rgba(255,255,255,.5)}
+.og-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;border:0;background:#1b232e;color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;margin-top:14px}
+.og-go.l{background:none;color:#1b232e;border:1.5px solid rgba(27,35,46,.3);height:44px;font-size:14.5px;padding:0 20px}
+/* Flanders: the scenario in numbers next to the ripple */
+.res-fl .na-sc{font:700 clamp(20px,min(1.9vw,3.2vh),28px)/1.2 Outfit,sans-serif;color:#fff;margin:0 0 clamp(14px,2.4vh,24px)}
+.res-fl .na-st{display:grid;gap:clamp(12px,2vh,20px)}
+.res-fl .na-st div{display:flex;flex-direction:column;gap:2px}
+.res-fl .na-st b{font:700 clamp(34px,min(3.6vw,6vh),56px)/1 Outfit,sans-serif;letter-spacing:-.03em;color:#fff}
+.res-fl .na-st span{font:600 15px/1.35 Manrope,sans-serif;color:#fff}
+.res-fl .na-mi{font:600 14px/1.4 Manrope,sans-serif;color:rgba(255,255,255,.85);margin-top:clamp(14px,2.4vh,24px)}
+.res-flt .res-big,.res-flt .lead,.res-flt .sub,.na-sb{display:none!important}
+.og-t.big>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.og-t.big>div br{display:none}
+#nextstep:not(#z){min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+.na-pop{position:absolute;right:var(--pad2,6vw);bottom:calc(64px + 3vh);z-index:9;max-width:440px;padding:18px 20px;border-radius:18px;background:#fff;color:#1b232e;box-shadow:0 18px 50px rgba(40,10,30,.3);font:500 14px/1.45 Manrope,sans-serif;display:none}
+.na-pop.on{display:block}.na-pop b{display:block;font:700 15px Outfit,sans-serif;margin-bottom:6px}.na-pop p{margin:0 0 8px}
+@media (max-width:760px){.og{grid-template-columns:1fr 1fr}.og-t.big{grid-column:span 2;grid-row:auto}}</style>
+<script>/* 22 dec 19u14 (Glenn): Neem actie in the new order */
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ function go(){var nx=document.getElementById('nextstep'),rs=document.getElementById('results');if(!nx||!rs||!nx.querySelector('.nx-in')||!rs.querySelector('.res-bento'))return false;
+  nx.dataset.nv='a';
+  /* 1 · the calls to action come right after the slogan */
+  var gx=document.getElementById('gap-nextstep');rs.parentNode.insertBefore(nx,rs);if(gx)rs.parentNode.insertBefore(gx,rs);
+  if(!nx.querySelector('.nx-rip')){var r=document.createElement('div');r.className='nx-rip';r.setAttribute('aria-hidden','true');r.innerHTML='<i></i><i></i><i></i><i></i>';nx.insertBefore(r,nx.firstChild)}
+  /* 2 · how sure we are: the commitments, between the calls to action and the impact */
+  if(!document.getElementById('zeker')){var z=document.createElement('section');z.id='zeker';z.dataset.ov='a';
+   z.innerHTML='<div class="zk-in"><h2 class="zk-h">'+(NL?'Wij gaan voor impact.<span>En dat leggen we vast.</span>':'We go for impact.<span>And we put it in writing.</span>')+'</h2></div>';
+   var bn=rs.querySelector('.res-bento').cloneNode(true);z.querySelector('.zk-in').appendChild(bn);rs.parentNode.insertBefore(z,rs);
+   var css=[];[].forEach.call(document.styleSheets,function(sh){var rl;try{rl=sh.cssRules}catch(e){return}[].forEach.call(rl||[],function(x){var t=x.selectorText;if(!t||!/res-b|res-pot|res-ppl|res-x|bt-how|brow/.test(t)||x.style.display==='none')return;
+     var parts=t.split(',').map(function(q){q=q.replace(/\.res-p(\[data-i="1"\]|\.on|:not\([^)]*\))*\s*/g,'').replace(/#results/g,'#zeker');if(q.indexOf('#zeker')<0)q='#zeker '+q.trim();return q});css.push(parts.join(',')+'{'+x.style.cssText+'}')})});
+   var st=document.createElement('style');st.textContent=css.join('\n');document.head.appendChild(st);
+   if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)bn.classList.add('go')},{threshold:.3}).observe(z);else bn.classList.add('go');
+   z.addEventListener('click',function(e){var x=e.target.closest('[data-ov-go]');if(!x)return;e.preventDefault();if(x.dataset.ovGo==='how'){if(window.btrTake)btrTake(x,'pot');else if(window.btrPotChat)btrPotChat();return}var im=document.getElementById('impact');if(im)im.scrollIntoView({behavior:'smooth'});setTimeout(function(){if(window.openCalc)openCalc()},650)})}
+  /* 3 · your organisation: your numbers, or empty boxes with one strong call */
+  var p2=rs.querySelector('.res-p[data-i="1"]'),ph=p2.querySelector('.res-ph span');if(ph)ph.textContent=NL?'Je organisatie. Dit kost nicotine je vandaag al.':'Your organisation. What nicotine costs you today.';
+  if(!p2.querySelector('.og')){var og=document.createElement('div');og.className='og';p2.appendChild(og)}
+  /* 4 · Flanders: what your organisation alone sets in motion if 80% quit */
+  var flt=rs.querySelector('.res-flt');if(flt&&!flt.querySelector('.na-sc')){flt.insertAdjacentHTML('beforeend','<p class="na-sc"></p><div class="na-st"><div><b class="na-ly">0</b><span>'+(NL?'levensjaren terug, voor collega’s en hun gezinnen':'years of life back, for colleagues and their families')+'</span></div><div><b class="na-kk">€ 0</b><span>'+(NL?'koopkracht die niet meer naar de tabaksindustrie gaat, over 30 jaar':'spending power that no longer goes to the tobacco industry, over 30 years')+'</span></div></div><p class="na-mi">'+(NL?'Elke stopper inspireert collega’s, partners en vrienden. Zo groeit de rimpel naar 1.000 mensen in 2027.':'Every quitter inspires colleagues, partners and friends. That is how the ripple grows to 1,000 people in 2027.')+'</p><button type="button" class="us-src na-sb" hidden></button>');
+   var pop=document.createElement('div');pop.className='na-pop';pop.innerHTML=NL?'<b>Zo rekenen we</b><p>Stel: 80% van je rokers en vapers stopt. Dat is een scenario, geen belofte: 80% is het bereik dat we nastreven.</p><p>Levensjaren: 6 per stopper, de ondergrens voor wie stopt tussen 45 en 54 jaar (Jha e.a., New England Journal of Medicine, 2013). Jonger stoppen levert meer op.</p><p>Koopkracht: € 235 per maand per roker (13,9 sigaretten per dag, Sciensano 2023-24, aan € 11,14 per pakje), over 30 jaar, aan de prijzen van vandaag.</p>':'<b>How we calculate</b><p>Suppose 80% of your smokers and vapers quit. That is a scenario, not a promise: 80% is the reach we aim for.</p><p>Years of life: 6 per quitter, the lower bound for people who quit between 45 and 54 (Jha et al., New England Journal of Medicine, 2013). Quitting younger gains more.</p><p>Spending power: € 235 a month per smoker (13.9 cigarettes a day, Sciensano 2023-24, at € 11.14 a pack), over 30 years, at today’s prices.</p>';
+   rs.appendChild(pop);flt.querySelector('.na-sb').addEventListener('click',function(e){e.stopPropagation();pop.classList.toggle('on')});document.addEventListener('click',function(e){if(!e.target.closest('.na-pop'))pop.classList.remove('on')})}
+  return true}
+ function fmt(v){return Math.round(v).toLocaleString(NL?'nl-BE':'en-GB')}
+ function fill(){var rs=document.getElementById('results');if(!rs)return;var R=null;try{R=window.btrRep&&btrRep()}catch(e){}var done=!!(R&&R.done);
+  var og=rs.querySelector('.og');if(og&&og.dataset.st!==(done?'d'+R.total:'b')){og.dataset.st=done?'d'+R.total:'b';og.classList.toggle('blank',!done);
+   var L=NL?{k:'Nicotine kost je organisatie',y:'per jaar · elk jaar opnieuw',cta:'Bereken je cijfers',ct2:'In 2 minuten, met je eigen cijfers. Alle vakjes vullen zich in.',wd:'per werkdag',fte:'FTE extra aanwerving',sd:'dagen extra ziekteverzuim',pa:'uur extra pauzes',how:'Hoe winnen we dat terug?'}:{k:'Nicotine costs your organisation',y:'a year · every year again',cta:'Calculate your numbers',ct2:'In 2 minutes, with your own numbers. Every box fills in.',wd:'per working day',fte:'FTE extra hiring',sd:'days of extra sick leave',pa:'hours of extra breaks',how:'How do we win it back?'};
+   var big=done?'<div class="og-t big"><span class="og-k">'+L.k+'</span><div><b>€ '+fmt(R.total)+'</b><span>'+L.y+'</span><br><button type="button" class="og-go l" data-ov-go="how">'+L.how+' ›</button></div></div>':'<div class="og-t big"><span class="og-k">'+L.k+'</span><div><b>€ ?</b><span>'+L.ct2+'</span><br><button type="button" class="og-go" data-ov-go="calc">'+L.cta+' →</button></div></div>';
+   og.innerHTML=big+'<div class="og-t"><b>'+(done?'€ '+fmt(R.total/220):'—')+'</b><span>'+L.wd+'</span></div><div class="og-t"><b>'+(done?R.f1(R.fte):'—')+'</b><span>'+L.fte+'</span></div><div class="og-t"><b>'+(done?fmt(R.sick):'—')+'</b><span>'+L.sd+'</span></div><div class="og-t"><b>'+(done?fmt(R.pause):'—')+'</b><span>'+L.pa+'</span></div>'}
+  var sc=rs.querySelector('.na-sc');if(sc){var n=done?R.n:52,q=Math.round(n*.8),key=n+'';if(sc.dataset.k!==key){sc.dataset.k=key;
+   sc.innerHTML=done?(NL?'Stel: 80% van je '+n+' rokers en vapers stopt. Dan zet jouw organisatie alleen al dit in beweging:':'Suppose 80% of your '+n+' smokers and vapers quit. Then your organisation alone sets this in motion:'):(NL?'Stel: in een bedrijf van 250 medewerkers stopt 80% van de 52 rokers en vapers. Dan zet die organisatie alleen al dit in beweging:':'Suppose 80% of the 52 smokers and vapers in a company of 250 quit. Then that organisation alone sets this in motion:');
+   rs.querySelector('.na-ly').textContent=fmt(q*6);var k=q*235*12*30;rs.querySelector('.na-kk').textContent='€ '+(k>=1e6?(k/1e6).toFixed(1).replace('.',NL?',':'.')+(NL?' miljoen':' million'):fmt(k))}}}
+ var t=setInterval(function(){if(go()){clearInterval(t);fill();setInterval(fill,1000)}},200)})();</script>
+<style>/* 22 dec 19u14 (Glenn): your people: the title sits inside the white card, win for life near the arrow, more air around */
+#results .res-p[data-i="0"] .res-card>.res-ph{position:absolute;left:clamp(18px,2.4vw,40px);top:clamp(16px,2.6vh,30px);z-index:2;color:#1b232e;font-size:min(clamp(18px,calc(1.7*var(--vu)),24px),3.2vh)}
+#results .res-p[data-i="0"] .res-card{padding-top:clamp(56px,9vh,90px)!important}
+#results .res-p[data-i="0"] .res-leg{left:auto!important;right:clamp(18px,2.4vw,40px)}
+#results .res-p[data-i="0"] .res-leg .hu-sb{display:none!important}
+#results .res-win:not(#z){right:9%;top:-1%}
+@media (min-width:761px){#results .res-in:not(#z){padding-left:clamp(40px,6vw,110px)!important;padding-right:clamp(40px,6vw,110px)!important}}</style>
+<script>(function(){var t=setInterval(function(){var p=document.querySelector('#results .res-p[data-i="0"]');if(!p)return;var ph=p.querySelector(':scope>.res-ph'),cd=p.querySelector('.res-card');if(ph&&cd){cd.insertBefore(ph,cd.firstChild);clearInterval(t)}},200)})();</script>
+<style>/* 22 dec 19u24 (Glenn): the core is not us but two spheres, you and us, floating around each other, subtle */
+#ripple .rp-core:not(#z){background:none!important;box-shadow:none!important;border:0!important;overflow:visible}
+#ripple .rp-core>img{display:none!important}
+#ripple .rp-orbs{position:absolute;inset:0;animation:rpOrb 16s linear infinite}
+#ripple .rp-orbs span{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 14px Outfit,sans-serif;color:#fff;animation:rpOrbR 16s linear infinite}
+#ripple .rp-orbs .y{transform:translate(-20px,0);background:radial-gradient(circle at 35% 30%,#F49A7E,#D65D75 70%);box-shadow:0 8px 26px rgba(214,93,117,.35)}
+#ripple .rp-orbs .w{transform:translate(20px,0);background:radial-gradient(circle at 35% 30%,#8FE0D8,#3FA3A0 70%);box-shadow:0 8px 26px rgba(63,163,160,.35)}
+@keyframes rpOrb{to{transform:rotate(360deg)}}
+@keyframes rpOrbR{to{rotate:-360deg}}
+@media (prefers-reduced-motion:reduce){#ripple .rp-orbs,#ripple .rp-orbs span{animation:none}}
+/* 22 dec 19u24 (Glenn): the bars no longer grow; each one starts full and drops by the percentage, so you see the decrease */
+#ripple .rp-bars u:after{width:100%!important;background:rgba(245,245,247,.22)!important;transition:none}
+#ripple .rp-bars u:before{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:5px;background:linear-gradient(90deg,#55c7c7,#9ACD5E);z-index:1;transition:width 1.6s cubic-bezier(.3,.7,.2,1) .4s}
+#ripple .rp-bars.dn u:before{width:calc(100% - var(--v) * 1%)}</style>
+<script>(function(){var NL=/^nl/.test(document.documentElement.lang);function fix(){var c=document.querySelector('#ripple .rp-core');if(c&&!c.querySelector('.rp-orbs')){c.insertAdjacentHTML('beforeend','<div class="rp-orbs" aria-hidden="true"><span class="y">'+(NL?'jij':'you')+'</span><span class="w">'+(NL?'wij':'us')+'</span></div>')}
+  var b=document.querySelector('#ripple .rp-bars');if(b&&!b.dataset.io&&'IntersectionObserver' in window){b.dataset.io=1;new IntersectionObserver(function(es){if(es[0].isIntersecting)b.classList.add('dn')},{threshold:.6}).observe(b)}}
+ setInterval(fix,800);fix()})();</script>
 <!--/TYP-->
 </body>
 </html>

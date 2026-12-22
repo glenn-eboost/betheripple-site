@@ -6120,8 +6120,8 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
 .dlx-t.on{opacity:1;transform:none}
 .dlx .dlx-h,.dlx .dlx-l,.dlx svg{opacity:0;transition:opacity .45s ease}
 .dlx.go .dlx-h,.dlx.go .dlx-l,.dlx.go svg{opacity:1}
-.dlx-h{position:absolute;left:64px;top:46px;width:660px;height:150px}
-.dlx-h p{position:absolute;left:0;top:0;margin:0;font:800 42px/1.08 Outfit,sans-serif;letter-spacing:-.03em;color:rgba(245,245,247,.42);opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease}
+.dlx-h{position:absolute;left:64px;top:46px;width:600px;height:150px}
+.dlx-h p{position:absolute;left:0;top:0;margin:0;font:800 38px/1.1 Outfit,sans-serif;letter-spacing:-.03em;color:#f5f5f7;/* 22 dec 17u40 (Glenn): no grey, all white */opacity:0;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease}
 .dlx-h p b{color:#f5f5f7;font-weight:800}.dlx-h p em{font-style:normal;color:#55c7c7}.dlx-h p b.co{color:#F1714D}
 .dlx .dlx-h p:last-child{color:#f5f5f7}
 .dlx-h p.on{opacity:1;transform:none;transition:opacity .5s ease .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s}
@@ -6154,10 +6154,10 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
  /* 22 dec 15u48 (Glenn): every sentence on its own line */
  function sb(h){return h.replace(/([.?!])(<\/(?:b|em)>)?\s+(?=<b|<em|[A-ZÀ-Ý0-9])/g,'$1$2<br>')}
  var C=['#F2B896','#E8907A','#DD6A62','#C2476B','#9A3F86'];
- var T=NL?{h:['Van <b>100 medewerkers</b> die roken of vapen…','…houden <b>vijf drempels</b> de meesten weg.','88 op 100 activeer je niet met een klassieke campagne. <em>Daar ligt het potentieel.</em>'],
+ var T=NL?{h:['Van <b>100 medewerkers</b> die roken of vapen…','…schrijven <b>88 medewerkers</b> zich niet in.','Een klassieke campagne houdt <b>geen rekening met ieders startpunt</b>. <em>Daar ligt het potentieel.</em>'],
    l:[['100','roken of vapen','#f5f5f7','tot'],['−61','nog niet klaar om te stoppen',C[0]],['−14','voelen nog weerstand',C[1]],['−7','uitnodiging voorbij gewaaid',C[2]],['−4','voelt als therapie',C[3]],['−2','ploegwerk bemoeilijkt deelname',C[4]],['12','nemen deel','#55c7c7','end']],
    ax:['Uitnodiging','Infomoment','Inschrijving','Start'],ph:'Deelnemen',ch:'Uitdaging 1',pot:'mensen die niet worden geholpen'}
-  :{h:['Of <b>100 employees</b> who smoke or vape…','…<b>five hurdles</b> keep most of them away.','88 out of 100 are never activated by a classic campaign. <em>That is the potential.</em>'],
+  :{h:['Of <b>100 employees</b> who smoke or vape…','…<b>88 employees</b> do not sign up.','A classic campaign <b>ignores where each person starts</b>. <em>That is the potential.</em>'],
    l:[['100','smoke or vape','#f5f5f7','tot'],['−61','not ready to quit yet',C[0]],['−14','still feel resistance',C[1]],['−7','invitation blown past',C[2]],['−4','feels like therapy',C[3]],['−2','shift work gets in the way',C[4]],['12','take part','#55c7c7','end']],
    ax:['Invitation','Info session','Sign-up','Start'],ph:'Taking part',ch:'Challenge 1',pot:'people who get no help'};
  /* the line: plateaus and smooth drops, x in the 1180 x 560 frame */
@@ -6168,7 +6168,7 @@ document.addEventListener('click',function(e){var g=e.target.closest&&e.target.c
  var KF=[[0,80],[1.2,240],[3.4,360],[4.8,430],[6.2,520],[6.6,600],[7.8,680],[8.2,760],[9.2,840],[9.5,880],[10.4,960],[11.2,1020]];
  function xAt(t){if(t<=0)return 80;for(var i=1;i<KF.length;i++){if(t<=KF[i][0]){var a=KF[i-1],b=KF[i],u=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*u}}return 1020}
  /* times in seconds after the line starts */
- var BEAT=[[0,0],[3.4,1],[12.0,2]],LI=[[0.2,0],[2.6,1],[5.0,2],[6.8,3],[8.4,4],[9.6,5],[11.2,6]],AX=[[0,0,180],[5.2,1,560],[8.2,2,800],[10.4,3,990]],AREA=12.0,POT=12.6;
+ var BEAT=[[0,0],[4.4,1],[12.0,2]],LI=[[0.2,0],[2.6,1],[5.0,2],[6.8,3],[8.4,4],[9.6,5],[11.2,6]],AX=[[0,0,180],[5.2,1,560],[8.2,2,800],[10.4,3,990]],AREA=12.0,POT=12.6;
  /* one thing at a time: title (0 - 1.5 s), the hint (1.8 - 4.4 s, gone again), then the line (from 4.6 s) */
  var T_ON=.1,T_OFF=1.5,LINE=4.6;
  function build(){var st=document.getElementById('org-st');if(!st||st.querySelector('.dlx'))return !!st;

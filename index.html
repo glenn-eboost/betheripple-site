@@ -7708,7 +7708,7 @@ html.cvc #challenge .hl-card.org.cv-l{animation:cvInL .7s cubic-bezier(.2,.8,.2,
   var b=k-4;function fill(g,j){if(j<0||j>5){g.classList.remove('on');return}g.innerHTML=(NM[j][0]?'<small>'+NM[j][0]+'</small>':'')+'<b>'+NM[j][1]+'</b>';g.classList.add('on')}
   if(!on||k<4){gL.classList.remove('on');gR.classList.remove('on');return}
   fill(gL,b>0?b-1:-1);fill(gR,b<5?b+1:-1);
-  if(last>=4&&last!==k){org.classList.remove('cv-l','cv-r');void org.offsetWidth;org.classList.add(k>last?'cv-r':'cv-l')}last=k}
+  if(last>=4&&last!==k){/* 22 dec 19u33 (Glenn): the whole row slides, neighbours included, like real separate cards */var tr=org.parentElement,d=(k>last?1:-1)*(w+24);try{tr.animate([{translate:d+'px 0'},{translate:'0 0'}],{duration:650,easing:'cubic-bezier(.22,.8,.25,1)'})}catch(e){}}last=k}
  setInterval(place,250);addEventListener('resize',place);addEventListener('cvchange',function(){last=-1;place()})})();</script>
 <style>/* 22 dec 19u14 (Glenn): "Neem actie" rebuilt. Slogan, then the calls to action with a ripple, then how sure we are, then the impact: your people, your organisation, Flanders */
 #results .res-h,#results .res-k,#results .ovt,#results .ov,#results .res-p[data-i="1"] .res-bento,#nextstep .nvt{display:none!important}

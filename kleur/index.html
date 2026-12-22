@@ -7281,20 +7281,29 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
    var r=e.getBoundingClientRect();if(r.height<20)return;var z=Math.max(.6,Math.min(1.25,(innerHeight-nh-2*F)/r.height,Math.min(1184,innerWidth-2*S)/r.width));e.style.setProperty('zoom',z.toFixed(3),'important')})}
  /* buttons inside a scaled block keep the site-wide button size: 44px high, 15px text */
  var BTN=['.btr-cta','.org-go','.org-how','.oc-btn','.imc-btn','.hc-cta','.mis-b'];
- function btns(){if(innerWidth<761)return;BTN.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){var z=eff(e);if(Math.abs(z-1)<.01)return;e.style.setProperty('font-size',(15/z).toFixed(2)+'px','important');e.style.setProperty('height',(44/z).toFixed(2)+'px','important');e.style.setProperty('min-height',(44/z).toFixed(2)+'px','important');var a=e.querySelector('.og-ar');if(a){a.style.setProperty('width',(32/z).toFixed(1)+'px','important');a.style.setProperty('height',(32/z).toFixed(1)+'px','important')}})})}
+ function btns(){if(innerWidth<761)return;BTN.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){if(e.closest('.topnav')||!e.getClientRects().length)return;var z=eff(e),k0=Math.abs(z-1)<.01?0:1/z;if(!k0){var r0=e.getBoundingClientRect().height;if(Math.abs(r0-44)<.6)return;k0=1}
+  var set=function(k){e.style.setProperty('font-size',(15*k).toFixed(2)+'px','important');e.style.setProperty('height',(44*k).toFixed(2)+'px','important');e.style.setProperty('min-height',(44*k).toFixed(2)+'px','important');var a=e.querySelector('.og-ar');if(a){a.style.setProperty('width',(32*k).toFixed(1)+'px','important');a.style.setProperty('height',(32*k).toFixed(1)+'px','important')}};
+  set(k0);var r=e.getBoundingClientRect().height;if(r>1&&Math.abs(r-44)>.6)set(k0*44/r)})})}
  /* the menu button fades out while a button on the page is in view: one call to action at a time */
  if(!('IntersectionObserver' in window))document.documentElement.classList.add('cta-ready');
  if('IntersectionObserver' in window){var seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)seen.add(x.target);else seen.delete(x.target)});var H=document.documentElement;H.classList.toggle('cta-hide',seen.size>0);if(!H.classList.contains('cta-ready'))requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('cta-ready')})})},{threshold:.6});
   var watch=function(){BTN.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){if(!e.closest('.topnav'))io.observe(e)})})};if(document.readyState==='complete')setTimeout(watch,300);else addEventListener('load',function(){setTimeout(watch,300)})}
  /* navigation controls (tabs, arrows, play) keep 32px and 13.5px text, also inside scaled blocks */
  var NAV=['.gl','.hl-ar','.pp','.u2-pp','.hu-a','.wyx-ar','.wyx-pp'];
- function navs(){if(innerWidth<761)return;NAV.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){if(e.closest('.topnav'))return;var z=eff(e);if(Math.abs(z-1)<.01)return;var r=e.getBoundingClientRect(),round=Math.abs(r.width-r.height)<3;
-  e.style.setProperty('height',(32/z).toFixed(2)+'px','important');e.style.setProperty('min-height',(32/z).toFixed(2)+'px','important');if(round){e.style.setProperty('width',(32/z).toFixed(2)+'px','important');e.style.setProperty('min-width',(32/z).toFixed(2)+'px','important')}else e.style.setProperty('font-size',(13.5/z).toFixed(2)+'px','important');
-  var sv=e.querySelector('svg');if(sv&&round){sv.style.setProperty('width',(18/z).toFixed(1)+'px','important');sv.style.setProperty('height',(18/z).toFixed(1)+'px','important')}})})}
+ function navs(){if(innerWidth<761)return;NAV.forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){if(e.closest('.topnav')||!e.getClientRects().length)return;
+  /* 22 dec 14u46 (Glenn): measured on screen, not computed: some controls sit in a block the fit script scales, others not */
+  var r0=e.getBoundingClientRect(),round=Math.abs(r0.width-r0.height)<3;
+  var set=function(k){e.style.setProperty('height',(32*k).toFixed(2)+'px','important');e.style.setProperty('min-height',(32*k).toFixed(2)+'px','important');e.style.setProperty('max-height',(32*k).toFixed(2)+'px','important');
+   if(round){e.style.setProperty('width',(32*k).toFixed(2)+'px','important');e.style.setProperty('min-width',(32*k).toFixed(2)+'px','important');var sv=e.querySelector('svg');if(sv){sv.style.setProperty('width',(18*k).toFixed(1)+'px','important');sv.style.setProperty('height',(18*k).toFixed(1)+'px','important')}}
+   else e.style.setProperty('font-size',(13.5*k).toFixed(2)+'px','important')};
+  set(1);var r=e.getBoundingClientRect().height;if(r>1&&Math.abs(r-32)>.4)set(32/r)})})}
+ /* the pills that hold the tabs (their background is what you see) get the same 32px */
+ function pills(){if(innerWidth<761)return;[].forEach.call(document.querySelectorAll('.grp,.s-segs'),function(e){if(e.closest('.topnav')||!e.getClientRects().length)return;
+  e.style.setProperty('height','32px','important');e.style.setProperty('min-height','32px','important');var r=e.getBoundingClientRect().height;if(r>1&&Math.abs(r-32)>.4){var k=(32*32/r).toFixed(2)+'px';e.style.setProperty('height',k,'important');e.style.setProperty('min-height',k,'important')}})}
  /* the control groups at the bottom end where the menu button ends, so both edges line up */
  function navAlign(){if(innerWidth<761)return;var c=[].filter.call(document.querySelectorAll('.topnav a.cta'),function(e){return e.offsetParent})[0];if(!c)return;var R=c.getBoundingClientRect().right;
   [].forEach.call(document.querySelectorAll('.hl-fx'),function(f){if(getComputedStyle(f).position!=='absolute')return;var p=f.offsetParent;if(!p)return;var pr=p.getBoundingClientRect(),z=eff(p)||1;f.style.setProperty('right',((pr.right-R)/z).toFixed(1)+'px','important');f.style.setProperty('left','auto','important')})}
- function all(){comp();size();btns();navs();comp();size();centre();navAlign()}
+ function all(){comp();size();btns();navs();pills();comp();size();centre();navAlign()}
  var t=0;function q(){clearTimeout(t);t=setTimeout(all,120)}
  addEventListener('resize',q);if(document.fonts)document.fonts.ready.then(q);
  if(document.readyState==='complete')setTimeout(all,200);else addEventListener('load',function(){setTimeout(all,200);setTimeout(all,1500)});

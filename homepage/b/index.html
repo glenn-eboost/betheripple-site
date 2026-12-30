@@ -8758,5 +8758,13 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
  function set(){var p=document.querySelector('#ap-j .ap-p[data-p="1"] .ap-ps');if(!p)return false;p.textContent=TX;var li=p.closest('.ap-p').querySelectorAll('.ap-chips li');[].forEach.call(li,function(l,i){if(CH[i])l.textContent=CH[i]});return true}
  if(!set()){var k=0,t=setInterval(function(){if(set()||++k>100)clearInterval(t)},250)}})();
 </script>
+<script>
+/* 30 dec 21u34 (Glenn): Veranderingsdag — main sentence and grey line */
+(function(){var NL=/^nl/.test(document.documentElement.lang),
+ PS=NL?'De rokerscommunity komt samen om te overwinnen wat voorheen onmogelijk leek.':'The smokers’ community comes together to overcome what once seemed impossible.',
+ PX=NL?'Doorheen de dag roken en vapen ze nog. Stap voor stap verandert hun relatie met de sigaret of de vape. Tot ze zo’n sterke drive voelen dat niet stoppen geen optie meer is.':'During the day they still smoke and vape. Step by step, their relationship with the cigarette or the vape changes. Until the drive is so strong that not quitting is no longer an option.';
+ function set(){var p=document.querySelector('#ap-j .ap-p[data-p="2"]');if(!p)return false;var a=p.querySelector('.ap-ps'),b=p.querySelector('.ap-px');if(a)a.textContent=PS;if(b)b.textContent=PX;return true}
+ if(!set()){var k=0,t=setInterval(function(){if(set()||++k>100)clearInterval(t)},250)}})();
+</script>
 </body>
 </html>

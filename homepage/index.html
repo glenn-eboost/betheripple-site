@@ -3428,7 +3428,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
         for(var k=0;k<8;k++){var a=k*Math.PI/4;h+=P(170+Math.cos(a)*58-7,215+Math.sin(a)*46-9,'rp','--t:'+(1+k*.18).toFixed(2)+'s')}h+=P(163,206,'gr c','');
         h+=D('sgauge w','left:330px;top:160px','<b class="ap-roi">1,5×</b>')+D('stx2','left:420px;top:176px',s.rw2)+D('shr','left:420px;top:206px;--t:3s',s.hr)+D('scap','left:330px;top:262px;width:260px',s.cw)}
       return '<div class="st">'+h+'</div>'}
-    var jn='<div class="ap-j" id="ap-j"><div class="ap-js"><div class="ap-jhead"><div class="ap-k">'+T.j.k+'</div><h2 class="ap-h2">'+(window.BTR_B?(NL?'Zo ziet het eruit.':'This is what it looks like.'):T.j.h)+'</h2></div><div class="ap-jv"><svg class="ap-path" id="ap-path" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet"><g id="ap-pg"></g></svg></div><div class="ap-panels">'+(window.BTR_B?'<article class="ap-p ap-ov" data-p="ov"><h3 class="ap-ovh">'+(NL?'Een hyperpersoonlijke reis <span>richting een nicotinevrije toekomst.</span>':'A hyper-personal journey <span>towards a nicotine-free future.</span>')+'</h3></article>':'');
+    var jn='<div class="ap-j" id="ap-j"><div class="ap-js"><div class="ap-jhead"><div class="ap-k">'+T.j.k+'</div><h2 class="ap-h2">'+(window.BTR_B?(NL?'De ervaring.':'The experience.'):T.j.h)+'</h2></div><div class="ap-jv"><svg class="ap-path" id="ap-path" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet"><g id="ap-pg"></g></svg></div><div class="ap-panels">'+(window.BTR_B?'<article class="ap-p ap-ov" data-p="ov"><h3 class="ap-ovh">'+(NL?'Een hyperpersoonlijke reis <span>richting een nicotinevrije toekomst.</span>':'A hyper-personal journey <span>towards a nicotine-free future.</span>')+'</h3></article>':'');
     T.j.ph.forEach(function(p,i){
       var vis=p.ripple?'<div class="ap-rip" aria-hidden="true"><i></i><i></i><i></i><b></b>'+[0,1,2,3,4,5,6,7].map(function(k){return '<em style="--a:'+(k*45)+'deg;--d:'+(1+k*.15).toFixed(2)+'s"></em>'}).join('')+'</div>':(p.img?'<img class="ap-pic'+(p.wide?' w':'')+'" src="'+p.img+'" alt="" loading="lazy">':'');
       jn+='<article class="ap-p" data-p="'+i+'" style="--c:'+C[[0,2,3,5,7][i]]+'"><div class="ap-pn"><span>'+(i+1)+'</span>'+p.n+'</div><p class="ap-ps">'+p.s+'</p>'+(p.extra?'<p class="ap-px">'+p.extra+'</p>':'')+'<div class="ap-pb">'+vis+'<ul class="ap-chips">'+p.chips.map(function(c,k){return '<li style="--d:'+(.25+k*.12).toFixed(2)+'s">'+c+'</li>'}).join('')+'</ul></div></article>'});
@@ -8419,6 +8419,15 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 })();</script>
 <style>/* 16u35 (Glenn): the action button keeps white text in the white sheet */
 .sheet .btr-cta>span:not(#z){color:#fff!important}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<style>
+/* 30 dec 17u54 (Glenn): in the step rows with a sliding highlight, the general hover ring did not line up with the pill. There the hover is a colour change only */
+@media (hover:hover){main .grp .gl:hover:not(#z){box-shadow:none!important;filter:none!important;color:#f5f5f7!important}}
 </style>
 <!--/TYP-->
 <style>

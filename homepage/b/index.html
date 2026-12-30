@@ -8750,5 +8750,11 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
 </style>
 <style>#ap-j .ap-p[data-p="0"] .act4:not(#z){margin-top:16px}</style>
 <style>/* 30 dec 21u15 (Glenn): the sentence ends with a full stop, inside the underline */html.pg-d #prog-b .pb-gr .pb-roi::after{content:"."}</style>
+<script>
+/* 30 dec 21u23 (Glenn): Opwarming — the main sentence */
+(function(){var NL=/^nl/.test(document.documentElement.lang),TX=NL?'Via onze app bereiden we hen én hun omgeving maximaal voor op hun stopdag. Elk op eigen tempo.':'Through our app, we prepare them and the people around them as well as we can for their quit day. Each at their own pace.';
+ function set(){var p=document.querySelector('#ap-j .ap-p[data-p="1"] .ap-ps');if(!p)return false;p.textContent=TX;return true}
+ if(!set()){var k=0,t=setInterval(function(){if(set()||++k>100)clearInterval(t)},250)}})();
+</script>
 </body>
 </html>

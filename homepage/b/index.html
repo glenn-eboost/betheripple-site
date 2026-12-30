@@ -2738,7 +2738,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   /* 12u25: the next step reads what the visitor already filled in (also on a return visit) */
   try{var w0=JSON.parse(localStorage.getItem('btr-who'));if(w0&&w0.co&&!window.BTRCO)window.BTRCO=w0.co}catch(e){}
   window.btrRep=function(){var sv=null;try{sv=JSON.parse(localStorage.getItem('btr-rk'))}catch(e){}
-    var done=false;try{done=localStorage.getItem('btr-done')==='1'}catch(e){}var n=Math.max(1,S.n||(sv&&sv.n)||1);return {done:done,n:n,total:Math.round(RK.per()*n),hours:Math.round(RK.hours()*n),fte:RK.hours()*n/1672,sick:Math.round(RK.sd*n),pause:Math.round(RK.nb*RK.mn/60*220*n),fmt:function(v){return nf(v,0)},f1:function(v){return v>=10?Math.round(v)+'':nf(Math.round(v*10)/10,1)}}};
+    var done=false;try{done=localStorage.getItem('btr-done')==='1'}catch(e){}var n=Math.max(1,S.n||(sv&&sv.n)||1);/* 30 dec (Glenn): a report only counts as filled in once the number of smokers and vapers is entered; the default 1 is not an answer */done=done&&(S.n||(sv&&sv.n)||0)>1;return {done:done,n:n,total:Math.round(RK.per()*n),hours:Math.round(RK.hours()*n),fte:RK.hours()*n/1672,sick:Math.round(RK.sd*n),pause:Math.round(RK.nb*RK.mn/60*220*n),fmt:function(v){return nf(v,0)},f1:function(v){return v>=10?Math.round(v)+'':nf(Math.round(v*10)/10,1)}}};
   // 10 dec (Glenn): 'Toon wat dit voor ons betekent' starts a conversation about the potential for their organisation
   window.btrPotChat=function(){var d=false;try{d=localStorage.getItem('btr-done')==='1'}catch(e){}showChat();started=true;
     me(NL?'Hoe komen jullie aan ± 6×?':'How do you get to about 6×?');
@@ -7770,10 +7770,11 @@ html.cvb #org-st:not(.m) .oz-cv .oz-fx{translate:560px -40px}</style>
     og.innerHTML='<div class="rp"><div class="rp-hd"><div><span class="rp-k">'+L.k+'</span><b>'+(done?L.org:L.ex)+'</b></div><span class="rp-tag">'+L.tag+'</span></div>'+
      '<div class="rp-bd"><div class="rp-hero"><b>€ '+fmt(E)+'</b><span>'+(done?L.hy:L.h3)+'</span></div><div class="rp-ch"><span class="rp-cl">'+L.cum+'</span><div class="rp-bars">'+bars+'</div></div>'+
      '<div class="rp-m">'+vals.map(function(v,i){return '<div><b>'+v+'</b><span>'+L.m[i][0]+'</span></div>'}).join('')+'</div></div>'+
-     (done?'<div class="rp-ft"><button type="button" class="og-go" data-ov-go="meet">'+L.meet+' →</button><button type="button" class="og-go l" data-ov-go="how">'+L.how+' ›</button></div>':over)+'</div>'}
+     (done?'<div class="rp-ft"><button type="button" class="og-go btr-cta" data-ov-go="meet"><span>'+L.meet+'</span><b class="og-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button><button type="button" class="og-go og-sec" data-ov-go="how">'+L.how+'</button></div>':over)+'</div>'}
    else{
-    og.innerHTML='<div class="og-t big"><span class="og-k">'+(done?L.kt:L.kt3)+'</span><div><b>€ '+fmt(E)+'</b><span>'+(done?L.hy:L.h3)+'</span>'+(done?'<button type="button" class="og-go" data-ov-go="meet">'+L.meet+' →</button>':'')+'</div></div>'+
-     vals.map(function(v,i){return '<div class="og-t"><b>'+v+'</b><span>'+L.m[i][0]+'</span></div>'}).join('')+(done?'':over)}}}
+    var sheet=window.btrSheet?btrSheet({full:done,E:E,y3:per*3,vals:vals,org:CO,page:2,NL:NL}):'';
+    if(ov==='b')og.innerHTML='<div class="bs-stage">'+sheet+(done?'<div class="bs-ft"><button type="button" class="og-go btr-cta" data-ov-go="meet"><span>'+L.meet+'</span><b class="og-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button><button type="button" class="og-go og-sec w" data-ov-go="how">'+L.how+'</button></div>':over)+'</div>';
+    else og.innerHTML='<div class="bs-side"><span class="bs-kk">'+L.k+'</span><b class="bs-hh">'+(NL?'Wat jouw organisatie <span>terugwint.</span>':'What your organisation <span>wins back.</span>')+'</b><p>'+(done?(NL?'Jullie cijfers, op 80% stoppers. Elk jaar opnieuw.':'Your numbers, at 80% quitting. Every year again.'):(NL?'Bereken het in 2 minuten. Dan vult je rapport zich in met jullie eigen cijfers.':'Calculate it in 2 minutes. Your report then fills in with your own numbers.'))+'</p><div class="bs-btns">'+(done?'<button type="button" class="og-go btr-cta" data-ov-go="meet"><span>'+L.meet+'</span><b class="og-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button><button type="button" class="og-go og-sec w" data-ov-go="how">'+L.how+'</button>':'<button type="button" class="og-go btr-cta" data-ov-go="calc"><span>'+L.cta+'</span><b class="og-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button>')+'</div></div><div class="bs-tilt">'+sheet+'</div>'}}}
   var sc=rs.querySelector('.na-sc');if(sc){var n=done?R.n:52,q=Math.round(n*.8),key=n+'';if(sc.dataset.k!==key){sc.dataset.k=key;
    var who=done?(n<2?(NL?'Als je roker of vaper stopt,':'If your smoker or vaper quits,'):(NL?'Als 80% van je '+n+' rokers en vapers stopt,':'If 80% of your '+n+' smokers and vapers quit,')):(NL?'Als 80% van 52 rokers en vapers stopt,':'If 80% of 52 smokers and vapers quit,');
    var wat=done?(NL?'zet jouw organisatie dit in beweging.':'your organisation sets this in motion.'):(NL?'zet één bedrijf van 250 medewerkers dit in beweging.':'one company of 250 people sets this in motion.');
@@ -8075,8 +8076,8 @@ html.cvb #org-st:not(.m) .oz-cv .oz-fx{translate:560px -40px}</style>
 </style>
 <script>(function(){var NL=/^nl/.test(document.documentElement.lang);
  var t=setInterval(function(){var p2=document.querySelector('#results .res-p[data-i="1"]'),og=p2&&p2.querySelector('.og');if(!og)return;clearInterval(t);
-  try{var q=new URLSearchParams(location.search).get('og');if(q==='a'||q==='b')document.documentElement.dataset.ogv=q}catch(e){}
-  var tg=document.createElement('div');tg.className='vab ogt';tg.setAttribute('role','group');tg.setAttribute('aria-label','Variant');tg.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="b">B</button>';p2.appendChild(tg);
+  try{var q=new URLSearchParams(location.search).get('og');if(q==='a'||q==='b'||q==='c')document.documentElement.dataset.ogv=q}catch(e){}
+  var tg=document.createElement('div');tg.className='vab ogt';tg.setAttribute('role','group');tg.setAttribute('aria-label','Variant');tg.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button>';p2.appendChild(tg);
   function mark(){var v=document.documentElement.dataset.ogv||'a';[].forEach.call(tg.children,function(b){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)})}mark();
   tg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();document.documentElement.dataset.ogv=b.dataset.v;mark()});
   og.addEventListener('click',function(e){var x=e.target.closest('[data-ov-go]');if(!x)return;e.preventDefault();e.stopPropagation();var g=x.dataset.ovGo;
@@ -8138,6 +8139,63 @@ main :is(a,button)>.og-ar{align-self:center!important;margin-top:0!important;mar
 #human .hu-b .hu-l{padding-right:46px}
 #human .hu-fw>.hu-sb:not(#z):not(#z):not(#z){right:20px!important;bottom:20px!important}
 </style>
+<style>/* 30 dec 12u01 (Glenn): the impact report as one recognisable sheet, the same everywhere (page and chat) */
+.bsh{position:relative;width:100%;max-width:600px;margin:0 auto;padding:clamp(20px,3vh,30px) clamp(24px,2.6vw,36px) clamp(16px,2.2vh,22px);background:#fff;color:#1b232e;border-radius:10px;
+ /* the two pages underneath (Je mensen, Vlaanderen) peek out as offset sheets */
+ box-shadow:9px 9px 0 -1px #F4F2ED,9px 9px 0 0 rgba(27,35,46,.06),18px 18px 0 -2px #E9E4DC,18px 18px 0 -1px rgba(27,35,46,.06),0 30px 70px rgba(40,10,30,.28);font-family:Manrope,sans-serif;text-align:left;box-sizing:border-box;transform-origin:50% 0}
+.bsh-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid #1b232e}
+.bsh-brand{display:flex;align-items:center;gap:8px;font:700 14px Outfit,sans-serif;color:#1b232e}.bsh-brand img{width:22px;height:22px}
+.bsh-pg{font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b6673}
+.bsh-t{margin:clamp(14px,2.2vh,22px) 0 2px;font:700 clamp(24px,min(2.2vw,4vh),32px)/1.1 Outfit,sans-serif;letter-spacing:-.02em}
+.bsh-meta{font:600 14px Manrope,sans-serif;color:#5b6673}
+.bsh-ch{display:flex;align-items:baseline;gap:10px;margin:clamp(14px,2.4vh,24px) 0 6px}
+.bsh-ch b{font:700 13px Manrope,sans-serif;color:#AE3F74;letter-spacing:.12em}.bsh-ch span{font:700 18px Outfit,sans-serif}
+.bsh-hero{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:10px 0 14px;border-bottom:1px solid rgba(27,35,46,.12)}
+.bsh-hero b{font:700 clamp(36px,min(4vw,7vh),56px)/1 Outfit,sans-serif;letter-spacing:-.04em;color:#AE3F74;padding-bottom:.06em}
+.bsh-hero span{font:600 15px/1.35 Manrope,sans-serif;color:#5b6673;padding-bottom:6px}
+.bsh-rows{margin:8px 0 0;padding:0;list-style:none}
+.bsh-rows li{display:flex;align-items:baseline;gap:8px;padding:clamp(5px,.9vh,8px) 0;font:600 15px Manrope,sans-serif;color:#1b232e}
+.bsh-rows li i{flex:1;border-bottom:2px dotted rgba(27,35,46,.22);transform:translateY(-4px)}
+.bsh-rows li b{font:700 17px Outfit,sans-serif}
+.bsh-sk{display:inline-block;height:.9em;border-radius:6px;background:linear-gradient(90deg,#ECE8E1,#F4F2ED,#ECE8E1);background-size:200% 100%;animation:bshSk 2.4s ease-in-out infinite}
+@keyframes bshSk{50%{background-position:100% 0}}
+.bsh-hero .bsh-sk{width:220px;height:52px}.bsh-rows .bsh-sk{width:72px}
+.bsh-foot{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(10px,1.8vh,18px);padding-top:10px;border-top:1px solid rgba(27,35,46,.12);font:600 12px Manrope,sans-serif;color:#5b6673}
+/* B: the sheet centred with the buttons under it */
+.og.og-b{display:flex;position:relative}
+.bs-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vh,30px);position:relative}
+.bs-ft{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.og.og-b .rp-ov{top:46%}
+/* C: text left, the sheet tilted in space on the right */
+.og.og-c{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);position:relative}
+.bs-side{display:flex;flex-direction:column;gap:12px;color:#fff}
+.bs-kk{font:700 13px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.bs-hh{font:700 clamp(30px,min(3.4vw,6vh),52px)/1.06 Outfit,sans-serif;letter-spacing:-.03em}.bs-hh span{display:block;color:rgba(255,255,255,.68)}
+.bs-side p{margin:0;font:500 18px/1.45 Manrope,sans-serif;max-width:30em;opacity:.92}
+.bs-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.bs-tilt{perspective:1600px;padding:10px 30px 30px 0}
+.bs-tilt .bsh{transform:rotateY(-16deg) rotateX(6deg) rotateZ(-3deg);transform-origin:60% 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.bs-tilt:hover .bsh{transform:rotateY(-10deg) rotateX(4deg) rotateZ(-2deg)}
+/* secondary buttons beside the primary, per the style guide */
+.og-go.og-sec{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:99px;border:1px solid rgba(27,35,46,.25);background:transparent;color:#1b232e;font:700 15px Manrope,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
+.og-go.og-sec:hover{background:rgba(85,199,199,.12);border-color:rgba(27,35,46,.45)}
+#results .og .og-go.og-sec.w{border-color:rgba(255,255,255,.4)!important;color:#fff!important}.og-go.og-sec.w:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7)}
+.og .og-go.btr-cta{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 22px;border:0;border-radius:99px;background:linear-gradient(90deg,#DB5A52,#B0427A);color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer}
+.og .og-go.btr-cta .og-ar{width:32px;height:32px;border-radius:50%;background:#fff;color:#B0427A;display:inline-flex;align-items:center;justify-content:center}.og .og-go.btr-cta .og-ar svg{width:16px;height:16px}
+@media (max-width:760px){.og.og-c{grid-template-columns:1fr}.bs-tilt{padding:0}.bs-tilt .bsh{transform:rotateZ(-2deg)}}
+</style>
+<script>/* one sheet for the page and the chat: btrSheet({full,E,y3,vals,org,page,NL}) */
+setInterval(function(){var tl=document.querySelector('#results [role=tablist]');[].forEach.call(document.querySelectorAll('#results .og .bsh'),function(s){var og=s.closest('.og');if(!og||!og.offsetHeight||!tl)return;s.style.zoom=1;var st=s.closest('.bs-stage'),ft=st&&st.querySelector('.bs-ft'),r=s.getBoundingClientRect(),lim=Math.min(tl.getBoundingClientRect().top,innerHeight-110)-28-(ft?ft.getBoundingClientRect().height+20:0),room=lim-r.top;if(r.height>room&&room>120)s.style.zoom=(room/r.height).toFixed(3)})},500);
+window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(v).toLocaleString(NL?'nl-BE':'en-GB')},sk='<span class="bsh-sk"></span>',d=new Date().toLocaleDateString(NL?'nl-BE':'en-GB',{day:'numeric',month:'long',year:'numeric'});
+ var rows=NL?['Werktijd terug','Vrij voor ander werk','Minder ziekteverzuim','Minder rookpauzes','Opgeteld over 3 jaar']:['Working time back','Free for other work','Less sick leave','Fewer smoking breaks','Added up over 3 years'];
+ var unit=NL?[' uur',' FTE',' dagen',' uur','']:[' h',' FTE',' days',' h',''];var v=o.vals||[];
+ var vals=o.full?[v[0]+unit[0],v[1]+unit[1],v[2]+unit[2],v[3]+unit[3],'€ '+f(o.y3)]:[0,0,0,0,0];
+ return '<article class="bsh" aria-label="'+(NL?'Nicotine-impactrapport':'Nicotine impact report')+'"><div class="bsh-top"><span class="bsh-brand"><img src="/logo-icon.svg" alt="">be the ripple</span><span class="bsh-pg">'+(NL?'Pagina ':'Page ')+(o.page||2)+' / 3</span></div>'+
+  '<div class="bsh-t">'+(NL?'Nicotine-impactrapport':'Nicotine impact report')+'</div><div class="bsh-meta">'+(o.org||(NL?'Jouw organisatie':'Your organisation'))+' · '+d+'</div>'+
+  '<div class="bsh-ch"><b>02</b><span>'+(NL?'Je organisatie':'Your organisation')+'</span></div>'+
+  '<div class="bsh-hero">'+(o.full?'<b>€ '+f(o.E)+'</b>':sk)+'<span>'+(NL?'terug te winnen, elk jaar<br>bij 80% stoppers':'to win back, every year<br>at 80% quitting')+'</span></div>'+
+  '<ul class="bsh-rows">'+rows.map(function(r,i){return '<li>'+r+'<i></i>'+(o.full?'<b>'+vals[i]+'</b>':sk)+'</li>'}).join('')+'</ul>'+
+  '<div class="bsh-foot"><span>'+(NL?'Potentieel bij 80% stoppers':'Potential at 80% quitting')+'</span><span>be the ripple · 2</span></div></article>'};</script>
 <!--/TYP-->
 <!--VB-->
 <style>/* Variant B (Glenn, 30 dec 11u25): the addiction story no longer sits in the scroll; it opens on demand in a panel that slides up */

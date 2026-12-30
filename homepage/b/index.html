@@ -9140,5 +9140,18 @@ html[data-kl="3"] #usp .vab button,html[data-kl="4"] #usp .vab button{color:#5b6
  if(!vt()){var m=0,u=setInterval(function(){if(vt()||++m>120)clearInterval(u)},250)}
 })();
 </script>
+<style>/* 30 dec 23u33 (Glenn): text under 'be the ripple' at the ten building blocks, with a small title */
+#research .ap-md .mdt{display:block;margin-bottom:6px;font:800 clamp(17px,1.4vw,20px)/1.3 Outfit,sans-serif;color:#55c7c7}</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var TX=NL?'<b class="mdt">Alle tien. Voor iedereen.</b>Op alle tien de bouwstenen zetten we maximaal in: persoonlijk, psychologisch diepgaand en gedragen door een groep die hetzelfde doormaakt, samen met hun omgeving. We begeleiden denken, gedrag én emoties, bewust en onbewust, en technologie geeft iedereen steun op het moment dat hij ze nodig heeft. Niet alleen richting een rookvrije toekomst, maar richting mentale vrijheid.'
+  :'<b class="mdt">All ten. For everyone.</b>We go all in on all ten building blocks: personal, psychologically deep and carried by a group going through the same thing, together with the people around them. We guide thinking, behaviour and emotions, conscious and unconscious, and technology gives everyone support at the moment they need it. Not only towards a smoke-free future, but towards mental freedom.';
+ function init(){var b=document.querySelector('#research .ap-modes [data-m="2"]'),md=document.getElementById('ap-md');if(!b||!md)return false;
+  function ap(){if(b.classList.contains('on')||b.getAttribute('aria-selected')==='true'){if(md.innerHTML!==TX)md.innerHTML=TX}}
+  new MutationObserver(function(){setTimeout(ap,0)}).observe(b,{attributes:true,attributeFilter:['class','aria-selected']});
+  new MutationObserver(function(){if(md.innerHTML!==TX)setTimeout(ap,0)}).observe(md,{childList:true,characterData:true,subtree:true});
+  b.addEventListener('click',function(){setTimeout(ap,30)});ap();return true}
+ if(!init()){var n=0,t=setInterval(function(){if(init()||++n>120)clearInterval(t)},250)}})();
+</script>
 </body>
 </html>

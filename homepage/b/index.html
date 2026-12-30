@@ -8766,5 +8766,13 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
  function set(){var p=document.querySelector('#ap-j .ap-p[data-p="2"]');if(!p)return false;var a=p.querySelector('.ap-ps'),b=p.querySelector('.ap-px');if(a)a.textContent=PS;if(b)b.textContent=PX;return true}
  if(!set()){var k=0,t=setInterval(function(){if(set()||++k>100)clearInterval(t)},250)}})();
 </script>
+<style>
+/* 30 dec 21u36 (Glenn): Veranderingsdag — no quotes; the photo carries the feel of the day, large */
+#ap-j .ap-p[data-p="2"] .ap-chips:not(#z){display:none}
+#ap-j .ap-p[data-p="2"] .ap-pb:not(#z){display:block}
+#ap-j .ap-p[data-p="2"] .ap-pic:not(#z){display:block;width:100%;max-width:620px;height:clamp(190px,calc(100vh - 480px),380px);object-fit:cover;object-position:50% 40%;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+@media (max-width:760px){#ap-j .ap-p[data-p="2"] .ap-pic:not(#z){height:clamp(170px,calc(100svh - 560px),300px)}}
+</style>
+<script>(function(){function set(){var i=document.querySelector('#ap-j .ap-p[data-p="2"] .ap-pic');if(!i)return false;i.src='/hero-820.webp';i.srcset='/hero-820.webp 1971w, /hero.webp 2752w';i.sizes='(max-width:760px) 92vw, 620px';return true}if(!set()){var k=0,t=setInterval(function(){if(set()||++k>100)clearInterval(t)},250)}})();</script>
 </body>
 </html>

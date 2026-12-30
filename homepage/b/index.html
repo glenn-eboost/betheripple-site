@@ -8622,306 +8622,67 @@ addEventListener('load',f);addEventListener('resize',f);setTimeout(f,1500)})();
 .act-jr i.cu{background:#55c7c7;transform:scale(1.45);box-shadow:0 0 0 2px #1b232e,0 0 0 6px rgba(85,199,199,.22)}
 </style>
 <style>
-/* 30 dec 17u17 (Glenn): variants of part 1 (Activatie). A = one shared path · B = profiles one after the other · C = three routes on a small map */
-.acv-sw{position:absolute;right:0;top:-34px;display:flex;gap:4px;padding:3px;border-radius:99px;background:rgba(245,245,247,.06);z-index:3}
-.acv-sw button{border:0;background:none;color:#8a95a3;font:700 11px Manrope,sans-serif;width:24px;height:22px;border-radius:99px;cursor:pointer}
-.acv-sw button.on{background:rgba(245,245,247,.16);color:#f5f5f7}
-html.acv-b .act-jr,html.acv-b .act-f,html.acv-c .act-jr,html.acv-c .act-f{display:none!important}
-.act2{display:none}html.acv-b .act2,html.acv-c .act2{display:block}
-.a2-pr{display:flex;align-items:center;gap:10px;margin:2px 0 14px;min-height:30px}
-.a2-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px 0 6px;border-radius:99px;background:rgba(85,199,199,.12);color:#e7ebef;font:700 13px Manrope,sans-serif;transition:opacity .35s ease,transform .35s ease}
-.a2-chip i{width:20px;height:20px;border-radius:50%;background:#55c7c7;color:#14212a;display:flex;align-items:center;justify-content:center;font:800 10px/1 Outfit,sans-serif;font-style:normal}
-.a2-chip.out{opacity:0;transform:translateY(-6px)}
-.a2-n{font:600 12px Manrope,sans-serif;color:#6f7b88}
-.a2-dots{position:relative;display:flex;justify-content:space-between;max-width:220px;margin:0 0 16px}
-.a2-dots::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:rgba(245,245,247,.12)}
-.a2-dots i{position:relative;width:9px;height:9px;border-radius:50%;background:#2a3440;box-shadow:0 0 0 2px #1b232e;transition:background .4s,transform .4s}
-.a2-dots i.ps{background:var(--c,#55c7c7)}.a2-dots i.cu{background:var(--c,#55c7c7);transform:scale(1.45)}
-.a2-card{position:relative;min-height:84px}
-.a2-card .act-c{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .6s ease}
-.a2-card .act-c.on{opacity:1;transform:none}.a2-card .act-c.gone{opacity:0;transform:translateY(-14px)}
-/* C: three routes, one per starting point; the active one is lit */
-.a2-map{display:none;margin:0 0 18px}
-html.acv-c .a2-map{display:block}html.acv-c .a2-pr,html.acv-c .a2-dots{display:none}
-.a2-map svg{width:100%;max-width:440px;height:auto;overflow:visible}
-.a2-map .rt{opacity:.28;transition:opacity .5s ease;cursor:pointer}.a2-map .rt.on{opacity:1}
-.a2-map .rt path{fill:none;stroke-width:3;stroke-linecap:round}
-.a2-map .rt circle{stroke:#1b232e;stroke-width:2.5;transition:r .35s ease}
-.a2-map .rt circle.lit{r:7}
-.a2-map .rt text{font:700 12.5px Manrope,sans-serif}
-.a2-map .hub{fill:#f5f5f7}.a2-map .hubt{font:600 11px Manrope,sans-serif;fill:#8a95a3}
-</style>
-<script>
-(function(){var NL=/^nl/.test(document.documentElement.lang);
- var IC={mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',poster:'<path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',lung:'<path d="M12 4v8M12 12c-2 0-3 1-3 3v3c0 1.5-1.5 2-3 2s-3-1-3-3c0-5 2-9 5-9 2 0 4 2 4 4ZM12 12c2 0 3 1 3 3v3c0 1.5 1.5 2 3 2s3-1 3-3c0-5-2-9-5-9-2 0-4 2-4 4Z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',social:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M17 8h4M19 6v4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
- var C=NL?{hr:['mail','3 mails vanuit HR','Nieuwsgierigheid','“Wat zou stoppen jou opleveren?”'],web:['calc','Persoonlijke webpagina','Nieuwsgierigheid','Zoveel gaf je al uit aan nicotine. En zoveel nog, als je niets verandert.'],aff:['poster','Affiche in de gang','Nieuwsgierigheid','“Scan en ontdek wat het jou kost.”'],sim:['lung','Simulatie','Angst overwinnen','Zo herstellen je longen, week na week.'],btr:['book','Email vanuit Be the Ripple','Angst overwinnen','“Bang voor ontwenning? Zo werkt het echt.”'],soc:['social','Post op social media','Geloof in succes','“Een jaar rookvrij. Ik had het nooit gedacht.”'],inv:['cal','Uitnodiging','Engagement','“Klaar? Kies zelf je moment.”']}
-  :{hr:['mail','3 emails from HR','Curiosity','“What would quitting give you?”'],web:['calc','Personal web page','Curiosity','This is what you spent on nicotine so far. And what is still to come, if nothing changes.'],aff:['poster','Poster in the hallway','Curiosity','“Scan and see what it costs you.”'],sim:['lung','Simulation','Overcoming fear','How your lungs recover, week by week.'],btr:['book','Email from Be the Ripple','Overcoming fear','“Afraid of withdrawal? This is how it really works.”'],soc:['social','Post on social media','Belief in success','“One year smoke-free. I never thought I could.”'],inv:['cal','Invitation','Engagement','“Ready? Choose your own moment.”']};
- /* illustrative starting points: each one gets its own route through the same touchpoints */
- var P=NL?[{t:'Weinig motivatie',c:'#55c7c7',r:['hr','web','aff','inv']},{t:'Faalangst',c:'#c5e04a',r:['hr','btr','sim','inv']},{t:'Al vaak geprobeerd',c:'#f1714d',r:['hr','web','soc','inv']}]
-  :[{t:'Low motivation',c:'#55c7c7',r:['hr','web','aff','inv']},{t:'Fear of failing',c:'#c5e04a',r:['hr','btr','sim','inv']},{t:'Tried many times',c:'#f1714d',r:['hr','web','soc','inv']}];
- var STEP=1900,V='b';try{V=localStorage.getItem('btr-act')||'e'}catch(e){}var q=(location.search.match(/[?&]act=([a-f])/)||[])[1];if(q)V=q;var VD=/[def]/.test(V);if(VD)V='b';
- function card(c){return '<div class="act-c"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[c[0]]+'</svg></i><small>'+c[1]+'<em>'+c[2]+'</em></small><b>'+c[3]+'</b></div>'}
- function setV(v){V=v;var h=document.documentElement;h.classList.remove('acv-a','acv-b','acv-c','acv-d','acv-e','acv-f');h.classList.add('acv-'+v);try{localStorage.setItem('btr-act',v)}catch(e){}
-  window.BTR_D1=v==='a'?16000:900+P.length*(P[0].r.length*STEP+500)+800;
-  [].forEach.call(document.querySelectorAll('.acv-sw button'),function(b){b.classList.toggle('on',b.dataset.v===v)});if(window.__a2s)window.__a2s()}
- function build(){var w=document.querySelector('.ap-p[data-p="0"] .act');if(!w)return false;if(w.querySelector('.act2'))return true;
-  var p=w.closest('.ap-p');w.style.position='relative';
-  var sw=document.createElement('div');sw.className='acv-sw';sw.innerHTML=['a','b','c'].map(function(v){return '<button type="button" data-v="'+v+'">'+v.toUpperCase()+'</button>'}).join('');w.appendChild(sw);
-  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b){setV(b.dataset.v)}});
-  /* the map: three routes leave from one start and meet at the invitation */
-  var X=[24,150,290,416],Y=[30,78,126],svg='<svg viewBox="0 0 440 150" aria-hidden="true">';
-  P.forEach(function(pr,k){var y=Y[k],d='M'+X[0]+' 78 C 80 78 90 '+y+' '+X[1]+' '+y+' L '+X[2]+' '+y+' C 350 '+y+' 360 78 '+X[3]+' 78';
-   svg+='<g class="rt" data-k="'+k+'"><path d="'+d+'" stroke="'+pr.c+'"/>'+[1,2].map(function(s){return '<circle cx="'+X[s]+'" cy="'+y+'" r="5" fill="'+pr.c+'" data-s="'+s+'"/>'}).join('')+'<text x="'+(X[1]+14)+'" y="'+(y-10)+'" fill="'+pr.c+'">'+pr.t+'</text></g>'});
-  svg+='<circle class="hub" cx="'+X[0]+'" cy="78" r="7"/><circle class="hub" cx="'+X[3]+'" cy="78" r="7"/><text class="hubt" x="'+X[0]+'" y="106" text-anchor="middle">HR</text><text class="hubt" x="'+X[3]+'" y="106" text-anchor="middle">'+(NL?'Uitnodiging':'Invitation')+'</text></svg>';
-  var a=document.createElement('div');a.className='act2';
-  a.innerHTML='<div class="a2-map">'+svg+'</div><div class="a2-pr"><span class="a2-chip"><i>1</i><span></span></span><span class="a2-n"></span></div><div class="a2-dots"></div><div class="a2-card"></div>';
-  w.insertBefore(a,w.querySelector('.act-t'));
-  var chip=a.querySelector('.a2-chip'),num=a.querySelector('.a2-n'),dots=a.querySelector('.a2-dots'),box=a.querySelector('.a2-card'),rts=a.querySelectorAll('.rt'),pi=0,si=-1,tm=0;
-  /* 17u44 (Glenn): pause only stops moving between slides; the animation inside keeps running */function paused(){return false}
-  function showP(k){pi=k;si=-1;var pr=P[k];chip.classList.add('out');setTimeout(function(){chip.querySelector('i').textContent=k+1;chip.querySelector('span').textContent=pr.t;chip.classList.remove('out')},300);
-   num.textContent=(NL?'startpunt ':'starting point ')+(k+1)+'/'+P.length;dots.style.setProperty('--c',pr.c);dots.innerHTML=pr.r.map(function(){return '<i></i>'}).join('');
-   box.innerHTML=pr.r.map(function(id){return card(C[id])}).join('');
-   [].forEach.call(rts,function(g,j){g.classList.toggle('on',j===k);[].forEach.call(g.querySelectorAll('circle'),function(c){c.classList.remove('lit')})})}
-  function showS(s){si=s;var cs=box.querySelectorAll('.act-c'),ds=dots.querySelectorAll('i');[].forEach.call(cs,function(c,j){c.classList.toggle('on',j===s);c.classList.toggle('gone',j<s)});[].forEach.call(ds,function(d,j){d.className=j<s?'ps':(j===s?'cu':'')});
-   var g=rts[pi];if(g)[].forEach.call(g.querySelectorAll('circle'),function(c){c.classList.toggle('lit',+c.dataset.s===s)})}
-  function tick(){tm=0;if(!p.classList.contains('on')||V==='a')return;if(paused()){tm=setTimeout(tick,300);return}
-   if(si<P[pi].r.length-1){showS(si+1);tm=setTimeout(tick,STEP)}else if(pi<P.length-1){showP(pi+1);tm=setTimeout(tick,500)}}
-  function start(){clearTimeout(tm);showP(0);tm=setTimeout(tick,900)}
-  window.__a2s=function(){if(p.classList.contains('on'))start()};
-  [].forEach.call(rts,function(g,j){g.addEventListener('click',function(){clearTimeout(tm);showP(j);tm=setTimeout(tick,300)})});
-  new MutationObserver(function(){if(p.classList.contains('on')){if(!tm)start()}else{clearTimeout(tm);tm=0}}).observe(p,{attributes:true,attributeFilter:['class']});
-  if(!VD){setV(V);if(p.classList.contains('on'))start()}return true}
- if(!build()){var k=0,t=setInterval(function(){if(build()||++k>60)clearInterval(t)},250)}
-})();
-</script>
-<style>
-/* 30 dec 17u26 (Glenn): part 1, variant D — three people, three different starting points, each a winding route with its own personalised touchpoints, shown as small illustrations. Amber = from HR, teal = from us */
-.act3{display:none}html.acv-d .act3{display:block}
-html.acv-d .act-jr,html.acv-d .act-f,html.acv-d .act2{display:none!important}
-.a3-map svg{width:100%;max-width:min(400px,calc(24vh * 470 / 184));height:auto;overflow:visible;display:block}
-html.acv-d .ap-p[data-p="0"] .act-t{display:none}
-.a3-map .rt{opacity:.22;transition:opacity .5s ease;cursor:pointer}.a3-map .rt.on{opacity:1}
-.a3-map .rt>path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 7}
-.a3-map .rt.on>path{stroke-dasharray:none}
-.a3-map .tp rect{stroke:#1b232e;stroke-width:2;transition:transform .35s ease}
-.a3-map .tp.lit rect{stroke:#f5f5f7}
-.a3-map .tp svg path,.a3-map .tp svg rect,.a3-map .tp svg circle{fill:none;stroke:#14212a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.a3-map .av circle{stroke:#1b232e;stroke-width:2}
-.a3-map .lb{font:700 12px Manrope,sans-serif;fill:#c9d0d8}.a3-map .rt.on .lb{fill:#f5f5f7}
-.a3-map .run{fill:#f5f5f7;filter:drop-shadow(0 0 6px rgba(245,245,247,.8))}
-.a3-map .end{fill:#55c7c7}.a3-map .endt{font:700 11px Manrope,sans-serif;fill:#8a95a3}
-.a3-leg{display:flex;gap:14px;margin:6px 0 4px;font:600 11.5px Manrope,sans-serif;color:#8a95a3}
-.a3-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.a3-stage{position:relative;height:clamp(84px,calc(100vh - 610px),150px)}
-@media (max-width:760px){.a3-stage{height:clamp(84px,calc(100svh - 730px),130px)!important}}
-.a3-in{position:absolute;left:0;top:0;width:calc(100% / var(--k,1));height:178px;transform:scale(var(--k,1));transform-origin:0 0}
-.a3-ill{position:absolute;inset:0;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.a3-ill.on{opacity:1;transform:none}.a3-ill.gone{opacity:0;transform:translateY(-12px) scale(.98)}
-.a3-leg .who{margin-left:auto;font:600 11px Manrope,sans-serif;color:#6f7b88}
-/* illustrations */
-.ix{position:absolute;left:0;top:4px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;font-family:Manrope,sans-serif}
-.ix-mail{width:min(100%,380px);background:#f5f5f7;color:#1b232e}
-.ix-mail .bar{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;background:#e4e7eb}.ix-mail .bar i{width:7px;height:7px;border-radius:50%;background:#c3c8cf}
-.ix-mail .hd{display:flex;align-items:center;gap:10px;padding:10px 14px 6px}
-.ix-mail .lg{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:800 11px Outfit,sans-serif;color:#14212a}
-.ix-mail .fr{font:700 12px Manrope,sans-serif}.ix-mail .fr small{display:block;font:600 10.5px Manrope,sans-serif;color:#7a8490}
-.ix-mail .sb{padding:2px 14px 4px;font:800 14px/1.3 Outfit,sans-serif}
-.ix-mail .ln{margin:6px 14px 0;height:6px;border-radius:3px;background:#dfe3e8}.ix-mail .ln.s{width:60%}
-.ix-mail .bt{display:inline-block;margin:10px 14px 12px;padding:6px 12px;border-radius:99px;font:700 11px Manrope,sans-serif;color:#14212a}
-.ix-post{width:150px;height:176px;top:4px;padding:14px 12px;box-sizing:border-box;color:#1b232e;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 6px rgba(255,255,255,.35)}
-.ix-post b{display:block;font:800 17px/1.05 Outfit,sans-serif;letter-spacing:-.02em}
-.ix-post small{display:block;margin-top:8px;font:600 10.5px/1.3 Manrope,sans-serif}
-.ix-post .qr{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:4px;background:repeating-linear-gradient(90deg,#1b232e 0 4px,transparent 4px 7px),repeating-linear-gradient(0deg,#1b232e 0 4px,transparent 4px 7px);background-blend-mode:multiply;opacity:.85}
-.ix-post .pin{position:absolute;left:50%;top:5px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#f1714d}
-.ix-wall{position:absolute;left:168px;top:44px;font:600 11px/1.4 Manrope,sans-serif;color:#8a95a3;max-width:190px}
-.ix-ph{width:132px;height:176px;top:2px;border-radius:22px;background:#0f161d;padding:7px;box-sizing:border-box}
-.ix-ph .sc{height:100%;border-radius:16px;background:#f5f5f7;color:#1b232e;padding:16px 11px;box-sizing:border-box;position:relative}
-.ix-ph .nt{position:absolute;left:50%;top:5px;width:34px;height:5px;margin-left:-17px;border-radius:3px;background:#0f161d}
-.ix-ph small{display:block;font:700 9.5px Manrope,sans-serif;color:#7a8490}
-.ix-ph b{display:block;margin-top:4px;font:800 24px/1 Outfit,sans-serif;letter-spacing:-.02em}
-.ix-ph .br{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:10px}.ix-ph .br i{flex:1;border-radius:3px 3px 0 0;background:#55c7c7}
-.ix-ph .wk{margin-top:8px;height:6px;border-radius:3px;background:#dfe3e8;overflow:hidden}.ix-ph .wk i{display:block;height:100%;width:64%;background:#55c7c7}
-.ix-side{position:absolute;left:150px;top:30px;font:600 12px/1.45 Manrope,sans-serif;color:#c9d0d8;max-width:220px}
-.ix-side b{display:block;font:800 15px/1.3 Outfit,sans-serif;color:#f5f5f7;margin-bottom:4px}
-.ix-ad{width:min(100%,300px);background:#f5f5f7;color:#1b232e}
-.ix-ad .hd{display:flex;align-items:center;gap:8px;padding:9px 11px}.ix-ad .hd i{width:24px;height:24px;border-radius:50%;background:#55c7c7}
-.ix-ad .hd span{font:700 11.5px Manrope,sans-serif}.ix-ad .hd small{display:block;font:600 9.5px Manrope,sans-serif;color:#7a8490}
-.ix-ad .im{height:78px;background:linear-gradient(120deg,#55c7c7,#2f8f9a);display:flex;align-items:flex-end;padding:10px 12px;box-sizing:border-box;font:800 15px/1.15 Outfit,sans-serif;color:#fff}
-.ix-ad .cp{padding:8px 11px 10px;font:600 11px/1.35 Manrope,sans-serif;color:#3c4652}
-.ix-cal{width:min(100%,300px);background:#f5f5f7;color:#1b232e;padding:14px}
-.ix-cal b{display:block;font:800 15px Outfit,sans-serif}.ix-cal small{display:block;font:600 11px Manrope,sans-serif;color:#7a8490;margin-top:2px}
-.ix-cal .ds{display:flex;gap:8px;margin-top:12px}.ix-cal .ds i{flex:1;padding:8px 0;border-radius:10px;background:#e4e7eb;text-align:center;font:700 11px/1.2 Manrope,sans-serif;font-style:normal}
-.ix-cal .ds i.on{background:#55c7c7;color:#14212a}
-.ix-tag{display:none!important;position:absolute;left:0;top:-4px;align-items:center;gap:6px;font:700 10.5px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.ix-tag i{width:8px;height:8px;border-radius:2px}
-.a3-leg .who{white-space:nowrap}@media (max-width:760px){.a3-leg{flex-wrap:wrap;row-gap:2px}.ix-side,.ix-wall{left:140px;max-width:150px;font-size:11px}}
-</style>
-<script>
-(function(){var NL=/^nl/.test(document.documentElement.lang),HR='#f2b84b',US='#55c7c7';
- var L=NL?{hr:'Van HR',us:'Van Be the Ripple',inv:'Uitnodiging',ex:'voorbeeld',co:'Jouw bedrijf · HR',btr:'Be the Ripple',sp:'Gesponsord',
-   p:[{t:'Weinig motivatie'},{t:'Faalangst'},{t:'Al vaak geprobeerd'}]}
-  :{hr:'From HR',us:'From Be the Ripple',inv:'Invitation',ex:'example',co:'Your company · HR',btr:'Be the Ripple',sp:'Sponsored',
-   p:[{t:'Low motivation'},{t:'Fear of failing'},{t:'Tried many times'}]};
- function tag(o){return '<span class="ix-tag" style="color:'+(o?US:HR)+'"><i style="background:'+(o?US:HR)+'"></i>'+(o?L.us:L.hr)+'</span>'}
- function mail(o,sub,cta){var c=o?US:HR;return tag(o)+'<div class="ix ix-mail"><div class="bar"><i></i><i></i><i></i></div><div class="hd"><span class="lg" style="background:'+c+'">'+(o?'BtR':'HR')+'</span><span class="fr">'+(o?L.btr:L.co)+'<small>'+(NL?'aan jou':'to you')+'</small></span></div><div class="sb">'+sub+'</div><div class="ln"></div><div class="ln s"></div><span class="bt" style="background:'+c+'">'+cta+'</span></div>'}
- function poster(h,s,side){return tag(0)+'<div class="ix ix-post" style="background:'+HR+'"><span class="pin"></span><b>'+h+'</b><small>'+s+'</small><span class="qr"></span></div><div class="ix-wall">'+side+'</div>'}
- function phone(inner,side){return tag(1)+'<div class="ix ix-ph"><div class="sc"><span class="nt"></span>'+inner+'</div></div><div class="ix-side">'+side+'</div>'}
- function ad(img,cap){return tag(1)+'<div class="ix ix-ad"><div class="hd"><i></i><span>'+L.btr+'<small>'+L.sp+'</small></span></div><div class="im">'+img+'</div><div class="cp">'+cap+'</div></div>'}
- function cal(){return tag(1)+'<div class="ix ix-cal"><b>'+(NL?'Klaar? Kies zelf je moment.':'Ready? Choose your own moment.')+'</b><small>'+(NL?'Veranderingsdag · op het werk':'Change day · at work')+'</small><div class="ds"><i>'+(NL?'di<br>14 jan':'Tue<br>14 Jan')+'</i><i class="on">'+(NL?'do<br>23 jan':'Thu<br>23 Jan')+'</i><i>'+(NL?'ma<br>3 feb':'Mon<br>3 Feb')+'</i></div></div>'}
- /* each person: own route, own touchpoints, own personalised content (illustrative) */
- var R=NL?[
-  [{o:0,ic:'mail',h:mail(0,'Wat zou stoppen jou opleveren?','Bekijk het zelf')},
-   {o:1,ic:'web',h:phone('<small>Jij gaf al uit aan nicotine</small><b>€ 2.340</b><div class="br"><i style="height:30%"></i><i style="height:45%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:100%;background:#f1714d"></i></div>','<b>Persoonlijke webpagina</b>Jouw eigen cijfers, berekend op wat jij rookt of vapet.')},
-   {o:1,ic:'ad',h:ad('Wat doe jij met<br>€ 1.900 per jaar?','Een reis, een nieuwe fiets? Ontdek wat stoppen jou oplevert.')}],
-  [{o:0,ic:'post',h:poster('Bang dat het niet lukt?','Je staat er niet alleen voor. Scan en lees hoe het werkt.','<b style="display:block;color:#f5f5f7;font:800 15px Outfit,sans-serif;margin-bottom:4px">Affiche in de gang</b>Geen druk, wel een eerste, veilige stap.')},
-   {o:1,ic:'mail',h:mail(1,'Bang voor ontwenning? Zo werkt het echt.','Lees in 2 minuten')},
-   {o:1,ic:'ad',h:ad('“Een jaar rookvrij.<br>Ik had het nooit gedacht.”','Ex-roker vertelt hoe het voor haar liep. Op haar tempo, zonder druk.')}],
-  [{o:0,ic:'mail',h:mail(0,'Deze keer pakken we het anders aan','Waarom dit anders is')},
-   {o:1,ic:'mail',h:mail(1,'Waarom het deze keer wel kan lukken','Ontdek het verschil')},
-   {o:1,ic:'web',h:phone('<small>Jouw longen herstellen</small><b>Week 6</b><div class="wk"><i></i></div><small style="margin-top:8px">Na 12 weken: tot 30% meer longfunctie</small>','<b>Simulatie op je webpagina</b>Zien wat er verandert, week na week.')}]]
- :[
-  [{o:0,ic:'mail',h:mail(0,'What would quitting give you?','See for yourself')},
-   {o:1,ic:'web',h:phone('<small>You already spent on nicotine</small><b>€ 2,340</b><div class="br"><i style="height:30%"></i><i style="height:45%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:100%;background:#f1714d"></i></div>','<b>Personal web page</b>Your own numbers, based on what you smoke or vape.')},
-   {o:1,ic:'ad',h:ad('What would you do<br>with € 1,900 a year?','A trip, a new bike? See what quitting gives you.')}],
-  [{o:0,ic:'post',h:poster('Afraid it won’t work?','You won’t be on your own. Scan to see how it works.','<b style="display:block;color:#f5f5f7;font:800 15px Outfit,sans-serif;margin-bottom:4px">Poster in the hallway</b>No pressure, just a first, safe step.')},
-   {o:1,ic:'mail',h:mail(1,'Afraid of withdrawal? This is how it really works.','2-minute read')},
-   {o:1,ic:'ad',h:ad('“One year smoke-free.<br>I never thought I could.”','A former smoker on how it went for her. At her own pace, without pressure.')}],
-  [{o:0,ic:'mail',h:mail(0,'This time we do it differently','Why this is different')},
-   {o:1,ic:'mail',h:mail(1,'Why it can work this time','See the difference')},
-   {o:1,ic:'web',h:phone('<small>Your lungs recovering</small><b>Week 6</b><div class="wk"><i></i></div><small style="margin-top:8px">After 12 weeks: up to 30% more lung function</small>','<b>Simulation on your page</b>See what changes, week by week.')}]];
- var ICN={mail:'<path d="M5 8h14v9H5z"/><path d="m5 9 7 5 7-5"/>',post:'<path d="M7 5h10v14H7z"/><path d="M9.5 9h5M9.5 12h5"/>',web:'<rect x="8" y="4.5" width="8" height="15" rx="2"/><path d="M11 16.5h2"/>',ad:'<circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2.2 2-3.4 3.5-3.4s2.9 1.2 3.5 3.4M14 9h5M14 12h4"/>'};
- var STEP=2300,PAUSE=700;
- function build(){var w=document.querySelector('.ap-p[data-p="0"] .act'),sw=w&&w.querySelector('.acv-sw');if(!sw)return false;if(w.querySelector('.act3'))return true;var p=w.closest('.ap-p');
-  var bd=document.createElement('button');bd.type='button';bd.dataset.v='d';bd.textContent='D';sw.appendChild(bd);
-  /* winding routes: three starts on the left, all ending at the invitation */
-  var Y=[26,92,158],EX=440,EY=92,svg='<svg viewBox="0 0 470 184" aria-hidden="true"><g class="rts">';
-  var D=['M28 26 C 70 26 70 70 110 70 S 150 10 195 18 S 250 78 290 64 S 340 20 375 40 S 410 92 '+EX+' '+EY,
-         'M28 92 C 70 92 80 140 125 138 S 165 60 210 66 S 255 140 300 126 S 350 80 385 92 S 420 92 '+EX+' '+EY,
-         'M28 158 C 70 158 75 112 118 116 S 160 176 205 168 S 250 104 292 112 S 345 170 380 144 S 415 92 '+EX+' '+EY];
-  L.p.forEach(function(pr,k){svg+='<g class="rt" data-k="'+k+'"><path d="'+D[k]+'" stroke="'+(k===0?'#55c7c7':k===1?'#c5e04a':'#f1714d')+'"/><g class="tps"></g><g class="av"><circle cx="28" cy="'+Y[k]+'" r="11" fill="'+(k===0?'#55c7c7':k===1?'#c5e04a':'#f1714d')+'"/><path d="M28 '+(Y[k]-4)+'m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M22.6 '+(Y[k]+7)+'c.8-3 2.9-4.4 5.4-4.4s4.6 1.4 5.4 4.4" fill="none" stroke="#14212a" stroke-width="1.8" stroke-linecap="round"/></g><text class="lb" x="46" y="'+(Y[k]+(k===1?-14:k===0?-12:22))+'">'+pr.t+'</text></g>'});
-  svg+='</g><circle class="end" cx="'+EX+'" cy="'+EY+'" r="9"/><text class="endt" x="'+EX+'" y="'+(EY+26)+'" text-anchor="middle">'+L.inv+'</text><circle class="run" r="5" cx="-20" cy="-20"/></svg>';
-  var a=document.createElement('div');a.className='act3';
-  a.innerHTML='<div class="a3-map">'+svg+'</div><div class="a3-leg"><span><i style="background:'+HR+'"></i>'+L.hr+'</span><span><i style="background:'+US+'"></i>'+L.us+'</span><span class="who"></span></div><div class="a3-stage"></div>';
-  w.insertBefore(a,w.querySelector('.act-t'));
-  var rts=a.querySelectorAll('.rt'),run=a.querySelector('.run'),stage=a.querySelector('.a3-stage'),who=a.querySelector('.who'),F=[0.3,0.55,0.78];
-  /* the illustrations scale down with the room the screen leaves */
-  function fitK(){var h=stage.clientHeight;if(h)stage.style.setProperty('--k',Math.min(1,h/178).toFixed(3))}addEventListener('resize',fitK);
-  /* place the touchpoint markers on each route */
-  [].forEach.call(rts,function(g,k){var pa=g.querySelector('path'),len=pa.getTotalLength(),t=g.querySelector('.tps');
-   R[k].forEach(function(s,j){var pt=pa.getPointAtLength(len*F[j]),c=s.o?US:HR;
-    t.insertAdjacentHTML('beforeend','<g class="tp" data-j="'+j+'" transform="translate('+(pt.x-11)+','+(pt.y-11)+')"><rect width="22" height="22" rx="6" fill="'+c+'"/><svg x="-1" y="-1" width="24" height="24" viewBox="0 0 24 24">'+ICN[s.ic]+'</svg></g>')})});
-  var pi=0,si=-1,tm=0,raf=0;
-  /* 17u44 (Glenn): pause only stops moving between slides; the animation inside keeps running */function paused(){return false}
-  function moveRun(k,f0,f1,ms){cancelAnimationFrame(raf);var pa=rts[k].querySelector('path'),len=pa.getTotalLength(),t0=performance.now();
-   (function st(n){var q=Math.min(1,(n-t0)/ms),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,pt=pa.getPointAtLength(len*(f0+(f1-f0)*e));run.setAttribute('cx',pt.x);run.setAttribute('cy',pt.y);if(q<1)raf=requestAnimationFrame(st)})(t0)}
-  function showP(k){pi=k;si=-1;[].forEach.call(rts,function(g,j){g.classList.toggle('on',j===k);[].forEach.call(g.querySelectorAll('.tp'),function(x){x.classList.remove('lit')})});
-   who.textContent=L.p[k].t+' · '+L.ex;stage.innerHTML=R[k].map(function(s){return '<div class="a3-ill"><div class="a3-in">'+s.h+'</div></div>'}).join('')+'<div class="a3-ill"><div class="a3-in">'+cal()+'</div></div>';fitK();
-   moveRun(k,0,0,1)}
-  function showS(s){var prev=si<0?0:(si<3?F[si]:1);si=s;var ils=stage.querySelectorAll('.a3-ill');[].forEach.call(ils,function(x,j){x.classList.toggle('on',j===s);x.classList.toggle('gone',j<s)});
-   [].forEach.call(rts[pi].querySelectorAll('.tp'),function(x){x.classList.toggle('lit',+x.dataset.j===s)});moveRun(pi,prev,s<3?F[s]:1,900)}
-  function tick(){tm=0;if(!p.classList.contains('on')||!document.documentElement.classList.contains('acv-d'))return;if(paused()){tm=setTimeout(tick,300);return}
-   if(si<3){showS(si+1);tm=setTimeout(tick,STEP)}else if(pi<2){showP(pi+1);tm=setTimeout(tick,PAUSE)}}
-  function start(){clearTimeout(tm);showP(0);tm=setTimeout(tick,700)}
-  [].forEach.call(rts,function(g,j){g.addEventListener('click',function(){clearTimeout(tm);showP(j);tm=setTimeout(tick,300)})});
-  new MutationObserver(function(){if(p.classList.contains('on')){if(!tm)start()}else{clearTimeout(tm);tm=0}}).observe(p,{attributes:true,attributeFilter:['class']});
-  /* hook into the variant switch */
-  function sync(){var on=document.documentElement.classList.contains('acv-d');bd.classList.toggle('on',on);if(on){window.BTR_D1=700+3*(4*STEP+PAUSE)+600;if(p.classList.contains('on'))start()}}
-  bd.addEventListener('click',function(e){e.stopPropagation();var h=document.documentElement;h.classList.remove('acv-a','acv-b','acv-c','acv-e','acv-f');h.classList.add('acv-d');[].forEach.call(sw.querySelectorAll('button'),function(b){b.classList.toggle('on',b===bd)});try{localStorage.setItem('btr-act','d')}catch(x){}sync()});
-  var v='e';try{v=(location.search.match(/[?&]act=([a-f])/)||[])[1]||localStorage.getItem('btr-act')||'e'}catch(x){}
-  if(v==='d')bd.click();return true}
- if(!build()){var k=0,t=setInterval(function(){if(build()||++k>80)clearInterval(t)},250)}
-})();
-</script>
-<style>
-/* 30 dec 17u36 (Glenn): part 1, variants E and F. HR mail and posters lead to the personal web page; from there form, tools, emails and social ads (for whoever did not fill in the form) — winding lines, no straight path, many ways to signing up on the far right. F: the touchpoints in between circle around, a mix made to measure */
-.act4{display:none}html.acv-e .act4,html.acv-f .act4{display:block}
-html.acv-e .act-jr,html.acv-e .act-f,html.acv-e .act2,html.acv-e .act3,html.acv-f .act-jr,html.acv-f .act-f,html.acv-f .act2,html.acv-f .act3{display:none!important}
-html.acv-e .ap-p[data-p="0"] .act-t,html.acv-f .ap-p[data-p="0"] .act-t{display:none}
-.act4 svg.a4-d{display:none}html.acv-e .act4 svg.a4-e,html.acv-f .act4 svg.a4-f{display:block}
-.act4 svg{width:100%;max-width:470px;max-height:calc(100vh - 480px);min-height:150px;height:auto;display:block;overflow:visible}
-@media (max-width:760px){.act4 svg{max-height:calc(100svh - 520px)}}
+/* 30 dec 17u48 (Glenn): part 1 = variant E. A correct inbound flow: HR (mail, posters) and social ads lead to the personal web page; the form comes from the web page; emails and tools always come after the form; from tools they can go back to an ad or an email, and from there back to the web page. Winding lines: no fixed path, many ways to signing up on the far right. Two zones make clear what comes from HR and what from Be the ripple */
+html.acv-e .act-jr,html.acv-e .act-f{display:none!important}
+html.acv-e .ap-p[data-p="0"] .act-t{display:none}
+.act4 svg{width:100%;max-width:470px;max-height:calc(100vh - 470px);min-height:160px;height:auto;display:block;overflow:visible}
+@media (max-width:760px){.act4 svg{max-height:calc(100svh - 500px)}}
 .act4 .ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 6;animation:a4f 1.6s linear infinite}
-.act4 .ln.hr{stroke:rgba(242,184,75,.55)}.act4 .ln.us{stroke:rgba(85,199,199,.55)}.act4 .ln.bk{stroke:rgba(245,245,247,.25)}
+.act4 .ln.hr{stroke:rgba(242,184,75,.6)}.act4 .ln.us{stroke:rgba(85,199,199,.6)}.act4 .ln.bk{stroke:rgba(245,245,247,.28)}
 @keyframes a4f{to{stroke-dashoffset:-18}}
 .act4 .lbl{font:700 11px Manrope,sans-serif;fill:#c9d0d8;text-anchor:middle}
-.act4 .sub{font:600 9.5px Manrope,sans-serif;fill:#7a8490;text-anchor:middle}
+.act4 .zt{font:800 12px Outfit,sans-serif;letter-spacing:.01em}
 .act4 .ppl circle{stroke:#1b232e;stroke-width:1.5}
-.act4 .orb{animation:a4r 36s linear infinite;transform-box:view-box}
-.act4 .orb>g>g{animation:a4r 36s linear infinite reverse;transform-box:fill-box;transform-origin:center}
-@keyframes a4r{to{transform:rotate(360deg)}}
-html.a4-hold .act4 .ln,html.a4-hold .act4 .orb,html.a4-hold .act4 .orb>g>g{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.act4 .ln,.act4 .orb,.act4 .orb>g>g{animation:none}}
-.a4-cap{margin-top:10px;font:600 14px/1.45 Manrope,sans-serif;color:#9aa5b2}
+@media (prefers-reduced-motion:reduce){.act4 .ln{animation:none}}
 </style>
 <script>
-(function(){var NL=/^nl/.test(document.documentElement.lang),HR='#f2b84b',US='#55c7c7',CO='#f1714d';
- var T=NL?{mail:'Mail HR',aff:'Affiches',web:'Webpagina',form:'Formulier',tools:'Tools',em:'E-mails',ad:'Social ads',ins:'Inschrijving',nf:'formulier niet ingevuld',pers:'persoonlijk',cap:'Geen vast pad, wel een mix op maat. Tot ze zelf kiezen om in te schrijven.',hr:'Van HR',us:'Van Be the Ripple'}
-  :{mail:'HR email',aff:'Posters',web:'Web page',form:'Form',tools:'Tools',em:'Emails',ad:'Social ads',ins:'Sign-up',nf:'form not filled in',pers:'personal',cap:'No fixed path, a mix made to measure. Until they choose to sign up.',hr:'From HR',us:'From Be the Ripple'};
- /* small illustrations, drawn around (0,0) */
+(function(){var H=document.documentElement,NL=/^nl/.test(H.lang),HR='#f2b84b',US='#55c7c7',CO='#f1714d';H.classList.add('acv-e');window.BTR_D1=14000;
+ var T=NL?{mail:'Mail HR',aff:'Affiches',web:'Webpagina',form:'Formulier',tools:'Tools',em:'E-mails',ad:'Social ads',ins:'Inschrijving',cap:'En hen stap voor stap beïnvloeden om elke drempel te overwinnen. Tot ze zelf klaar zijn om zich in te schrijven.',zh:'HR',zu:'Be the ripple'}
+  :{mail:'HR email',aff:'Posters',web:'Web page',form:'Form',tools:'Tools',em:'Emails',ad:'Social ads',ins:'Sign-up',cap:'Nudging them step by step past every hurdle. Until they are ready to sign up themselves.',zh:'HR',zu:'Be the ripple'};
+ function env(){return '<rect x="-22" y="-15" width="44" height="30" rx="5" fill="#f5f5f7"/><path d="M-22 -12l22 14 22-14" fill="none" stroke="'+US+'" stroke-width="2.2" stroke-linejoin="round"/>'}
  var I={
-  mail:function(c){return '<rect x="-27" y="-20" width="54" height="40" rx="7" fill="#f5f5f7"/><rect x="-27" y="-20" width="54" height="9" rx="7" fill="#e1e5ea"/><rect x="-27" y="-14" width="54" height="3" fill="#e1e5ea"/><circle cx="-21" cy="-15.5" r="1.6" fill="#c3c8cf"/><circle cx="-16" cy="-15.5" r="1.6" fill="#c3c8cf"/><rect x="-20" y="-5" width="10" height="10" rx="3" fill="'+c+'"/><rect x="-6" y="-4" width="26" height="3.5" rx="1.7" fill="#1b232e"/><rect x="-6" y="2" width="20" height="3" rx="1.5" fill="#cfd5db"/><rect x="-20" y="10" width="40" height="3" rx="1.5" fill="#dfe3e8"/>'},
-  aff:function(){return '<g transform="rotate(-4)"><rect x="-19" y="-27" width="38" height="54" rx="3" fill="'+HR+'"/><rect x="-13" y="-19" width="26" height="5" rx="2" fill="#1b232e"/><rect x="-13" y="-11" width="20" height="5" rx="2" fill="#1b232e"/><rect x="-13" y="-1" width="22" height="2.5" rx="1.2" fill="rgba(27,35,46,.55)"/><rect x="3" y="10" width="11" height="11" rx="1.5" fill="none" stroke="#1b232e" stroke-width="2"/><rect x="6.5" y="13.5" width="4" height="4" fill="#1b232e"/><circle cx="0" cy="-24" r="2.2" fill="'+CO+'"/></g><g transform="translate(9,4) rotate(6)" opacity=".55"><rect x="-19" y="-27" width="38" height="54" rx="3" fill="'+HR+'"/></g>'},
+  mail:function(){return '<rect x="-27" y="-20" width="54" height="40" rx="7" fill="#f5f5f7"/><rect x="-27" y="-20" width="54" height="9" rx="7" fill="#e1e5ea"/><rect x="-27" y="-14" width="54" height="3" fill="#e1e5ea"/><circle cx="-21" cy="-15.5" r="1.6" fill="#c3c8cf"/><circle cx="-16" cy="-15.5" r="1.6" fill="#c3c8cf"/><rect x="-20" y="-5" width="10" height="10" rx="3" fill="'+HR+'"/><rect x="-6" y="-4" width="26" height="3.5" rx="1.7" fill="#1b232e"/><rect x="-6" y="2" width="20" height="3" rx="1.5" fill="#cfd5db"/><rect x="-20" y="10" width="40" height="3" rx="1.5" fill="#dfe3e8"/>'},
+  aff:function(){return '<g transform="translate(7,4) rotate(6)" opacity=".55"><rect x="-19" y="-27" width="38" height="54" rx="3" fill="'+HR+'"/></g><g transform="rotate(-4)"><rect x="-19" y="-27" width="38" height="54" rx="3" fill="'+HR+'"/><rect x="-13" y="-19" width="26" height="5" rx="2" fill="#1b232e"/><rect x="-13" y="-11" width="20" height="5" rx="2" fill="#1b232e"/><rect x="-13" y="-1" width="22" height="2.5" rx="1.2" fill="rgba(27,35,46,.55)"/><rect x="3" y="10" width="11" height="11" rx="1.5" fill="none" stroke="#1b232e" stroke-width="2"/><rect x="6.5" y="13.5" width="4" height="4" fill="#1b232e"/><circle cx="0" cy="-24" r="2.2" fill="'+CO+'"/></g>'},
   web:function(){return '<rect x="-20" y="-34" width="40" height="68" rx="9" fill="#0f161d" stroke="'+US+'" stroke-width="1.5"/><rect x="-16" y="-29" width="32" height="58" rx="6" fill="#f5f5f7"/><rect x="-12" y="-22" width="16" height="3" rx="1.5" fill="#9aa5b2"/><rect x="-12" y="-16" width="22" height="7" rx="2" fill="#1b232e"/><rect x="-12" y="10" width="4.5" height="8" fill="'+US+'"/><rect x="-6" y="6" width="4.5" height="12" fill="'+US+'"/><rect x="0" y="1" width="4.5" height="17" fill="'+US+'"/><rect x="6" y="-4" width="4.5" height="22" fill="'+CO+'"/>'},
   form:function(){return '<rect x="-26" y="-22" width="52" height="44" rx="7" fill="#f5f5f7"/><rect x="-19" y="-15" width="38" height="7" rx="2" fill="none" stroke="#cfd5db" stroke-width="1.5"/><rect x="-19" y="-4" width="38" height="7" rx="2" fill="none" stroke="#cfd5db" stroke-width="1.5"/><rect x="-19" y="8" width="20" height="8" rx="4" fill="'+US+'"/><path d="M8 12l3 3 6-6" fill="none" stroke="'+US+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'},
   tools:function(){return '<rect x="-26" y="-22" width="52" height="44" rx="7" fill="#f5f5f7"/><rect x="-18" y="-11" width="36" height="3" rx="1.5" fill="#dfe3e8"/><rect x="-18" y="-11" width="22" height="3" rx="1.5" fill="'+US+'"/><circle cx="4" cy="-9.5" r="4" fill="#fff" stroke="'+US+'" stroke-width="2"/><rect x="-18" y="3" width="36" height="3" rx="1.5" fill="#dfe3e8"/><rect x="-18" y="3" width="10" height="3" rx="1.5" fill="'+US+'"/><circle cx="-8" cy="4.5" r="4" fill="#fff" stroke="'+US+'" stroke-width="2"/><rect x="-18" y="13" width="14" height="3" rx="1.5" fill="#cfd5db"/>'},
   em:function(){return '<g transform="translate(6,-6)" opacity=".6">'+env()+'</g>'+env()},
   ad:function(){return '<rect x="-25" y="-26" width="50" height="52" rx="7" fill="#f5f5f7"/><circle cx="-17" cy="-18" r="4" fill="'+US+'"/><rect x="-10" y="-20" width="18" height="3" rx="1.5" fill="#1b232e"/><rect x="-25" y="-9" width="50" height="22" fill="'+US+'"/><path d="M-25 13l14-12 10 8 9-6 17 10z" fill="#2f8f9a"/><rect x="-19" y="17" width="30" height="3" rx="1.5" fill="#cfd5db"/>'},
-  ins:function(){return '<circle r="38" fill="rgba(85,199,199,.12)"/><rect x="-24" y="-22" width="48" height="44" rx="8" fill="#f5f5f7"/><rect x="-24" y="-22" width="48" height="11" rx="8" fill="'+US+'"/><rect x="-24" y="-15" width="48" height="4" fill="'+US+'"/><rect x="-14" y="-27" width="3" height="9" rx="1.5" fill="#1b232e"/><rect x="11" y="-27" width="3" height="9" rx="1.5" fill="#1b232e"/><circle cx="0" cy="6" r="9" fill="'+US+'"/><path d="M-4 6l3 3 5-6" fill="none" stroke="#14212a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'}};
- function env(){return '<rect x="-22" y="-15" width="44" height="30" rx="5" fill="#f5f5f7"/><path d="M-22 -12l22 14 22-14" fill="none" stroke="'+US+'" stroke-width="2.2" stroke-linejoin="round"/>'}
- function node(x,y,k,lbl,sub,c){return '<g transform="translate('+x+','+y+')">'+I[k](c||HR)+'<text class="lbl" y="'+(k==='web'?50:k==='ins'?54:k==='aff'?43:38)+'">'+lbl+'</text>'+(sub?'<text class="sub" y="'+(k==='web'?62:50)+'">'+sub+'</text>':'')+'</g>'}
- /* people moving: each dot takes its own route */
- function ppl(ids){var cols=[US,'#c5e04a',CO,'#b0427a',US];return '<g class="ppl">'+ids.map(function(id,i){return '<circle r="4.5" fill="'+cols[i%cols.length]+'"><animateMotion dur="'+(7+i*1.3).toFixed(1)+'s" begin="'+(i*1.1).toFixed(1)+'s" repeatCount="indefinite" rotate="auto"><mpath href="#'+id+'"/></animateMotion></circle>'}).join('')+'</g>'}
- /* E: a winding flow */
- var E='<svg class="a4-d a4-e" viewBox="0 0 470 300" aria-hidden="true">'+
-  '<path class="ln hr" d="M64 62 C 100 60 92 120 128 128"/><path class="ln hr" d="M64 226 C 104 230 90 170 128 160"/>'+
-  '<path class="ln us" d="M168 120 C 200 90 205 52 250 52"/><path class="ln us" d="M168 145 C 205 150 210 118 250 128 S 255 150 250 150"/><path class="ln us" d="M168 168 C 200 200 214 220 252 222"/>'+
-  '<path class="ln us" d="M282 52 C 330 52 340 120 380 140"/><path class="ln us" d="M282 132 C 320 150 330 110 380 146"/><path class="ln us" d="M282 222 C 316 222 312 182 340 186 S 370 160 384 154"/>'+
-  '<path class="ln bk" d="M226 246 C 200 290 150 270 150 196"/>'+
-  '<path id="a4e1" d="M64 62 C 100 60 92 120 128 128 L168 120 C 200 90 205 52 250 52 L282 52 C 330 52 340 120 380 140 L410 150" fill="none"/>'+
-  '<path id="a4e2" d="M64 226 C 104 230 90 170 128 160 L168 145 C 205 150 210 118 250 128 L282 132 C 320 150 330 110 380 146 L410 150" fill="none"/>'+
-  '<path id="a4e3" d="M64 62 C 100 60 92 120 128 128 L168 168 C 200 200 214 220 252 222 L282 222 C 316 222 312 182 340 186 S 370 160 384 154 L410 150" fill="none"/>'+
-  '<path id="a4e4" d="M64 226 C 104 230 90 170 128 160 L168 168 C 200 200 214 220 252 222 C 226 246 200 290 150 270 C 120 250 140 210 150 196 L168 120 C 200 90 205 52 250 52 L282 52 C 330 52 340 120 380 140 L410 150" fill="none"/>'+
-  node(40,62,'mail',T.mail,'','#f2b84b')+node(40,226,'aff',T.aff)+node(150,145,'web',T.web,T.pers)+node(266,52,'form',T.form)+node(266,132,'tools',T.tools)+node(266,222,'em',T.em,T.nf)+node(266,222,'ad','','')+
-  node(420,150,'ins',T.ins)+ppl(['a4e1','a4e2','a4e3','a4e4','a4e1'])+'</svg>';
- /* fix: emails and ads sit side by side at the bottom */
- E=E.replace(node(266,222,'em',T.em,T.nf)+node(266,222,'ad','',''),node(240,226,'em',T.em,'')+node(300,226,'ad',T.ad,'')+'<text class="sub" x="270" y="282">'+T.nf+'</text>');
- /* F: HR on the left, sign-up on the right, the rest circling in between */
- var OX=230,OY=148,RAD=82,ON=[['web',T.web],['form',T.form],['tools',T.tools],['em',T.em],['ad',T.ad]];
- var F='<svg class="a4-d a4-f" viewBox="0 0 470 300" aria-hidden="true">'+
-  '<circle class="ln bk" cx="'+OX+'" cy="'+OY+'" r="'+RAD+'"/>'+
-  '<path class="ln hr" d="M64 62 C 110 62 120 100 '+(OX-RAD+4)+' 120"/><path class="ln hr" d="M64 226 C 110 228 120 190 '+(OX-RAD+4)+' 176"/>'+
-  '<path class="ln us" d="M'+(OX+RAD-4)+' 132 C 340 120 350 150 384 150"/><path class="ln us" d="M'+(OX+RAD-4)+' 170 C 340 186 350 160 384 154"/>'+
-  '<path id="a4f1" d="M64 62 C 110 62 120 100 '+(OX-RAD+4)+' 120 A '+RAD+' '+RAD+' 0 1 1 '+(OX+RAD-4)+' 132 C 340 120 350 150 410 150" fill="none"/>'+
-  '<path id="a4f2" d="M64 226 C 110 228 120 190 '+(OX-RAD+4)+' 176 A '+RAD+' '+RAD+' 0 1 0 '+(OX+RAD-4)+' 170 C 340 186 350 160 410 150" fill="none"/>'+
-  '<path id="a4f3" d="M64 62 C 110 62 120 100 '+(OX-RAD+4)+' 120 A '+RAD+' '+RAD+' 0 1 1 '+(OX-RAD+2)+' 160 A '+RAD+' '+RAD+' 0 1 1 '+(OX+RAD-4)+' 170 C 340 186 350 160 410 150" fill="none"/>'+
-  node(40,62,'mail',T.mail,'','#f2b84b')+node(40,226,'aff',T.aff)+
-  '<g class="orb" style="transform-origin:'+OX+'px '+OY+'px">'+ON.map(function(o,i){var a=-Math.PI/2+i*2*Math.PI/ON.length,x=OX+RAD*Math.cos(a),y=OY+RAD*Math.sin(a);return '<g transform="translate('+x.toFixed(1)+','+y.toFixed(1)+')"><g>'+I[o[0]]().replace(/^/,'')+'<text class="lbl" y="'+(o[0]==='web'?48:38)+'">'+o[1]+'</text></g></g>'}).join('')+'</g>'+
-  '<text class="sub" x="'+OX+'" y="'+(OY+4)+'">'+(NL?'mix op maat':'made to measure')+'</text>'+
-  node(420,150,'ins',T.ins)+ppl(['a4f1','a4f2','a4f3','a4f1'])+'</svg>';
- function build(){var w=document.querySelector('.ap-p[data-p="0"] .act'),sw=w&&w.querySelector('.acv-sw');if(!sw||!sw.querySelector('[data-v="d"]'))return false;if(w.querySelector('.act4'))return true;
-  var a=document.createElement('div');a.className='act4';
-  a.innerHTML=E+F+'<div class="a3-leg"><span><i style="background:'+HR+'"></i>'+T.hr+'</span><span><i style="background:'+US+'"></i>'+T.us+'</span></div><div class="a4-cap">'+T.cap+'</div>';
-  w.insertBefore(a,w.querySelector('.act-t'));
-  /* the caption joins the grey sentence above the illustration */
+  ins:function(){return '<circle r="36" fill="rgba(85,199,199,.12)"/><rect x="-24" y="-22" width="48" height="44" rx="8" fill="#f5f5f7"/><rect x="-24" y="-22" width="48" height="11" rx="8" fill="'+US+'"/><rect x="-24" y="-15" width="48" height="4" fill="'+US+'"/><rect x="-14" y="-27" width="3" height="9" rx="1.5" fill="#1b232e"/><rect x="11" y="-27" width="3" height="9" rx="1.5" fill="#1b232e"/><circle cx="0" cy="6" r="9" fill="'+US+'"/><path d="M-4 6l3 3 5-6" fill="none" stroke="#14212a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'}};
+ /* positions */
+ var N={mail:[44,78],aff:[44,236],ad:[150,248],web:[150,118],form:[246,118],tools:[340,62],em:[340,200],ins:[428,132]};
+ var LY={mail:38,aff:43,ad:42,web:50,form:38,tools:38,em:34,ins:52};var LB={mail:T.mail,aff:T.aff,ad:T.ad,web:T.web,form:T.form,tools:T.tools,em:T.em,ins:T.ins};
+ /* a winding edge from a to b; w = how much it wiggles */
+ function C(a,b,w){w=w*2.1;var A=N[a],B=N[b],dx=B[0]-A[0],dy=B[1]-A[1];return ' C '+(A[0]+dx*.35+w).toFixed(0)+' '+(A[1]+dy*.1-w).toFixed(0)+' '+(A[0]+dx*.65-w).toFixed(0)+' '+(B[1]-dy*.1+w).toFixed(0)+' '+B[0]+' '+B[1]}
+ function E(a,b,w){return 'M'+N[a][0]+' '+N[a][1]+C(a,b,w)}
+ function route(list){var d='M'+N[list[0][0]][0]+' '+N[list[0][0]][1];list.forEach(function(s){d+=C(s[0],s[1],s[2])});return d}
+ /* the edges: forward flow in colour, the loops back in grey */
+ var ED=[['mail','web',18,'hr'],['aff','web',-22,'hr'],['ad','web',-26,'us'],['web','form',-14,'us'],['form','tools',16,'us'],['form','em',-16,'us'],['tools','ins',-14,'us'],['em','ins',16,'us'],['tools','em',26,'bk'],['tools','ad',40,'bk'],['em','web',-30,'bk']];
+ var R=[[['mail','web',18],['web','form',-14],['form','tools',16],['tools','ins',-14]],
+        [['aff','web',-22],['web','form',-14],['form','em',-16],['em','ins',16]],
+        [['ad','web',-26],['web','form',-14],['form','tools',16],['tools','ad',40],['ad','web',-26],['web','form',-14],['form','em',-16],['em','ins',16]],
+        [['mail','web',18],['web','form',-14],['form','em',-16],['em','web',-30],['web','form',-14],['form','tools',16],['tools','ins',-14]],
+        [['aff','web',-22],['web','form',-14],['form','tools',16],['tools','em',26],['em','ins',16]]];
+ var cols=[US,'#c5e04a',CO,'#b0427a',US];
+ var svg='<svg viewBox="0 0 470 300" aria-hidden="true">'+
+  '<rect x="2" y="4" width="86" height="292" rx="16" fill="rgba(242,184,75,.07)" stroke="rgba(242,184,75,.35)" stroke-dasharray="4 5"/><text class="zt" x="45" y="24" text-anchor="middle" fill="'+HR+'">'+T.zh+'</text>'+
+  '<rect x="100" y="4" width="368" height="292" rx="16" fill="rgba(85,199,199,.05)" stroke="rgba(85,199,199,.3)" stroke-dasharray="4 5"/><text class="zt" x="116" y="24" fill="'+US+'">'+T.zu+'</text>'+
+  ED.map(function(e){return '<path class="ln '+e[3]+'" d="'+E(e[0],e[1],e[2])+'"/>'}).join('')+
+  R.map(function(r,i){return '<path id="a4r'+i+'" d="'+route(r)+'" fill="none"/>'}).join('')+
+  Object.keys(N).map(function(k){return '<g transform="translate('+N[k][0]+','+N[k][1]+')">'+I[k]()+'<text class="lbl" y="'+LY[k]+'">'+LB[k]+'</text></g>'}).join('')+
+  '<g class="ppl">'+R.map(function(r,i){return '<circle r="4.5" fill="'+cols[i]+'"><animateMotion dur="'+(6+r.length*1.6).toFixed(1)+'s" begin="'+(i*1.3).toFixed(1)+'s" repeatCount="indefinite"><mpath href="#a4r'+i+'"/></animateMotion></circle>'}).join('')+'</g></svg>';
+ function build(){var w=document.querySelector('.ap-p[data-p="0"] .act');if(!w)return false;if(w.querySelector('.act4'))return true;
+  var a=document.createElement('div');a.className='act4';a.innerHTML=svg;w.insertBefore(a,w.querySelector('.act-t'));
   var kk=w.querySelector('.act-k');if(kk){if(!/[.!?]$/.test(kk.textContent.trim()))kk.textContent=kk.textContent.trim()+'.';w.style.setProperty('--a4cap',JSON.stringify(' '+T.cap))}
-  var bs={};['e','f'].forEach(function(v){var b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=v.toUpperCase();sw.appendChild(b);bs[v]=b;
-   b.addEventListener('click',function(ev){ev.stopPropagation();pick(v)})});
-  function pick(v){var h=document.documentElement;h.classList.remove('acv-a','acv-b','acv-c','acv-d','acv-e','acv-f');h.classList.add('acv-'+v);
-   [].forEach.call(sw.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.v===v)});try{localStorage.setItem('btr-act',v)}catch(x){}window.BTR_D1=14000}
-  /* keep E/F buttons in sync when another variant is chosen */
-  sw.addEventListener('click',function(ev){var b=ev.target.closest('button');if(b&&!/[ef]/.test(b.dataset.v)){bs.e.classList.remove('on');bs.f.classList.remove('on')}},true);
-  /* pause with the player, and when reduced motion is asked */
-  var svgs=a.querySelectorAll('svg'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setInterval(function(){var pp=document.querySelector('#ap-j .pn-pp'),hold=rm;document.documentElement.classList.toggle('a4-hold',!!hold);[].forEach.call(svgs,function(s){try{hold?s.pauseAnimations():s.unpauseAnimations()}catch(x){}})},400);
-  var v='e';try{v=(location.search.match(/[?&]act=([a-f])/)||[])[1]||localStorage.getItem('btr-act')||'e'}catch(x){}
-  if(v==='e'||v==='f')pick(v);return true}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){try{a.querySelector('svg').pauseAnimations()}catch(x){}}
+  try{localStorage.removeItem('btr-act')}catch(x){}return true}
  if(!build()){var k=0,t=setInterval(function(){if(build()||++k>100)clearInterval(t)},250)}
 })();
 </script>
 <style>
 /* 30 dec 17u38 (Glenn): every chapter the same build — one title, short sentences, the illustration under it. No capitals line: the starting-point sentence reads like the grey line of the other chapters */
 #ap-j .act-k:not(#z){text-transform:none;letter-spacing:normal;font:500 15.5px/1.5 Manrope,sans-serif;color:#9aa5b2;margin:10px 0 8px}
-html.acv-e #ap-j .act-k:not(#z)::after,html.acv-f #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
+html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
 .act4 .a4-cap{display:none}
 .act4 .a3-leg{margin-top:6px}
 #ap-j .acv-sw:not(#z){top:auto;bottom:100%;right:0;opacity:.55;transition:opacity .2s}#ap-j .acv-sw:not(#z):hover{opacity:1}

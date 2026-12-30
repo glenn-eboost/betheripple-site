@@ -8457,9 +8457,10 @@ html.vb-lock,html.vb-lock body{overflow:hidden!important}
 /* 16u32 (Glenn): the text scrolls like a normal page; only the photo stays put behind it */
 #prog-b{position:relative;color:#f5f5f7;text-align:center}
 /* 16u33: the whole screen stays in the light; the fade to dark sits below the screen and only shows when the photo scrolls away at the end */
-#prog-b .pb-bw{position:absolute;inset:0;z-index:0;pointer-events:none}
-#prog-b .pb-bg{position:sticky;top:0;height:130vh;height:130svh;background:linear-gradient(180deg,rgba(20,33,42,0) 76.9%,#14212a 100%),linear-gradient(120deg,rgba(110,36,92,.78),rgba(18,26,38,.86) 70%),url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
-html.pg-c #prog-b .pb-bg{background:linear-gradient(180deg,rgba(20,33,42,0) 76.9%,#14212a 100%),linear-gradient(120deg,rgba(219,90,82,.82),rgba(176,66,122,.80) 55%,rgba(40,26,44,.86)),url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
+/* 16u54 (Glenn): the photo never moves; at the end the dark section scrolls over it. The frame clips a fixed layer to this section */
+#prog-b .pb-bw{position:absolute;inset:0;z-index:0;pointer-events:none;clip-path:inset(0)}
+#prog-b .pb-bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(120deg,rgba(110,36,92,.78),rgba(18,26,38,.86) 70%),url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
+html.pg-c #prog-b .pb-bg{background:linear-gradient(120deg,rgba(219,90,82,.82),rgba(176,66,122,.80) 55%,rgba(40,26,44,.86)),url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
 #prog-b .pb-st{position:relative;z-index:2;padding:0 6vw clamp(150px,30vh,320px)}
 #prog-b .pb-c1{min-height:84vh;min-height:84svh;display:flex;align-items:center;justify-content:center;padding-top:var(--nav,56px);box-sizing:border-box}
 #prog-b .vab{position:absolute;top:calc(var(--nav,56px) + 14px);right:clamp(16px,3vw,40px);z-index:8}

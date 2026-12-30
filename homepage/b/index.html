@@ -8677,7 +8677,7 @@ html.acv-c .a2-map{display:block}html.acv-c .a2-pr,html.acv-c .a2-dots{display:n
   a.innerHTML='<div class="a2-map">'+svg+'</div><div class="a2-pr"><span class="a2-chip"><i>1</i><span></span></span><span class="a2-n"></span></div><div class="a2-dots"></div><div class="a2-card"></div>';
   w.insertBefore(a,w.querySelector('.act-t'));
   var chip=a.querySelector('.a2-chip'),num=a.querySelector('.a2-n'),dots=a.querySelector('.a2-dots'),box=a.querySelector('.a2-card'),rts=a.querySelectorAll('.rt'),pi=0,si=-1,tm=0;
-  function paused(){var pp=document.querySelector('#ap-j .pn-pp');return pp&&pp.classList.contains('play')}
+  /* 17u44 (Glenn): pause only stops moving between slides; the animation inside keeps running */function paused(){return false}
   function showP(k){pi=k;si=-1;var pr=P[k];chip.classList.add('out');setTimeout(function(){chip.querySelector('i').textContent=k+1;chip.querySelector('span').textContent=pr.t;chip.classList.remove('out')},300);
    num.textContent=(NL?'startpunt ':'starting point ')+(k+1)+'/'+P.length;dots.style.setProperty('--c',pr.c);dots.innerHTML=pr.r.map(function(){return '<i></i>'}).join('');
    box.innerHTML=pr.r.map(function(id){return card(C[id])}).join('');
@@ -8811,7 +8811,7 @@ html.acv-d .ap-p[data-p="0"] .act-t{display:none}
    R[k].forEach(function(s,j){var pt=pa.getPointAtLength(len*F[j]),c=s.o?US:HR;
     t.insertAdjacentHTML('beforeend','<g class="tp" data-j="'+j+'" transform="translate('+(pt.x-11)+','+(pt.y-11)+')"><rect width="22" height="22" rx="6" fill="'+c+'"/><svg x="-1" y="-1" width="24" height="24" viewBox="0 0 24 24">'+ICN[s.ic]+'</svg></g>')})});
   var pi=0,si=-1,tm=0,raf=0;
-  function paused(){var pp=document.querySelector('#ap-j .pn-pp');return pp&&pp.classList.contains('play')}
+  /* 17u44 (Glenn): pause only stops moving between slides; the animation inside keeps running */function paused(){return false}
   function moveRun(k,f0,f1,ms){cancelAnimationFrame(raf);var pa=rts[k].querySelector('path'),len=pa.getTotalLength(),t0=performance.now();
    (function st(n){var q=Math.min(1,(n-t0)/ms),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,pt=pa.getPointAtLength(len*(f0+(f1-f0)*e));run.setAttribute('cx',pt.x);run.setAttribute('cy',pt.y);if(q<1)raf=requestAnimationFrame(st)})(t0)}
   function showP(k){pi=k;si=-1;[].forEach.call(rts,function(g,j){g.classList.toggle('on',j===k);[].forEach.call(g.querySelectorAll('.tp'),function(x){x.classList.remove('lit')})});
@@ -8912,7 +8912,7 @@ html.a4-hold .act4 .ln,html.a4-hold .act4 .orb,html.a4-hold .act4 .orb>g>g{anima
   sw.addEventListener('click',function(ev){var b=ev.target.closest('button');if(b&&!/[ef]/.test(b.dataset.v)){bs.e.classList.remove('on');bs.f.classList.remove('on')}},true);
   /* pause with the player, and when reduced motion is asked */
   var svgs=a.querySelectorAll('svg'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setInterval(function(){var pp=document.querySelector('#ap-j .pn-pp'),hold=rm||(pp&&pp.classList.contains('play'));document.documentElement.classList.toggle('a4-hold',!!hold);[].forEach.call(svgs,function(s){try{hold?s.pauseAnimations():s.unpauseAnimations()}catch(x){}})},400);
+  setInterval(function(){var pp=document.querySelector('#ap-j .pn-pp'),hold=rm;document.documentElement.classList.toggle('a4-hold',!!hold);[].forEach.call(svgs,function(s){try{hold?s.pauseAnimations():s.unpauseAnimations()}catch(x){}})},400);
   var v='e';try{v=(location.search.match(/[?&]act=([a-f])/)||[])[1]||localStorage.getItem('btr-act')||'e'}catch(x){}
   if(v==='e'||v==='f')pick(v);return true}
  if(!build()){var k=0,t=setInterval(function(){if(build()||++k>100)clearInterval(t)},250)}

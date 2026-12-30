@@ -2229,7 +2229,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
  /* 16u51 (Glenn): a refresh keeps your place; only a few stray pixels at the top are corrected. Away from the top the story ends at once (see the scroll handler) */
  /* 30 dec 17u19 (Glenn): a refresh keeps your place. The page grows while it builds, so the browser's own restore lands at the top: we remember the position ourselves and bring you back; the intro is skipped */
  var YK='btr-y:'+location.pathname,SAVED=0;
- try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='reload'&&!location.hash)SAVED=+sessionStorage.getItem(YK)||0}catch(e){}
+ try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='reload')SAVED=+sessionStorage.getItem(YK)||0/* 21u42: also after a menu click (the address then carries #section) */}catch(e){}
  if(SAVED<innerHeight*.4)SAVED=0;
  if(SAVED){try{history.scrollRestoration='manual'}catch(e){}var stopR=false,r0=performance.now();['wheel','touchstart','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(){stopR=true},{once:true,passive:true})});
   (function back(){if(stopR)return;if(Math.abs(scrollY-SAVED)>2)scrollTo(0,SAVED);if(performance.now()-r0<4000)requestAnimationFrame(back)})()}
@@ -3429,7 +3429,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
         for(var k=0;k<8;k++){var a=k*Math.PI/4;h+=P(170+Math.cos(a)*58-7,215+Math.sin(a)*46-9,'rp','--t:'+(1+k*.18).toFixed(2)+'s')}h+=P(163,206,'gr c','');
         h+=D('sgauge w','left:330px;top:160px','<b class="ap-roi">1,5×</b>')+D('stx2','left:420px;top:176px',s.rw2)+D('shr','left:420px;top:206px;--t:3s',s.hr)+D('scap','left:330px;top:262px;width:260px',s.cw)}
       return '<div class="st">'+h+'</div>'}
-    var jn='<div class="ap-j" id="ap-j"><div class="ap-js"><div class="ap-jhead"><div class="ap-k">'+T.j.k+'</div><h2 class="ap-h2">'+(window.BTR_B?(NL?'De ervaring.':'The experience.'):T.j.h)+'</h2></div><div class="ap-jv"><svg class="ap-path" id="ap-path" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet"><g id="ap-pg"></g></svg></div><div class="ap-panels">'+(window.BTR_B?'<article class="ap-p ap-ov" data-p="ov"><h3 class="ap-ovh">'+(NL?'Een hyperpersoonlijke reis <span>richting een nicotinevrije toekomst.</span>':'A hyper-personal journey <span>towards a nicotine-free future.</span>')+'</h3></article>':'');
+    var jn='<div class="ap-j" id="ap-j"><div class="ap-js"><div class="ap-jhead"><div class="ap-k">'+T.j.k+'</div><h2 class="ap-h2">'+(window.BTR_B?(NL?'De ervaring.':'The experience.'):T.j.h)+'</h2></div><div class="ap-jv"><svg class="ap-path" id="ap-path" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet"><g id="ap-pg"></g></svg></div><div class="ap-panels">'+(window.BTR_B?'<article class="ap-p ap-ov" data-p="ov"><h3 class="ap-ovh">'+(NL?'Een persoonlijke reis <span>richting een nicotinevrije toekomst.</span>':'A personal journey <span>towards a nicotine-free future.</span>')+'</h3></article>':'');
     T.j.ph.forEach(function(p,i){
       var vis=p.ripple?'<div class="ap-rip" aria-hidden="true"><i></i><i></i><i></i><b></b>'+[0,1,2,3,4,5,6,7].map(function(k){return '<em style="--a:'+(k*45)+'deg;--d:'+(1+k*.15).toFixed(2)+'s"></em>'}).join('')+'</div>':(p.img?'<img class="ap-pic'+(p.wide?' w':'')+'" src="'+p.img+'" alt="" loading="lazy">':'');
       jn+='<article class="ap-p" data-p="'+i+'" style="--c:'+C[[0,2,3,5,7][i]]+'"><div class="ap-pn"><span>'+(i+1)+'</span>'+p.n+'</div><p class="ap-ps">'+p.s+'</p>'+(p.extra?'<p class="ap-px">'+p.extra+'</p>':'')+'<div class="ap-pb">'+vis+'<ul class="ap-chips">'+p.chips.map(function(c,k){return '<li style="--d:'+(.25+k*.12).toFixed(2)+'s">'+c+'</li>'}).join('')+'</ul></div></article>'});
@@ -8471,6 +8471,15 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 /* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
 .pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
 </style>
+<style>
+/* 30 dec 17u54 (Glenn): in the step rows with a sliding highlight, the general hover ring did not line up with the pill. There the hover is a colour change only */
+@media (hover:hover){main .grp .gl:hover:not(#z){box-shadow:none!important;filter:none!important;color:#f5f5f7!important}}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
 <!--/TYP-->
 <style>
 /* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
@@ -8793,6 +8802,12 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
 /* 30 dec 21u40 (Glenn): Inspiratie — the main sentence */
 (function(){var NL=/^nl/.test(document.documentElement.lang),TX=NL?'Ze worden een bron van inspiratie voor wat mogelijk is. Voor collega’s, partners en vrienden.':'They become a source of inspiration for what is possible. For colleagues, partners and friends.';
  function set(){var p=document.querySelector('#ap-j .ap-p[data-p="4"] .ap-ps');if(!p||!p.textContent)return false;p.textContent=TX;return true}
+ if(!set()){var k=0,t=setInterval(function(){if(set()||++k>120)clearInterval(t)},250)}})();
+</script>
+<script>
+/* 30 dec 21u41 (Glenn): Inspiratie — three new lines */
+(function(){var NL=/^nl/.test(document.documentElement.lang),CH=NL?['“Het is mogelijk.”','“Het is draaglijk.”','“Vergeet roken. Het gaat over vrijheid.”']:['“It is possible.”','“It is bearable.”','“Forget smoking. This is about freedom.”'];
+ function set(){var p=document.querySelector('#ap-j .ap-p[data-p="4"]');if(!p)return false;var li=p.querySelectorAll('.ap-chips li');if(!li.length)return false;[].forEach.call(li,function(l,i){if(CH[i])l.textContent=CH[i]});return true}
  if(!set()){var k=0,t=setInterval(function(){if(set()||++k>120)clearInterval(t)},250)}})();
 </script>
 </body>

@@ -8448,9 +8448,10 @@ html.vb-lock,html.vb-lock body{overflow:hidden!important}
 /* 16u32 (Glenn): the text scrolls like a normal page; only the photo stays put behind it */
 #prog-b{position:relative;color:#f5f5f7;text-align:center}
 /* 16u33: the whole screen stays in the light; the fade to dark sits below the screen and only shows when the photo scrolls away at the end */
-#prog-b .pb-bg{position:sticky;top:0;height:130vh;height:130svh;margin-bottom:-130vh;margin-bottom:-130svh;z-index:0;background:linear-gradient(180deg,rgba(20,33,42,0) 76.9%,#14212a 100%),linear-gradient(120deg,rgba(110,36,92,.78),rgba(18,26,38,.86) 70%) top/100% 100vh no-repeat,url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
-html.pg-c #prog-b .pb-bg{background:linear-gradient(180deg,rgba(20,33,42,0) 76.9%,#14212a 100%),linear-gradient(120deg,rgba(219,90,82,.82),rgba(176,66,122,.80) 55%,rgba(40,26,44,.86)) top/100% 100vh no-repeat,url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
-#prog-b .pb-st{position:relative;z-index:2;padding:0 6vw clamp(280px,60vh,620px)}
+#prog-b .pb-bw{position:absolute;inset:0;z-index:0;pointer-events:none}
+#prog-b .pb-bg{position:sticky;top:0;height:130vh;height:130svh;background:linear-gradient(180deg,rgba(20,33,42,0) 76.9%,#14212a 100%),linear-gradient(120deg,rgba(110,36,92,.78),rgba(18,26,38,.86) 70%),url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
+html.pg-c #prog-b .pb-bg{background:linear-gradient(180deg,rgba(20,33,42,0) 76.9%,#14212a 100%),linear-gradient(120deg,rgba(219,90,82,.82),rgba(176,66,122,.80) 55%,rgba(40,26,44,.86)),url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
+#prog-b .pb-st{position:relative;z-index:2;padding:0 6vw clamp(150px,30vh,320px)}
 #prog-b .pb-c1{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding-top:var(--nav,56px);box-sizing:border-box}
 #prog-b .vab{position:absolute;top:calc(var(--nav,56px) + 14px);right:clamp(16px,3vw,40px);z-index:8}
 #prog-b h2{margin:0;font:700 clamp(34px,min(4.3vw,7.4vh),76px)/1.06 Outfit,sans-serif;letter-spacing:-.04em}
@@ -8496,7 +8497,7 @@ html.pg-c #prog-b .pb-k{color:#fff}html.pg-c #prog-b .pb-roi{border-color:rgba(2
   var a=document.querySelector('.topnav .links a[data-s="approach"]');if(a)a.setAttribute('href',x==='a'?'#brk-approach':'#prog-b')}
  function build(){var ap=document.getElementById('brk-approach');if(!ap||document.getElementById('prog-b'))return !!ap;
   var s=document.createElement('section');s.id='prog-b';s.setAttribute('aria-label',T.h.join(' '));
-  s.innerHTML='<div class="pb-bg" aria-hidden="true"></div><div class="pb-st"><div class="vab pgab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button><button type="button" data-v="d">D</button></div>'+
+  s.innerHTML='<div class="pb-bw" aria-hidden="true"><div class="pb-bg"></div></div><div class="pb-st"><div class="vab pgab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button><button type="button" data-v="d">D</button></div>'+
    '<div class="pb-c1"><h2 data-r><span>'+T.h[0]+'</span><span>'+T.h[1]+'</span><span class="c">'+T.h[2]+'</span></h2></div>'+
    '<div class="pb-f"><p class="pb-k" data-r>'+T.k+'</p><div class="pb-box">'+
    T.f.map(function(f,i){return (i?'<span class="pb-op" data-r aria-hidden="true">×</span>':'')+'<span class="pb-fx" data-r><span class="pb-ic">'+IC[i]+'</span><span>'+f+'</span></span>'}).join('')+

@@ -8637,8 +8637,8 @@ html.acv-e .ap-p[data-p="0"] .act-t{display:none}
 </style>
 <script>
 (function(){var H=document.documentElement,NL=/^nl/.test(H.lang),HR='#f2b84b',US='#55c7c7',CO='#f1714d';H.classList.add('acv-e');window.BTR_D1=14000;
- var T=NL?{mail:'Mail HR',aff:'Affiches',web:'Webpagina',form:'Formulier',tools:'Tools',em:'E-mails',ad:'Social ads',ins:'Inschrijving',cap:'En hen stap voor stap beïnvloeden om elke drempel te overwinnen. Tot ze zelf klaar zijn om zich in te schrijven.',zh:'HR',zu:'Be the ripple'}
-  :{mail:'HR email',aff:'Posters',web:'Web page',form:'Form',tools:'Tools',em:'Emails',ad:'Social ads',ins:'Sign-up',cap:'Nudging them step by step past every hurdle. Until they are ready to sign up themselves.',zh:'HR',zu:'Be the ripple'};
+ var T=NL?{mail:'Mail HR',aff:'Affiches',web:'Webpagina',form:'Formulier',tools:'Tools',em:'E-mails',ad:'Social ads',ins:'Inschrijving',ps:'Maximaal inspelen op ieders individuele startpunt.',sub:'Het begint met nieuwsgierigheid. Stap voor stap beïnvloeden we hen om elke drempel te overwinnen, tot ze zelf klaar zijn om zich in te schrijven.',zh:'HR',zu:'Be the ripple'}
+  :{mail:'HR email',aff:'Posters',web:'Web page',form:'Form',tools:'Tools',em:'Emails',ad:'Social ads',ins:'Sign-up',ps:'Meeting every person where they start.',sub:'It starts with curiosity. Step by step we nudge them past every hurdle, until they are ready to sign up themselves.',zh:'HR',zu:'Be the ripple'};
  function env(){return '<rect x="-22" y="-15" width="44" height="30" rx="5" fill="#f5f5f7"/><path d="M-22 -12l22 14 22-14" fill="none" stroke="'+US+'" stroke-width="2.2" stroke-linejoin="round"/>'}
  var I={
   mail:function(){return '<rect x="-27" y="-20" width="54" height="40" rx="7" fill="#f5f5f7"/><rect x="-27" y="-20" width="54" height="9" rx="7" fill="#e1e5ea"/><rect x="-27" y="-14" width="54" height="3" fill="#e1e5ea"/><circle cx="-21" cy="-15.5" r="1.6" fill="#c3c8cf"/><circle cx="-16" cy="-15.5" r="1.6" fill="#c3c8cf"/><rect x="-20" y="-5" width="10" height="10" rx="3" fill="'+HR+'"/><rect x="-6" y="-4" width="26" height="3.5" rx="1.7" fill="#1b232e"/><rect x="-6" y="2" width="20" height="3" rx="1.5" fill="#cfd5db"/><rect x="-20" y="10" width="40" height="3" rx="1.5" fill="#dfe3e8"/>'},
@@ -8673,7 +8673,8 @@ html.acv-e .ap-p[data-p="0"] .act-t{display:none}
   '<g class="ppl">'+R.map(function(r,i){return '<circle r="4.5" fill="'+cols[i]+'"><animateMotion dur="'+(6+r.length*1.6).toFixed(1)+'s" begin="'+(i*1.3).toFixed(1)+'s" repeatCount="indefinite"><mpath href="#a4r'+i+'"/></animateMotion></circle>'}).join('')+'</g></svg>';
  function build(){var w=document.querySelector('.ap-p[data-p="0"] .act');if(!w)return false;if(w.querySelector('.act4'))return true;
   var a=document.createElement('div');a.className='act4';a.innerHTML=svg;w.insertBefore(a,w.querySelector('.act-t'));
-  var kk=w.querySelector('.act-k');if(kk){if(!/[.!?]$/.test(kk.textContent.trim()))kk.textContent=kk.textContent.trim()+'.';w.style.setProperty('--a4cap',JSON.stringify(' '+T.cap))}
+  /* 17u51 (Glenn): the content spread over the two styles — the main sentence in white, the rest in the grey line */
+  var ps=w.closest('.ap-p').querySelector('.ap-ps');if(ps)ps.textContent=T.ps;var kk=w.querySelector('.act-k');if(kk)kk.textContent=T.sub;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){try{a.querySelector('svg').pauseAnimations()}catch(x){}}
   try{localStorage.removeItem('btr-act')}catch(x){}return true}
  if(!build()){var k=0,t=setInterval(function(){if(build()||++k>100)clearInterval(t)},250)}
@@ -8687,5 +8688,7 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
 .act4 .a3-leg{margin-top:6px}
 #ap-j .acv-sw:not(#z){top:auto;bottom:100%;right:0;opacity:.55;transition:opacity .2s}#ap-j .acv-sw:not(#z):hover{opacity:1}
 </style>
+<style>/* 17u51: the grey line sits as close under the main sentence as in the other chapters */
+#ap-j .ap-p[data-p="0"] .ap-pb:not(#z){margin-top:0}#ap-j .ap-p[data-p="0"] .act:not(#z){margin-top:0}#ap-j .ap-p[data-p="0"] .act-k:not(#z){margin-top:10px}</style>
 </body>
 </html>

@@ -3538,12 +3538,16 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
       out+='<defs><marker id="apLp" markerWidth="11" markerHeight="11" refX="7" refY="5.5" orient="auto"><path d="M0 0.5 L10 5.5 L0 10.5 L3 5.5 Z" fill="#AE3F74"/></marker></defs><g class="ap-loop"><path d="'+ld+'" fill="none" stroke="#AE3F74" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" marker-end="url(#apLp)"/><circle r="9" fill="#D65D75"><animateMotion id="apMot" dur="3s" begin="indefinite" fill="freeze" path="'+ld+'"/></circle></g>'})();
     pg.innerHTML=out;
     var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p:not(.ap-ov)'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
-    function zoomTo(i,ov){var svgEl=document.getElementById('ap-path');svgEl.classList.toggle('full',i===4||!!ov);svgEl.classList.toggle('nolp',!!ov);
+    function zoomTo(i,ov){var svgEl=document.getElementById('ap-path');svgEl.classList.toggle('full',i===4||!!ov);svgEl.classList.toggle('nolp',!!ov);svgEl.style.webkitMaskImage=svgEl.style.maskImage='';
       if(ov){pg.style.transform='translate(90px,6px) scale(.85)';return}
       if(i===4){pg.style.transform='translate(90px,6px) scale(.85)';var mo=document.getElementById('apMot');if(mo&&mo.beginElement)setTimeout(function(){try{mo.beginElement()}catch(e){}},700);return}
-      var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:(window.BTR_B?2.5:3.4);/* 30 dec 17u28 (Glenn, B): the zoomed step takes about the same room as the overview curve */
-      var tx=600-mx*s;if(window.BTR_B&&innerWidth>=760){/* 17u57 (Glenn): the zoomed step starts where the overview starts, so it never reaches further right */var mnA=Math.min.apply(0,nodes.map(function(n){return n.x}));tx=mnA*.85+90+70-ns[0].x*s}
-      pg.style.transform='translate('+(tx).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
+      var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4,tx=600-mx*s,ty=230-my*s;
+      /* 30 dec 18u08 (Glenn, B): the phase starts on the left edge of the title and fills the width of the overview; outside the phase only a short stretch of line shows, fading out. Best for reading, and room enough to the panel on the right */
+      if(window.BTR_B&&innerWidth>=760){var g=gs[i],h2=root.querySelector('.ap-jhead .ap-h2');if(g&&h2){var bb=g.getBBox(),r=svgEl.getBoundingClientRect(),k=Math.min(r.width/1200,r.height/460),ox=r.left+(r.width-1200*k)/2,rg=document.createRange();rg.selectNodeContents(h2);
+        var L=rg.getBoundingClientRect().left,mxA=Math.max.apply(0,nodes.map(function(n){return n.x})),R=ox+k*(mxA*.85+90);
+        if(bb.width>0&&R-L>100){s=(R-L)/(k*bb.width);tx=(L-ox)/k-s*bb.x;ty=230-(bb.y+bb.height/2)*s;
+          var a=L-r.left,b=R-r.left,m='linear-gradient(90deg,transparent '+(a-40).toFixed(0)+'px,#000 '+(a-4).toFixed(0)+'px,#000 '+(b+6).toFixed(0)+'px,transparent '+(b+70).toFixed(0)+'px)';svgEl.style.webkitMaskImage=svgEl.style.maskImage=m}}}
+      pg.style.transform='translate('+(tx).toFixed(1)+'px,'+(ty).toFixed(1)+'px) scale('+s+')'}
     var tk=null,trk=root.querySelectorAll('.us-trk span');
     function fitSt(){[].forEach.call(root.querySelectorAll('.us-st'),function(b){var st=b.querySelector('.st2'),w=b.clientWidth,h=b.clientHeight||200,sc=Math.min(w/440,h/200);st.style.transform='scale('+sc.toFixed(3)+')';st.style.left=((w-440*sc)/2).toFixed(0)+'px';st.style.top=Math.max(0,(h-200*sc)/2).toFixed(0)+'px'})}
     function ticks(i){clearTimeout(tk);var done=[];TICK.forEach(function(t,k){if(k<i)done=done.concat(t)});[].forEach.call(trk,function(sp){sp.classList.toggle('done',done.indexOf(+sp.dataset.c)>-1)});
@@ -8416,6 +8420,15 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 })();</script>
 <style>/* 16u35 (Glenn): the action button keeps white text in the white sheet */
 .sheet .btr-cta>span:not(#z){color:#fff!important}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<style>
+/* 30 dec 17u54 (Glenn): in the step rows with a sliding highlight, the general hover ring did not line up with the pill. There the hover is a colour change only */
+@media (hover:hover){main .grp .gl:hover:not(#z){box-shadow:none!important;filter:none!important;color:#f5f5f7!important}}
 </style>
 <!--/TYP-->
 <style>

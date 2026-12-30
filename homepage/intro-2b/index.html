@@ -8346,7 +8346,10 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
   function end(){clear();if(dk){dk.style.transition='opacity 1.4s ease';dk.style.opacity=0;lt.classList.remove('on')}ims.forEach(function(d){d.classList.remove('on')});lns.forEach(function(p){p.classList.remove('on');p.classList.add('out')});top.classList.add('is-end');top.classList.remove('is-run')}
   function run(){clear();top.classList.remove('is-end');lns.forEach(function(p){p.classList.remove('on','out')});if(dk){dk.style.transition='none';dk.style.opacity=1}pg.style.transition='none';pg.style.transform='scaleX(0)';void top.offsetWidth;
    pg.style.transition='transform '+(400+L.length*STEP+150)+'ms linear,opacity .4s';pg.style.transform='scaleX(1)';top.classList.add('is-run');
-   if(dk){lt.classList.remove('on');dk.style.transition='opacity '+((L.length-1)*STEP)+'ms cubic-bezier(.4,0,.7,1)';dk.style.opacity=X==='2c'?.45:.2}
+   if(dk){lt.classList.remove('on');
+    if(X==='2c'){/* 14u13 (Glenn): open up quickly so the hospital photo shows, then stay nearly the same */dk.style.transition='opacity 2600ms cubic-bezier(.3,0,.3,1)';dk.style.opacity=.58;
+     timers.push(setTimeout(function(){dk.style.transition='opacity '+((L.length-1)*STEP-2600)+'ms linear';dk.style.opacity=.48},2650))}
+    else{dk.style.transition='opacity '+((L.length-1)*STEP)+'ms cubic-bezier(.4,0,.7,1)';dk.style.opacity=.2}}
    lns.forEach(function(p,i){timers.push(setTimeout(function(){show(i)},400+i*STEP))});timers.push(setTimeout(end,400+L.length*STEP+150))}
   ctl.querySelector('.is-sk').addEventListener('click',end);ctl.querySelector('.is-rp').addEventListener('click',run);
   addEventListener('scroll',function(){if(top.classList.contains('is-run')&&scrollY>innerHeight*.4)end()},{passive:true});

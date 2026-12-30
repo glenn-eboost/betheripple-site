@@ -8251,6 +8251,8 @@ html[data-iv="2"] .is-lt.on{opacity:1;transform:scale(1)}
 html[data-iv="2"] .is-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,88vw);z-index:3;text-align:center;pointer-events:none}
 html[data-iv="2"] .is-c .is-bl{position:static;white-space:normal;margin:0 0 clamp(14px,2.4vh,24px);text-shadow:0 2px 18px rgba(0,0,0,.5)}
 html[data-iv="2"] #top.is-end .is-c .is-bl{opacity:0}
+/* 2b (Glenn, 13u42): without the mission line above the story */
+html[data-ivx="2b"] .is-c .is-bl{display:none}
 html[data-iv="2"] #top .is-c .is-st{position:static;display:grid}
 html[data-iv="2"] .is-c .is-ln{position:static;grid-area:1/1;align-self:start;max-width:none;text-shadow:0 2px 28px rgba(0,0,0,.45)}
 html[data-iv="2"] .is-ln b{color:#F1714D}html[data-iv="2"] .is-ln em{color:#55C7C7}
@@ -8286,7 +8288,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
 @media (max-width:760px){.is-ln{font-size:clamp(30px,8.6vw,40px)!important;max-width:92vw}.is-bl{white-space:normal;max-width:88vw}.is-ctl{bottom:16px}}
 @media (prefers-reduced-motion:reduce){.is-ln,.is-ln .w,#top .ph,.is-dk{transition:none!important}#top h1#mission span{animation:none!important;opacity:1!important}}
 </style>
-<script>(function(){var H=document.documentElement,NL=/^nl/.test(H.lang),V=H.dataset.iv||'1';
+<script>(function(){var H=document.documentElement,NL=/^nl/.test(H.lang),V=H.dataset.iv||'1',X=H.dataset.ivx||'';
  /* 30 dec 12u34 (Glenn): shorter and to the point, three beats from the Flanders text */
  var L=NL?['<em data-n="910000">910.000</em> Vlamingen roken of vapen.','Tot de helft sterft eraan. <b>14 jaar te vroeg.</b>','Er zijn maar <em>210</em> tabakologen. <em>Wij maken het schaalbaar.</em>']
   :['<em data-n="910000">910,000</em> people in Flanders smoke or vape.','Up to half will die from it. <b>14 years too early.</b>','There are only <em>210</em> tobacco specialists. <em>We make it scale.</em>'];
@@ -8294,7 +8296,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
   :['<em data-n="910000">910,000</em> people in Flanders smoke or vape.','Half will die from it. <b>14 years too early.</b>','There are only <em>210</em> tobacco specialists.','<em>We make it scale.</em>'];
  /* 30 dec 13u40 (Glenn): 'Samen' out of the line above the story */
  var BL=NL?'<span>Missie 2027:</span> 1.000 mensen bevrijden van nicotine.':'<span>Mission 2027:</span> freeing 1,000 people from nicotine.';
- var NAME={1:NL?'Variant 1 · subtiel':'Variant 1 · subtle',2:NL?'Variant 2 · cinematisch':'Variant 2 · cinematic',3:NL?'Variant 3 · beelden':'Variant 3 · pictures',4:NL?'Variant 4 · trailer':'Variant 4 · trailer'}[V];
+ var NAME={1:NL?'Variant 1 · subtiel':'Variant 1 · subtle',2:NL?'Variant 2 · cinematisch':'Variant 2 · cinematic',3:NL?'Variant 3 · beelden':'Variant 3 · pictures',4:NL?'Variant 4 · trailer':'Variant 4 · trailer'}[V];if(X==='2b')NAME=NL?'Variant 2b · cinematisch, donker slot':'Variant 2b · cinematic, dark ending';
  var L2=NL?['<b data-n="910000">910.000</b> Vlamingen roken of vapen.','Tot de helft van hen sterft eraan.<br><b>14 jaar te vroeg.</b>','En er zijn maar <b>210 gedreven tabakologen</b> om hen te helpen.','We hebben een <em>schaalbare oplossing</em> nodig.']
   :['<b data-n="910000">910,000</b> people in Flanders smoke or vape.','Up to half of them will die from it.<br><b>14 years too early.</b>','And there are only <b>210 dedicated tobacco specialists</b> to help them.','We need a <em>solution that scales</em>.'];
  if(V==='2')L=L2;
@@ -8327,9 +8329,10 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
    ['t','b'].forEach(function(k){var lb=document.createElement('div');lb.className='is-lb '+k;lb.setAttribute('aria-hidden','true');top.appendChild(lb)});
    lns[lns.length-1].classList.add('big')}
   if(V==='3'){var l1=top.querySelector('.l1');['/ch-square.webp','/ch-hospital.webp','/ch-specialist.webp'].forEach(function(src){var d=document.createElement('div');d.className='is-im';d.setAttribute('aria-hidden','true');d.style.backgroundImage='url('+src+')';top.insertBefore(d,l1);ims.push(d)})}
-  function count(em){var el=em.querySelector('.w')||em,n=+em.dataset.n,s=performance.now(),f=function(now){var k=Math.min(1,(now-s)/1600);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k).toLocaleString(NL?'nl-BE':'en-GB');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  /* 30 dec 13u43 (Glenn): the number counts up but the sentence must not move: equal-width digits and a box as wide as the final number */
+  function count(em){var el=em.querySelector('.w')||em,n=+em.dataset.n;el.style.display='inline-block';el.style.fontVariantNumeric='tabular-nums';el.style.textAlign='right';el.style.minWidth='';el.textContent=n.toLocaleString(NL?'nl-BE':'en-GB');el.style.minWidth=Math.ceil(el.getBoundingClientRect().width/(el.offsetWidth?el.getBoundingClientRect().width/el.offsetWidth:1))+'px';var s=performance.now(),f=function(now){var k=Math.min(1,(now-s)/1600);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k).toLocaleString(NL?'nl-BE':'en-GB');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
   function clear(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)}
-  function show(i){ims.forEach(function(d,j){d.classList.toggle('on',j===i);var vd=d.querySelector('video');if(vd){if(j===i){try{vd.currentTime=0;vd.play()}catch(e){}}else vd.pause()}});lns.forEach(function(p,j){p.classList.toggle('on',j===i);p.classList.toggle('out',j<i)});if(dk&&i===lns.length-1){dk.style.transition='opacity .9s ease';dk.style.opacity=.94;lt.classList.add('on')}var em=lns[i]&&lns[i].querySelector('[data-n]');if(em&&V!=='1')count(em)}
+  function show(i){ims.forEach(function(d,j){d.classList.toggle('on',j===i);var vd=d.querySelector('video');if(vd){if(j===i){try{vd.currentTime=0;vd.play()}catch(e){}}else vd.pause()}});lns.forEach(function(p,j){p.classList.toggle('on',j===i);p.classList.toggle('out',j<i)});if(dk&&i===lns.length-1){dk.style.transition='opacity .9s ease';dk.style.opacity=X==='2b'?1:.94;lt.classList.add('on')}var em=lns[i]&&lns[i].querySelector('[data-n]');if(em&&V!=='1')count(em)}
   function end(){clear();if(dk){dk.style.transition='opacity 1.4s ease';dk.style.opacity=0;lt.classList.remove('on')}ims.forEach(function(d){d.classList.remove('on')});lns.forEach(function(p){p.classList.remove('on');p.classList.add('out')});top.classList.add('is-end');top.classList.remove('is-run')}
   function run(){clear();top.classList.remove('is-end');lns.forEach(function(p){p.classList.remove('on','out')});if(dk){dk.style.transition='none';dk.style.opacity=1}pg.style.transition='none';pg.style.transform='scaleX(0)';void top.offsetWidth;
    pg.style.transition='transform '+(400+L.length*STEP+150)+'ms linear,opacity .4s';pg.style.transform='scaleX(1)';top.classList.add('is-run');

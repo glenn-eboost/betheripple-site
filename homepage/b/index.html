@@ -2227,7 +2227,15 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
  var STEP1=V==='2'?1000:0;
  /* a reload kept a few pixels of scroll: the opening always starts at the top */
  /* 16u51 (Glenn): a refresh keeps your place; only a few stray pixels at the top are corrected. Away from the top the story ends at once (see the scroll handler) */
- addEventListener('load',function(){setTimeout(function(){if(!location.hash&&scrollY>0&&scrollY<140)scrollTo(0,0)},60)});
+ /* 30 dec 17u19 (Glenn): a refresh keeps your place. The page grows while it builds, so the browser's own restore lands at the top: we remember the position ourselves and bring you back; the intro is skipped */
+ var YK='btr-y:'+location.pathname,SAVED=0;
+ try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='reload'&&!location.hash)SAVED=+sessionStorage.getItem(YK)||0}catch(e){}
+ if(SAVED<innerHeight*.4)SAVED=0;
+ if(SAVED){try{history.scrollRestoration='manual'}catch(e){}var stopR=false,r0=performance.now();['wheel','touchstart','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(){stopR=true},{once:true,passive:true})});
+  (function back(){if(stopR)return;if(Math.abs(scrollY-SAVED)>2)scrollTo(0,SAVED);if(performance.now()-r0<4000)requestAnimationFrame(back)})()}
+ var ysT=0;function saveY(){try{sessionStorage.setItem(YK,String(Math.round(scrollY)))}catch(e){}}
+ addEventListener('scroll',function(){if(SAVED&&!stopR&&performance.now()-r0<4000)return;clearTimeout(ysT);ysT=setTimeout(saveY,150)},{passive:true});addEventListener('pagehide',function(){if(!(SAVED&&!stopR&&performance.now()-r0<4000))saveY()});
+ addEventListener('load',function(){setTimeout(function(){if(!SAVED&&!location.hash&&scrollY>0&&scrollY<140)scrollTo(0,0)},60)});
  var praf=0,STEP=V==='2'?3500:V==='4'?2500:2900,timers=[],raf=0;
  /* 15u01 (Glenn): the last line, the need for a solution that scales, 25% shorter (about 0,8 s) */
  var ENDT=150+L.length*STEP-STEP1+150-(V==='2'?800:0);
@@ -2272,7 +2280,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
    /* 14u53 (Glenn): the 'ongelijke strijd' beat 0,5 s longer, the last line 0,5 s shorter; the total stays the same */lns.forEach(function(p,i){timers.push(setTimeout(function(){show(i)},150+i*STEP-(i?STEP1:0)+(V==='2'&&i===3?500:0)))});timers.push(setTimeout(end,ENDT))}
   ctl.querySelector('.is-sk').addEventListener('click',end);ctl.querySelector('.is-rp').addEventListener('click',run);
   addEventListener('scroll',function(){if(top.classList.contains('is-run')&&scrollY>innerHeight*.4)end()},{passive:true});
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||scrollY>innerHeight*.4){end()}else run();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||SAVED||scrollY>innerHeight*.4){end()}else run();
  return true}
  var t=0;if(!init())t=setInterval(init,60)})();</script>
 <!--/INTRO-->
@@ -3558,7 +3566,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
     function showB(k,force){var ov=root.querySelector('.ap-ov');ovDone=true;
       if(k===0){cur=-1;[].forEach.call(panels,function(p){p.classList.remove('on')});if(ov)ov.classList.add('on');[].forEach.call(gs,function(g){g.classList.remove('on','past')});zoomTo(0,true);return}
       if(ov)ov.classList.remove('on');show(k-1)}
-    if(window.BTR_B)player(J,6,showB,function(k){return k===0?7000:9000});else player(J,5,show,9000);
+    if(window.BTR_B)player(J,6,showB,function(k){return k===0?7000:(k===1&&window.BTR_D1?window.BTR_D1:9000)});else player(J,5,show,9000);
     var UJ=document.getElementById('us-j'),upan=root.querySelectorAll('.us-p'),ucur=-1;
     var uwt=null;function ushow(i,force){if(i===ucur&&!force)return;ucur=i;fitSt();ticks(i);clearTimeout(uwt);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i);p.classList.remove('w-in')});var P=upan[i];uwt=setTimeout(function(){var st=P.querySelector('.us-c.w .us-st');if(st)st.innerHTML=st.innerHTML;fitSt();P.classList.add('w-in')},4200)}
     addEventListener('resize',function(){fitSt();var c=cur;cur=-1;show(Math.max(0,c))});setTimeout(fitSt,300);
@@ -8429,6 +8437,16 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 .pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
 </style>
 <!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<!--/TYP-->
 <!--VB-->
 <style>/* Variant B (Glenn, 30 dec 11u25): the addiction story no longer sits in the scroll; it opens on demand in a panel that slides up */
 html.pv-b #gap-wyx{display:none!important}
@@ -8540,20 +8558,18 @@ html.pg-c #prog-b .pb-k{color:#fff}html.pg-c #prog-b .pb-roi{border-color:rgba(2
   :{h:['The programme.','Designed to scale.','Focused on maximum impact.'],k:'After 3 years of R&amp;D, we bring our unique DNA to life.',f:['Individual <br>psychology','Shared <br>experience','Innovative <br>technology'],r:'Maximum impact.',r2:'Measurable results.',g:'ROI guarantee',gd:'Backed by an ROI guarantee',gt:'Backed by our',sc:'Grounded in science and data.'};
  var SH='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  /* one person, a group, technology */var IC=['<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-3.9 3.1-6.2 7-6.2s7 2.3 7 6.2"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3"/><circle cx="5.2" cy="10" r="2.2"/><circle cx="18.8" cy="10" r="2.2"/><path d="M6.8 20c0-3.2 2.3-5.2 5.2-5.2s5.2 2 5.2 5.2M1.8 19c0-2.3 1.4-3.8 3.4-3.8M22.2 19c0-2.3-1.4-3.8-3.4-3.8"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg>'];
- var v='b';try{v=new URLSearchParams(location.search).get('pg')||localStorage.getItem('btr-pg')||'b'}catch(e){}
- function setV(x){if(!/^[abcde]$/.test(x))x='b';v=x;H.classList.toggle('pg-a',x==='a');H.classList.toggle('pg-c',/[cde]/.test(x));H.classList.toggle('pg-d',/[de]/.test(x));H.classList.toggle('pg-e',x==='e');try{localStorage.setItem('btr-pg',x)}catch(e){}[].forEach.call(document.querySelectorAll('.pgab button'),function(b){b.classList.toggle('on',b.dataset.v===x)});
+ /* 30 dec 17u18 (Glenn): variant E chosen; the other variants and the switch are gone */ var v='e';try{localStorage.removeItem('btr-pg')}catch(e){}
+ function setV(x){if(!/^[abcde]$/.test(x))x='b';v=x;H.classList.toggle('pg-a',x==='a');H.classList.toggle('pg-c',/[cde]/.test(x));H.classList.toggle('pg-d',/[de]/.test(x));H.classList.toggle('pg-e',x==='e');[].forEach.call(document.querySelectorAll('.pgab button'),function(b){b.classList.toggle('on',b.dataset.v===x)});
   var a=document.querySelector('.topnav .links a[data-s="approach"]');if(a)a.setAttribute('href',x==='a'?'#brk-approach':'#prog-b')}
  function build(){var ap=document.getElementById('brk-approach');if(!ap||document.getElementById('prog-b'))return !!ap;
   var s=document.createElement('section');s.id='prog-b';s.setAttribute('aria-label',T.h.join(' '));
-  s.innerHTML='<div class="pb-bw" aria-hidden="true"><div class="pb-bg"></div></div><div class="pb-st"><div class="vab pgab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button><button type="button" data-v="d">D</button><button type="button" data-v="e">E</button></div>'+
+  s.innerHTML='<div class="pb-bw" aria-hidden="true"><div class="pb-bg"></div></div><div class="pb-st">'+
    '<div class="pb-c1"><h2 data-r><span>'+T.h[0]+'</span><span>'+T.h[1]+'</span><span class="c">'+T.h[2]+'</span></h2></div>'+
    '<div class="pb-f"><p class="pb-k" data-r>'+T.k+'</p><div class="pb-box">'+
    T.f.map(function(f,i){return (i?'<span class="pb-op" data-r aria-hidden="true">×</span>':'')+'<span class="pb-fx" data-r><span class="pb-ic">'+IC[i]+'</span><span>'+f+'</span></span>'}).join('')+
    '<span class="pb-op" data-r aria-hidden="true">=</span><span class="pb-rc" data-r><span class="pb-res">'+T.r+'<br>'+T.r2+'</span><button type="button" class="pb-g roi infobtn" data-k="roi" aria-haspopup="dialog">'+SH+T.gd+'</button></span></div>'+
    '<p class="pb-sci" data-r>'+T.sc+'</p><div class="pb-gr" data-r><span class="pb-gt">'+T.gt+'</span><button type="button" class="pb-roi roi infobtn" data-k="roi" aria-haspopup="dialog">'+SH+T.g+'</button></div></div></div>';
   ap.parentNode.insertBefore(s,ap);
-  var sw=document.createElement('div');sw.className='vab pgab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Variant');sw.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button><button type="button" data-v="d">D</button><button type="button" data-v="e">E</button>';ap.appendChild(sw);
-  [].forEach.call(document.querySelectorAll('.pgab button'),function(b){b.addEventListener('click',function(){setV(b.dataset.v)})});
   /* each part fades in once when it scrolls into view; the scrolling itself stays the browser's */
   var RS=[].slice.call(s.querySelectorAll('[data-r]'));
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))RS.forEach(function(e){e.classList.add('on')});
@@ -8592,5 +8608,78 @@ addEventListener('load',f);addEventListener('resize',f);setTimeout(f,1500)})();
 .act-jr i.ps{background:#55c7c7}
 .act-jr i.cu{background:#55c7c7;transform:scale(1.45);box-shadow:0 0 0 2px #1b232e,0 0 0 6px rgba(85,199,199,.22)}
 </style>
+<style>
+/* 30 dec 17u17 (Glenn): variants of part 1 (Activatie). A = one shared path · B = profiles one after the other · C = three routes on a small map */
+.acv-sw{position:absolute;right:0;top:-34px;display:flex;gap:4px;padding:3px;border-radius:99px;background:rgba(245,245,247,.06);z-index:3}
+.acv-sw button{border:0;background:none;color:#8a95a3;font:700 11px Manrope,sans-serif;width:24px;height:22px;border-radius:99px;cursor:pointer}
+.acv-sw button.on{background:rgba(245,245,247,.16);color:#f5f5f7}
+html.acv-b .act-jr,html.acv-b .act-f,html.acv-c .act-jr,html.acv-c .act-f{display:none!important}
+.act2{display:none}html.acv-b .act2,html.acv-c .act2{display:block}
+.a2-pr{display:flex;align-items:center;gap:10px;margin:2px 0 14px;min-height:30px}
+.a2-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px 0 6px;border-radius:99px;background:rgba(85,199,199,.12);color:#e7ebef;font:700 13px Manrope,sans-serif;transition:opacity .35s ease,transform .35s ease}
+.a2-chip i{width:20px;height:20px;border-radius:50%;background:#55c7c7;color:#14212a;display:flex;align-items:center;justify-content:center;font:800 10px/1 Outfit,sans-serif;font-style:normal}
+.a2-chip.out{opacity:0;transform:translateY(-6px)}
+.a2-n{font:600 12px Manrope,sans-serif;color:#6f7b88}
+.a2-dots{position:relative;display:flex;justify-content:space-between;max-width:220px;margin:0 0 16px}
+.a2-dots::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:rgba(245,245,247,.12)}
+.a2-dots i{position:relative;width:9px;height:9px;border-radius:50%;background:#2a3440;box-shadow:0 0 0 2px #1b232e;transition:background .4s,transform .4s}
+.a2-dots i.ps{background:var(--c,#55c7c7)}.a2-dots i.cu{background:var(--c,#55c7c7);transform:scale(1.45)}
+.a2-card{position:relative;min-height:84px}
+.a2-card .act-c{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .6s ease}
+.a2-card .act-c.on{opacity:1;transform:none}.a2-card .act-c.gone{opacity:0;transform:translateY(-14px)}
+/* C: three routes, one per starting point; the active one is lit */
+.a2-map{display:none;margin:0 0 18px}
+html.acv-c .a2-map{display:block}html.acv-c .a2-pr,html.acv-c .a2-dots{display:none}
+.a2-map svg{width:100%;max-width:440px;height:auto;overflow:visible}
+.a2-map .rt{opacity:.28;transition:opacity .5s ease;cursor:pointer}.a2-map .rt.on{opacity:1}
+.a2-map .rt path{fill:none;stroke-width:3;stroke-linecap:round}
+.a2-map .rt circle{stroke:#1b232e;stroke-width:2.5;transition:r .35s ease}
+.a2-map .rt circle.lit{r:7}
+.a2-map .rt text{font:700 12.5px Manrope,sans-serif}
+.a2-map .hub{fill:#f5f5f7}.a2-map .hubt{font:600 11px Manrope,sans-serif;fill:#8a95a3}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var IC={mail:'<path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/>',poster:'<path d="M5 3h14v18H5z"/><path d="M8 7h8M8 11h8M8 15h5"/>',calc:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',lung:'<path d="M12 4v8M12 12c-2 0-3 1-3 3v3c0 1.5-1.5 2-3 2s-3-1-3-3c0-5 2-9 5-9 2 0 4 2 4 4ZM12 12c2 0 3 1 3 3v3c0 1.5 1.5 2 3 2s3-1 3-3c0-5-2-9-5-9-2 0-4 2-4 4Z"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',social:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M17 8h4M19 6v4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
+ var C=NL?{hr:['mail','3 mails vanuit HR','Nieuwsgierigheid','“Wat zou stoppen jou opleveren?”'],web:['calc','Persoonlijke webpagina','Nieuwsgierigheid','Zoveel gaf je al uit aan nicotine. En zoveel nog, als je niets verandert.'],aff:['poster','Affiche in de gang','Nieuwsgierigheid','“Scan en ontdek wat het jou kost.”'],sim:['lung','Simulatie','Angst overwinnen','Zo herstellen je longen, week na week.'],btr:['book','Email vanuit Be the Ripple','Angst overwinnen','“Bang voor ontwenning? Zo werkt het echt.”'],soc:['social','Post op social media','Geloof in succes','“Een jaar rookvrij. Ik had het nooit gedacht.”'],inv:['cal','Uitnodiging','Engagement','“Klaar? Kies zelf je moment.”']}
+  :{hr:['mail','3 emails from HR','Curiosity','“What would quitting give you?”'],web:['calc','Personal web page','Curiosity','This is what you spent on nicotine so far. And what is still to come, if nothing changes.'],aff:['poster','Poster in the hallway','Curiosity','“Scan and see what it costs you.”'],sim:['lung','Simulation','Overcoming fear','How your lungs recover, week by week.'],btr:['book','Email from Be the Ripple','Overcoming fear','“Afraid of withdrawal? This is how it really works.”'],soc:['social','Post on social media','Belief in success','“One year smoke-free. I never thought I could.”'],inv:['cal','Invitation','Engagement','“Ready? Choose your own moment.”']};
+ /* illustrative starting points: each one gets its own route through the same touchpoints */
+ var P=NL?[{t:'Weinig motivatie',c:'#55c7c7',r:['hr','web','aff','inv']},{t:'Faalangst',c:'#c5e04a',r:['hr','btr','sim','inv']},{t:'Al vaak geprobeerd',c:'#f1714d',r:['hr','web','soc','inv']}]
+  :[{t:'Low motivation',c:'#55c7c7',r:['hr','web','aff','inv']},{t:'Fear of failing',c:'#c5e04a',r:['hr','btr','sim','inv']},{t:'Tried many times',c:'#f1714d',r:['hr','web','soc','inv']}];
+ var STEP=1900,V='b';try{V=localStorage.getItem('btr-act')||'b'}catch(e){}var q=(location.search.match(/[?&]act=([abc])/)||[])[1];if(q)V=q;
+ function card(c){return '<div class="act-c"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[c[0]]+'</svg></i><small>'+c[1]+'<em>'+c[2]+'</em></small><b>'+c[3]+'</b></div>'}
+ function setV(v){V=v;var h=document.documentElement;h.classList.remove('acv-a','acv-b','acv-c');h.classList.add('acv-'+v);try{localStorage.setItem('btr-act',v)}catch(e){}
+  window.BTR_D1=v==='a'?16000:900+P.length*(P[0].r.length*STEP+500)+800;
+  [].forEach.call(document.querySelectorAll('.acv-sw button'),function(b){b.classList.toggle('on',b.dataset.v===v)});if(window.__a2s)window.__a2s()}
+ function build(){var w=document.querySelector('.ap-p[data-p="0"] .act');if(!w)return false;if(w.querySelector('.act2'))return true;
+  var p=w.closest('.ap-p');w.style.position='relative';
+  var sw=document.createElement('div');sw.className='acv-sw';sw.innerHTML=['a','b','c'].map(function(v){return '<button type="button" data-v="'+v+'">'+v.toUpperCase()+'</button>'}).join('');w.appendChild(sw);
+  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(b){setV(b.dataset.v)}});
+  /* the map: three routes leave from one start and meet at the invitation */
+  var X=[24,150,290,416],Y=[30,78,126],svg='<svg viewBox="0 0 440 150" aria-hidden="true">';
+  P.forEach(function(pr,k){var y=Y[k],d='M'+X[0]+' 78 C 80 78 90 '+y+' '+X[1]+' '+y+' L '+X[2]+' '+y+' C 350 '+y+' 360 78 '+X[3]+' 78';
+   svg+='<g class="rt" data-k="'+k+'"><path d="'+d+'" stroke="'+pr.c+'"/>'+[1,2].map(function(s){return '<circle cx="'+X[s]+'" cy="'+y+'" r="5" fill="'+pr.c+'" data-s="'+s+'"/>'}).join('')+'<text x="'+(X[1]+14)+'" y="'+(y-10)+'" fill="'+pr.c+'">'+pr.t+'</text></g>'});
+  svg+='<circle class="hub" cx="'+X[0]+'" cy="78" r="7"/><circle class="hub" cx="'+X[3]+'" cy="78" r="7"/><text class="hubt" x="'+X[0]+'" y="106" text-anchor="middle">HR</text><text class="hubt" x="'+X[3]+'" y="106" text-anchor="middle">'+(NL?'Uitnodiging':'Invitation')+'</text></svg>';
+  var a=document.createElement('div');a.className='act2';
+  a.innerHTML='<div class="a2-map">'+svg+'</div><div class="a2-pr"><span class="a2-chip"><i>1</i><span></span></span><span class="a2-n"></span></div><div class="a2-dots"></div><div class="a2-card"></div>';
+  w.insertBefore(a,w.querySelector('.act-t'));
+  var chip=a.querySelector('.a2-chip'),num=a.querySelector('.a2-n'),dots=a.querySelector('.a2-dots'),box=a.querySelector('.a2-card'),rts=a.querySelectorAll('.rt'),pi=0,si=-1,tm=0;
+  function paused(){var pp=document.querySelector('#ap-j .pn-pp');return pp&&pp.classList.contains('play')}
+  function showP(k){pi=k;si=-1;var pr=P[k];chip.classList.add('out');setTimeout(function(){chip.querySelector('i').textContent=k+1;chip.querySelector('span').textContent=pr.t;chip.classList.remove('out')},300);
+   num.textContent=(NL?'startpunt ':'starting point ')+(k+1)+'/'+P.length;dots.style.setProperty('--c',pr.c);dots.innerHTML=pr.r.map(function(){return '<i></i>'}).join('');
+   box.innerHTML=pr.r.map(function(id){return card(C[id])}).join('');
+   [].forEach.call(rts,function(g,j){g.classList.toggle('on',j===k);[].forEach.call(g.querySelectorAll('circle'),function(c){c.classList.remove('lit')})})}
+  function showS(s){si=s;var cs=box.querySelectorAll('.act-c'),ds=dots.querySelectorAll('i');[].forEach.call(cs,function(c,j){c.classList.toggle('on',j===s);c.classList.toggle('gone',j<s)});[].forEach.call(ds,function(d,j){d.className=j<s?'ps':(j===s?'cu':'')});
+   var g=rts[pi];if(g)[].forEach.call(g.querySelectorAll('circle'),function(c){c.classList.toggle('lit',+c.dataset.s===s)})}
+  function tick(){tm=0;if(!p.classList.contains('on')||V==='a')return;if(paused()){tm=setTimeout(tick,300);return}
+   if(si<P[pi].r.length-1){showS(si+1);tm=setTimeout(tick,STEP)}else if(pi<P.length-1){showP(pi+1);tm=setTimeout(tick,500)}}
+  function start(){clearTimeout(tm);showP(0);tm=setTimeout(tick,900)}
+  window.__a2s=function(){if(p.classList.contains('on'))start()};
+  [].forEach.call(rts,function(g,j){g.addEventListener('click',function(){clearTimeout(tm);showP(j);tm=setTimeout(tick,300)})});
+  new MutationObserver(function(){if(p.classList.contains('on')){if(!tm)start()}else{clearTimeout(tm);tm=0}}).observe(p,{attributes:true,attributeFilter:['class']});
+  setV(V);if(p.classList.contains('on'))start();return true}
+ if(!build()){var k=0,t=setInterval(function(){if(build()||++k>60)clearInterval(t)},250)}
+})();
+</script>
 </body>
 </html>

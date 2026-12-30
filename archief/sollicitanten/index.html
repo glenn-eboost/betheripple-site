@@ -3389,7 +3389,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     function showB(k,force){var ov=root.querySelector('.ap-ov');ovDone=true;
       if(k===0){cur=-1;[].forEach.call(panels,function(p){p.classList.remove('on')});if(ov)ov.classList.add('on');[].forEach.call(gs,function(g){g.classList.remove('on','past')});zoomTo(0,true);return}
       if(ov)ov.classList.remove('on');show(k-1)}
-    if(window.BTR_B)player(J,6,showB,function(k){return k===0?7000:9000});else player(J,5,show,9000);
+    if(window.BTR_B)player(J,6,showB,function(k){return k===0?7000:(k===1&&window.BTR_D1?window.BTR_D1:9000)});else player(J,5,show,9000);
     var UJ=document.getElementById('us-j'),upan=root.querySelectorAll('.us-p'),ucur=-1;
     var uwt=null;function ushow(i,force){if(i===ucur&&!force)return;ucur=i;fitSt();ticks(i);clearTimeout(uwt);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i);p.classList.remove('w-in')});var P=upan[i];uwt=setTimeout(function(){var st=P.querySelector('.us-c.w .us-st');if(st)st.innerHTML=st.innerHTML;fitSt();P.classList.add('w-in')},4200)}
     addEventListener('resize',function(){fitSt();var c=cur;cur=-1;show(Math.max(0,c))});setTimeout(fitSt,300);
@@ -8238,6 +8238,16 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 })();</script>
 <style>/* 16u35 (Glenn): the action button keeps white text in the white sheet */
 .sheet .btr-cta>span:not(#z){color:#fff!important}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
 </style>
 <!--/TYP-->
 <style>

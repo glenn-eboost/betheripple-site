@@ -2226,7 +2226,15 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
  var STEP1=V==='2'?1000:0;
  /* a reload kept a few pixels of scroll: the opening always starts at the top */
  /* 16u51 (Glenn): a refresh keeps your place; only a few stray pixels at the top are corrected. Away from the top the story ends at once (see the scroll handler) */
- addEventListener('load',function(){setTimeout(function(){if(!location.hash&&scrollY>0&&scrollY<140)scrollTo(0,0)},60)});
+ /* 30 dec 17u19 (Glenn): a refresh keeps your place. The page grows while it builds, so the browser's own restore lands at the top: we remember the position ourselves and bring you back; the intro is skipped */
+ var YK='btr-y:'+location.pathname,SAVED=0;
+ try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='reload'&&!location.hash)SAVED=+sessionStorage.getItem(YK)||0}catch(e){}
+ if(SAVED<innerHeight*.4)SAVED=0;
+ if(SAVED){try{history.scrollRestoration='manual'}catch(e){}var stopR=false,r0=performance.now();['wheel','touchstart','keydown','mousedown'].forEach(function(ev){addEventListener(ev,function(){stopR=true},{once:true,passive:true})});
+  (function back(){if(stopR)return;if(Math.abs(scrollY-SAVED)>2)scrollTo(0,SAVED);if(performance.now()-r0<4000)requestAnimationFrame(back)})()}
+ var ysT=0;function saveY(){try{sessionStorage.setItem(YK,String(Math.round(scrollY)))}catch(e){}}
+ addEventListener('scroll',function(){if(SAVED&&!stopR&&performance.now()-r0<4000)return;clearTimeout(ysT);ysT=setTimeout(saveY,150)},{passive:true});addEventListener('pagehide',function(){if(!(SAVED&&!stopR&&performance.now()-r0<4000))saveY()});
+ addEventListener('load',function(){setTimeout(function(){if(!SAVED&&!location.hash&&scrollY>0&&scrollY<140)scrollTo(0,0)},60)});
  var praf=0,STEP=V==='2'?3500:V==='4'?2500:2900,timers=[],raf=0;
  /* 15u01 (Glenn): the last line, the need for a solution that scales, 25% shorter (about 0,8 s) */
  var ENDT=150+L.length*STEP-STEP1+150-(V==='2'?800:0);
@@ -2271,7 +2279,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
    /* 14u53 (Glenn): the 'ongelijke strijd' beat 0,5 s longer, the last line 0,5 s shorter; the total stays the same */lns.forEach(function(p,i){timers.push(setTimeout(function(){show(i)},150+i*STEP-(i?STEP1:0)+(V==='2'&&i===3?500:0)))});timers.push(setTimeout(end,ENDT))}
   ctl.querySelector('.is-sk').addEventListener('click',end);ctl.querySelector('.is-rp').addEventListener('click',run);
   addEventListener('scroll',function(){if(top.classList.contains('is-run')&&scrollY>innerHeight*.4)end()},{passive:true});
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||scrollY>innerHeight*.4){end()}else run();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||SAVED||scrollY>innerHeight*.4){end()}else run();
  return true}
  var t=0;if(!init())t=setInterval(init,60)})();</script>
 <!--/INTRO-->
@@ -3557,7 +3565,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
     function showB(k,force){var ov=root.querySelector('.ap-ov');ovDone=true;
       if(k===0){cur=-1;[].forEach.call(panels,function(p){p.classList.remove('on')});if(ov)ov.classList.add('on');[].forEach.call(gs,function(g){g.classList.remove('on','past')});zoomTo(0,true);return}
       if(ov)ov.classList.remove('on');show(k-1)}
-    if(window.BTR_B)player(J,6,showB,function(k){return k===0?7000:9000});else player(J,5,show,9000);
+    if(window.BTR_B)player(J,6,showB,function(k){return k===0?7000:(k===1&&window.BTR_D1?window.BTR_D1:9000)});else player(J,5,show,9000);
     var UJ=document.getElementById('us-j'),upan=root.querySelectorAll('.us-p'),ucur=-1;
     var uwt=null;function ushow(i,force){if(i===ucur&&!force)return;ucur=i;fitSt();ticks(i);clearTimeout(uwt);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i);p.classList.remove('w-in')});var P=upan[i];uwt=setTimeout(function(){var st=P.querySelector('.us-c.w .us-st');if(st)st.innerHTML=st.innerHTML;fitSt();P.classList.add('w-in')},4200)}
     addEventListener('resize',function(){fitSt();var c=cur;cur=-1;show(Math.max(0,c))});setTimeout(fitSt,300);
@@ -8406,6 +8414,16 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 })();</script>
 <style>/* 16u35 (Glenn): the action button keeps white text in the white sheet */
 .sheet .btr-cta>span:not(#z){color:#fff!important}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
 </style>
 <!--/TYP-->
 <style>

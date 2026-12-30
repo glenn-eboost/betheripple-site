@@ -8774,5 +8774,20 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
 @media (max-width:760px){#ap-j .ap-p[data-p="2"] .ap-pic:not(#z){height:clamp(170px,calc(100svh - 560px),300px)}}
 </style>
 <script>(function(){function set(){var i=document.querySelector('#ap-j .ap-p[data-p="2"] .ap-pic');if(!i)return false;i.src='/hero-820.webp';i.srcset='/hero-820.webp 1971w, /hero.webp 2752w';i.sizes='(max-width:760px) 92vw, 620px';return true}if(!set()){var k=0,t=setInterval(function(){if(set()||++k>100)clearInterval(t)},250)}})();</script>
+<style>
+/* 30 dec 21u38 (Glenn): 3 jaar ondersteuning — the quotes become features, each with its own icon */
+#ap-j .ap-chips.ft li:not(#z){display:flex;align-items:center;gap:12px;padding-left:12px}
+#ap-j .ap-chips.ft li:not(#z)::before{display:none}
+#ap-j .ap-chips.ft li i{flex:none;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:var(--pc,#f1714d)}
+#ap-j .ap-chips.ft li i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var F=NL?['24/7 gepersonaliseerde ondersteuning','SOS-knop voor moeilijke momenten','Herval voorkomen en opvangen']:['24/7 personalised support','SOS button for difficult moments','Preventing relapse, and catching it'];
+ var I=['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/>','<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'];
+ function set(){var p=document.querySelector('#ap-j .ap-p[data-p="3"]');if(!p)return false;var ul=p.querySelector('.ap-chips');if(!ul)return false;ul.classList.add('ft');
+  [].forEach.call(ul.querySelectorAll('li'),function(l,i){if(F[i])l.innerHTML='<i><svg viewBox="0 0 24 24" aria-hidden="true">'+I[i]+'</svg></i><span>'+F[i]+'</span>'});return true}
+ if(!set()){var k=0,t=setInterval(function(){if(set()||++k>100)clearInterval(t)},250)}})();
+</script>
 </body>
 </html>

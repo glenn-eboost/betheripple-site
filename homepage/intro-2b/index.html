@@ -8327,7 +8327,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
   var lns=[].slice.call(st.querySelectorAll('.is-ln'));
   var ctl=document.createElement('div');ctl.className='is-ctl';
   ctl.innerHTML='<button type="button" class="is-sk">'+(NL?'Sla over':'Skip')+'</button><button type="button" class="is-rp" aria-label="'+(NL?'Opnieuw afspelen':'Replay')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>';
-  top.appendChild(ctl);var pg=document.createElement('div');pg.className='is-pg';pg.setAttribute('aria-hidden','true');top.appendChild(pg);var tag=document.createElement('div');tag.className='is-tag';tag.textContent=NAME;top.appendChild(tag);
+  top.appendChild(ctl);var pg=document.createElement('div');pg.className='is-pg';pg.setAttribute('aria-hidden','true');top.appendChild(pg);/* the variant label only on the comparison pages, not on the default homepage */if(/\/intro-/.test(location.pathname)){var tag=document.createElement('div');tag.className='is-tag';tag.textContent=NAME;top.appendChild(tag)}
   /* variant 3: one photo per beat, under the same dark overlays as the hero photo */
   var ims=[];if(V==='4'){var l1b=top.querySelector('.l1');
    /* the shots: a Google Flow clip goes in /intro/shotN.mp4; until then the photo is the poster */

@@ -3542,7 +3542,8 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
       if(ov){pg.style.transform='translate(90px,6px) scale(.85)';return}
       if(i===4){pg.style.transform='translate(90px,6px) scale(.85)';var mo=document.getElementById('apMot');if(mo&&mo.beginElement)setTimeout(function(){try{mo.beginElement()}catch(e){}},700);return}
       var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:(window.BTR_B?2.5:3.4);/* 30 dec 17u28 (Glenn, B): the zoomed step takes about the same room as the overview curve */
-      pg.style.transform='translate('+(600-mx*s).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
+      var tx=600-mx*s;if(window.BTR_B&&innerWidth>=760){/* 17u57 (Glenn): the zoomed step starts where the overview starts, so it never reaches further right */var mnA=Math.min.apply(0,nodes.map(function(n){return n.x}));tx=mnA*.85+90+70-ns[0].x*s}
+      pg.style.transform='translate('+(tx).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
     var tk=null,trk=root.querySelectorAll('.us-trk span');
     function fitSt(){[].forEach.call(root.querySelectorAll('.us-st'),function(b){var st=b.querySelector('.st2'),w=b.clientWidth,h=b.clientHeight||200,sc=Math.min(w/440,h/200);st.style.transform='scale('+sc.toFixed(3)+')';st.style.left=((w-440*sc)/2).toFixed(0)+'px';st.style.top=Math.max(0,(h-200*sc)/2).toFixed(0)+'px'})}
     function ticks(i){clearTimeout(tk);var done=[];TICK.forEach(function(t,k){if(k<i)done=done.concat(t)});[].forEach.call(trk,function(sp){sp.classList.toggle('done',done.indexOf(+sp.dataset.c)>-1)});
@@ -8430,6 +8431,24 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 /* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
 .pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
 </style>
+<style>
+/* 30 dec 17u54 (Glenn): in the step rows with a sliding highlight, the general hover ring did not line up with the pill. There the hover is a colour change only */
+@media (hover:hover){main .grp .gl:hover:not(#z){box-shadow:none!important;filter:none!important;color:#f5f5f7!important}}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<style>
+/* 30 dec 17u54 (Glenn): in the step rows with a sliding highlight, the general hover ring did not line up with the pill. There the hover is a colour change only */
+@media (hover:hover){main .grp .gl:hover:not(#z){box-shadow:none!important;filter:none!important;color:#f5f5f7!important}}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
 <!--/TYP-->
 <style>
 /* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
@@ -8634,7 +8653,7 @@ addEventListener('load',f);addEventListener('resize',f);setTimeout(f,1500)})();
 /* 30 dec 17u48 (Glenn): part 1 = variant E. A correct inbound flow: HR (mail, posters) and social ads lead to the personal web page; the form comes from the web page; emails and tools always come after the form; from tools they can go back to an ad or an email, and from there back to the web page. Winding lines: no fixed path, many ways to signing up on the far right. Two zones make clear what comes from HR and what from Be the ripple */
 html.acv-e .act-jr,html.acv-e .act-f{display:none!important}
 html.acv-e .ap-p[data-p="0"] .act-t{display:none}
-.act4 svg{width:100%;max-width:470px;max-height:calc(100vh - 470px);min-height:160px;height:auto;display:block;overflow:visible}
+.act4 svg{width:100%;max-width:600px;max-height:calc(100vh - 450px);min-height:170px;height:auto;display:block;overflow:visible}
 @media (max-width:760px){.act4 svg{max-height:calc(100svh - 500px)}}
 .act4 .ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 6;animation:a4f 1.6s linear infinite}
 .act4 .ln.hr{stroke:rgba(242,184,75,.6)}.act4 .ln.us{stroke:rgba(85,199,199,.6)}.act4 .ln.bk{stroke:rgba(245,245,247,.28)}
@@ -8646,8 +8665,8 @@ html.acv-e .ap-p[data-p="0"] .act-t{display:none}
 </style>
 <script>
 (function(){var H=document.documentElement,NL=/^nl/.test(H.lang),HR='#f2b84b',US='#55c7c7',CO='#f1714d';H.classList.add('acv-e');window.BTR_D1=14000;
- var T=NL?{mail:'Mail HR',aff:'Affiches',web:'Webpagina',form:'Formulier',tools:'Tools',em:'E-mails',ad:'Social ads',ins:'Inschrijving',ps:'Maximaal inspelen op ieders individuele startpunt.',sub:'Het begint met nieuwsgierigheid. Stap voor stap beïnvloeden we hen om elke drempel te overwinnen, tot ze zelf klaar zijn om zich in te schrijven.',zh:'HR',zu:'Be the ripple'}
-  :{mail:'HR email',aff:'Posters',web:'Web page',form:'Form',tools:'Tools',em:'Emails',ad:'Social ads',ins:'Sign-up',ps:'Meeting every person where they start.',sub:'It starts with curiosity. Step by step we nudge them past every hurdle, until they are ready to sign up themselves.',zh:'HR',zu:'Be the ripple'};
+ var T=NL?{mail:'Mail HR',aff:'Affiches',web:'Webpagina',form:'Formulier',tools:'Tools',em:'E-mails',ad:'Social ads',ins:'Inschrijving',ps:'Maximaal inspelen op ieders individuele startpunt. En hen stap voor stap beïnvloeden om persoonlijke drempels te overwinnen. Tot ze zelf klaar zijn om zich in te schrijven.',sub:'',zh:'HR',zu:'Be the ripple'}
+  :{mail:'HR email',aff:'Posters',web:'Web page',form:'Form',tools:'Tools',em:'Emails',ad:'Social ads',ins:'Sign-up',ps:'Meeting every person where they start. Nudging them step by step past their personal hurdles. Until they are ready to sign up themselves.',sub:'',zh:'HR',zu:'Be the ripple'};
  function env(){return '<rect x="-22" y="-15" width="44" height="30" rx="5" fill="#f5f5f7"/><path d="M-22 -12l22 14 22-14" fill="none" stroke="'+US+'" stroke-width="2.2" stroke-linejoin="round"/>'}
  var I={
   mail:function(){return '<rect x="-27" y="-20" width="54" height="40" rx="7" fill="#f5f5f7"/><rect x="-27" y="-20" width="54" height="9" rx="7" fill="#e1e5ea"/><rect x="-27" y="-14" width="54" height="3" fill="#e1e5ea"/><circle cx="-21" cy="-15.5" r="1.6" fill="#c3c8cf"/><circle cx="-16" cy="-15.5" r="1.6" fill="#c3c8cf"/><rect x="-20" y="-5" width="10" height="10" rx="3" fill="'+HR+'"/><rect x="-6" y="-4" width="26" height="3.5" rx="1.7" fill="#1b232e"/><rect x="-6" y="2" width="20" height="3" rx="1.5" fill="#cfd5db"/><rect x="-20" y="10" width="40" height="3" rx="1.5" fill="#dfe3e8"/>'},
@@ -8659,7 +8678,7 @@ html.acv-e .ap-p[data-p="0"] .act-t{display:none}
   ad:function(){return '<rect x="-25" y="-26" width="50" height="52" rx="7" fill="#f5f5f7"/><circle cx="-17" cy="-18" r="4" fill="'+US+'"/><rect x="-10" y="-20" width="18" height="3" rx="1.5" fill="#1b232e"/><rect x="-25" y="-9" width="50" height="22" fill="'+US+'"/><path d="M-25 13l14-12 10 8 9-6 17 10z" fill="#2f8f9a"/><rect x="-19" y="17" width="30" height="3" rx="1.5" fill="#cfd5db"/>'},
   ins:function(){return '<circle r="36" fill="rgba(85,199,199,.12)"/><rect x="-24" y="-22" width="48" height="44" rx="8" fill="#f5f5f7"/><rect x="-24" y="-22" width="48" height="11" rx="8" fill="'+US+'"/><rect x="-24" y="-15" width="48" height="4" fill="'+US+'"/><rect x="-14" y="-27" width="3" height="9" rx="1.5" fill="#1b232e"/><rect x="11" y="-27" width="3" height="9" rx="1.5" fill="#1b232e"/><circle cx="0" cy="6" r="9" fill="'+US+'"/><path d="M-4 6l3 3 5-6" fill="none" stroke="#14212a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'}};
  /* positions */
- var N={mail:[44,78],aff:[44,236],ad:[150,248],web:[150,118],form:[246,118],tools:[340,62],em:[340,200],ins:[428,132]};
+ var N={mail:[54,92],aff:[54,252],ad:[186,262],web:[186,124],form:[306,124],tools:[420,66],em:[420,222],ins:[512,142]};
  var LY={mail:38,aff:43,ad:42,web:50,form:38,tools:38,em:34,ins:52};var LB={mail:T.mail,aff:T.aff,ad:T.ad,web:T.web,form:T.form,tools:T.tools,em:T.em,ins:T.ins};
  /* a winding edge from a to b; w = how much it wiggles */
  function C(a,b,w){w=w*2.1;var A=N[a],B=N[b],dx=B[0]-A[0],dy=B[1]-A[1];return ' C '+(A[0]+dx*.35+w).toFixed(0)+' '+(A[1]+dy*.1-w).toFixed(0)+' '+(A[0]+dx*.65-w).toFixed(0)+' '+(B[1]-dy*.1+w).toFixed(0)+' '+B[0]+' '+B[1]}
@@ -8673,9 +8692,9 @@ html.acv-e .ap-p[data-p="0"] .act-t{display:none}
         [['mail','web',18],['web','form',-14],['form','em',-16],['em','web',-30],['web','form',-14],['form','tools',16],['tools','ins',-14]],
         [['aff','web',-22],['web','form',-14],['form','tools',16],['tools','em',26],['em','ins',16]]];
  var cols=[US,'#c5e04a',CO,'#b0427a',US];
- var svg='<svg viewBox="0 0 470 300" aria-hidden="true">'+
-  '<rect x="2" y="4" width="86" height="292" rx="16" fill="rgba(242,184,75,.07)" stroke="rgba(242,184,75,.35)" stroke-dasharray="4 5"/><text class="zt" x="45" y="24" text-anchor="middle" fill="'+HR+'">'+T.zh+'</text>'+
-  '<rect x="100" y="4" width="368" height="292" rx="16" fill="rgba(85,199,199,.05)" stroke="rgba(85,199,199,.3)" stroke-dasharray="4 5"/><text class="zt" x="116" y="24" fill="'+US+'">'+T.zu+'</text>'+
+ var svg='<svg viewBox="0 0 560 322" preserveAspectRatio="xMinYMid meet" aria-hidden="true">'+
+  '<rect x="2" y="4" width="104" height="314" rx="18" fill="rgba(242,184,75,.07)" stroke="rgba(242,184,75,.28)"/><text class="zt" x="54" y="28" text-anchor="middle" fill="'+HR+'">'+T.zh+'</text>'+
+  '<rect x="122" y="4" width="436" height="314" rx="18" fill="rgba(85,199,199,.05)" stroke="rgba(85,199,199,.24)"/><text class="zt" x="142" y="28" fill="'+US+'">'+T.zu+'</text>'+
   ED.map(function(e){return '<path class="ln '+e[3]+'" d="'+E(e[0],e[1],e[2])+'"/>'}).join('')+
   R.map(function(r,i){return '<path id="a4r'+i+'" d="'+route(r)+'" fill="none"/>'}).join('')+
   Object.keys(N).map(function(k){return '<g transform="translate('+N[k][0]+','+N[k][1]+')">'+I[k]()+'<text class="lbl" y="'+LY[k]+'">'+LB[k]+'</text></g>'}).join('')+
@@ -8683,7 +8702,7 @@ html.acv-e .ap-p[data-p="0"] .act-t{display:none}
  function build(){var w=document.querySelector('.ap-p[data-p="0"] .act');if(!w)return false;if(w.querySelector('.act4'))return true;
   var a=document.createElement('div');a.className='act4';a.innerHTML=svg;w.insertBefore(a,w.querySelector('.act-t'));
   /* 17u51 (Glenn): the content spread over the two styles — the main sentence in white, the rest in the grey line */
-  var ps=w.closest('.ap-p').querySelector('.ap-ps');if(ps)ps.textContent=T.ps;var kk=w.querySelector('.act-k');if(kk)kk.textContent=T.sub;
+  var ps=w.closest('.ap-p').querySelector('.ap-ps');if(ps)ps.textContent=T.ps;var kk=w.querySelector('.act-k');if(kk){kk.textContent=T.sub;kk.style.display=T.sub?'':'none'}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){try{a.querySelector('svg').pauseAnimations()}catch(x){}}
   try{localStorage.removeItem('btr-act')}catch(x){}return true}
  if(!build()){var k=0,t=setInterval(function(){if(build()||++k>100)clearInterval(t)},250)}
@@ -8699,5 +8718,11 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
 </style>
 <style>/* 17u51: the grey line sits as close under the main sentence as in the other chapters */
 #ap-j .ap-p[data-p="0"] .ap-pb:not(#z){margin-top:0}#ap-j .ap-p[data-p="0"] .act:not(#z){margin-top:0}#ap-j .ap-p[data-p="0"] .act-k:not(#z){margin-top:10px}</style>
+
+<style>/* 30 dec 17u56 (Glenn): the curve moves to the left, where there was room; the right column gets the space the illustration needs */
+@media (min-width:901px){#ap-j .ap-js:not(#z){grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+#ap-j .ap-p[data-p="0"] .act:not(#z){max-width:none;width:100%;flex:1 1 auto}
+</style>
+<style>#ap-j .ap-p[data-p="0"] .act4:not(#z){margin-top:16px}</style>
 </body>
 </html>

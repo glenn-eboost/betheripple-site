@@ -8249,8 +8249,9 @@ html[data-iv="3"] #top .txt{z-index:3}
 @media (prefers-reduced-motion:reduce){.is-ln,.is-ln .w,#top .ph{transition:none!important}}
 </style>
 <script>(function(){var H=document.documentElement,NL=/^nl/.test(H.lang),V=H.dataset.iv||'1';
- var L=NL?['In Vlaanderen roken of vapen <em data-n="910000">910.000</em> mensen.','Tot de helft sterft eraan. <b>14 jaar te vroeg.</b>','Achter elk getal: een collega, een ouder, <em>een vriend.</em>','Eén organisatie kan het verschil maken. <em>De jouwe.</em>']
-  :['In Flanders, <em data-n="910000">910,000</em> people smoke or vape.','Up to half die from it. <b>14 years too early.</b>','Behind every number: a colleague, a parent, <em>a friend.</em>','One organisation can make the difference. <em>Yours.</em>'];
+ /* 30 dec 12u15 (Glenn): the story is the Flanders text from De uitdaging */
+ var L=NL?['Vandaag roken of vapen <em data-n="910000">910.000</em> Vlamingen.','Tot de helft sterft eraan. <b>14 jaar te vroeg.</b>','En maar <em data-n="210">210</em> gedreven tabakologen om hen te helpen.','Een strijd die ze onmogelijk <b>alleen</b> kunnen winnen.','We hebben een oplossing nodig die schaalbaar is. <em>Wij hebben ze ontwikkeld.</em>']
+  :['Today, <em data-n="910000">910,000</em> people in Flanders smoke or vape.','Up to half will die from it. <b>14 years too early.</b>','And only <em data-n="210">210</em> dedicated tobacco specialists to help them.','A fight they can never win <b>alone</b>.','We need a solution that scales. <em>We\u2019ve developed it.</em>'];
  var BL=NL?'1.000 mensen bevrijden van nicotine. <span>Samen.</span>':'Freeing 1,000 people from nicotine. <span>Together.</span>';
  var NAME={1:NL?'Variant 1 · subtiel':'Variant 1 · subtle',2:NL?'Variant 2 · cinematisch':'Variant 2 · cinematic',3:NL?'Variant 3 · vrij':'Variant 3 · free'}[V];
  var STEP=V==='2'?3600:3200,timers=[],raf=0;
@@ -8271,15 +8272,16 @@ html[data-iv="3"] #top .txt{z-index:3}
   var cv=null,cx=null,dots=[],W=0,Hh=0,ph=0,t0=0;
   if(V==='3'){cv=document.createElement('canvas');cv.className='is-cv';cv.setAttribute('aria-hidden','true');top.insertBefore(cv,txt);cx=cv.getContext('2d');
    var size=function(){var r=top.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=W*d;cv.height=Hh*d;cx.setTransform(d,0,0,d,0,0);
-    dots=[];var n=Math.round(Math.min(1400,W*Hh/900));for(var i=0;i<n;i++)dots.push({x:Math.random()*W,y:Math.random()*Hh,r:1.6+Math.random()*1.8,ph:Math.random()*6.28,half:Math.random()<.5,gx:0,gy:0})};
+    dots=[];var n=Math.round(Math.min(1400,W*Hh/900));for(var i=0;i<n;i++)dots.push({x:Math.random()*W,y:Math.random()*Hh,r:1.6+Math.random()*1.8,ph:Math.random()*6.28,half:Math.random()<.5,tb:i%180===0})};
    size();addEventListener('resize',size);
    var draw=function(now){if(!top.classList.contains('is-run'))return;var e=(now-t0)/1000;cx.clearRect(0,0,W,Hh);
     var cxp=W*.72,cyp=Hh*.48;
     dots.forEach(function(d){var a=.55+.25*Math.sin(e*1.2+d.ph),x=d.x,y=d.y,col='85,199,199';
      if(ph>=1&&d.half){col='241,113,77';a*=Math.max(0,1-(e-STEP/1000)*.45)}
-     if(ph>=2){var k=Math.min(1,(e-2*STEP/1000)*.5);k=k*k*(3-2*k);var dx=cxp-d.x,dy=cyp-d.y,dist=Math.hypot(dx,dy)||1,ring=120+((d.ph*97)%260);x=d.x+dx*(1-ring/dist)*k*.85;y=d.y+dy*(1-ring/dist)*k*.85}
-     if(a<=.01)return;cx.globalAlpha=a;cx.fillStyle='rgb('+col+')';cx.beginPath();cx.arc(x,y,d.r,0,6.283);cx.fill()});
-    if(ph>=3){var s=(e-3*STEP/1000);cx.globalAlpha=1;cx.fillStyle='#F5F5F7';cx.beginPath();cx.arc(cxp,cyp,7+2*Math.sin(e*3),0,6.283);cx.fill();
+     if(ph>=2&&d.tb&&!d.half){col='245,245,247';a=1}
+     if(ph>=3){var k=Math.min(1,(e-3*STEP/1000)*.5);k=k*k*(3-2*k);var dx=cxp-d.x,dy=cyp-d.y,dist=Math.hypot(dx,dy)||1,ring=120+((d.ph*97)%260);x=d.x+dx*(1-ring/dist)*k*.85;y=d.y+dy*(1-ring/dist)*k*.85}
+     if(a<=.01)return;cx.globalAlpha=a;cx.fillStyle='rgb('+col+')';cx.beginPath();cx.arc(x,y,d.tb&&ph>=2&&!d.half?d.r*1.8:d.r,0,6.283);cx.fill()});
+    if(ph>=4){var s=(e-4*STEP/1000);cx.globalAlpha=1;cx.fillStyle='#F5F5F7';cx.beginPath();cx.arc(cxp,cyp,7+2*Math.sin(e*3),0,6.283);cx.fill();
      /* soft filled ripples, no thin lines */
      for(var j=0;j<3;j++){var rr=((s*160+j*150)%460);cx.globalAlpha=Math.max(0,.16*(1-rr/460));cx.fillStyle='#55C7C7';cx.beginPath();cx.arc(cxp,cyp,rr,0,6.283);cx.fill()}}
     raf=requestAnimationFrame(draw)};

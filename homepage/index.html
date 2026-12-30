@@ -8119,13 +8119,15 @@ html:not(.arch) #hire,html:not(.arch) #gap-hire{display:none!important}</style>
 main :is(a,button)>.og-ar{align-self:center!important;margin-top:0!important;margin-bottom:0!important;transform:none!important}
 /* next to the cost button, a quiet second option */
 #orgcta .oc-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}#orgcta .oc-row>*{margin-top:0!important;margin-bottom:0!important}
-#orgcta .oc-meet{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:99px;border:1px solid rgba(245,245,247,.3);background:transparent;color:#F5F5F7;font:700 15px Outfit,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
+#orgcta .oc-meet{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:99px;border:1px solid rgba(245,245,247,.3);background:transparent;color:#F5F5F7;font:700 15px Manrope,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
 #orgcta .oc-meet:hover,#orgcta .oc-meet:focus-visible{background:rgba(245,245,247,.1);border-color:rgba(245,245,247,.55)}
 </style>
 <script>(function(){var NL=/^nl/.test(document.documentElement.lang);var t=setInterval(function(){var b=document.getElementById('oc-btn');if(!b)return;clearInterval(t);
  var row=document.createElement('div');row.className='oc-row';b.parentNode.insertBefore(row,b);row.appendChild(b);
  var m=document.createElement('button');m.type='button';m.className='oc-meet';m.textContent=NL?'Plan een afspraak':'Book a meeting';
- m.style.height=getComputedStyle(b).height;row.appendChild(m);
+ row.appendChild(m);
+ /* the quiet button always takes the size of the main button next to it, also when the block is zoomed */
+ var sync=function(){var c=getComputedStyle(b);m.style.setProperty('font-size',c.fontSize,'important');m.style.setProperty('height',c.height,'important');m.style.setProperty('padding','0 '+(parseFloat(c.paddingLeft)||22)+'px','important')};sync();setInterval(sync,700);addEventListener('resize',sync);
  m.addEventListener('click',function(e){e.stopPropagation();if(window.btrTake)btrTake(m,'meet')})},250);
  /* the gap right of the circle equals the gap above and below it, also inside zoomed blocks */
  function fit(){[].forEach.call(document.querySelectorAll('main .og-ar'),function(i){var x=i.parentElement,r=x.getBoundingClientRect(),q=i.getBoundingClientRect();if(!r.height||!q.height)return;var cs=getComputedStyle(x),z=r.height/(parseFloat(cs.height)||r.height)||1,v=(q.top-r.top+r.bottom-q.bottom)/2,h=r.right-q.right;if(Math.abs(v-h)>.4)x.style.setProperty('padding-right',Math.max(0,parseFloat(cs.paddingRight)+(v-h)/z).toFixed(2)+'px','important')})}

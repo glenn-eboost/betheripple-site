@@ -1224,6 +1224,8 @@ button svg,button i,button img{pointer-events:none}
 .ap-panels{position:relative;min-height:0}
 .ap-p{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
 .ap-p.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease .15s,transform .7s ease .15s,visibility 0s}
+.ap-ovh{margin:0;font:700 clamp(30px,calc(3.3*var(--vu)),52px)/1.08 Outfit,sans-serif;letter-spacing:-.035em;color:#f5f5f7;text-wrap:balance}.ap-ovh span{color:#55C7C7}
+.pn-ov{width:42px;padding:0!important;justify-content:center}.pn-ov svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 .ap-pn{display:flex;align-items:center;gap:12px;font:700 clamp(28px,calc(2.8*var(--vu)),40px)/1.05 Outfit,sans-serif;letter-spacing:-.03em}
 .ap-pn span{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#1b232e;font:800 18px/38px Outfit,sans-serif;text-align:center}
 .ap-ps{margin:14px 0 0;font:600 18px/1.45 Manrope,sans-serif;color:#d5dbe1;max-width:30em}
@@ -3250,11 +3252,11 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
         for(var k=0;k<8;k++){var a=k*Math.PI/4;h+=P(170+Math.cos(a)*58-7,215+Math.sin(a)*46-9,'rp','--t:'+(1+k*.18).toFixed(2)+'s')}h+=P(163,206,'gr c','');
         h+=D('sgauge w','left:330px;top:160px','<b class="ap-roi">1,5×</b>')+D('stx2','left:420px;top:176px',s.rw2)+D('shr','left:420px;top:206px;--t:3s',s.hr)+D('scap','left:330px;top:262px;width:260px',s.cw)}
       return '<div class="st">'+h+'</div>'}
-    var jn='<div class="ap-j" id="ap-j"><div class="ap-js"><div class="ap-jhead"><div class="ap-k">'+T.j.k+'</div><h2 class="ap-h2">'+T.j.h+'</h2></div><div class="ap-jv"><svg class="ap-path" id="ap-path" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet"><g id="ap-pg"></g></svg></div><div class="ap-panels">';
+    var jn='<div class="ap-j" id="ap-j"><div class="ap-js"><div class="ap-jhead"><div class="ap-k">'+T.j.k+'</div><h2 class="ap-h2">'+(window.BTR_B?(NL?'Zo ziet het eruit.':'This is what it looks like.'):T.j.h)+'</h2></div><div class="ap-jv"><svg class="ap-path" id="ap-path" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid meet"><g id="ap-pg"></g></svg></div><div class="ap-panels">'+(window.BTR_B?'<article class="ap-p ap-ov" data-p="ov"><h3 class="ap-ovh">'+(NL?'Een persoonlijke reis <span>richting een nicotinevrije toekomst.</span>':'A personal journey <span>towards a nicotine-free future.</span>')+'</h3></article>':'');
     T.j.ph.forEach(function(p,i){
       var vis=p.ripple?'<div class="ap-rip" aria-hidden="true"><i></i><i></i><i></i><b></b>'+[0,1,2,3,4,5,6,7].map(function(k){return '<em style="--a:'+(k*45)+'deg;--d:'+(1+k*.15).toFixed(2)+'s"></em>'}).join('')+'</div>':(p.img?'<img class="ap-pic'+(p.wide?' w':'')+'" src="'+p.img+'" alt="" loading="lazy">':'');
       jn+='<article class="ap-p" data-p="'+i+'" style="--c:'+C[[0,2,3,5,7][i]]+'"><div class="ap-pn"><span>'+(i+1)+'</span>'+p.n+'</div><p class="ap-ps">'+p.s+'</p>'+(p.extra?'<p class="ap-px">'+p.extra+'</p>':'')+'<div class="ap-pb">'+vis+'<ul class="ap-chips">'+p.chips.map(function(c,k){return '<li style="--d:'+(.25+k*.12).toFixed(2)+'s">'+c+'</li>'}).join('')+'</ul></div></article>'});
-    jn+='</div>'+'<div class="pn">'+T.j.ph.map(function(p,i){return '<button type="button" class="pn-b"><i>'+(i+1)+'</i><span>'+p.n+'</span><em><u></u></em></button>'}).join('')+'<button type="button" class="pn-pp" aria-label="Pauze"></button></div>'+'</div></div>';
+    jn+='</div>'+'<div class="pn">'+(window.BTR_B?'<button type="button" class="pn-b pn-ov" aria-label="'+(NL?'Overzicht':'Overview')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><em><u></u></em></button>':'')+T.j.ph.map(function(p,i){return '<button type="button" class="pn-b"><i>'+(i+1)+'</i><span>'+p.n+'</span><em><u></u></em></button>'}).join('')+'<button type="button" class="pn-pp" aria-label="Pauze"></button></div>'+'</div></div>';
     /* what we do differently: per challenge two cards side by side, classic left, be the ripple right */
     var CMP=NL?[
       ['Een mail en een affiche.','Daar stopt het vaak. ± 1 op 10 neemt deel.','Persoonlijke activatie: we spelen in op waar iemand staat.','Wie klaar is, stapt in. Wie twijfelt, houden we warm. Zonder spam.'],
@@ -3358,7 +3360,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     (function(){var a=nodes[nodes.length-1],f=nodes[0],ld='M '+a.x.toFixed(1)+' '+a.y.toFixed(1)+' C 1210 '+(a.y+40).toFixed(1)+', 1200 420, 1040 446 C 840 474, 330 474, '+(f.x+10).toFixed(1)+' '+(f.y+22).toFixed(1);
       out+='<defs><marker id="apLp" markerWidth="11" markerHeight="11" refX="7" refY="5.5" orient="auto"><path d="M0 0.5 L10 5.5 L0 10.5 L3 5.5 Z" fill="#AE3F74"/></marker></defs><g class="ap-loop"><path d="'+ld+'" fill="none" stroke="#AE3F74" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" marker-end="url(#apLp)"/><circle r="9" fill="#D65D75"><animateMotion id="apMot" dur="3s" begin="indefinite" fill="freeze" path="'+ld+'"/></circle></g>'})();
     pg.innerHTML=out;
-    var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
+    var J=document.getElementById('ap-j'),panels=root.querySelectorAll('.ap-p:not(.ap-ov)'),gs=root.querySelectorAll('.ap-g'),cur=-1,vb=document.getElementById('ap-path');
     function zoomTo(i,ov){var svgEl=document.getElementById('ap-path');svgEl.classList.toggle('full',i===4||!!ov);svgEl.classList.toggle('nolp',!!ov);
       if(ov){pg.style.transform='translate(90px,6px) scale(.85)';return}
       if(i===4){pg.style.transform='translate(90px,6px) scale(.85)';var mo=document.getElementById('apMot');if(mo&&mo.beginElement)setTimeout(function(){try{mo.beginElement()}catch(e){}},700);return}
@@ -3377,12 +3379,17 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     function player(sec,n,showFn,dur){var nav=sec.querySelector('.pn'),bs=nav.querySelectorAll('.pn-b'),pp=nav.querySelector('.pn-pp'),i=0,el=0,last=0,playing=true,held=false,vis=false;
       function paint(){[].forEach.call(bs,function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.style.setProperty('--p',k<i?'100%':'0%')});pp.classList.toggle('play',!playing||held);pp.setAttribute('aria-label',(!playing||held)?(NL?'Afspelen':'Play'):(NL?'Pauze':'Pause'))}
       function go(k){i=k;el=0;showFn(k);paint()}
-      function tick(ts){var dt=last?ts-last:0;last=ts;if(vis&&window.btrRew){el=Math.max(0,el-1000);window.btrRew=0}if(vis&&playing&&!held&&!document.hidden&&!window.btrHold){el+=dt;var p=Math.min(1,el/dur);bs[i].style.setProperty('--p',(p*100).toFixed(1)+'%');if(p>=1){if(i<n-1)go(i+1);else{playing=false;paint()}}}requestAnimationFrame(tick)}
+      function DU(k){return typeof dur==='function'?dur(k):dur}
+      function tick(ts){var dt=last?ts-last:0;last=ts;if(vis&&window.btrRew){el=Math.max(0,el-1000);window.btrRew=0}if(vis&&playing&&!held&&!document.hidden&&!window.btrHold){el+=dt;var p=Math.min(1,el/DU(i));bs[i].style.setProperty('--p',(p*100).toFixed(1)+'%');if(p>=1){if(i<n-1)go(i+1);else{playing=false;paint()}}}requestAnimationFrame(tick)}
       [].forEach.call(bs,function(b,k){b.addEventListener('click',function(){go(k)})});
-      pp.addEventListener('click',function(){if(!playing||held){if(!playing&&i===n-1&&el>=dur)go(0);playing=true;held=false}else held=true;paint()});
+      pp.addEventListener('click',function(){if(!playing||held){if(!playing&&i===n-1&&el>=DU(i))go(0);playing=true;held=false}else held=true;paint()});
       if('IntersectionObserver' in window)new IntersectionObserver(function(es){var was=vis;vis=es[0].isIntersecting;if(vis&&!was&&el<60&&!held){showFn(i,true)}},{threshold:.45}).observe(sec);else vis=true;
       go(0);requestAnimationFrame(tick)}
-    player(J,5,show,9000);
+    /* 30 dec 16u45 (Glenn, homepage B): the overview of the whole journey is its own first step, with its own title and a round button in the navigation; it stays a little longer */
+    function showB(k,force){var ov=root.querySelector('.ap-ov');ovDone=true;
+      if(k===0){cur=-1;[].forEach.call(panels,function(p){p.classList.remove('on')});if(ov)ov.classList.add('on');[].forEach.call(gs,function(g){g.classList.remove('on','past')});zoomTo(0,true);return}
+      if(ov)ov.classList.remove('on');show(k-1)}
+    if(window.BTR_B)player(J,6,showB,function(k){return k===0?7000:9000});else player(J,5,show,9000);
     var UJ=document.getElementById('us-j'),upan=root.querySelectorAll('.us-p'),ucur=-1;
     var uwt=null;function ushow(i,force){if(i===ucur&&!force)return;ucur=i;fitSt();ticks(i);clearTimeout(uwt);[].forEach.call(upan,function(p,k){p.classList.toggle('on',k===i);p.classList.remove('w-in')});var P=upan[i];uwt=setTimeout(function(){var st=P.querySelector('.us-c.w .us-st');if(st)st.innerHTML=st.innerHTML;fitSt();P.classList.add('w-in')},4200)}
     addEventListener('resize',function(){fitSt();var c=cur;cur=-1;show(Math.max(0,c))});setTimeout(fitSt,300);

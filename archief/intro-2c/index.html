@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl-BE" data-iv="2" data-ivx="2b">
+<html lang="nl-BE" data-iv="2" data-ivx="2c">
 <head>
 <style id="cta0">/* 22 dec 13u31 (Glenn): the menu button never shows on load and then hides; it stays hidden until the page knows whether a button is in view */html:not(.cta-ready) .topnav a.cta{opacity:0!important;pointer-events:none!important;transition:none!important}</style>
 <meta charset="utf-8">
@@ -7,7 +7,7 @@
 <title>Be the Ripple · 1.000 mensen vrij van nicotine</title>
 <meta name="description" content="Eén live dag. Drie jaar begeleiding. ROI gegarandeerd. Ontdek wat nicotine je organisatie en je mensen kost.">
 <meta name="theme-color" content="#1B232E">
-<link rel="canonical" href="https://www.betheripple.be/homepage/intro-2b/">
+<link rel="canonical" href="https://www.betheripple.be/archief/intro-2c/">
 <meta name="robots" content="noindex">
 <link rel="alternate" hreflang="en" href="https://www.betheripple.be/homepage/en/">
 <link rel="alternate" hreflang="nl-BE" href="https://www.betheripple.be/homepage/">
@@ -2152,6 +2152,8 @@ html[data-iv="2"] #top.is-end .ph{transform:scale(1.07)}
 html[data-iv="2"] .is-ln{opacity:1}
 html[data-iv="2"] .is-ln .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.12em) scale(1.04);transition:opacity .9s ease,filter 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 html[data-iv="2"] .is-ln.on .w{opacity:1;filter:blur(0);transform:none}
+/* 14u48 (Glenn): "Een ongelijke strijd." comes a moment after the rest of its sentence */
+html[data-iv="2"] .is-ln.on .is-late .w{transition-delay:1.4s}
 html[data-iv="2"] .is-ln.out .w{opacity:0;filter:blur(10px);transition-duration:.6s}
 html[data-iv="2"] .is-ln{font-size:clamp(30px,min(3.6vw,6.4vh),54px)}
 /* 2 · 30 dec 13u28 (Glenn): starts dark and slowly opens up to the photo; the mission line sits above the story, centred; the end state lands bottom-left */
@@ -2215,8 +2217,8 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
  /* 30 dec 13u40 (Glenn): 'Samen' out of the line above the story */
  var BL=NL?'<span>Missie 2027:</span> 1.000 mensen bevrijden van nicotine.':'<span>Mission 2027:</span> freeing 1,000 people from nicotine.';
  var NAME={1:NL?'Variant 1 · subtiel':'Variant 1 · subtle',2:NL?'Variant 2 · cinematisch':'Variant 2 · cinematic',3:NL?'Variant 3 · beelden':'Variant 3 · pictures',4:NL?'Variant 4 · trailer':'Variant 4 · trailer'}[V];if(X==='2c')NAME=NL?'Variant 2c · fotoverhaal':'Variant 2c · photo story';if(X==='2b')NAME=NL?'Variant 2b · cinematisch, donker slot':'Variant 2b · cinematic, dark ending';
- var L2=NL?['<b data-n="910000">910.000</b> Vlamingen roken of vapen.','De helft van hen zal <b>14 jaar vroeger</b> sterven.','<em>210 gedreven tabakologen</em><br>proberen het tij te keren.<br><b>Een ongelijke strijd.</b>','We hebben een <em>schaalbare oplossing</em> nodig.']
-  :['<b data-n="910000">910,000</b> people in Flanders smoke or vape.','Half of them will die <b>14 years earlier</b>.','<em>210 dedicated tobacco specialists</em><br>are trying to turn the tide.<br><b>An uneven battle.</b>','We need a <em>solution that scales</em>.'];
+ var L2=NL?['<b data-n="910000">910.000</b> Vlamingen roken of vapen.','De helft van hen zal <b>14 jaar vroeger</b> sterven.','<em>210 gedreven tabakologen</em><br>proberen het tij te keren.<br><b class="is-late">Een ongelijke strijd.</b>','We hebben een <em>schaalbare oplossing</em> nodig.']
+  :['<b data-n="910000">910,000</b> people in Flanders smoke or vape.','Half of them will die <b>14 years earlier</b>.','<em>210 dedicated tobacco specialists</em><br>are trying to turn the tide.<br><b class="is-late">An uneven battle.</b>','We need a <em>solution that scales</em>.'];
  if(V==='2')L=L2;
  /* 14u35 (Glenn): the first line of variant 2 shows one second shorter */
  var STEP1=V==='2'?1000:0;

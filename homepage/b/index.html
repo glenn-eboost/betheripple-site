@@ -9064,5 +9064,81 @@ html[data-usv="e"] #usp .u2-head{margin:clamp(24px,7vh,84px) 0 clamp(26px,5vh,56
  addEventListener('resize',function(){setTimeout(lay,30)});lay();return true}
  var k=0,t=setInterval(function(){if(init()||++k>80)clearInterval(t)},300)})();
 </script>
+<style>
+/* 30 dec 23u21 (Glenn): Visie — "Je wil geen rookstopsessies boeken. Je wil duurzame, meetbare impact." becomes a title screen of its own: just the two sentences, large, with room; the long line and the four cards go */
+#vision .vs-org:not(#z){min-height:100vh;min-height:100svh;margin:0 auto!important;padding:0!important;border-top:0!important;display:flex;flex-direction:column;justify-content:center}
+#vision .vs-org .vs-lead,#vision .vs-org .vs-four,#vision .vs-org .vs-btn{display:none!important}
+#vision .vs-org .vs-h2:not(#z){font-size:clamp(40px,min(5.6vw,9vh),88px)!important;line-height:1.04!important;letter-spacing:-.03em!important}
+/* 30 dec 23u21 (Glenn): colour variants for Programma (shown on 'Focus op maximale impact'; the choice then goes through the rest). 1 blue · 2 deep blue · 3 beige · 4 white. No green glow anywhere */
+#usp>.vab.klv{position:absolute;top:calc(var(--nav,64px) + 58px);right:var(--pad,6vw);z-index:5}
+html[data-kl] #usp:not(#z){background-image:none!important}
+html[data-kl] .ue-o:not(#z){background:var(--ueO)}
+html[data-kl] .ue-s:not(#z){background-color:var(--ueS);box-shadow:0 0 0 1px var(--ueB),0 24px 60px rgba(0,0,0,var(--ueSh))}
+html[data-kl] .ue-vs .hf.c:not(#z){background:var(--ueC)}
+html[data-kl] .ue-vs .hf.w:not(#z){background:var(--ueW)}
+html[data-kl="1"]{--ueBg:#131c2a;--ueS:#202c3d;--ueO:linear-gradient(165deg,#22344d 0%,#1d2838 60%);--ueC:#202833;--ueW:linear-gradient(135deg,#1f3a5c,#1b2638 75%);--ueB:rgba(255,255,255,.07);--ueSh:.28}
+html[data-kl="2"]{--ueBg:#0f2846;--ueS:#0b1626;--ueO:linear-gradient(165deg,#0d1d33 0%,#0a1422 70%);--ueC:#111823;--ueW:linear-gradient(135deg,#0f2a4a,#0a1524 75%);--ueB:rgba(255,255,255,.06);--ueSh:.35}
+html[data-kl="3"]{--ueBg:#F2ECE2;--ueS:#1b232e;--ueO:linear-gradient(165deg,#1e2a3a 0%,#1b232e 60%);--ueC:#232a34;--ueW:linear-gradient(135deg,#1c3550,#1b232e 75%);--ueB:rgba(20,33,42,.06);--ueSh:.22}
+html[data-kl="4"]{--ueBg:#ffffff;--ueS:#1b232e;--ueO:linear-gradient(165deg,#1e2a3a 0%,#1b232e 60%);--ueC:#232a34;--ueW:linear-gradient(135deg,#1c3550,#1b232e 75%);--ueB:rgba(20,33,42,.06);--ueSh:.18}
+html[data-kl] #usp:not(#z){background-color:var(--ueBg)!important}
+html[data-kl="3"] #usp .u2-head h2:not(#z),html[data-kl="4"] #usp .u2-head h2:not(#z){color:#14212a!important}
+html[data-kl="3"] #usp .u2-head h2 span,html[data-kl="4"] #usp .u2-head h2 span{color:#1f8f8f!important}
+html[data-kl="3"] .ue-g:not(#z),html[data-kl="4"] .ue-g:not(#z){background:rgba(20,33,42,.07)}
+html[data-kl="3"] .ue-g>button:not(#z),html[data-kl="4"] .ue-g>button:not(#z){color:#5b6672}
+html[data-kl="3"] .ue-g.on:not(#z),html[data-kl="4"] .ue-g.on:not(#z){background:#14212a}html[data-kl="3"] .ue-g.on>button:not(#z),html[data-kl="4"] .ue-g.on>button:not(#z){color:#fff}
+html[data-kl="3"] .ue-ar button:not(#z),html[data-kl="4"] .ue-ar button:not(#z){background:#14212a;color:#fff}
+html[data-kl="3"] #usp .vab button,html[data-kl="4"] #usp .vab button{color:#5b6672}html[data-kl="3"] #usp .vab,html[data-kl="4"] #usp .vab{background:rgba(20,33,42,.07)}html[data-kl="3"] #usp .vab button.on,html[data-kl="4"] #usp .vab button.on{background:#14212a;color:#fff}
+@media (max-width:760px){html[data-kl="3"] .ue-nav:not(#z){background:rgba(242,236,226,.94)}html[data-kl="4"] .ue-nav:not(#z){background:rgba(255,255,255,.94)}}
+</style>
+<script>
+(function(){var H=document.documentElement;function init(){var root=document.getElementById('usp');if(!root||!root.querySelector('.ue'))return false;if(root.querySelector('.klv'))return true;
+ var v=document.createElement('div');v.className='vab klv';v.setAttribute('role','group');v.setAttribute('aria-label','Kleur');v.innerHTML=['1','2','3','4'].map(function(k){return '<button type="button" data-k="'+k+'" title="'+['Blauw','Diepblauw','Beige','Wit'][k-1]+'">'+k+'</button>'}).join('');root.appendChild(v);
+ function set(k){H.dataset.kl=k;[].forEach.call(v.children,function(b){b.classList.toggle('on',b.dataset.k===k)});try{localStorage.setItem('btr-kl',k)}catch(x){}}
+ v.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.k)});
+ var k='1';try{k=(location.search.match(/[?&]kl=([1-4])/)||[])[1]||localStorage.getItem('btr-kl')||'1'}catch(x){}set(k);return true}
+ if(!init()){var n=0,t=setInterval(function(){if(init()||++n>120)clearInterval(t)},250)}})();
+</script>
+<style>
+/* 30 dec 23u23 (Glenn): one navigation, as in the style guide, in De ervaring and in Focus op maximale impact:
+   pills 32 px, 13.5 px grey on a 6% glass, the active one a 12% glass with white text (no ring on a mouse click), dots only in the active pill;
+   ‹ › (with ⏸ in the middle when it plays by itself) as one fixed group, right-aligned on the page margin, on the height of the pills */
+#ap-j .pn .pn-b:focus:not(:focus-visible),.ue-nav button:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+.ue-g:not(#z){background:rgba(245,245,247,.06)}.ue-g>button:not(#z){color:#8a95a3}
+.ue-g.on:not(#z){background:rgba(245,245,247,.12)}.ue-g.on>button:not(#z){color:#f5f5f7}
+.ue-nav{position:relative}
+@media (min-width:761px){
+ .ue-ar:not(#z){position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}
+ #ap-j .pn{position:relative}
+ #ap-j .pn-ctl{position:absolute;right:var(--pad,6vw);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px}
+}
+.ue-ar button:not(#z),#ap-j .pn-ctl>button:not(#z){width:32px!important;height:32px!important;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#f5f5f7;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0!important}
+#ap-j .pn-ctl>button[disabled]{opacity:.3;cursor:default}
+#ap-j .pn-ctl>button svg{width:16px;height:16px}
+#ap-j .pn-ctl .pn-pp:not(#z){display:block!important;position:relative;width:32px!important;height:32px!important;margin:0!important}
+@media (max-width:760px){#ap-j .pn-ctl{display:contents}#ap-j .pn-ctl .pn-pv,#ap-j .pn-ctl .pn-nx{display:none!important}}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang);
+ var CH=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+ function init(){var pn=document.querySelector('#ap-j .pn'),pp=pn&&pn.querySelector('.pn-pp');if(!pp)return false;if(pn.querySelector('.pn-ctl'))return true;
+  var g=document.createElement('div');g.className='pn-ctl';
+  var pv=document.createElement('button');pv.type='button';pv.className='pn-pv';pv.setAttribute('aria-label',NL?'Vorige':'Previous');pv.innerHTML=CH('M15 5l-7 7 7 7');
+  var nx=document.createElement('button');nx.type='button';nx.className='pn-nx';nx.setAttribute('aria-label',NL?'Volgende':'Next');nx.innerHTML=CH('M9 5l7 7-7 7');
+  pn.appendChild(g);g.appendChild(pv);g.appendChild(pp);g.appendChild(nx);
+  var bs=function(){return [].slice.call(pn.querySelectorAll('.pn-b'))};
+  function cur(){var a=bs(),i=0;a.forEach(function(b,k){if(b.classList.contains('on'))i=k});return i}
+  function upd(){var a=bs(),i=cur();pv.disabled=i===0;nx.disabled=i===a.length-1}
+  pv.addEventListener('click',function(){var a=bs(),i=cur();if(i>0)a[i-1].click();setTimeout(upd,50)});
+  nx.addEventListener('click',function(){var a=bs(),i=cur();if(i<a.length-1)a[i+1].click();setTimeout(upd,50)});
+  bs().forEach(function(b){new MutationObserver(upd).observe(b,{attributes:true,attributeFilter:['class']})});upd();
+  /* the group ends on the page margin (the left edge of the title, mirrored) */
+  function place(){if(innerWidth<=760){g.style.right='';return}var h=document.querySelector('#ap-j .ap-h2'),L=h?h.getBoundingClientRect().left:innerWidth*.06,pr=pn.getBoundingClientRect().right;g.style.right=(pr-(innerWidth-L)).toFixed(1)+'px'}
+  place();addEventListener('resize',place);setTimeout(place,800);return true}
+ if(!init()){var n=0,t=setInterval(function(){if(init()||++n>120)clearInterval(t)},250)}
+ /* Visie title screen: the title is large (the page's fit script sets an inline size; this one wins) */
+ function vt(){var h=document.querySelector('#vision .vs-org .vs-h2');if(!h)return false;function ap(){var fs=Math.max(40,Math.min(innerWidth*.056,innerHeight*.09,88));if(Math.abs(parseFloat(h.style.fontSize)-fs)>.5)h.style.setProperty('font-size',fs.toFixed(1)+'px','important')}ap();new MutationObserver(ap).observe(h,{attributes:true,attributeFilter:['style']});addEventListener('resize',ap);return true}
+ if(!vt()){var m=0,u=setInterval(function(){if(vt()||++m>120)clearInterval(u)},250)}
+})();
+</script>
 </body>
 </html>

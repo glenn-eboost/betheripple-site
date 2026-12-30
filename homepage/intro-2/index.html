@@ -8263,8 +8263,9 @@ html[data-iv="4"] .is-bl{left:0;right:0;text-align:center}
 html[data-iv="4"] #top .l2{background:radial-gradient(ellipse at 50% 55%,rgba(27,35,46,.55),rgba(27,35,46,.25) 60%,rgba(27,35,46,.6))!important}
 
 /* 3 · pictures: each beat gets its own photo, the hero photo returns at the end */
-html[data-iv="3"] .is-im{position:absolute;inset:0;z-index:0;opacity:0;background-size:cover;background-position:center;transform:scale(1.1);transition:opacity 1s ease,transform 6s linear}
-html[data-iv="3"] .is-im.on{opacity:1;transform:scale(1)}
+html[data-iv="3"] .is-im{position:absolute;inset:0;z-index:0;opacity:0;background-size:cover;background-position:center;transition:opacity 1s ease}
+/* 30 dec 13u39 (Glenn): no zoom on the pictures, it pulls too much attention; a calm crossfade only */
+html[data-iv="3"] .is-im.on{opacity:1}
 html[data-iv="3"] .is-ln{transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 html[data-iv="3"] .is-ln.on{opacity:1;transform:none}
 html[data-iv="3"] .is-ln.out{opacity:0;transform:translateY(-12px)}
@@ -8293,8 +8294,8 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
   :['<em data-n="910000">910,000</em> people in Flanders smoke or vape.','Half will die from it. <b>14 years too early.</b>','There are only <em>210</em> tobacco specialists.','<em>We make it scale.</em>'];
  var BL=NL?'1.000 mensen bevrijden van nicotine. <span>Samen.</span>':'Freeing 1,000 people from nicotine. <span>Together.</span>';
  var NAME={1:NL?'Variant 1 · subtiel':'Variant 1 · subtle',2:NL?'Variant 2 · cinematisch':'Variant 2 · cinematic',3:NL?'Variant 3 · beelden':'Variant 3 · pictures',4:NL?'Variant 4 · trailer':'Variant 4 · trailer'}[V];
- var L2=NL?['<b data-n="910000">910.000</b> Vlamingen roken of vapen.','Tot de helft van hen sterft eraan. <b>14 jaar te vroeg.</b>','En er zijn maar <b>210 gedreven tabakologen</b> om hen te helpen.','We hebben een <em>schaalbare oplossing</em> nodig.']
-  :['<b data-n="910000">910,000</b> people in Flanders smoke or vape.','Up to half of them will die from it. <b>14 years too early.</b>','And there are only <b>210 dedicated tobacco specialists</b> to help them.','We need a <em>solution that scales</em>.'];
+ var L2=NL?['<b data-n="910000">910.000</b> Vlamingen roken of vapen.','Tot de helft van hen sterft eraan.<br><b>14 jaar te vroeg.</b>','En er zijn maar <b>210 gedreven tabakologen</b> om hen te helpen.','We hebben een <em>schaalbare oplossing</em> nodig.']
+  :['<b data-n="910000">910,000</b> people in Flanders smoke or vape.','Up to half of them will die from it.<br><b>14 years too early.</b>','And there are only <b>210 dedicated tobacco specialists</b> to help them.','We need a <em>solution that scales</em>.'];
  if(V==='2')L=L2;
  /* a reload kept a few pixels of scroll: the opening always starts at the top */
  if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){scrollTo(0,0);addEventListener('load',function(){if(scrollY<innerHeight*.5)scrollTo(0,0)})}

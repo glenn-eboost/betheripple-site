@@ -7229,7 +7229,8 @@ html[data-mx="x"] #hire .vab[data-k="wy"]{display:none}
 .msl h2 span{display:block;color:#f5f5f7}.msl h2 .tq{font-style:normal;color:#55C7C7}
 .msl h2 .co{font-style:normal;color:#F1714D}
 .hr-h .hr-da:not(#z){display:block!important;margin-top:.42em!important}/* 12u18 reset: white question, the people turquoise; the answer white with nicotine's truth in coral */
-.msl p{margin:clamp(22px,4vh,40px) auto 0;font:600 clamp(19px,calc(1.8*var(--vu,1vw)),28px)/1.35 Outfit,sans-serif;color:#f5f5f7;max-width:24em}.msl p em{font-style:normal;color:#F1714D}
+/* 30 dec 14u56 (Glenn): the answer line a step larger, within the style guide's range for an answer subtitle (20-30px) */
+.msl p{margin:clamp(22px,4vh,40px) auto 0;font:600 clamp(21px,calc(2.2*var(--vu,1vw)),30px)/1.35 Outfit,sans-serif;color:#f5f5f7;max-width:24em}.msl p em{font-style:normal;color:#F1714D}
 .msl [data-m]{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .msl.in [data-m]{opacity:1;transform:none}
 
@@ -7335,7 +7336,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
  var NL=/^nl/.test(document.documentElement.lang),H=document.documentElement;
  var HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z"/></svg>';
  var T=NL?{
-  sl:['Moet <em class="co">jij investeren</em> in <em class="tq">mensen</em>','<em class="tq">die kiezen</em> om te roken of te vapen?'],ss:'Eerlijke vraag. <em>Maar nicotine is geen keuze.</em>',
+  sl:['Moet <em class="co">jij investeren</em> in mensen','die <em class="tq">kiezen</em> om te roken of te vapen?'],ss:'Eerlijke vraag. <em>Maar nicotine is geen keuze.</em>',
   st:[['Stoppen is geen kwestie van wilskracht.','Sigaret en vape zijn <span class="wx-c">ontworpen om mensen <i class="wx-s">ver</i><em>slaaf</em><i class="wx-s">d</i> te maken van de tabaksindustrie.</span>'],
    ['De eerste sigaret: <b>een kick.</b> Een vrije keuze.'],
    ['Ze willen die kick terug. <b>Hij komt, maar minder hoog.</b>'],
@@ -7347,7 +7348,7 @@ html[data-mx="x"] #human{padding-top:calc(var(--nav,64px) + clamp(56px,12vh,140p
   src:'Bronnen',srcs:['Parrott, American Psychologist 1999: roken neemt geen stress weg, het haalt de ontwenning van de vorige sigaret weg.','DiFranza e.a. 2006: hoe langer je rookt, hoe sneller de drang terugkomt.','Hughes e.a., Addiction 2004: 1 à 2 op 100 houdt het zonder hulp een jaar vol.','U.S. Surgeon General 2014 en de verklaringen die tabaksfabrikanten sinds 2017 op bevel van de rechtbank publiceren: sigaretten werden zo ontworpen dat ze verslavender zijn.'],
   oc:['Start bij wat vandaag belangrijk is.','Wat verliest jouw organisatie <span>elk jaar aan nicotine?</span>'],
   hr:'Vanaf nu <em class="tq">sterke sollicitanten</em> links laten liggen omdat ze roken?<span class="tq hr-da">Denk anders.</span>'}
- :{sl:['Should <em class="co">you invest</em> in <em class="tq">people</em>','<em class="tq">who choose</em> to smoke or vape?'],ss:'Fair question. <em>But nicotine is not a choice.</em>',
+ :{sl:['Should <em class="co">you invest</em> in people','who <em class="tq">choose</em> to smoke or vape?'],ss:'Fair question. <em>But nicotine is not a choice.</em>',
   st:[['Quitting is not a matter of willpower.','Cigarettes and vapes are <span class="wx-c">designed to <em>enslave</em> people, by the tobacco industry.</span>'],
    ['The first cigarette: <b>a kick.</b> A free choice.'],
    ['They want that kick back. <b>It comes, but less high.</b>'],
@@ -7588,7 +7589,8 @@ html.cta-hide .topnav a.cta:not(#z){opacity:0!important;pointer-events:none!impo
 .hl-fx .hl-ppw:not(#z){width:auto!important;min-width:0!important}
 .hl-fx .hl-ar.prv:not(#z){margin-left:0!important}
 /* 22 dec 13u52 (Glenn): a subtitle that completes a statement has one style everywhere: Outfit semibold, one size */
-:is(#msl p,.wyx-ln small,#hire .wy-p):not(#z):not(#z){font-family:Outfit,sans-serif!important;font-weight:600!important;font-size:clamp(19px,min(1.6vw,2.6vh),26px)!important;line-height:1.35!important;letter-spacing:-.005em!important}
+/* 30 dec 14u56 (Glenn): one step larger (21-30px), and the title screens between chapters use the same size */
+:is(#msl p,.msl.brk p,.wyx-ln small,#hire .wy-p):not(#z):not(#z){font-family:Outfit,sans-serif!important;font-weight:600!important;font-size:clamp(21px,min(1.9vw,3.2vh),30px)!important;line-height:1.35!important;letter-spacing:-.005em!important}
 /* 22 dec 13u59 (Glenn, from the colour proof): De uitdaging on #0D141C with a soft glow, cards #162029; the photos come out brighter */
 #challenge.hl:not(#z),#challenge .stick:not(#z){background:radial-gradient(900px 420px at 50% 14%,#15212D 0%,rgba(21,33,45,0) 74%),#0D141C!important}
 #challenge .hl-card:not(#z),#challenge .group:not(#z),#challenge .seg:not(#z){background-color:#162029!important}

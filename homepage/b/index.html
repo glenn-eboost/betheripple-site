@@ -8827,5 +8827,20 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
  function set(){var p=document.querySelector('#ap-j .ap-p[data-p="4"]');if(!p)return false;var li=p.querySelectorAll('.ap-chips li');if(!li.length)return false;[].forEach.call(li,function(l,i){if(CH[i])l.textContent=CH[i]});return true}
  if(!set()){var k=0,t=setInterval(function(){if(set()||++k>120)clearInterval(t)},250)}})();
 </script>
+<script>
+/* 30 dec 22u59 (Glenn): never too little room between the content and the navigation below it (style guide: at least clamp(32px, 5vh, 56px)). The tall media scale down to keep it */
+(function(){var SEL=[['0','.act4 svg','mh'],['2','.ap-pic','h']];
+ function G(){return Math.max(32,Math.min(56,innerHeight*.05))}
+ function fit(){var nav=document.querySelector('#ap-j .pn');if(!nav)return;var nt=nav.getBoundingClientRect().top;
+  SEL.forEach(function(s){var p=document.querySelector('#ap-j .ap-p[data-p="'+s[0]+'"]');if(!p||!p.classList.contains('on'))return;var m=p.querySelector(s[1]);if(!m)return;
+   for(var k=0;k<3;k++){var r=m.getBoundingClientRect();if(!r.height)return;var dh=2*(nt-G()-r.bottom);if(Math.abs(dh)<2)break;var h=Math.max(140,Math.min(s[2]==='h'?380:330,r.height+dh));if(s[2]==='h')m.style.setProperty('height',h+'px','important');else m.style.setProperty('max-height',h+'px','important')}})}
+ var tm=0;function later(){clearTimeout(tm);tm=setTimeout(fit,80)}
+ addEventListener('resize',later);
+ function hook(){var ps=document.querySelectorAll('#ap-j .ap-p');if(!ps.length)return false;[].forEach.call(ps,function(p){new MutationObserver(function(){if(p.classList.contains('on'))setTimeout(fit,60)}).observe(p,{attributes:true,attributeFilter:['class']})});setTimeout(fit,500);return true}
+ if(!hook()){var k=0,t=setInterval(function(){if(hook()||++k>100)clearInterval(t)},250)}})();
+</script>
+<style>/* 30 dec 23u00 (Glenn): button away */#vision .vs-btn,.vs .vs-btn{display:none!important}</style>
+<script>/* 30 dec 23u00 (Glenn): the loss is brought down to a minimum */
+(function(){var NL=/^nl/.test(document.documentElement.lang);function set(){var p=document.querySelector('.vs-lead');if(!p)return false;p.textContent=NL?'Nicotine kost je organisatie elk jaar opnieuw productiviteit. Wij zorgen ervoor dat dit verlies tot een minimum herleid wordt.':'Nicotine costs your organisation productivity, every year again. We make sure that loss is brought down to a minimum.';return true}if(!set()){var k=0,t=setInterval(function(){if(set()||++k>60)clearInterval(t)},250)}})();</script>
 </body>
 </html>

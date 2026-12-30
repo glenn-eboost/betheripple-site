@@ -3541,7 +3541,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
     function zoomTo(i,ov){var svgEl=document.getElementById('ap-path');svgEl.classList.toggle('full',i===4||!!ov);svgEl.classList.toggle('nolp',!!ov);
       if(ov){pg.style.transform='translate(90px,6px) scale(.85)';return}
       if(i===4){pg.style.transform='translate(90px,6px) scale(.85)';var mo=document.getElementById('apMot');if(mo&&mo.beginElement)setTimeout(function(){try{mo.beginElement()}catch(e){}},700);return}
-      var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4;
+      var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:(window.BTR_B?2.5:3.4);/* 30 dec 17u28 (Glenn, B): the zoomed step takes about the same room as the overview curve */
       pg.style.transform='translate('+(600-mx*s).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
     var tk=null,trk=root.querySelectorAll('.us-trk span');
     function fitSt(){[].forEach.call(root.querySelectorAll('.us-st'),function(b){var st=b.querySelector('.st2'),w=b.clientWidth,h=b.clientHeight||200,sc=Math.min(w/440,h/200);st.style.transform='scale('+sc.toFixed(3)+')';st.style.left=((w-440*sc)/2).toFixed(0)+'px';st.style.top=Math.max(0,(h-200*sc)/2).toFixed(0)+'px'})}
@@ -8447,6 +8447,11 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 .pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
 </style>
 <!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<!--/TYP-->
 <!--VB-->
 <style>/* Variant B (Glenn, 30 dec 11u25): the addiction story no longer sits in the scroll; it opens on demand in a panel that slides up */
 html.pv-b #gap-wyx{display:none!important}
@@ -8529,12 +8534,15 @@ html.pg-c #prog-b .pb-bg{background:linear-gradient(120deg,rgba(219,90,82,.82),r
 html.pg-d #prog-b .pb-gt{display:inline}
 /* 17u03: in D and E the guarantee is part of the sentence, underlined */
 html.pg-d #prog-b .pb-gr{gap:.3em}
-html.pg-d #prog-b .pb-gr .pb-roi{display:inline-flex;align-items:center;gap:.3em;height:auto;padding:0 0 4px;border:0;border-bottom:1.5px solid rgba(255,255,255,.5);border-radius:0;background:none;box-shadow:none!important;font:600 clamp(18px,min(1.5vw,2.6vh),23px)/1.3 Outfit,sans-serif;color:#fff;text-decoration:none;transition:border-color .25s ease}
+/* 17u27 (Glenn): one line of text — the guarantee sits on the same baseline as the words before it */
+html.pg-d #prog-b .pb-gr{display:block!important;text-align:center}
+html.pg-d #prog-b .pb-gr .pb-gt{display:inline!important;margin-right:.28em}
+html.pg-d #prog-b .pb-gr .pb-roi{display:inline!important;vertical-align:baseline;height:auto;padding:0 0 3px;border:0;border-bottom:1.5px solid rgba(255,255,255,.5);border-radius:0;background:none;box-shadow:none!important;font:600 clamp(18px,min(1.5vw,2.6vh),23px)/1.3 Outfit,sans-serif;color:#fff;text-decoration:none;transition:border-color .25s ease}
 /* 17u06 (Glenn): the shield is part of the underline; hover is colour only: the line turns full white */
 html.pg-d #prog-b .pb-gr .pb-roi:hover{background:none;border-bottom-color:#fff}
 html.pg-d #prog-b .pb-gr .pb-roi:focus{outline:none}
 html.pg-d #prog-b .pb-gr .pb-roi:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:6px;border-radius:4px}
-html.pg-d #prog-b .pb-gr .pb-roi svg{width:1.05em;height:1.05em;flex:none}
+html.pg-d #prog-b .pb-gr .pb-roi svg{width:1em;height:1em;vertical-align:-.14em;margin-right:.25em}
 /* E (16u50, Glenn): one line above it, so the guarantee lands harder */
 #prog-b .pb-sci{display:none;margin:clamp(40px,8vh,96px) 0 0;font:600 clamp(18px,min(1.5vw,2.6vh),23px)/1.3 Outfit,sans-serif;color:#fff}
 html.pg-e #prog-b .pb-sci{display:block}html.pg-e #prog-b .pb-gr{margin-top:12px}
@@ -8646,9 +8654,9 @@ html.acv-c .a2-map{display:block}html.acv-c .a2-pr,html.acv-c .a2-dots{display:n
  /* illustrative starting points: each one gets its own route through the same touchpoints */
  var P=NL?[{t:'Weinig motivatie',c:'#55c7c7',r:['hr','web','aff','inv']},{t:'Faalangst',c:'#c5e04a',r:['hr','btr','sim','inv']},{t:'Al vaak geprobeerd',c:'#f1714d',r:['hr','web','soc','inv']}]
   :[{t:'Low motivation',c:'#55c7c7',r:['hr','web','aff','inv']},{t:'Fear of failing',c:'#c5e04a',r:['hr','btr','sim','inv']},{t:'Tried many times',c:'#f1714d',r:['hr','web','soc','inv']}];
- var STEP=1900,V='b';try{V=localStorage.getItem('btr-act')||'b'}catch(e){}var q=(location.search.match(/[?&]act=([abc])/)||[])[1];if(q)V=q;
+ var STEP=1900,V='b';try{V=localStorage.getItem('btr-act')||'d'}catch(e){}var q=(location.search.match(/[?&]act=([abcd])/)||[])[1];if(q)V=q;var VD=V==='d';if(VD)V='b';
  function card(c){return '<div class="act-c"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[c[0]]+'</svg></i><small>'+c[1]+'<em>'+c[2]+'</em></small><b>'+c[3]+'</b></div>'}
- function setV(v){V=v;var h=document.documentElement;h.classList.remove('acv-a','acv-b','acv-c');h.classList.add('acv-'+v);try{localStorage.setItem('btr-act',v)}catch(e){}
+ function setV(v){V=v;var h=document.documentElement;h.classList.remove('acv-a','acv-b','acv-c','acv-d');h.classList.add('acv-'+v);try{localStorage.setItem('btr-act',v)}catch(e){}
   window.BTR_D1=v==='a'?16000:900+P.length*(P[0].r.length*STEP+500)+800;
   [].forEach.call(document.querySelectorAll('.acv-sw button'),function(b){b.classList.toggle('on',b.dataset.v===v)});if(window.__a2s)window.__a2s()}
  function build(){var w=document.querySelector('.ap-p[data-p="0"] .act');if(!w)return false;if(w.querySelector('.act2'))return true;
@@ -8677,8 +8685,146 @@ html.acv-c .a2-map{display:block}html.acv-c .a2-pr,html.acv-c .a2-dots{display:n
   window.__a2s=function(){if(p.classList.contains('on'))start()};
   [].forEach.call(rts,function(g,j){g.addEventListener('click',function(){clearTimeout(tm);showP(j);tm=setTimeout(tick,300)})});
   new MutationObserver(function(){if(p.classList.contains('on')){if(!tm)start()}else{clearTimeout(tm);tm=0}}).observe(p,{attributes:true,attributeFilter:['class']});
-  setV(V);if(p.classList.contains('on'))start();return true}
+  if(!VD){setV(V);if(p.classList.contains('on'))start()}return true}
  if(!build()){var k=0,t=setInterval(function(){if(build()||++k>60)clearInterval(t)},250)}
+})();
+</script>
+<style>
+/* 30 dec 17u26 (Glenn): part 1, variant D — three people, three different starting points, each a winding route with its own personalised touchpoints, shown as small illustrations. Amber = from HR, teal = from us */
+.act3{display:none}html.acv-d .act3{display:block}
+html.acv-d .act-jr,html.acv-d .act-f,html.acv-d .act2{display:none!important}
+.a3-map svg{width:100%;max-width:min(400px,calc(24vh * 470 / 184));height:auto;overflow:visible;display:block}
+html.acv-d .ap-p[data-p="0"] .act-t{display:none}
+.a3-map .rt{opacity:.22;transition:opacity .5s ease;cursor:pointer}.a3-map .rt.on{opacity:1}
+.a3-map .rt>path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 7}
+.a3-map .rt.on>path{stroke-dasharray:none}
+.a3-map .tp rect{stroke:#1b232e;stroke-width:2;transition:transform .35s ease}
+.a3-map .tp.lit rect{stroke:#f5f5f7}
+.a3-map .tp svg path,.a3-map .tp svg rect,.a3-map .tp svg circle{fill:none;stroke:#14212a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.a3-map .av circle{stroke:#1b232e;stroke-width:2}
+.a3-map .lb{font:700 12px Manrope,sans-serif;fill:#c9d0d8}.a3-map .rt.on .lb{fill:#f5f5f7}
+.a3-map .run{fill:#f5f5f7;filter:drop-shadow(0 0 6px rgba(245,245,247,.8))}
+.a3-map .end{fill:#55c7c7}.a3-map .endt{font:700 11px Manrope,sans-serif;fill:#8a95a3}
+.a3-leg{display:flex;gap:14px;margin:6px 0 4px;font:600 11.5px Manrope,sans-serif;color:#8a95a3}
+.a3-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.a3-stage{position:relative;height:clamp(84px,calc(100vh - 610px),150px)}
+@media (max-width:760px){.a3-stage{height:clamp(84px,calc(100svh - 730px),130px)!important}}
+.a3-in{position:absolute;left:0;top:0;width:calc(100% / var(--k,1));height:178px;transform:scale(var(--k,1));transform-origin:0 0}
+.a3-ill{position:absolute;inset:0;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.a3-ill.on{opacity:1;transform:none}.a3-ill.gone{opacity:0;transform:translateY(-12px) scale(.98)}
+.a3-leg .who{margin-left:auto;font:600 11px Manrope,sans-serif;color:#6f7b88}
+/* illustrations */
+.ix{position:absolute;left:0;top:4px;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;font-family:Manrope,sans-serif}
+.ix-mail{width:min(100%,380px);background:#f5f5f7;color:#1b232e}
+.ix-mail .bar{display:flex;align-items:center;gap:5px;height:24px;padding:0 10px;background:#e4e7eb}.ix-mail .bar i{width:7px;height:7px;border-radius:50%;background:#c3c8cf}
+.ix-mail .hd{display:flex;align-items:center;gap:10px;padding:10px 14px 6px}
+.ix-mail .lg{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:800 11px Outfit,sans-serif;color:#14212a}
+.ix-mail .fr{font:700 12px Manrope,sans-serif}.ix-mail .fr small{display:block;font:600 10.5px Manrope,sans-serif;color:#7a8490}
+.ix-mail .sb{padding:2px 14px 4px;font:800 14px/1.3 Outfit,sans-serif}
+.ix-mail .ln{margin:6px 14px 0;height:6px;border-radius:3px;background:#dfe3e8}.ix-mail .ln.s{width:60%}
+.ix-mail .bt{display:inline-block;margin:10px 14px 12px;padding:6px 12px;border-radius:99px;font:700 11px Manrope,sans-serif;color:#14212a}
+.ix-post{width:150px;height:176px;top:4px;padding:14px 12px;box-sizing:border-box;color:#1b232e;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 6px rgba(255,255,255,.35)}
+.ix-post b{display:block;font:800 17px/1.05 Outfit,sans-serif;letter-spacing:-.02em}
+.ix-post small{display:block;margin-top:8px;font:600 10.5px/1.3 Manrope,sans-serif}
+.ix-post .qr{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:4px;background:repeating-linear-gradient(90deg,#1b232e 0 4px,transparent 4px 7px),repeating-linear-gradient(0deg,#1b232e 0 4px,transparent 4px 7px);background-blend-mode:multiply;opacity:.85}
+.ix-post .pin{position:absolute;left:50%;top:5px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#f1714d}
+.ix-wall{position:absolute;left:168px;top:44px;font:600 11px/1.4 Manrope,sans-serif;color:#8a95a3;max-width:190px}
+.ix-ph{width:132px;height:176px;top:2px;border-radius:22px;background:#0f161d;padding:7px;box-sizing:border-box}
+.ix-ph .sc{height:100%;border-radius:16px;background:#f5f5f7;color:#1b232e;padding:16px 11px;box-sizing:border-box;position:relative}
+.ix-ph .nt{position:absolute;left:50%;top:5px;width:34px;height:5px;margin-left:-17px;border-radius:3px;background:#0f161d}
+.ix-ph small{display:block;font:700 9.5px Manrope,sans-serif;color:#7a8490}
+.ix-ph b{display:block;margin-top:4px;font:800 24px/1 Outfit,sans-serif;letter-spacing:-.02em}
+.ix-ph .br{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:10px}.ix-ph .br i{flex:1;border-radius:3px 3px 0 0;background:#55c7c7}
+.ix-ph .wk{margin-top:8px;height:6px;border-radius:3px;background:#dfe3e8;overflow:hidden}.ix-ph .wk i{display:block;height:100%;width:64%;background:#55c7c7}
+.ix-side{position:absolute;left:150px;top:30px;font:600 12px/1.45 Manrope,sans-serif;color:#c9d0d8;max-width:220px}
+.ix-side b{display:block;font:800 15px/1.3 Outfit,sans-serif;color:#f5f5f7;margin-bottom:4px}
+.ix-ad{width:min(100%,300px);background:#f5f5f7;color:#1b232e}
+.ix-ad .hd{display:flex;align-items:center;gap:8px;padding:9px 11px}.ix-ad .hd i{width:24px;height:24px;border-radius:50%;background:#55c7c7}
+.ix-ad .hd span{font:700 11.5px Manrope,sans-serif}.ix-ad .hd small{display:block;font:600 9.5px Manrope,sans-serif;color:#7a8490}
+.ix-ad .im{height:78px;background:linear-gradient(120deg,#55c7c7,#2f8f9a);display:flex;align-items:flex-end;padding:10px 12px;box-sizing:border-box;font:800 15px/1.15 Outfit,sans-serif;color:#fff}
+.ix-ad .cp{padding:8px 11px 10px;font:600 11px/1.35 Manrope,sans-serif;color:#3c4652}
+.ix-cal{width:min(100%,300px);background:#f5f5f7;color:#1b232e;padding:14px}
+.ix-cal b{display:block;font:800 15px Outfit,sans-serif}.ix-cal small{display:block;font:600 11px Manrope,sans-serif;color:#7a8490;margin-top:2px}
+.ix-cal .ds{display:flex;gap:8px;margin-top:12px}.ix-cal .ds i{flex:1;padding:8px 0;border-radius:10px;background:#e4e7eb;text-align:center;font:700 11px/1.2 Manrope,sans-serif;font-style:normal}
+.ix-cal .ds i.on{background:#55c7c7;color:#14212a}
+.ix-tag{display:none!important;position:absolute;left:0;top:-4px;align-items:center;gap:6px;font:700 10.5px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.ix-tag i{width:8px;height:8px;border-radius:2px}
+.a3-leg .who{white-space:nowrap}@media (max-width:760px){.a3-leg{flex-wrap:wrap;row-gap:2px}.ix-side,.ix-wall{left:140px;max-width:150px;font-size:11px}}
+</style>
+<script>
+(function(){var NL=/^nl/.test(document.documentElement.lang),HR='#f2b84b',US='#55c7c7';
+ var L=NL?{hr:'Van HR',us:'Van Be the Ripple',inv:'Uitnodiging',ex:'voorbeeld',co:'Jouw bedrijf · HR',btr:'Be the Ripple',sp:'Gesponsord',
+   p:[{t:'Weinig motivatie'},{t:'Faalangst'},{t:'Al vaak geprobeerd'}]}
+  :{hr:'From HR',us:'From Be the Ripple',inv:'Invitation',ex:'example',co:'Your company · HR',btr:'Be the Ripple',sp:'Sponsored',
+   p:[{t:'Low motivation'},{t:'Fear of failing'},{t:'Tried many times'}]};
+ function tag(o){return '<span class="ix-tag" style="color:'+(o?US:HR)+'"><i style="background:'+(o?US:HR)+'"></i>'+(o?L.us:L.hr)+'</span>'}
+ function mail(o,sub,cta){var c=o?US:HR;return tag(o)+'<div class="ix ix-mail"><div class="bar"><i></i><i></i><i></i></div><div class="hd"><span class="lg" style="background:'+c+'">'+(o?'BtR':'HR')+'</span><span class="fr">'+(o?L.btr:L.co)+'<small>'+(NL?'aan jou':'to you')+'</small></span></div><div class="sb">'+sub+'</div><div class="ln"></div><div class="ln s"></div><span class="bt" style="background:'+c+'">'+cta+'</span></div>'}
+ function poster(h,s,side){return tag(0)+'<div class="ix ix-post" style="background:'+HR+'"><span class="pin"></span><b>'+h+'</b><small>'+s+'</small><span class="qr"></span></div><div class="ix-wall">'+side+'</div>'}
+ function phone(inner,side){return tag(1)+'<div class="ix ix-ph"><div class="sc"><span class="nt"></span>'+inner+'</div></div><div class="ix-side">'+side+'</div>'}
+ function ad(img,cap){return tag(1)+'<div class="ix ix-ad"><div class="hd"><i></i><span>'+L.btr+'<small>'+L.sp+'</small></span></div><div class="im">'+img+'</div><div class="cp">'+cap+'</div></div>'}
+ function cal(){return tag(1)+'<div class="ix ix-cal"><b>'+(NL?'Klaar? Kies zelf je moment.':'Ready? Choose your own moment.')+'</b><small>'+(NL?'Veranderingsdag · op het werk':'Change day · at work')+'</small><div class="ds"><i>'+(NL?'di<br>14 jan':'Tue<br>14 Jan')+'</i><i class="on">'+(NL?'do<br>23 jan':'Thu<br>23 Jan')+'</i><i>'+(NL?'ma<br>3 feb':'Mon<br>3 Feb')+'</i></div></div>'}
+ /* each person: own route, own touchpoints, own personalised content (illustrative) */
+ var R=NL?[
+  [{o:0,ic:'mail',h:mail(0,'Wat zou stoppen jou opleveren?','Bekijk het zelf')},
+   {o:1,ic:'web',h:phone('<small>Jij gaf al uit aan nicotine</small><b>€ 2.340</b><div class="br"><i style="height:30%"></i><i style="height:45%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:100%;background:#f1714d"></i></div>','<b>Persoonlijke webpagina</b>Jouw eigen cijfers, berekend op wat jij rookt of vapet.')},
+   {o:1,ic:'ad',h:ad('Wat doe jij met<br>€ 1.900 per jaar?','Een reis, een nieuwe fiets? Ontdek wat stoppen jou oplevert.')}],
+  [{o:0,ic:'post',h:poster('Bang dat het niet lukt?','Je staat er niet alleen voor. Scan en lees hoe het werkt.','<b style="display:block;color:#f5f5f7;font:800 15px Outfit,sans-serif;margin-bottom:4px">Affiche in de gang</b>Geen druk, wel een eerste, veilige stap.')},
+   {o:1,ic:'mail',h:mail(1,'Bang voor ontwenning? Zo werkt het echt.','Lees in 2 minuten')},
+   {o:1,ic:'ad',h:ad('“Een jaar rookvrij.<br>Ik had het nooit gedacht.”','Ex-roker vertelt hoe het voor haar liep. Op haar tempo, zonder druk.')}],
+  [{o:0,ic:'mail',h:mail(0,'Deze keer pakken we het anders aan','Waarom dit anders is')},
+   {o:1,ic:'mail',h:mail(1,'Waarom het deze keer wel kan lukken','Ontdek het verschil')},
+   {o:1,ic:'web',h:phone('<small>Jouw longen herstellen</small><b>Week 6</b><div class="wk"><i></i></div><small style="margin-top:8px">Na 12 weken: tot 30% meer longfunctie</small>','<b>Simulatie op je webpagina</b>Zien wat er verandert, week na week.')}]]
+ :[
+  [{o:0,ic:'mail',h:mail(0,'What would quitting give you?','See for yourself')},
+   {o:1,ic:'web',h:phone('<small>You already spent on nicotine</small><b>€ 2,340</b><div class="br"><i style="height:30%"></i><i style="height:45%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:100%;background:#f1714d"></i></div>','<b>Personal web page</b>Your own numbers, based on what you smoke or vape.')},
+   {o:1,ic:'ad',h:ad('What would you do<br>with € 1,900 a year?','A trip, a new bike? See what quitting gives you.')}],
+  [{o:0,ic:'post',h:poster('Afraid it won’t work?','You won’t be on your own. Scan to see how it works.','<b style="display:block;color:#f5f5f7;font:800 15px Outfit,sans-serif;margin-bottom:4px">Poster in the hallway</b>No pressure, just a first, safe step.')},
+   {o:1,ic:'mail',h:mail(1,'Afraid of withdrawal? This is how it really works.','2-minute read')},
+   {o:1,ic:'ad',h:ad('“One year smoke-free.<br>I never thought I could.”','A former smoker on how it went for her. At her own pace, without pressure.')}],
+  [{o:0,ic:'mail',h:mail(0,'This time we do it differently','Why this is different')},
+   {o:1,ic:'mail',h:mail(1,'Why it can work this time','See the difference')},
+   {o:1,ic:'web',h:phone('<small>Your lungs recovering</small><b>Week 6</b><div class="wk"><i></i></div><small style="margin-top:8px">After 12 weeks: up to 30% more lung function</small>','<b>Simulation on your page</b>See what changes, week by week.')}]];
+ var ICN={mail:'<path d="M5 8h14v9H5z"/><path d="m5 9 7 5 7-5"/>',post:'<path d="M7 5h10v14H7z"/><path d="M9.5 9h5M9.5 12h5"/>',web:'<rect x="8" y="4.5" width="8" height="15" rx="2"/><path d="M11 16.5h2"/>',ad:'<circle cx="9" cy="10" r="2.5"/><path d="M5.5 17c.6-2.2 2-3.4 3.5-3.4s2.9 1.2 3.5 3.4M14 9h5M14 12h4"/>'};
+ var STEP=2300,PAUSE=700;
+ function build(){var w=document.querySelector('.ap-p[data-p="0"] .act'),sw=w&&w.querySelector('.acv-sw');if(!sw)return false;if(w.querySelector('.act3'))return true;var p=w.closest('.ap-p');
+  var bd=document.createElement('button');bd.type='button';bd.dataset.v='d';bd.textContent='D';sw.appendChild(bd);
+  /* winding routes: three starts on the left, all ending at the invitation */
+  var Y=[26,92,158],EX=440,EY=92,svg='<svg viewBox="0 0 470 184" aria-hidden="true"><g class="rts">';
+  var D=['M28 26 C 70 26 70 70 110 70 S 150 10 195 18 S 250 78 290 64 S 340 20 375 40 S 410 92 '+EX+' '+EY,
+         'M28 92 C 70 92 80 140 125 138 S 165 60 210 66 S 255 140 300 126 S 350 80 385 92 S 420 92 '+EX+' '+EY,
+         'M28 158 C 70 158 75 112 118 116 S 160 176 205 168 S 250 104 292 112 S 345 170 380 144 S 415 92 '+EX+' '+EY];
+  L.p.forEach(function(pr,k){svg+='<g class="rt" data-k="'+k+'"><path d="'+D[k]+'" stroke="'+(k===0?'#55c7c7':k===1?'#c5e04a':'#f1714d')+'"/><g class="tps"></g><g class="av"><circle cx="28" cy="'+Y[k]+'" r="11" fill="'+(k===0?'#55c7c7':k===1?'#c5e04a':'#f1714d')+'"/><path d="M28 '+(Y[k]-4)+'m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M22.6 '+(Y[k]+7)+'c.8-3 2.9-4.4 5.4-4.4s4.6 1.4 5.4 4.4" fill="none" stroke="#14212a" stroke-width="1.8" stroke-linecap="round"/></g><text class="lb" x="46" y="'+(Y[k]+(k===1?-14:k===0?-12:22))+'">'+pr.t+'</text></g>'});
+  svg+='</g><circle class="end" cx="'+EX+'" cy="'+EY+'" r="9"/><text class="endt" x="'+EX+'" y="'+(EY+26)+'" text-anchor="middle">'+L.inv+'</text><circle class="run" r="5" cx="-20" cy="-20"/></svg>';
+  var a=document.createElement('div');a.className='act3';
+  a.innerHTML='<div class="a3-map">'+svg+'</div><div class="a3-leg"><span><i style="background:'+HR+'"></i>'+L.hr+'</span><span><i style="background:'+US+'"></i>'+L.us+'</span><span class="who"></span></div><div class="a3-stage"></div>';
+  w.insertBefore(a,w.querySelector('.act-t'));
+  var rts=a.querySelectorAll('.rt'),run=a.querySelector('.run'),stage=a.querySelector('.a3-stage'),who=a.querySelector('.who'),F=[0.3,0.55,0.78];
+  /* the illustrations scale down with the room the screen leaves */
+  function fitK(){var h=stage.clientHeight;if(h)stage.style.setProperty('--k',Math.min(1,h/178).toFixed(3))}addEventListener('resize',fitK);
+  /* place the touchpoint markers on each route */
+  [].forEach.call(rts,function(g,k){var pa=g.querySelector('path'),len=pa.getTotalLength(),t=g.querySelector('.tps');
+   R[k].forEach(function(s,j){var pt=pa.getPointAtLength(len*F[j]),c=s.o?US:HR;
+    t.insertAdjacentHTML('beforeend','<g class="tp" data-j="'+j+'" transform="translate('+(pt.x-11)+','+(pt.y-11)+')"><rect width="22" height="22" rx="6" fill="'+c+'"/><svg x="-1" y="-1" width="24" height="24" viewBox="0 0 24 24">'+ICN[s.ic]+'</svg></g>')})});
+  var pi=0,si=-1,tm=0,raf=0;
+  function paused(){var pp=document.querySelector('#ap-j .pn-pp');return pp&&pp.classList.contains('play')}
+  function moveRun(k,f0,f1,ms){cancelAnimationFrame(raf);var pa=rts[k].querySelector('path'),len=pa.getTotalLength(),t0=performance.now();
+   (function st(n){var q=Math.min(1,(n-t0)/ms),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,pt=pa.getPointAtLength(len*(f0+(f1-f0)*e));run.setAttribute('cx',pt.x);run.setAttribute('cy',pt.y);if(q<1)raf=requestAnimationFrame(st)})(t0)}
+  function showP(k){pi=k;si=-1;[].forEach.call(rts,function(g,j){g.classList.toggle('on',j===k);[].forEach.call(g.querySelectorAll('.tp'),function(x){x.classList.remove('lit')})});
+   who.textContent=L.p[k].t+' · '+L.ex;stage.innerHTML=R[k].map(function(s){return '<div class="a3-ill"><div class="a3-in">'+s.h+'</div></div>'}).join('')+'<div class="a3-ill"><div class="a3-in">'+cal()+'</div></div>';fitK();
+   moveRun(k,0,0,1)}
+  function showS(s){var prev=si<0?0:(si<3?F[si]:1);si=s;var ils=stage.querySelectorAll('.a3-ill');[].forEach.call(ils,function(x,j){x.classList.toggle('on',j===s);x.classList.toggle('gone',j<s)});
+   [].forEach.call(rts[pi].querySelectorAll('.tp'),function(x){x.classList.toggle('lit',+x.dataset.j===s)});moveRun(pi,prev,s<3?F[s]:1,900)}
+  function tick(){tm=0;if(!p.classList.contains('on')||!document.documentElement.classList.contains('acv-d'))return;if(paused()){tm=setTimeout(tick,300);return}
+   if(si<3){showS(si+1);tm=setTimeout(tick,STEP)}else if(pi<2){showP(pi+1);tm=setTimeout(tick,PAUSE)}}
+  function start(){clearTimeout(tm);showP(0);tm=setTimeout(tick,700)}
+  [].forEach.call(rts,function(g,j){g.addEventListener('click',function(){clearTimeout(tm);showP(j);tm=setTimeout(tick,300)})});
+  new MutationObserver(function(){if(p.classList.contains('on')){if(!tm)start()}else{clearTimeout(tm);tm=0}}).observe(p,{attributes:true,attributeFilter:['class']});
+  /* hook into the variant switch */
+  function sync(){var on=document.documentElement.classList.contains('acv-d');bd.classList.toggle('on',on);if(on){window.BTR_D1=700+3*(4*STEP+PAUSE)+600;if(p.classList.contains('on'))start()}}
+  bd.addEventListener('click',function(e){e.stopPropagation();var h=document.documentElement;h.classList.remove('acv-a','acv-b','acv-c');h.classList.add('acv-d');[].forEach.call(sw.querySelectorAll('button'),function(b){b.classList.toggle('on',b===bd)});try{localStorage.setItem('btr-act','d')}catch(x){}sync()});
+  var v='d';try{v=(location.search.match(/[?&]act=([abcd])/)||[])[1]||localStorage.getItem('btr-act')||'d'}catch(x){}
+  if(v==='d')bd.click();return true}
+ if(!build()){var k=0,t=setInterval(function(){if(build()||++k>80)clearInterval(t)},250)}
 })();
 </script>
 </body>

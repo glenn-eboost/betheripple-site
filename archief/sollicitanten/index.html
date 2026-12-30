@@ -3364,7 +3364,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
     function zoomTo(i,ov){var svgEl=document.getElementById('ap-path');svgEl.classList.toggle('full',i===4||!!ov);svgEl.classList.toggle('nolp',!!ov);
       if(ov){pg.style.transform='translate(90px,6px) scale(.85)';return}
       if(i===4){pg.style.transform='translate(90px,6px) scale(.85)';var mo=document.getElementById('apMot');if(mo&&mo.beginElement)setTimeout(function(){try{mo.beginElement()}catch(e){}},700);return}
-      var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:3.4;
+      var ns=nodes.filter(function(n){return n.ci===i}),mx=(ns[0].x+ns[3].x)/2,my=(ns[0].y+ns[3].y)/2,s=innerWidth<760?3.6:(window.BTR_B?2.5:3.4);/* 30 dec 17u28 (Glenn, B): the zoomed step takes about the same room as the overview curve */
       pg.style.transform='translate('+(600-mx*s).toFixed(1)+'px,'+(230-my*s).toFixed(1)+'px) scale('+s+')'}
     var tk=null,trk=root.querySelectorAll('.us-trk span');
     function fitSt(){[].forEach.call(root.querySelectorAll('.us-st'),function(b){var st=b.querySelector('.st2'),w=b.clientWidth,h=b.clientHeight||200,sc=Math.min(w/440,h/200);st.style.transform='scale('+sc.toFixed(3)+')';st.style.left=((w-440*sc)/2).toFixed(0)+'px';st.style.top=Math.max(0,(h-200*sc)/2).toFixed(0)+'px'})}
@@ -8238,6 +8238,11 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 })();</script>
 <style>/* 16u35 (Glenn): the action button keeps white text in the white sheet */
 .sheet .btr-cta>span:not(#z){color:#fff!important}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
 </style>
 <!--/TYP-->
 <style>

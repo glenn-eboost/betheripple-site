@@ -8817,8 +8817,8 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
 </script>
 <script>
 /* 30 dec 21u40 (Glenn): Inspiratie — the main sentence */
-(function(){var NL=/^nl/.test(document.documentElement.lang),TX=NL?'Ze worden een bron van inspiratie voor wat mogelijk is. Voor collega’s, partners en vrienden.':'They become a source of inspiration for what is possible. For colleagues, partners and friends.';
- function set(){var p=document.querySelector('#ap-j .ap-p[data-p="4"] .ap-ps');if(!p||!p.textContent)return false;p.textContent=TX;return true}
+(function(){var NL=/^nl/.test(document.documentElement.lang),TX=NL?'We zetten er actief op in dat ze een bron van inspiratie worden voor wat mogelijk is. Voor collega’s, partners en vrienden.':'We actively help them become a source of inspiration for what is possible. For colleagues, partners and friends.',PX='<b>Be an inspiration. Be the ripple.</b>';
+ function set(){var p=document.querySelector('#ap-j .ap-p[data-p="4"] .ap-ps');if(!p||!p.textContent)return false;p.textContent=TX;/* 22u58 (Glenn): make clear that we actively work on this */var x=p.parentNode.querySelector('.ap-px');if(!x){x=document.createElement('p');x.className='ap-px';p.insertAdjacentElement('afterend',x)}x.innerHTML=PX;return true}
  if(!set()){var k=0,t=setInterval(function(){if(set()||++k>120)clearInterval(t)},250)}})();
 </script>
 <script>

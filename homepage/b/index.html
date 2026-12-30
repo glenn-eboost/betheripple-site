@@ -3057,13 +3057,13 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
     $('sheet-lead').textContent=ROI.lead; $('sheet-lead').hidden=false;
     $('sheet-ul').innerHTML=ROI.parts.map(function(p){return '<div><h4>'+esc(p.h)+'</h4><ul>'+p.pts.map(function(t){return '<li><span>'+t+'</span></li>'}).join('')+'</ul></div>'}).join('');
     var vh=$('sheet-vh'); vh.className='vh';
-    vh.innerHTML='<div class="rib">Nul risico</div><div class="roiv"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="currentColor"/></svg>1,5×</div><div class="lbl">'+ROI_LBL+'</div><div class="f">'+ROI_F+'</div></div>';
+    vh.innerHTML='<div class="rib">Zero risk</div><div class="roiv"><div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="currentColor"/></svg>1,5×</div><div class="lbl">'+ROI_LBL+'</div><div class="f">'+ROI_F+'</div></div>';
     $('sheet-srcbox').hidden=true; $('sheet-foot').innerHTML=ROI.foot;
     opener=btn||null; sheet.hidden=false; shade.hidden=false; sheet.style.transform=''; sheet.scrollTop=0; lock();
     requestAnimationFrame(function(){requestAnimationFrame(function(){shade.classList.add('show');sheet.classList.add('show')})});
     sheet.focus({preventScroll:true});
   }
-  var ROI_LBL='minimale ROI op je investering, in onze overeenkomst', ROI_F='productiviteitswinst ÷ investering';
+  var ROI_LBL='minimaal gegarandeerde ROI op je investering, in onze overeenkomst', ROI_F='productiviteitswinst ÷ investering';
   function open(k,btn){
     if(k==='roi')return openRoi(btn);
     $('sheet-lead').hidden=true; $('sheet-srcbox').hidden=false; $('sheet-foot').innerHTML=FOOT;
@@ -8377,6 +8377,26 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
  var n=0;function tick(){if(!ok())apply();if(++n<12)setTimeout(tick,n<6?150:600)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(tick,0)});else setTimeout(tick,0);
  addEventListener('load',function(){setTimeout(function(){if(!ok())apply()},50)})})();</script>
+<style>/* 30 dec 16u36 (Glenn): the swipe bar at the top of a sheet is always there and follows the background under it.
+   Best practice (Apple HIG grabber 36x5, Material 3 drag handle 32x4 at the top centre; WCAG 1.4.11 non-text contrast 3:1): it stays pinned while the sheet scrolls, light on dark, dark on light */
+.sheet .grab{position:sticky!important;top:10px!important;left:auto!important;display:block;margin:10px auto 41px!important;width:40px!important;height:5px!important;border-radius:99px;z-index:5!important;transition:background-color .25s}
+.sheet .grab.gl,.vb-grab.gl{background:rgba(245,245,247,.6)!important}
+.sheet .grab.gd,.vb-grab.gd{background:rgba(27,35,46,.55)!important}
+</style>
+<script>(function(){
+ /* reads the colour right under the bar and picks the light or the dark bar */
+ function lum(c){var m=c.match(/[\d.]+/g);if(!m||m.length<3)return null;if(m.length>3&&+m[3]<.5)return null;var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(+m[0])+.7152*f(+m[1])+.0722*f(+m[2])}
+ function under(g){var r=g.getBoundingClientRect();if(!r.width)return;var pe=g.style.pointerEvents;g.style.pointerEvents='none';var els=document.elementsFromPoint(r.left+r.width/2,r.top+r.height+6);g.style.pointerEvents=pe;
+  for(var i=0;i<els.length;i++){var e=els[i];if(e===g)continue;var cs=getComputedStyle(e),L=lum(cs.backgroundColor);if(L===null&&cs.backgroundImage!=='none')L=.05;if(L!==null){g.classList.toggle('gd',L>.5);g.classList.toggle('gl',L<=.5);return}}}
+ /* the bar sits 10px below the top edge whatever the sheet's own top padding is */
+ function place(g){var s=g.parentNode;if(!s.classList.contains('sheet')||s.dataset.gp)return;var pt=parseFloat(getComputedStyle(s).paddingTop)||0;s.dataset.gp=pt;s.style.setProperty('padding-top','0px','important');g.style.setProperty('margin-top','10px','important');g.style.setProperty('margin-bottom',(pt-15)+'px','important')}
+ function all(){[].forEach.call(document.querySelectorAll('.sheet .grab,.vb-grab'),function(g){place(g);under(g)})}
+ document.addEventListener('scroll',function(e){if(e.target&&e.target.nodeType===1&&(e.target.matches('.sheet,.vb-pn')))all()},true);
+ document.addEventListener('click',function(){setTimeout(all,450);setTimeout(all,900)},true);
+})();</script>
+<style>/* 16u35 (Glenn): the action button keeps white text in the white sheet */
+.sheet .btr-cta>span:not(#z){color:#fff!important}
+</style>
 <!--/TYP-->
 <!--VB-->
 <style>/* Variant B (Glenn, 30 dec 11u25): the addiction story no longer sits in the scroll; it opens on demand in a panel that slides up */
@@ -8395,7 +8415,7 @@ html.pv-b #msl p[data-m]>em{font:inherit!important;letter-spacing:inherit}
 .vb-x{position:absolute;top:16px;right:16px;z-index:5;width:48px;height:48px;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#F5F5F7;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s}
 .vb-x:hover,.vb-x:focus-visible{background:rgba(245,245,247,.24)}
 .vb-x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round}
-.vb-grab{position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(245,245,247,.25)}
+.vb-grab{position:sticky;top:8px;z-index:5;display:block;margin:8px auto -13px;width:40px;height:5px;border-radius:99px;background:rgba(245,245,247,.6);transition:background-color .25s}
 html.vb-lock,html.vb-lock body{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.vb-pn,.vb-sh{transition:none}}
 @media (max-width:760px){.vb-pn{height:calc(100% - 12px)}}
@@ -8427,56 +8447,63 @@ html.vb-lock,html.vb-lock body{overflow:hidden!important}
 <style>/* 30 dec 16u17 (Glenn): title screen of the programme, version B, Apple style. 16u24: the title stays, the formula appears under it while scrolling; the photo stays put until everything is visible; the three title lines one size */
 /* 16u32 (Glenn): the text scrolls like a normal page; only the photo stays put behind it */
 #prog-b{position:relative;color:#f5f5f7;text-align:center}
-#prog-b .pb-bg{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;z-index:0;background:linear-gradient(120deg,rgba(110,36,92,.78),rgba(18,26,38,.86) 70%),url(/hero.jpg) center/cover}
-#prog-b .pb-bot{position:absolute;left:0;right:0;bottom:0;height:30vh;background:linear-gradient(180deg,rgba(20,33,42,0),#14212a);z-index:1;pointer-events:none}
-html.pg-c #prog-b .pb-bg{background:linear-gradient(120deg,rgba(219,90,82,.82),rgba(176,66,122,.80) 55%,rgba(40,26,44,.86)),url(/hero.jpg) center/cover}
-#prog-b .pb-st{position:relative;z-index:2;padding:0 6vw clamp(120px,22vh,220px)}
+/* 16u33: the whole screen stays in the light; the fade to dark sits below the screen and only shows when the photo scrolls away at the end */
+#prog-b .pb-bg{position:sticky;top:0;height:130vh;height:130svh;margin-bottom:-130vh;margin-bottom:-130svh;z-index:0;background:linear-gradient(180deg,rgba(20,33,42,0) 76.9%,#14212a 100%),linear-gradient(120deg,rgba(110,36,92,.78),rgba(18,26,38,.86) 70%) top/100% 100vh no-repeat,url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
+html.pg-c #prog-b .pb-bg{background:linear-gradient(180deg,rgba(20,33,42,0) 76.9%,#14212a 100%),linear-gradient(120deg,rgba(219,90,82,.82),rgba(176,66,122,.80) 55%,rgba(40,26,44,.86)) top/100% 100vh no-repeat,url(/hero.jpg) top/cover no-repeat;background-color:#14212a}
+#prog-b .pb-st{position:relative;z-index:2;padding:0 6vw clamp(280px,60vh,620px)}
 #prog-b .pb-c1{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding-top:var(--nav,56px);box-sizing:border-box}
 #prog-b .vab{position:absolute;top:calc(var(--nav,56px) + 14px);right:clamp(16px,3vw,40px);z-index:8}
 #prog-b h2{margin:0;font:700 clamp(34px,min(4.3vw,7.4vh),76px)/1.06 Outfit,sans-serif;letter-spacing:-.04em}
 #prog-b h2 span{display:block}
 #prog-b h2 .c{color:#55C7C7}
-#prog-b .pb-f{margin-top:0;padding-top:clamp(24px,6vh,80px)}
-#prog-b .pb-k{margin:0 0 clamp(14px,2.6vh,26px);font:600 clamp(19px,min(1.7vw,2.9vh),27px)/1.35 Outfit,sans-serif;color:rgba(245,245,247,.82)}
+/* 16u34 (Glenn): not everything has to fit one screen, so the parts get room */
+#prog-b .pb-f{margin-top:0;padding-top:clamp(80px,22vh,260px)}
+#prog-b .pb-k{margin:0 0 clamp(36px,7vh,80px);font:600 clamp(19px,min(1.7vw,2.9vh),27px)/1.35 Outfit,sans-serif;color:rgba(245,245,247,.82)}
 /* 16u30 (Glenn): the formula in one horizontal frame, built like an equation: three factors with an icon, the operators, and the result as a solid tile */
-#prog-b .pb-box{display:inline-flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,40px);padding:clamp(22px,3.8vh,38px) clamp(24px,3.2vw,52px);border-radius:28px;background:rgba(14,19,26,.5);border:1px solid rgba(245,245,247,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#prog-b .pb-box{display:inline-flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,52px);padding:clamp(36px,6.4vh,64px) clamp(36px,4.6vw,76px);border-radius:28px;background:rgba(14,19,26,.5);border:1px solid rgba(245,245,247,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #prog-b .pb-fx{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;font:600 clamp(19px,min(1.8vw,3.1vh),29px)/1.15 Outfit,sans-serif;letter-spacing:-.015em}
 #prog-b .pb-ic{width:clamp(46px,min(4.4vw,7.6vh),66px);height:clamp(46px,min(4.4vw,7.6vh),66px);border-radius:50%;background:rgba(245,245,247,.1);display:flex;align-items:center;justify-content:center}
 #prog-b .pb-ic svg{width:52%;height:52%;fill:none;stroke:#f5f5f7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #prog-b .pb-op{font:400 clamp(26px,min(2.8vw,4.8vh),46px)/1 Outfit,sans-serif;color:#55C7C7}
+#prog-b .pb-rc{display:flex;flex-direction:column;align-items:center;gap:14px}
+#prog-b .pb-g{display:none;align-items:center;gap:8px;border:0;background:none;padding:6px 4px;color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:4px}
+#prog-b .pb-g svg{width:20px;height:20px}
+#prog-b .pb-g:hover{text-decoration-color:#fff}
+/* D (16u40, Glenn): the guarantee sits in the frame under the result, and the separate button goes */
+html.pg-d #prog-b .pb-g{display:inline-flex}html.pg-d #prog-b .pb-roi{display:none}
 #prog-b .pb-res{padding:clamp(16px,2.8vh,26px) clamp(18px,2vw,30px);border-radius:20px;background:#55C7C7;color:#0f2a30;font:700 clamp(20px,min(1.9vw,3.3vh),31px)/1.15 Outfit,sans-serif;letter-spacing:-.02em;text-align:left}
 html.pg-c #prog-b .pb-res{background:#fff;color:#8E2F68}
-#prog-b .pb-roi{margin-top:clamp(18px,3.4vh,36px);display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:99px;border:1px solid rgba(245,245,247,.3);background:none;color:#f5f5f7;font:700 15px Manrope,sans-serif;cursor:pointer}
+#prog-b .pb-roi{margin-top:clamp(40px,8vh,96px);display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:99px;border:1px solid rgba(245,245,247,.3);background:none;color:#f5f5f7;font:700 15px Manrope,sans-serif;cursor:pointer}
 #prog-b .pb-roi:hover{background:rgba(245,245,247,.08);border-color:rgba(245,245,247,.55)}
 #prog-b .pb-roi svg{width:20px;height:20px}
 #prog-b [data-r]{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 #prog-b [data-r].on{opacity:1;transform:none}
 html.pg-a #prog-b,html:not(.pg-a) #brk-approach{display:none!important}
 /* C (16u25, Glenn): an orange-pink light over the photo instead of purple; on pink the text follows the style guide: full white or one transparent white, no turquoise */
-html.pg-c #prog-b h2 span{color:rgba(255,255,255,.62)}html.pg-c #prog-b h2 .c{color:#fff}
+html.pg-c #prog-b h2 span{color:#fff}html.pg-c #prog-b h2 span:first-child{color:rgba(255,255,255,.62)}
 html.pg-c #prog-b .pb-op{color:rgba(255,255,255,.62)}html.pg-c #prog-b .pb-box{background:rgba(40,16,36,.32);border-color:rgba(255,255,255,.22)}
 html.pg-c #prog-b .pb-k{color:#fff}html.pg-c #prog-b .pb-roi{border-color:rgba(255,255,255,.55)}
-@media (max-width:760px){#prog-b .pb-box{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:22px}#prog-b .pb-fx{flex-direction:row;gap:12px;text-align:left;font-size:18px;width:100%}#prog-b .pb-fx br{display:none}#prog-b .pb-ic{width:40px;height:40px;flex:none}#prog-b .pb-op{font-size:24px}#prog-b .pb-res{width:100%;box-sizing:border-box;text-align:center;font-size:19px}#prog-b h2{font-size:clamp(30px,8.4vw,40px)}#prog-b .pb-f{margin-top:22px}}
+@media (max-width:760px){#prog-b .pb-box{display:flex;flex-direction:column;gap:8px;padding:28px 24px;border-radius:22px}#prog-b .pb-rc{width:100%}#prog-b .pb-fx{flex-direction:row;gap:12px;text-align:left;font-size:18px;width:100%}#prog-b .pb-fx br{display:none}#prog-b .pb-ic{width:40px;height:40px;flex:none}#prog-b .pb-op{font-size:24px}#prog-b .pb-res{width:100%;box-sizing:border-box;text-align:center;font-size:19px}#prog-b h2{font-size:clamp(30px,8.4vw,40px)}#prog-b .pb-f{margin-top:22px}}
 @media (prefers-reduced-motion:reduce){#prog-b [data-r]{opacity:1;transform:none}}
 </style>
 <script>(function(){var H=document.documentElement,NL=/^nl/.test(H.lang);
- var T=NL?{h:['Programma.','Ontworpen om te schalen.','Gericht op maximale impact.'],k:'Na 3 jaar R&amp;D brengen we ons unieke DNA tot leven.',f:['Individuele <br>psychologie','Beleving <br>in groep','Innovatieve <br>technologie'],r:'Maximale impact.',r2:'Meetbaar resultaat.',g:'ROI-garantie'}
-  :{h:['The programme.','Designed to scale.','Focused on maximum impact.'],k:'After 3 years of R&amp;D, we bring our unique DNA to life.',f:['Individual <br>psychology','Shared <br>experience','Innovative <br>technology'],r:'Maximum impact.',r2:'Measurable results.',g:'ROI guarantee'};
+ var T=NL?{h:['Programma.','Ontworpen om te schalen.','Gericht op maximale impact.'],k:'Na 3 jaar R&amp;D brengen we ons unieke DNA tot leven.',f:['Individuele <br>psychologie','Beleving <br>in groep','Innovatieve <br>technologie'],r:'Maximale impact.',r2:'Meetbaar resultaat.',g:'ROI-garantie',gd:'Hard gemaakt met een ROI-garantie'}
+  :{h:['The programme.','Designed to scale.','Focused on maximum impact.'],k:'After 3 years of R&amp;D, we bring our unique DNA to life.',f:['Individual <br>psychology','Shared <br>experience','Innovative <br>technology'],r:'Maximum impact.',r2:'Measurable results.',g:'ROI guarantee',gd:'Backed by an ROI guarantee'};
  var SH='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2c.3 0 .6.1.9.2l6.6 2.6c.9.4 1.5 1.2 1.5 2.2 0 5.6-2.4 11.2-8.2 14.4-.5.3-1.1.3-1.6 0C5.4 18.4 3 12.8 3 7.2c0-1 .6-1.8 1.5-2.2l6.6-2.6c.3-.1.6-.2.9-.2z" fill="#55C7C7"/><path d="M8.2 12.1l2.6 2.6 5-5.2" fill="none" stroke="#1B232E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  /* one person, a group, technology */var IC=['<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-3.9 3.1-6.2 7-6.2s7 2.3 7 6.2"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3"/><circle cx="5.2" cy="10" r="2.2"/><circle cx="18.8" cy="10" r="2.2"/><path d="M6.8 20c0-3.2 2.3-5.2 5.2-5.2s5.2 2 5.2 5.2M1.8 19c0-2.3 1.4-3.8 3.4-3.8M22.2 19c0-2.3-1.4-3.8-3.4-3.8"/></svg>','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg>'];
  var v='b';try{v=new URLSearchParams(location.search).get('pg')||localStorage.getItem('btr-pg')||'b'}catch(e){}
- function setV(x){if(!/^[abc]$/.test(x))x='b';v=x;H.classList.toggle('pg-a',x==='a');H.classList.toggle('pg-c',x==='c');try{localStorage.setItem('btr-pg',x)}catch(e){}[].forEach.call(document.querySelectorAll('.pgab button'),function(b){b.classList.toggle('on',b.dataset.v===x)});
+ function setV(x){if(!/^[abcd]$/.test(x))x='b';v=x;H.classList.toggle('pg-a',x==='a');H.classList.toggle('pg-c',x==='c'||x==='d');H.classList.toggle('pg-d',x==='d');try{localStorage.setItem('btr-pg',x)}catch(e){}[].forEach.call(document.querySelectorAll('.pgab button'),function(b){b.classList.toggle('on',b.dataset.v===x)});
   var a=document.querySelector('.topnav .links a[data-s="approach"]');if(a)a.setAttribute('href',x==='a'?'#brk-approach':'#prog-b')}
  function build(){var ap=document.getElementById('brk-approach');if(!ap||document.getElementById('prog-b'))return !!ap;
   var s=document.createElement('section');s.id='prog-b';s.setAttribute('aria-label',T.h.join(' '));
-  s.innerHTML='<div class="pb-bg" aria-hidden="true"></div><div class="pb-st"><div class="vab pgab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button></div>'+
+  s.innerHTML='<div class="pb-bg" aria-hidden="true"></div><div class="pb-st"><div class="vab pgab" role="group" aria-label="Variant"><button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button><button type="button" data-v="d">D</button></div>'+
    '<div class="pb-c1"><h2 data-r><span>'+T.h[0]+'</span><span>'+T.h[1]+'</span><span class="c">'+T.h[2]+'</span></h2></div>'+
    '<div class="pb-f"><p class="pb-k" data-r>'+T.k+'</p><div class="pb-box">'+
    T.f.map(function(f,i){return (i?'<span class="pb-op" data-r aria-hidden="true">×</span>':'')+'<span class="pb-fx" data-r><span class="pb-ic">'+IC[i]+'</span><span>'+f+'</span></span>'}).join('')+
-   '<span class="pb-op" data-r aria-hidden="true">=</span><span class="pb-res" data-r>'+T.r+'<br>'+T.r2+'</span></div>'+
-   '<div><button type="button" class="pb-roi roi infobtn" data-k="roi" aria-haspopup="dialog" data-r>'+SH+T.g+'</button></div></div></div><div class="pb-bot" aria-hidden="true"></div>';
+   '<span class="pb-op" data-r aria-hidden="true">=</span><span class="pb-rc" data-r><span class="pb-res">'+T.r+'<br>'+T.r2+'</span><button type="button" class="pb-g roi infobtn" data-k="roi" aria-haspopup="dialog">'+SH+T.gd+'</button></span></div>'+
+   '<div><button type="button" class="pb-roi roi infobtn" data-k="roi" aria-haspopup="dialog" data-r>'+SH+T.g+'</button></div></div></div>';
   ap.parentNode.insertBefore(s,ap);
-  var sw=document.createElement('div');sw.className='vab pgab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Variant');sw.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button>';ap.appendChild(sw);
+  var sw=document.createElement('div');sw.className='vab pgab';sw.setAttribute('role','group');sw.setAttribute('aria-label','Variant');sw.innerHTML='<button type="button" data-v="a">A</button><button type="button" data-v="b">B</button><button type="button" data-v="c">C</button><button type="button" data-v="d">D</button>';ap.appendChild(sw);
   [].forEach.call(document.querySelectorAll('.pgab button'),function(b){b.addEventListener('click',function(){setV(b.dataset.v)})});
   /* each part fades in once when it scrolls into view; the scrolling itself stays the browser's */
   var RS=[].slice.call(s.querySelectorAll('[data-r]'));

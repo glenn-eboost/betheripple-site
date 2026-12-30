@@ -3063,7 +3063,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
     requestAnimationFrame(function(){requestAnimationFrame(function(){shade.classList.add('show');sheet.classList.add('show')})});
     sheet.focus({preventScroll:true});
   }
-  var ROI_LBL='minimum return on your investment, in our agreement', ROI_F='productivity gained ÷ your investment';
+  var ROI_LBL='minimum guaranteed return on your investment, in our agreement', ROI_F='productivity gained ÷ your investment';
   function open(k,btn){
     if(k==='roi')return openRoi(btn);
     $('sheet-lead').hidden=true; $('sheet-srcbox').hidden=false; $('sheet-foot').innerHTML=FOOT;
@@ -8377,6 +8377,26 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
  var n=0;function tick(){if(!ok())apply();if(++n<12)setTimeout(tick,n<6?150:600)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(tick,0)});else setTimeout(tick,0);
  addEventListener('load',function(){setTimeout(function(){if(!ok())apply()},50)})})();</script>
+<style>/* 30 dec 16u36 (Glenn): the swipe bar at the top of a sheet is always there and follows the background under it.
+   Best practice (Apple HIG grabber 36x5, Material 3 drag handle 32x4 at the top centre; WCAG 1.4.11 non-text contrast 3:1): it stays pinned while the sheet scrolls, light on dark, dark on light */
+.sheet .grab{position:sticky!important;top:10px!important;left:auto!important;display:block;margin:10px auto 41px!important;width:40px!important;height:5px!important;border-radius:99px;z-index:5!important;transition:background-color .25s}
+.sheet .grab.gl,.vb-grab.gl{background:rgba(245,245,247,.6)!important}
+.sheet .grab.gd,.vb-grab.gd{background:rgba(27,35,46,.55)!important}
+</style>
+<script>(function(){
+ /* reads the colour right under the bar and picks the light or the dark bar */
+ function lum(c){var m=c.match(/[\d.]+/g);if(!m||m.length<3)return null;if(m.length>3&&+m[3]<.5)return null;var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(+m[0])+.7152*f(+m[1])+.0722*f(+m[2])}
+ function under(g){var r=g.getBoundingClientRect();if(!r.width)return;var pe=g.style.pointerEvents;g.style.pointerEvents='none';var els=document.elementsFromPoint(r.left+r.width/2,r.top+r.height+6);g.style.pointerEvents=pe;
+  for(var i=0;i<els.length;i++){var e=els[i];if(e===g)continue;var cs=getComputedStyle(e),L=lum(cs.backgroundColor);if(L===null&&cs.backgroundImage!=='none')L=.05;if(L!==null){g.classList.toggle('gd',L>.5);g.classList.toggle('gl',L<=.5);return}}}
+ /* the bar sits 10px below the top edge whatever the sheet's own top padding is */
+ function place(g){var s=g.parentNode;if(!s.classList.contains('sheet')||s.dataset.gp)return;var pt=parseFloat(getComputedStyle(s).paddingTop)||0;s.dataset.gp=pt;s.style.setProperty('padding-top','0px','important');g.style.setProperty('margin-top','10px','important');g.style.setProperty('margin-bottom',(pt-15)+'px','important')}
+ function all(){[].forEach.call(document.querySelectorAll('.sheet .grab,.vb-grab'),function(g){place(g);under(g)})}
+ document.addEventListener('scroll',function(e){if(e.target&&e.target.nodeType===1&&(e.target.matches('.sheet,.vb-pn')))all()},true);
+ document.addEventListener('click',function(){setTimeout(all,450);setTimeout(all,900)},true);
+})();</script>
+<style>/* 16u35 (Glenn): the action button keeps white text in the white sheet */
+.sheet .btr-cta>span:not(#z){color:#fff!important}
+</style>
 <!--/TYP-->
 </body>
 </html>

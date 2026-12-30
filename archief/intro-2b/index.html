@@ -7953,8 +7953,8 @@ html.cvb #org-st:not(.m) .oz-cv .oz-fx{translate:560px -40px}</style>
   if(og.dataset.st!==key){og.dataset.st=key;og.className='og og-'+ov+(done?'':' blank');
    /* 22 dec 19u59 (Glenn): what the organisation can win back, at most 80% quitting; no numbers yet = a blurred example of 40 people over 3 years */
    var n=done?R.n:40,yr=done?1:3,s=function(v){return v/R.n*n*.8*yr},E=s(R.total),Hh=s(R.hours),F=R.fte/R.n*n*.8,SD=s(R.sick),PA=s(R.pause);
-   var L=NL?{k:'Impactrapport',org:CO||'Jouw organisatie',ex:'Voorbeeld · 40 rokers en vapers',tag:'Potentieel bij 80% stoppers',hy:'terug te winnen, elk jaar opnieuw',h3:'terug te winnen op 3 jaar',cum:'Opgeteld',y:'Jaar',m:[['uur werktijd terug'],['FTE vrij voor ander werk'],['dagen minder ziekteverzuim'],['uur minder rookpauzes']],meet:'Bespreek je impactrapport',how:'Hoe winnen we dit terug?',oh:'Wat wint jouw organisatie terug?',op:'Bereken het in 2 minuten. Dan vult je impactrapport zich in met jullie eigen cijfers.',cta:'Maak je impactrapport',kt:'Potentieel per jaar',kt3:'Voorbeeld op 3 jaar · 40 rokers en vapers'}
-    :{k:'Impact report',org:CO||'Your organisation',ex:'Example · 40 smokers and vapers',tag:'Potential at 80% quitting',hy:'to win back, every year again',h3:'to win back over 3 years',cum:'Added up',y:'Year',m:[['working hours back'],['FTE free for other work'],['fewer days of sick leave'],['fewer hours of smoking breaks']],meet:'Discuss your impact report',how:'How do we win this back?',oh:'What does your organisation win back?',op:'Calculate it in 2 minutes. Your impact report then fills in with your own numbers.',cta:'Make your impact report',kt:'Potential per year',kt3:'Example over 3 years · 40 smokers and vapers'};
+   var L=NL?{k:'Impactrapport',org:CO||'Jouw organisatie',ex:'Voorbeeld · 40 rokers en vapers',tag:'Potentieel bij 80% stoppers',hy:'terug te winnen, elk jaar opnieuw',h3:'terug te winnen op 3 jaar',cum:'Opgeteld',y:'Jaar',m:[['uur werktijd terug'],['FTE vrij voor ander werk'],['dagen minder ziekteverzuim'],['uur minder rookpauzes']],meet:'Bespreek je impactrapport',how:'Hoe winnen we dit terug?',oh:'Wat wint jouw organisatie terug?',op:'Bereken het met je eigen cijfers in 2 minuten.',cta:'Maak je impactrapport',kt:'Potentieel per jaar',kt3:'Voorbeeld op 3 jaar · 40 rokers en vapers'}
+    :{k:'Impact report',org:CO||'Your organisation',ex:'Example · 40 smokers and vapers',tag:'Potential at 80% quitting',hy:'to win back, every year again',h3:'to win back over 3 years',cum:'Added up',y:'Year',m:[['working hours back'],['FTE free for other work'],['fewer days of sick leave'],['fewer hours of smoking breaks']],meet:'Discuss your impact report',how:'How do we win this back?',oh:'What does your organisation win back?',op:'Calculate it with your own numbers in 2 minutes.',cta:'Make your impact report',kt:'Potential per year',kt3:'Example over 3 years · 40 smokers and vapers'};
    var vals=[fmt(Hh),R.f1(F),fmt(SD),fmt(PA)],per=E/yr,mx=per*3;
    var over='<div class="rp-ov"><b>'+L.oh+'</b><p>'+L.op+'</p><button type="button" class="og-go" data-ov-go="calc">'+L.cta+' →</button></div>';
    if(ov==='a'){
@@ -8419,6 +8419,15 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 })();</script>
 <style>/* 16u35 (Glenn): the action button keeps white text in the white sheet */
 .sheet .btr-cta>span:not(#z){color:#fff!important}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
+<style>
+/* 30 dec 17u54 (Glenn): in the step rows with a sliding highlight, the general hover ring did not line up with the pill. There the hover is a colour change only */
+@media (hover:hover){main .grp .gl:hover:not(#z){box-shadow:none!important;filter:none!important;color:#f5f5f7!important}}
 </style>
 <!--/TYP-->
 <style>

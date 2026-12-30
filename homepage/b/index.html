@@ -7954,8 +7954,8 @@ html.cvb #org-st:not(.m) .oz-cv .oz-fx{translate:560px -40px}</style>
   if(og.dataset.st!==key){og.dataset.st=key;og.className='og og-'+ov+(done?'':' blank');
    /* 22 dec 19u59 (Glenn): what the organisation can win back, at most 80% quitting; no numbers yet = a blurred example of 40 people over 3 years */
    var n=done?R.n:40,yr=done?1:3,s=function(v){return v/R.n*n*.8*yr},E=s(R.total),Hh=s(R.hours),F=R.fte/R.n*n*.8,SD=s(R.sick),PA=s(R.pause);
-   var L=NL?{k:'Impactrapport',org:CO||'Jouw organisatie',ex:'Voorbeeld · 40 rokers en vapers',tag:'Potentieel bij 80% stoppers',hy:'terug te winnen, elk jaar opnieuw',h3:'terug te winnen op 3 jaar',cum:'Opgeteld',y:'Jaar',m:[['uur werktijd terug'],['FTE vrij voor ander werk'],['dagen minder ziekteverzuim'],['uur minder rookpauzes']],meet:'Bespreek je impactrapport',how:'Hoe winnen we dit terug?',oh:'Wat wint jouw organisatie terug?',op:'Bereken het in 2 minuten. Dan vult je impactrapport zich in met jullie eigen cijfers.',cta:'Maak je impactrapport',kt:'Potentieel per jaar',kt3:'Voorbeeld op 3 jaar · 40 rokers en vapers'}
-    :{k:'Impact report',org:CO||'Your organisation',ex:'Example · 40 smokers and vapers',tag:'Potential at 80% quitting',hy:'to win back, every year again',h3:'to win back over 3 years',cum:'Added up',y:'Year',m:[['working hours back'],['FTE free for other work'],['fewer days of sick leave'],['fewer hours of smoking breaks']],meet:'Discuss your impact report',how:'How do we win this back?',oh:'What does your organisation win back?',op:'Calculate it in 2 minutes. Your impact report then fills in with your own numbers.',cta:'Make your impact report',kt:'Potential per year',kt3:'Example over 3 years · 40 smokers and vapers'};
+   var L=NL?{k:'Impactrapport',org:CO||'Jouw organisatie',ex:'Voorbeeld · 40 rokers en vapers',tag:'Potentieel bij 80% stoppers',hy:'terug te winnen, elk jaar opnieuw',h3:'terug te winnen op 3 jaar',cum:'Opgeteld',y:'Jaar',m:[['uur werktijd terug'],['FTE vrij voor ander werk'],['dagen minder ziekteverzuim'],['uur minder rookpauzes']],meet:'Bespreek je impactrapport',how:'Hoe winnen we dit terug?',oh:'Wat wint jouw organisatie terug?',op:'Bereken het met je eigen cijfers in 2 minuten.',cta:'Maak je impactrapport',kt:'Potentieel per jaar',kt3:'Voorbeeld op 3 jaar · 40 rokers en vapers'}
+    :{k:'Impact report',org:CO||'Your organisation',ex:'Example · 40 smokers and vapers',tag:'Potential at 80% quitting',hy:'to win back, every year again',h3:'to win back over 3 years',cum:'Added up',y:'Year',m:[['working hours back'],['FTE free for other work'],['fewer days of sick leave'],['fewer hours of smoking breaks']],meet:'Discuss your impact report',how:'How do we win this back?',oh:'What does your organisation win back?',op:'Calculate it with your own numbers in 2 minutes.',cta:'Make your impact report',kt:'Potential per year',kt3:'Example over 3 years · 40 smokers and vapers'};
    var vals=[fmt(Hh),R.f1(F),fmt(SD),fmt(PA)],per=E/yr,mx=per*3;
    var over='<div class="rp-ov"><b>'+L.oh+'</b><p>'+L.op+'</p><button type="button" class="og-go" data-ov-go="calc">'+L.cta+' →</button></div>';
    if(ov==='a'){
@@ -8489,6 +8489,15 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
 /* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
 .pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
 </style>
+<style>
+/* 30 dec 17u54 (Glenn): in the step rows with a sliding highlight, the general hover ring did not line up with the pill. There the hover is a colour change only */
+@media (hover:hover){main .grp .gl:hover:not(#z){box-shadow:none!important;filter:none!important;color:#f5f5f7!important}}
+</style>
+<!--/TYP-->
+<style>
+/* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
+.pn-pp.play:not(#z){position:relative;right:auto;bottom:auto;transform:none;pointer-events:auto;display:inline-block;gap:0;white-space:normal;color:inherit}
+</style>
 <!--/TYP-->
 <style>
 /* 30 dec 17u10: the generic .play hint style (handwritten arrow) leaked into the paused state of the pause/play buttons: the button jumped up, tilted and could no longer be clicked. Reset it on the player buttons */
@@ -8842,5 +8851,199 @@ html.acv-e #ap-j .act-k:not(#z)::after{content:var(--a4cap,"")}
 <style>/* 30 dec 23u00 (Glenn): button away */#vision .vs-btn,.vs .vs-btn{display:none!important}</style>
 <script>/* 30 dec 23u00 (Glenn): the loss is brought down to a minimum */
 (function(){var NL=/^nl/.test(document.documentElement.lang);function set(){var p=document.querySelector('.vs-lead');if(!p)return false;p.textContent=NL?'Nicotine kost je organisatie elk jaar opnieuw productiviteit. Wij zorgen ervoor dat dit verlies tot een minimum herleid wordt.':'Nicotine costs your organisation productivity, every year again. We make sure that loss is brought down to a minimum.';return true}if(!set()){var k=0,t=setInterval(function(){if(set()||++k>60)clearInterval(t)},250)}})();</script>
+<style>
+/* 30 dec 22u55 (Glenn): 'Focus op maximale impact', variant E — every part of the programme is its own row of slides: first the contrast (classic vs be the ripple, no numbers of our own), then the problem, then how we do it. For now only Deelnemen */
+html[data-usv="e"] #usp .u2-tile,html[data-usv="e"] #usp .u2-ctl,html[data-usv="e"] #usp .usd{display:none!important}
+html:not([data-usv="e"]) .ue{display:none!important}
+html[data-usv="e"] #usp .u2-in{justify-content:flex-start!important}
+html[data-usv="e"] #usp .u2-head{margin:clamp(24px,7vh,84px) 0 clamp(26px,5vh,56px)!important}
+.ue{position:relative;display:flex;flex-direction:column;width:100%}
+.ue-tr{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad,6vw);margin:0 calc(-1 * var(--pad,6vw));scroll-padding:0 var(--pad,6vw);overscroll-behavior-x:contain}
+.ue-tr::-webkit-scrollbar{display:none}
+.ue-s{flex:none;scroll-snap-align:start;position:relative;border-radius:26px;overflow:hidden;background:#1c2430;height:clamp(380px,calc(100vh - 340px),600px);width:min(1180px,calc(100vw - 2 * var(--pad,6vw)))}
+.ue-s.sm{width:min(540px,calc(100vw - 2 * var(--pad,6vw)))}
+.ue-s .tg{position:absolute;left:28px;top:24px;display:inline-flex;align-items:center;gap:8px;font:700 13px Manrope,sans-serif;color:#9aa5b2;z-index:2}
+.ue-s .tg.w{color:#55c7c7}.ue-s .tg img{width:15px;height:15px}
+/* slide 1: VS */
+.ue-vs .hf{position:absolute;inset:0;padding:clamp(70px,12vh,110px) clamp(28px,4vw,64px) 40px}
+.ue-vs .hf.c{background:#20262e;clip-path:polygon(0 0,54% 0,46% 100%,0 100%);color:#c9d0d8}
+.ue-vs .hf.w{background:linear-gradient(135deg,#14363c,#1b232e 70%);clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%);padding-left:calc(56% + clamp(16px,2.4vw,40px));}
+.ue-vs .hf.c>div{max-width:40%}.ue-vs .hf.w>div{max-width:100%}
+.ue-vs .ln{position:absolute;inset:0;pointer-events:none}
+.ue-vs .tgi{display:none;align-items:center;gap:8px;margin-bottom:14px;font:700 13px Manrope,sans-serif;color:#55c7c7}.ue-vs .tgi img{width:15px;height:15px}
+.ue-vs h3{margin:0;font:800 clamp(30px,3.4vw,50px)/1.05 Outfit,sans-serif;letter-spacing:-.02em}
+.ue-vs .hf.c h3{color:#aeb7c2}.ue-vs .hf.w h3{color:#fff}
+.ue-vs .sub{margin:12px 0 22px;font:600 clamp(17px,1.5vw,21px)/1.35 Outfit,sans-serif}
+.ue-vs .hf.c .sub{color:#8a95a3}.ue-vs .hf.w .sub{color:#55c7c7}
+.ue-vs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font:600 clamp(14px,1.15vw,16px)/1.4 Manrope,sans-serif}
+.ue-vs li{display:flex;gap:10px;align-items:flex-start}
+.ue-vs li i{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px;font:800 12px/1 Manrope,sans-serif;font-style:normal}
+.ue-vs .hf.c li i{background:rgba(255,255,255,.08);color:#8a95a3}.ue-vs .hf.w li i{background:#55c7c7;color:#14212a}
+.ue-vs .ue-vsb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:#f5f5f7;color:#14212a;display:flex;align-items:center;justify-content:center;font:900 22px Outfit,sans-serif;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+/* slide 2: the problem */
+.ue-pr{padding:clamp(60px,9vh,88px) clamp(28px,3.6vw,56px) 22px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(250px,.75fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(28px,3vw,48px)}
+.ue-pr .lg{grid-column:2;grid-row:1/3;align-self:center}
+.ue-pr .hh{grid-column:1;grid-row:1;position:relative;min-height:2.3em;font:800 clamp(26px,2.7vw,40px)/1.1 Outfit,sans-serif;letter-spacing:-.02em;color:#fff}
+.ue-pr .hh p{position:absolute;inset:0 0 auto 0;margin:0;opacity:0;transition:opacity .35s ease}.ue-pr .hh p.on{opacity:1;transition:opacity .5s ease .25s}
+.ue-pr .hh b{font-weight:800}.ue-pr .hh em{font-style:normal;color:#55c7c7}
+.ue-pr .lg{list-style:none;margin:0;padding:0;font:600 14px/1.25 Manrope,sans-serif;color:#c9d0d8;display:grid;gap:9px;align-content:start}
+.ue-pr .lg li{display:grid;grid-template-columns:12px 48px 1fr;gap:10px;align-items:center;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}
+.ue-pr .lg li.on{opacity:1;transform:none}.ue-pr .lg li i{width:10px;height:10px;border-radius:50%}.ue-pr .lg li b{font:800 17px Outfit,sans-serif}
+.ue-pr .lg li.tot{padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.08)}.ue-pr .lg li.end{padding-top:9px;border-top:1px solid rgba(255,255,255,.08);color:#55c7c7}.ue-pr .lg li.end b{color:#55c7c7}
+.ue-pr .cv{grid-column:1;grid-row:2;position:relative;min-height:0;height:100%}
+.ue-pr .cv svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+.ue-pr .ax{font:600 15px Manrope,sans-serif;fill:#8a95a3;opacity:0;transition:opacity .5s}.ue-pr .ax.on{opacity:1}
+.ue-pr circle.axd{opacity:0;transition:opacity .5s}.ue-pr circle.axd.on{opacity:1}
+.ue-pr .area{opacity:0;transition:opacity .9s}.ue-pr .area.on{opacity:1}
+.ue-pr .pot{opacity:0;transition:opacity .7s}.ue-pr .pot.on{opacity:1}
+.ue-pr .pot .n{font:800 92px Outfit,sans-serif;fill:#F1714D}.ue-pr .pot .s{font:700 22px Manrope,sans-serif;fill:#F1714D}
+.ue-pr .cnt{font:800 46px Outfit,sans-serif;fill:#fff}
+.ue-pr .us-src{position:absolute;right:20px;bottom:20px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#55c7c7;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ue-pr .us-src span{display:none}.ue-pr .us-src svg{width:18px;height:18px}
+.ue-pr .ya{display:none}
+/* slides 3–6: how we do it */
+.ue-o{padding:clamp(64px,10vh,92px) 30px 26px;display:flex;flex-direction:column;background:linear-gradient(160deg,#173a40 0%,#1c2430 55%)}
+.ue-o .lk{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;border:1px solid rgba(241,113,77,.45);color:#F2A58E;font:700 12.5px Manrope,sans-serif;text-decoration:line-through;text-decoration-color:rgba(241,113,77,.7)}
+.ue-o .lk b{font:800 13px Outfit,sans-serif;color:#F1714D;text-decoration:none}
+.ue-o h3{margin:16px 0 10px;font:800 clamp(26px,2.3vw,34px)/1.08 Outfit,sans-serif;letter-spacing:-.02em;color:#fff}
+.ue-o p{margin:0;font:500 clamp(14.5px,1.15vw,16.5px)/1.5 Manrope,sans-serif;color:#c9d0d8;max-width:30em}
+.ue-o p s{color:#8a95a3;text-decoration-color:rgba(138,149,163,.6)}
+.ue-o .il{flex:1;min-height:0;position:relative;margin-top:16px}
+.ue-o .il svg{position:absolute;inset:0;width:100%;height:100%}
+.ue-o .il img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
+/* illustrations move only on the visible slide */
+.ue-s .mv{animation-play-state:paused}.ue-s.on .mv{animation-play-state:running}
+@keyframes ueWalk{from{transform:translateX(0)}to{transform:translateX(var(--d,200px))}}
+@keyframes ueHop{0%{offset-distance:0%}100%{offset-distance:100%}}
+@keyframes uePop{0%,8%{opacity:0;transform:translateY(10px)}14%,92%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ue-s .mv{animation:none!important}}
+/* the navigation: the five parts, the dots are the slides */
+.ue-nav{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:clamp(32px,5vh,56px);flex-wrap:nowrap}
+.ue-g{display:flex;align-items:center;height:32px;border-radius:99px;background:rgba(245,245,247,.06);padding:0 4px 0 0}
+.ue-g>button{height:32px;border:0;background:none;color:#9aa5b2;font:600 13.5px Manrope,sans-serif;padding:0 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.ue-g.on{background:rgba(245,245,247,.14)}.ue-g.on>button{color:#f5f5f7}
+.ue-g.off{opacity:.38}.ue-g.off>button{cursor:default}
+.ue-g .dt{display:flex;gap:6px;padding-right:10px}.ue-g:not(.on) .dt{display:none}
+.ue-g .dt button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(245,245,247,.3);cursor:pointer;transition:width .3s ease,background .3s}
+.ue-g .dt button.on{width:18px;border-radius:4px;background:#55c7c7}
+.ue-ar{display:flex;gap:6px;margin-left:10px}
+.ue-ar button:not(#z){width:32px!important;height:32px!important;min-width:0!important;padding:0!important;margin:0!important;border-radius:50%;border:0;background:rgba(245,245,247,.12);color:#f5f5f7;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ue-ar button[disabled]{opacity:.3;cursor:default}.ue-ar svg{width:16px;height:16px}
+/* mobile: navigation sticks above the slides; the VS slide splits top / bottom; the chart pans inside its frame */
+@media (max-width:760px){
+ .ue-nav{order:-1;position:sticky;top:calc(var(--nav,56px) + 6px);z-index:6;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--pad,6vw)) 14px;padding:8px var(--pad,6vw);background:rgba(20,26,34,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+ .ue-nav::-webkit-scrollbar{display:none}.ue-ar{display:none}
+ .ue-s,.ue-s.sm{width:calc(100vw - 2 * var(--pad,6vw) - 18px);height:auto;min-height:calc(100svh - 230px)}
+ .ue-vs .hf{position:relative;inset:auto;padding:58px 22px 30px}
+ .ue-vs .hf.c,.ue-vs .hf.w{clip-path:none;padding-left:22px}
+ .ue-vs .hf.c{padding-bottom:44px}.ue-vs .hf.w{padding-top:44px}
+ .ue-vs .hf.c>div{max-width:none}
+ .ue-vs .ue-vsb{top:auto;bottom:auto;position:relative;left:auto;transform:none;margin:-33px auto;}
+ .ue-vs .ln{display:none}
+ .ue-vs>.tg.w{display:none}.ue-vs .tgi{display:inline-flex!important}
+ .ue-pr{display:flex;flex-direction:column;padding:58px 20px 22px}
+ .ue-pr .hh{min-height:4.6em;font-size:24px}
+ .ue-pr .cv{order:2;height:210px;flex:none;margin:12px -20px 0;overflow:hidden;align-items:stretch}
+ .ue-pr .cv svg{position:absolute;left:0;top:0;height:100%;width:auto;max-height:none}
+ .ue-pr .ya{display:block;position:absolute;left:0;top:0;bottom:0;width:44px;background:linear-gradient(90deg,#1c2430 60%,rgba(28,36,48,0));z-index:2;pointer-events:none}
+ .ue-pr .ya span{position:absolute;left:12px;font:800 13px Outfit,sans-serif;color:#8a95a3;transform:translateY(-50%)}
+ .ue-pr .lg{order:3;margin-top:14px}
+ .ue-o{padding:58px 22px 22px}.ue-o .il{min-height:190px}
+}
+</style>
+<script>
+(function(){var H=document.documentElement,NL=/^nl/.test(H.lang);
+ var LOGO='<img src="/logo-icon-white.svg" alt="" width="15" height="15">',HAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4.3C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.3l-7 3.8-7-3.8z" fill="currentColor"/></svg>';
+ var C=['#F2B896','#E8907A','#DD6A62','#C2476B','#9A3F86'];
+ var T=NL?{parts:['Deelnemen','Voorbereiden','Stoppen','Vrij blijven','Impact'],kl:'Klassiek',we:'Be the ripple',soon:'volgt',
+   vs:{ch:'Eén infomoment.',cs:'Voor wie al klaar is.',cl:['Eén vast moment, via de kanalen van het bedrijf','Wie nog niet klaar is, valt af','Weerstand is het eindpunt','Een reeks sessies die als therapie voelt'],
+       wh:'Een beweging.',ws:'Voor iedereen, vanaf zijn eigen startpunt.',wl:['Continu, op de kanalen waar zij actief zijn','We nemen iedereen mee, ook wie nog twijfelt','Weerstand is een stap die we samen zetten','Een beleving met de rokerscommunity, wanneer zij kiezen']},
+   h:['Van <b>100 medewerkers</b> die roken of vapen…','…schrijven <b>88 medewerkers</b> zich niet in.','Een klassieke campagne houdt geen rekening met ieders startpunt. <em>Daar ligt het potentieel.</em>'],
+   l:[['100','roken of vapen','#f5f5f7','tot'],['−61','nog niet klaar om te stoppen',C[0]],['−14','voelen nog weerstand',C[1]],['−7','uitnodiging voorbij gewaaid',C[2]],['−4','voelt als therapie',C[3]],['−2','ploegwerk bemoeilijkt deelname',C[4]],['12','nemen deel','#55c7c7','end']],
+   ax:['Uitnodiging','Infomoment','Inschrijving','Start'],pot:'mensen die niet worden geholpen',src:'Bronnen',
+   o:[{lk:['−61','nog niet klaar'],h:'We nemen iedereen mee.',p:'<s>Enkel wie al klaar is, schrijft zich in.</s> Wij nurturen iedereen, vanaf zijn eigen startpunt. Tot ze zelf klaar zijn.',il:'walk'},
+      {lk:['−14','weerstand'],h:'Weerstand is een stap, geen eindpunt.',p:'<s>Twijfel en angst houden mensen tegen.</s> Wij maken ze bespreekbaar en zetten die stap samen.',il:'hill'},
+      {lk:['−7','voorbij gewaaid'],h:'Continu, op hun kanalen.',p:'<s>Eén uitnodiging, via de kanalen van het bedrijf.</s> Wij zijn er doorlopend, op de kanalen waar zij actief zijn.',il:'feed'},
+      {lk:['−4 · −2','therapie · ploegwerk'],h:'Een beleving, wanneer zij kiezen.',p:'<s>Een vaste reeks die als therapie voelt.</s> Samenkomen met de rokerscommunity op een unieke dag. Een extern evenement waarmee het bedrijf zijn mensen steunt.',il:'event'}],
+   feed:['Mail van HR','Intranet','Webpagina','Social ad','Mail van ons','Webinar'],ready:'klaar',hill:'twijfel · angst',pick:'Kies je moment'}
+  :{parts:['Taking part','Preparing','Quitting','Staying free','Impact'],kl:'Classic',we:'Be the ripple',soon:'coming',
+   vs:{ch:'One info session.',cs:'For whoever is ready.',cl:['One fixed moment, through company channels','Whoever is not ready yet drops out','Resistance is the end point','A series of sessions that feels like therapy'],
+       wh:'A movement.',ws:'For everyone, from their own starting point.',wl:['Continuous, on the channels they use','We take everyone along, also those who doubt','Resistance is a step we take together','An experience with the smokers’ community, when they choose']},
+   h:['Of <b>100 employees</b> who smoke or vape…','…<b>88 employees</b> do not sign up.','A classic campaign ignores where each person starts. <em>That is the potential.</em>'],
+   l:[['100','smoke or vape','#f5f5f7','tot'],['−61','not ready to quit yet',C[0]],['−14','still feel resistance',C[1]],['−7','invitation blown past',C[2]],['−4','feels like therapy',C[3]],['−2','shift work gets in the way',C[4]],['12','take part','#55c7c7','end']],
+   ax:['Invitation','Info session','Sign-up','Start'],pot:'people who get no help',src:'Sources',
+   o:[{lk:['−61','not ready yet'],h:'We take everyone along.',p:'<s>Only those who are ready sign up.</s> We nurture everyone, from their own starting point. Until they are ready themselves.',il:'walk'},
+      {lk:['−14','resistance'],h:'Resistance is a step, not an end point.',p:'<s>Doubt and fear hold people back.</s> We make them discussable and take that step together.',il:'hill'},
+      {lk:['−7','blown past'],h:'Continuous, on their channels.',p:'<s>One invitation, through company channels.</s> We are there all along, on the channels they use.',il:'feed'},
+      {lk:['−4 · −2','therapy · shifts'],h:'An experience, when they choose.',p:'<s>A fixed series that feels like therapy.</s> Coming together with the smokers’ community on a unique day. An external event through which the company supports its people.',il:'event'}],
+   feed:['HR email','Intranet','Web page','Social ad','Email from us','Webinar'],ready:'ready',hill:'doubt · fear',pick:'Choose your moment'};
+ /* the problem curve: same geometry as the challenge slide */
+ var SEG=[[80,240,100,100,'b'],[240,360,100,39,0],[360,430,39,39,'b'],[430,520,39,25,1],[520,600,25,25,'b'],[600,680,25,18,2],[680,760,18,18,'b'],[760,840,18,14,3],[840,880,14,14,'b'],[880,960,14,12,4],[960,1020,12,12,'e']];
+ var Y=function(v){return 482-v*1.62},sm=function(t){return t*t*(3-2*t)};
+ function vAt(x){for(var i=0;i<SEG.length;i++){var s=SEG[i];if(x<=s[1]){var t=(x-s[0])/(s[1]-s[0]);return s[2]+(s[3]-s[2])*sm(Math.max(0,Math.min(1,t)))}}return 12}
+ var COLS={b:'rgba(245,245,247,.7)',e:'#55c7c7',0:C[0],1:C[1],2:C[2],3:C[3],4:C[4]};
+ var KF=[[0,80],[1.2,240],[3.4,360],[4.8,430],[6.2,520],[6.6,600],[7.8,680],[8.2,760],[9.2,840],[9.5,880],[10.4,960],[11.2,1020]];
+ function xAt(t){if(t<=0)return 80;for(var i=1;i<KF.length;i++){if(t<=KF[i][0]){var a=KF[i-1],b=KF[i],u=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*u}}return 1020}
+ var BEAT=[[0,0],[4.4,1],[12.0,2]],LI=[[0.2,0],[2.6,1],[5.0,2],[6.8,3],[8.4,4],[9.6,5],[11.2,6]],AX=[[0,0,180],[5.2,1,560],[8.2,2,800],[10.4,3,990]],AREA=12.0,POT=12.6;
+ var VB=[40,276,1050,284];
+ function chart(){var areaD='M80 '+Y(100).toFixed(1);for(var x=80;x<=1020;x+=4)areaD+=' L'+x+' '+Y(vAt(x)).toFixed(1);areaD+=' L1020 '+Y(100).toFixed(1)+' Z';
+  return '<svg viewBox="'+VB.join(' ')+'" preserveAspectRatio="xMinYMax meet"><defs><linearGradient id="ue-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1714D" stop-opacity=".26"/><stop offset="1" stop-color="#F1714D" stop-opacity=".05"/></linearGradient></defs>'+
+  '<path class="area" d="'+areaD+'" fill="url(#ue-g)"/><line class="area" x1="80" y1="'+Y(100)+'" x2="1020" y2="'+Y(100)+'" stroke="rgba(241,113,77,.45)" stroke-dasharray="4 6"/>'+
+  '<line x1="64" y1="'+(Y(0)+8)+'" x2="1036" y2="'+(Y(0)+8)+'" stroke="rgba(245,245,247,.12)"/>'+AX.map(function(a){return '<circle class="axd" cx="'+a[2]+'" cy="'+(Y(0)+8)+'" r="3.5" fill="#8a95a3"/><text class="ax" x="'+a[2]+'" y="'+(Y(0)+34)+'" text-anchor="middle">'+T.ax[a[1]]+'</text>'}).join('')+
+  SEG.map(function(s,i){return '<path data-i="'+i+'" d="" fill="none" stroke="'+COLS[s[4]]+'" stroke-width="'+(s[4]==='b'?3:4)+'" stroke-linecap="round"/>'}).join('')+
+  '<g class="pot"><text class="n" x="760" y="'+(Y(100)+84).toFixed(0)+'" text-anchor="middle">88</text><text class="s" x="760" y="'+(Y(100)+112).toFixed(0)+'" text-anchor="middle">'+T.pot+'</text></g>'+
+  '<circle class="tip" r="7" fill="#f5f5f7" cx="80" cy="'+Y(100)+'"/><text class="cnt" text-anchor="start">100</text></svg>'}
+ /* illustrations for our slides (people are little figures, per the style guide) */
+ function man(x,y,c,o){return '<g transform="translate('+x+','+y+')" opacity="'+(o||1)+'"><circle cx="0" cy="-17" r="5" fill="'+c+'"/><path d="M-6 0 C-6 -8 -4 -11 0 -11 C4 -11 6 -8 6 0 Z" fill="'+c+'"/></g>'}
+ function ill(k){var g='';
+  if(k==='walk'){g='<svg viewBox="0 0 460 200" preserveAspectRatio="xMidYMid meet"><line x1="20" y1="150" x2="420" y2="150" stroke="rgba(245,245,247,.15)" stroke-width="2" stroke-dasharray="3 6"/><g transform="translate(430,150)"><rect x="-1" y="-46" width="2.5" height="46" fill="#55c7c7"/><path d="M1.5 -46 L24 -39 L1.5 -32 Z" fill="#55c7c7"/><text x="0" y="22" text-anchor="middle" style="font:700 12px Manrope,sans-serif;fill:#55c7c7">'+T.ready+'</text></g>';
+   var st=[20,60,95,140,175,215,250,290,330,360];st.forEach(function(x,i){var d=400-x-(i%3)*8,dur=(6+((i*37)%5)).toFixed(1);g+='<g class="mv" style="animation:ueWalk '+dur+'s cubic-bezier(.4,.1,.3,1) '+((i*0.35)%2).toFixed(2)+'s infinite alternate;--d:'+d+'px">'+man(x,150,i%4===0?'#c5e04a':'#55c7c7')+'</g>'});g+='</svg>'}
+  else if(k==='hill'){g='<svg viewBox="0 0 460 200" preserveAspectRatio="xMidYMid meet"><path id="ue-hp" d="M20 160 C120 160 150 160 190 120 C215 92 245 92 270 120 C310 160 340 160 440 160" fill="none" stroke="rgba(245,245,247,.18)" stroke-width="3" stroke-linecap="round"/><text x="230" y="78" text-anchor="middle" style="font:700 13px Manrope,sans-serif;fill:#F2A58E">'+T.hill+'</text>';
+   [0,1.6,3.2].forEach(function(dl,i){g+='<g class="mv" style="offset-path:path(\'M20 150 C120 150 150 150 190 110 C215 82 245 82 270 110 C310 150 340 150 440 150\');offset-rotate:0deg;animation:ueHop 6.5s ease-in-out '+dl+'s infinite">'+man(0,0,i===1?'#c5e04a':'#55c7c7')+'</g>'});g+='</svg>'}
+  else if(k==='feed'){g='<svg viewBox="0 0 460 210" preserveAspectRatio="xMidYMid meet"><rect x="160" y="6" width="140" height="200" rx="20" fill="#0f161d" stroke="rgba(85,199,199,.5)"/><rect x="170" y="18" width="120" height="176" rx="12" fill="#f5f5f7"/>';
+   T.feed.forEach(function(f,i){var y=26+i*28,dl=(i*1.1).toFixed(1),hr=i<2;g+='<g class="mv" style="opacity:0;animation:uePop 6.6s ease '+dl+'s infinite"><rect x="176" y="'+y+'" width="108" height="22" rx="6" fill="'+(hr?'#fbf1dc':'#e3f5f5')+'"/><circle cx="187" cy="'+(y+11)+'" r="4.5" fill="'+(hr?'#f2b84b':'#55c7c7')+'"/><text x="197" y="'+(y+15)+'" style="font:700 10.5px Manrope,sans-serif;fill:#1b232e">'+f+'</text></g>'});g+='</svg>'}
+  else if(k==='event'){g='<img src="/hero-820.webp" alt="" loading="lazy"><div style="position:absolute;left:14px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap"><span style="background:rgba(20,26,34,.85);color:#fff;font:700 12px Manrope,sans-serif;padding:7px 12px;border-radius:99px">'+T.pick+'</span><span style="background:#55c7c7;color:#14212a;font:800 12px Manrope,sans-serif;padding:7px 12px;border-radius:99px">'+(NL?'do 23 jan':'Thu 23 Jan')+'</span></div>'}
+  return g}
+ function build(){var root=document.getElementById('usp'),sw=root&&root.querySelector('.vab.usv');if(!sw)return false;if(root.querySelector('.ue'))return true;
+  var inn=root.querySelector('.u2-in')||root,head=inn.querySelector('.u2-head');
+  var s1='<article class="ue-s ue-vs" data-i="0"><div class="hf c"><div><h3>'+T.vs.ch+'</h3><p class="sub">'+T.vs.cs+'</p><ul>'+T.vs.cl.map(function(x){return '<li><i>×</i>'+x+'</li>'}).join('')+'</ul></div></div><div class="hf w"><div><span class="tgi">'+LOGO+T.we+'</span><h3>'+T.vs.wh+'</h3><p class="sub">'+T.vs.ws+'</p><ul>'+T.vs.wl.map(function(x){return '<li><i>✓</i>'+x+'</li>'}).join('')+'</ul></div></div>'+
+   '<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="54" y1="0" x2="46" y2="100" stroke="#55c7c7" stroke-width=".35"/></svg><span class="tg">'+T.kl+'</span><span class="tg w" style="left:auto;right:28px">'+LOGO+T.we+'</span><div class="ue-vsb">VS</div></article>';
+  var s2='<article class="ue-s ue-pr" data-i="1"><span class="tg">'+T.kl+'</span><div class="hh">'+T.h.map(function(h){return '<p>'+h+'</p>'}).join('')+'</div><ul class="lg">'+T.l.map(function(l){return '<li'+(l[3]?' class="'+l[3]+'"':'')+'><i style="background:'+l[2]+'"></i><b style="color:'+(l[3]?'':l[2])+'">'+l[0]+'</b><span>'+l[1]+'</span></li>'}).join('')+'</ul><div class="cv">'+chart()+'<div class="ya"><span>100</span></div></div><button type="button" class="us-src" data-k="1" aria-label="'+T.src+'">'+HAT+'<span>'+T.src+'</span></button></article>';
+  var so=T.o.map(function(o,i){return '<article class="ue-s sm ue-o" data-i="'+(i+2)+'"><span class="tg w">'+LOGO+T.we+'</span><span class="lk"><b>'+o.lk[0]+'</b>'+o.lk[1]+'</span><h3>'+o.h+'</h3><p>'+o.p+'</p><div class="il">'+ill(o.il)+'</div></article>'}).join('');
+  var nav='<div class="ue-nav" role="tablist">'+T.parts.map(function(p,i){return '<div class="ue-g'+(i===0?' on':' off')+'"><button type="button"'+(i?' disabled title="'+T.soon+'"':'')+'>'+p+'</button>'+(i===0?'<span class="dt">'+[0,1,2,3,4,5].map(function(k){return '<button type="button" role="tab" aria-label="'+p+' '+(k+1)+'" data-s="'+k+'"></button>'}).join('')+'</span>':'')+'</div>'}).join('')+
+   '<div class="ue-ar"><button type="button" class="ue-pv" aria-label="'+(NL?'Vorige':'Previous')+'"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="ue-nx" aria-label="'+(NL?'Volgende':'Next')+'"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>';
+  var d=document.createElement('div');d.className='ue';d.innerHTML='<div class="ue-tr">'+s1+s2+so+'</div>'+nav;
+  if(head&&head.nextSibling)inn.insertBefore(d,head.nextSibling);else inn.appendChild(d);
+  /* the switch gets E */
+  var be=document.createElement('button');be.type='button';be.dataset.v='e';be.textContent='E';sw.appendChild(be);
+  function setE(on){if(on){H.dataset.usv='e'}[].forEach.call(sw.children,function(b){b.classList.toggle('on',b.dataset.v===H.dataset.usv)});if(on)setTimeout(upd,60)}
+  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v==='e')setE(true);else setTimeout(function(){setE(false)},0)});
+  var tr=d.querySelector('.ue-tr'),sl=[].slice.call(tr.children),dots=[].slice.call(d.querySelectorAll('.dt button')),pv=d.querySelector('.ue-pv'),nx=d.querySelector('.ue-nx'),cur=-1;
+  function go(i){i=Math.max(0,Math.min(sl.length-1,i));var x=sl[i].offsetLeft-sl[0].offsetLeft;tr.scrollTo({left:x,behavior:'smooth'})}
+  dots.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});pv.addEventListener('click',function(){go(cur-1)});nx.addEventListener('click',function(){go(cur+1)});
+  function upd(){var x=tr.scrollLeft,best=0,bd=1e9;sl.forEach(function(s,i){var dd=Math.abs((s.offsetLeft-sl[0].offsetLeft)-x);if(dd<bd){bd=dd;best=i}});if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)best=Math.max(best,sl.length-1-0);if(best!==cur){cur=best;sl.forEach(function(s,i){s.classList.toggle('on',i===cur)});dots.forEach(function(b,i){b.classList.toggle('on',i===cur)});pv.disabled=cur===0;nx.disabled=cur===sl.length-1;if(cur===1)startP();else stopP()}}
+  var st=0;tr.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(upd,90)},{passive:true});
+  /* the problem slide: the line draws, the legend follows; on a phone the chart pans so the point in play stays in view */
+  var pr=sl[1],svg=pr.querySelector('svg'),ps=[].slice.call(pr.querySelectorAll('path[data-i]')),tip=pr.querySelector('.tip'),cnt=pr.querySelector('.cnt'),hs=[].slice.call(pr.querySelectorAll('.hh p')),lis=[].slice.call(pr.querySelectorAll('.lg li')),axs=[].slice.call(pr.querySelectorAll('text.ax')),axd=[].slice.call(pr.querySelectorAll('circle.axd')),ars=[].slice.call(pr.querySelectorAll('.area')),pot=pr.querySelector('.pot'),cv=pr.querySelector('.cv'),ya=pr.querySelector('.ya span');
+  function mob(){return innerWidth<=760}
+  function seg(i,X){var s=SEG[i];if(X<=s[0]){ps[i].setAttribute('d','');return}var e=Math.min(X,s[1]),dd='';for(var x=s[0];x<=e;x+=4)dd+=(dd?' L':'M')+x.toFixed(1)+' '+Y(vAt(x)).toFixed(1);dd+=' L'+e.toFixed(1)+' '+Y(vAt(e)).toFixed(1);ps[i].setAttribute('d',dd)}
+  function pan(X){if(!mob()){svg.style.transform='';return}var h=cv.clientHeight,k=h/VB[3],w=VB[2]*k,fw=cv.clientWidth;svg.style.width=w+'px';var tx=fw*.58-(X-VB[0])*k;tx=Math.max(fw-w-8,Math.min(30,tx));svg.style.transform='translateX('+tx.toFixed(1)+'px)';ya.style.top=((Y(100)-VB[1])*k)+'px'}
+  var cb=-1;function draw(t){var X=xAt(t);for(var i=0;i<SEG.length;i++)seg(i,X);var v=vAt(X),y=Y(v);tip.setAttribute('cx',X.toFixed(1));tip.setAttribute('cy',y.toFixed(1));cnt.textContent=Math.round(v);cnt.setAttribute('x',(X+16).toFixed(1));cnt.setAttribute('y',(y-14).toFixed(1));
+   var b=0;BEAT.forEach(function(q){if(t>=q[0])b=q[1]});if(b!==cb){cb=b;hs.forEach(function(p,k){p.classList.toggle('on',k===b)})}
+   LI.forEach(function(q){lis[q[1]].classList.toggle('on',t>=q[0])});AX.forEach(function(q){axs[q[1]].classList.toggle('on',t>=q[0]);axd[q[1]].classList.toggle('on',t>=q[0])});ars.forEach(function(a){a.classList.toggle('on',t>=AREA)});pot.classList.toggle('on',t>=POT);pan(t>=AREA?Math.min(1020,X+ (t-AREA)*120):X)}
+  var raf=0,t0=0,vis=false;
+  function loop(n){var s=(n-t0)/1000;draw(Math.max(0,s));raf=s<15?requestAnimationFrame(loop):0}
+  function startP(){if(!vis||H.dataset.usv!=='e')return;cancelAnimationFrame(raf);cb=-1;if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(20);return}t0=performance.now()+500;draw(0);raf=requestAnimationFrame(loop)}
+  function stopP(){cancelAnimationFrame(raf);raf=0}
+  draw(0);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){var was=vis;vis=es[0].isIntersecting;if(vis&&!was&&cur===1)startP();if(!vis)stopP()},{threshold:.35}).observe(tr);
+  addEventListener('resize',function(){pan(xAt(20))});
+  /* B: E is the starting view, unless the address asks for another */
+  var q=null;try{q=(location.search.match(/[?&]us=(a|d|e)/)||[])[1]}catch(x){}
+  if(!q||q==='e')setE(true);
+  upd();return true}
+ if(!build()){var k=0,t=setInterval(function(){if(build()||++k>120)clearInterval(t)},250)}
+})();
+</script>
 </body>
 </html>

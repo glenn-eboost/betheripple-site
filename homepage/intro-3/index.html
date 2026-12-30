@@ -8265,6 +8265,11 @@ html[data-iv="4"] .is-bl{left:0;right:0;text-align:center}
 html[data-iv="4"] #top .l2{background:radial-gradient(ellipse at 50% 55%,rgba(27,35,46,.55),rgba(27,35,46,.25) 60%,rgba(27,35,46,.6))!important}
 
 /* 3 · pictures: each beat gets its own photo, the hero photo returns at the end */
+/* 2c: the photos of variant 3 behind the story of variant 2, no zoom; dark at the start, opening up less far than 2; the crowd photo waits for the mission */
+html[data-ivx="2c"] .is-im{position:absolute;inset:0;z-index:0;opacity:0;background-size:cover;background-position:center;transition:opacity 1.2s ease}
+html[data-ivx="2c"] .is-im.on{opacity:1}
+html[data-ivx="2c"] #top .ph{transition:opacity 1.6s ease,transform 16s linear}
+html[data-ivx="2c"] #top.is-run .ph{opacity:0}
 html[data-iv="3"] .is-im{position:absolute;inset:0;z-index:0;opacity:0;background-size:cover;background-position:center;transition:opacity 1s ease}
 /* 30 dec 13u39 (Glenn): no zoom on the pictures, it pulls too much attention; a calm crossfade only */
 html[data-iv="3"] .is-im.on{opacity:1}
@@ -8297,7 +8302,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
  /* 30 dec 13u47 (Glenn): no 'maar' before the tobacco specialists, it reads as if only 210 are driven; the numbers side by side and 'ongelijke strijd' carry the imbalance; 13u49: 'We hebben', it makes us part of it; 13u53: 'om dat tij te keren' says what they solve without calling people a problem */
  /* 30 dec 13u40 (Glenn): 'Samen' out of the line above the story */
  var BL=NL?'<span>Missie 2027:</span> 1.000 mensen bevrijden van nicotine.':'<span>Mission 2027:</span> freeing 1,000 people from nicotine.';
- var NAME={1:NL?'Variant 1 · subtiel':'Variant 1 · subtle',2:NL?'Variant 2 · cinematisch':'Variant 2 · cinematic',3:NL?'Variant 3 · beelden':'Variant 3 · pictures',4:NL?'Variant 4 · trailer':'Variant 4 · trailer'}[V];if(X==='2b')NAME=NL?'Variant 2b · cinematisch, donker slot':'Variant 2b · cinematic, dark ending';
+ var NAME={1:NL?'Variant 1 · subtiel':'Variant 1 · subtle',2:NL?'Variant 2 · cinematisch':'Variant 2 · cinematic',3:NL?'Variant 3 · beelden':'Variant 3 · pictures',4:NL?'Variant 4 · trailer':'Variant 4 · trailer'}[V];if(X==='2c')NAME=NL?'Variant 2c · fotoverhaal':'Variant 2c · photo story';if(X==='2b')NAME=NL?'Variant 2b · cinematisch, donker slot':'Variant 2b · cinematic, dark ending';
  var L2=NL?['<b data-n="910000">910.000</b> Vlamingen roken of vapen.','Tot de helft van hen zal eraan sterven.<br><b>14 jaar te vroeg.</b>','En we hebben <em>210 gedreven tabakologen</em> om dat tij te keren.','Een <b>ongelijke strijd</b>, die ze alleen nooit kunnen winnen.','We hebben een <em>schaalbare oplossing</em> nodig.']
   :['<b data-n="910000">910,000</b> people in Flanders smoke or vape.','Up to half of them will die from it.<br><b>14 years too early.</b>','And we have <em>210 dedicated tobacco specialists</em> to turn that tide.','An <b>uneven battle</b>, one they can never win alone.','We need a <em>solution that scales</em>.'];
  if(V==='2')L=L2;
@@ -8329,15 +8334,16 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
     top.insertBefore(d,l1b);ims.push(d)});
    ['t','b'].forEach(function(k){var lb=document.createElement('div');lb.className='is-lb '+k;lb.setAttribute('aria-hidden','true');top.appendChild(lb)});
    lns[lns.length-1].classList.add('big')}
+  if(X==='2c'){var l1c=top.querySelector('.l1');['/ch-square.webp','/ch-hospital.webp','/ch-specialist.webp','/ch-specialist.webp'].forEach(function(src){var d=document.createElement('div');d.className='is-im';d.setAttribute('aria-hidden','true');d.style.backgroundImage='url('+src+')';top.insertBefore(d,l1c);ims.push(d)})}
   if(V==='3'){var l1=top.querySelector('.l1');['/ch-square.webp','/ch-hospital.webp','/ch-specialist.webp'].forEach(function(src){var d=document.createElement('div');d.className='is-im';d.setAttribute('aria-hidden','true');d.style.backgroundImage='url('+src+')';top.insertBefore(d,l1);ims.push(d)})}
   /* 30 dec 13u43 (Glenn): the number counts up but the sentence must not move: equal-width digits and a box as wide as the final number */
   function count(em){var el=em.querySelector('.w')||em,n=+em.dataset.n;el.style.display='inline-block';el.style.fontVariantNumeric='tabular-nums';el.style.textAlign='right';el.style.minWidth='';el.textContent=n.toLocaleString(NL?'nl-BE':'en-GB');el.style.minWidth=Math.ceil(el.getBoundingClientRect().width/(el.offsetWidth?el.getBoundingClientRect().width/el.offsetWidth:1))+'px';var s=performance.now(),f=function(now){var k=Math.min(1,(now-s)/1600);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k).toLocaleString(NL?'nl-BE':'en-GB');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
   function clear(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)}
-  function show(i){ims.forEach(function(d,j){d.classList.toggle('on',j===i);var vd=d.querySelector('video');if(vd){if(j===i){try{vd.currentTime=0;vd.play()}catch(e){}}else vd.pause()}});lns.forEach(function(p,j){p.classList.toggle('on',j===i);p.classList.toggle('out',j<i)});if(dk&&i===lns.length-1){dk.style.transition='opacity .9s ease';dk.style.opacity=X==='2b'?1:.94;lt.classList.add('on')}var em=lns[i]&&lns[i].querySelector('[data-n]');if(em&&V!=='1')count(em)}
+  function show(i){ims.forEach(function(d,j){d.classList.toggle('on',j===i);var vd=d.querySelector('video');if(vd){if(j===i){try{vd.currentTime=0;vd.play()}catch(e){}}else vd.pause()}});lns.forEach(function(p,j){p.classList.toggle('on',j===i);p.classList.toggle('out',j<i)});if(dk&&i===lns.length-1){dk.style.transition='opacity .9s ease';dk.style.opacity=X?1:.94;if(X!=='2c')lt.classList.add('on')}var em=lns[i]&&lns[i].querySelector('[data-n]');if(em&&V!=='1')count(em)}
   function end(){clear();if(dk){dk.style.transition='opacity 1.4s ease';dk.style.opacity=0;lt.classList.remove('on')}ims.forEach(function(d){d.classList.remove('on')});lns.forEach(function(p){p.classList.remove('on');p.classList.add('out')});top.classList.add('is-end');top.classList.remove('is-run')}
   function run(){clear();top.classList.remove('is-end');lns.forEach(function(p){p.classList.remove('on','out')});if(dk){dk.style.transition='none';dk.style.opacity=1}pg.style.transition='none';pg.style.transform='scaleX(0)';void top.offsetWidth;
    pg.style.transition='transform '+(400+L.length*STEP+150)+'ms linear,opacity .4s';pg.style.transform='scaleX(1)';top.classList.add('is-run');
-   if(dk){lt.classList.remove('on');dk.style.transition='opacity '+((L.length-1)*STEP)+'ms cubic-bezier(.4,0,.7,1)';dk.style.opacity=.2}
+   if(dk){lt.classList.remove('on');dk.style.transition='opacity '+((L.length-1)*STEP)+'ms cubic-bezier(.4,0,.7,1)';dk.style.opacity=X==='2c'?.45:.2}
    lns.forEach(function(p,i){timers.push(setTimeout(function(){show(i)},400+i*STEP))});timers.push(setTimeout(end,400+L.length*STEP+150))}
   ctl.querySelector('.is-sk').addEventListener('click',end);ctl.querySelector('.is-rp').addEventListener('click',run);
   addEventListener('scroll',function(){if(top.classList.contains('is-run')&&scrollY>innerHeight*.4)end()},{passive:true});

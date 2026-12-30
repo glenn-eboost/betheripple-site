@@ -2086,12 +2086,12 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   <button type="button" class="mnav" id="mnav" aria-expanded="false" aria-controls="mlinks"><span id="mnav-t">menu</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="links" id="mlinks">
     <a href="#impact" data-s="impact">Impact</a>
-    <a href="#hire" data-s="hire">Je mensen</a>
-    <a href="#challenge" data-s="challenge">Uitdaging</a>
+    <a href="#human" data-s="hire">Je mensen</a>
+    <a href="#approach" data-s="approach">Programma</a>
     <a href="#vision" data-s="vision">Visie</a>
     <a href="#research" data-s="research">Onderzoek</a>
-    <a href="#approach" data-s="approach">Aanpak</a>
     <a href="#nextstep" data-s="nextstep" class="go">Actie</a>
+    <a href="#challenge" data-s="challenge">Uitdaging</a>
     <a href="#behind" data-s="behind">Over</a>
   </div>
   <a class="lang" href="/homepage/en/" hreflang="en" lang="en">EN</a>
@@ -2951,7 +2951,7 @@ window.btrArrows=function(ctl,mid,onPrev,onNext){var NL=/^nl/.test(document.docu
   // 11 dec (Glenn): variant B chosen; the A/B switch is gone
   if('IntersectionObserver' in window){
     var links=[].slice.call(document.querySelectorAll('.topnav .links a'));
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'hire',qa:'results',nextstep:'results',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'menu'}})},{rootMargin:'-45% 0px -50% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id={calc:'impact',why:'impact',reken:'impact',human:'hire',qa:'behind',nextstep:'results',ripple:'behind'}[en.target.id]||en.target.id;links.forEach(function(a){a.classList.toggle('on',a.dataset.s===id)});var ao=links.filter(function(a){return a.classList.contains('on')})[0],mt=$('mnav-t');if(mt)mt.textContent=ao?ao.textContent:'menu'}})},{rootMargin:'-45% 0px -50% 0px'});
     ['top','impact','calc','people','why','hire','human','challenge','vision','research','approach','nextstep','qa','behind','ripple'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
   }
 
@@ -8197,6 +8197,18 @@ window.btrSheet=function(o){var NL=o.NL!==false,f=function(v){return Math.round(
   '<div class="bsh-hero">'+(o.full?'<b>€ '+f(o.E)+'</b>':sk)+'<span>'+(NL?'terug te winnen, elk jaar<br>bij 80% stoppers':'to win back, every year<br>at 80% quitting')+'</span></div>'+
   '<ul class="bsh-rows">'+rows.map(function(r,i){return '<li>'+r+'<i></i>'+(o.full?'<b>'+vals[i]+'</b>':sk)+'</li>'}).join('')+'</ul>'+
   '<div class="bsh-foot"><span>'+(NL?'Potentieel bij 80% stoppers':'Potential at 80% quitting')+'</span><span>be the ripple · 2</span></div></article>'};</script>
+<script>/* 30 dec 14u18 (Glenn): page order follows the menu: impact, your people, programme, vision, research, take action, challenge, about (and the rest).
+   Many sections are built by scripts, so the order is applied once they exist: each block moves with its title screen in front and its gap behind it. */
+(function(){var ORDER=['iscene','msl','wyx','human','hire','orgcta','brk-approach','approach','brk-vision','vision','brk-research','research','brk-results','nextstep','zeker','results','brk-challenge','challenge','qa','behind','ripple'];
+ function apply(){var m=document.querySelector('main');if(!m)return;var y=scrollY,anchor=null,at=0;
+  /* keep what the visitor is looking at in place */
+  ORDER.some(function(id){var e=document.getElementById(id);if(!e)return false;var r=e.getBoundingClientRect();if(r.bottom>0){anchor=e;at=r.top;return true}return false});
+  ORDER.forEach(function(id){var e=document.getElementById(id);if(!e||e.parentNode!==m)return;m.appendChild(e);var g=document.getElementById('gap-'+id);if(g&&g.parentNode===m)m.appendChild(g)});
+  if(anchor&&y>0){var d=anchor.getBoundingClientRect().top-at;if(Math.abs(d)>1)scrollTo(0,scrollY+d)}}
+ function ok(){var m=document.querySelector('main'),last=null,good=true;ORDER.forEach(function(id){var e=document.getElementById(id);if(!e||e.parentNode!==m)return;if(last&&(last.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_PRECEDING))good=false;last=e});return good}
+ var n=0;function tick(){if(!ok())apply();if(++n<12)setTimeout(tick,n<6?150:600)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(tick,0)});else setTimeout(tick,0);
+ addEventListener('load',function(){setTimeout(function(){if(!ok())apply()},50)})})();</script>
 <!--/TYP-->
 
 <style id="kp-live"></style>

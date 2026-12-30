@@ -9045,5 +9045,24 @@ html[data-usv="e"] #usp .u2-head{margin:clamp(24px,7vh,84px) 0 clamp(26px,5vh,56
  if(!build()){var k=0,t=setInterval(function(){if(build()||++k>120)clearInterval(t)},250)}
 })();
 </script>
+<style>
+/* 30 dec 23u09 (Glenn): Neem actie — Je mensen and Je organisatie are slides of the same size, and the next slide already peeks in on the right (you can read part of the amount). Vlaanderen takes the full width */
+#results .res-p.pk{visibility:visible!important;cursor:pointer}
+#results .res-p.pk *{pointer-events:none}
+#results .res-p.rw{right:auto!important;width:var(--rw)!important}
+</style>
+<script>
+(function(){function init(){var st=document.querySelector('#results .res-stage');if(!st)return false;var ps=[].slice.call(st.querySelectorAll(':scope > .res-p'));if(ps.length<3||!ps[0].classList.contains('psh-p'))return false;
+ var tabs=[].slice.call(document.querySelectorAll('#results .res-tabs button, #results .res-tabs [role=tab]')),busy=false;
+ function lay(){if(busy)return;busy=true;var S=st.getBoundingClientRect().width,P=Math.max(140,Math.min(240,innerWidth*.13)),G=24,W=innerWidth<=760?S:S-P,i=0;ps.forEach(function(p,k){if(p.classList.contains('on'))i=k});
+  st.style.setProperty('--rw',W+'px');
+  ps.forEach(function(p,k){p.classList.toggle('rw',k<2&&innerWidth>760);var x=k===i?0:(k===i+1&&innerWidth>760?W+G:(k<i?-(S+200):S+400));p.style.transform='translate3d('+x+'px,0,0)';p.classList.toggle('pk',k===i+1&&innerWidth>760)});
+  /* both cards end on the same line */
+  var c0=ps[0].querySelector('.res-card'),c1=ps[1].querySelector('.og-a .rp')||ps[1].querySelector('.rp');if(c0&&c1){c1.style.minHeight='';if(innerWidth>760){var b0=c0.getBoundingClientRect().bottom-ps[0].getBoundingClientRect().top,t1=c1.getBoundingClientRect().top-ps[1].getBoundingClientRect().top,h1=c1.getBoundingClientRect().height;if(b0-t1>h1)c1.style.minHeight=(b0-t1)+'px'}}
+  setTimeout(function(){busy=false},0)}
+ ps.forEach(function(p,k){new MutationObserver(function(){setTimeout(lay,0)}).observe(p,{attributes:true,attributeFilter:['class']});p.addEventListener('click',function(){if(p.classList.contains('pk')&&tabs[k])tabs[k].click()})});
+ addEventListener('resize',function(){setTimeout(lay,30)});lay();return true}
+ var k=0,t=setInterval(function(){if(init()||++k>80)clearInterval(t)},300)})();
+</script>
 </body>
 </html>

@@ -2226,7 +2226,8 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
  /* 14u35 (Glenn): the first line of variant 2 shows one second shorter */
  var STEP1=V==='2'?1000:0;
  /* a reload kept a few pixels of scroll: the opening always starts at the top */
- if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){scrollTo(0,0);addEventListener('load',function(){if(scrollY<innerHeight*.5)scrollTo(0,0)})}
+ /* 16u51 (Glenn): a refresh keeps your place; only a few stray pixels at the top are corrected. Away from the top the story ends at once (see the scroll handler) */
+ addEventListener('load',function(){setTimeout(function(){if(!location.hash&&scrollY>0&&scrollY<140)scrollTo(0,0)},60)});
  var praf=0,STEP=V==='2'?3500:V==='4'?2500:2900,timers=[],raf=0;
  /* 15u01 (Glenn): the last line, the need for a solution that scales, 25% shorter (about 0,8 s) */
  var ENDT=150+L.length*STEP-STEP1+150-(V==='2'?800:0);
@@ -2271,7 +2272,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
    /* 14u53 (Glenn): the 'ongelijke strijd' beat 0,5 s longer, the last line 0,5 s shorter; the total stays the same */lns.forEach(function(p,i){timers.push(setTimeout(function(){show(i)},150+i*STEP-(i?STEP1:0)+(V==='2'&&i===3?500:0)))});timers.push(setTimeout(end,ENDT))}
   ctl.querySelector('.is-sk').addEventListener('click',end);ctl.querySelector('.is-rp').addEventListener('click',run);
   addEventListener('scroll',function(){if(top.classList.contains('is-run')&&scrollY>innerHeight*.4)end()},{passive:true});
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){top.classList.add('is-end')}else run();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||scrollY>innerHeight*.4){end()}else run();
  return true}
  var t=0;if(!init())t=setInterval(init,60)})();</script>
 <!--/INTRO-->

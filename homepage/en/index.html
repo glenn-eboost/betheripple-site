@@ -2165,7 +2165,8 @@ html[data-iv="2"] #top.is-end .is-c .is-bl{opacity:0}
 /* 2b (Glenn, 13u42): without the mission line above the story */
 html[data-ivx="2b"] .is-c .is-bl,html[data-ivx="2c"] .is-c .is-bl{display:none}
 html[data-iv="2"] #top .is-c .is-st{position:static;display:grid}
-html[data-iv="2"] .is-c .is-ln{position:static;grid-area:1/1;align-self:start;max-width:none;text-shadow:0 2px 28px rgba(0,0,0,.45)}
+/* 14u40 (Glenn): every line sits in the middle of the screen, also a short one next to the long three-line sentence */
+html[data-iv="2"] .is-c .is-ln{position:static;grid-area:1/1;align-self:center;max-width:none;text-shadow:0 2px 28px rgba(0,0,0,.45)}
 html[data-iv="2"] .is-ln b{color:#F1714D}html[data-iv="2"] .is-ln em{color:#55C7C7}
 /* 2 · centred: the story and the end state sit in the middle of the screen */
 html[data-iv="4"] #top .txt{left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(920px,88vw);max-width:none!important;text-align:center}
@@ -2221,7 +2222,7 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
  var STEP1=V==='2'?1000:0;
  /* a reload kept a few pixels of scroll: the opening always starts at the top */
  if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){scrollTo(0,0);addEventListener('load',function(){if(scrollY<innerHeight*.5)scrollTo(0,0)})}
- var STEP=V==='2'?3500:V==='4'?2500:2900,timers=[],raf=0;
+ var praf=0,STEP=V==='2'?3500:V==='4'?2500:2900,timers=[],raf=0;
  function init(){var top=document.getElementById('top'),h1=top&&top.querySelector('.txt>h1');if(!h1)return false;clearInterval(t);
   var txt=top.querySelector('.txt'),fs=h1.style.fontSize||getComputedStyle(h1).fontSize;
   /* the story layer hangs right above the place of the title, so the end title lands where the story ended */
@@ -2251,11 +2252,11 @@ html[data-iv="4"] #top.is-run .ph{opacity:0}html[data-iv="4"] #top .ph{transitio
   if(V==='3'){var l1=top.querySelector('.l1');['/ch-square.webp','/ch-hospital.webp','/ch-specialist.webp'].forEach(function(src){var d=document.createElement('div');d.className='is-im';d.setAttribute('aria-hidden','true');d.style.backgroundImage='url('+src+')';top.insertBefore(d,l1);ims.push(d)})}
   /* 30 dec 13u43 (Glenn): the number counts up but the sentence must not move: equal-width digits and a box as wide as the final number */
   function count(em){var el=em.querySelector('.w')||em,n=+em.dataset.n;el.style.display='inline-block';el.style.fontVariantNumeric='tabular-nums';el.style.textAlign='right';el.style.minWidth='';el.textContent=n.toLocaleString(NL?'nl-BE':'en-GB');el.style.minWidth=Math.ceil(el.getBoundingClientRect().width/(el.offsetWidth?el.getBoundingClientRect().width/el.offsetWidth:1))+'px';var s=performance.now(),f=function(now){var k=Math.min(1,(now-s)/1600);k=1-Math.pow(1-k,3);el.textContent=Math.round(n*k).toLocaleString(NL?'nl-BE':'en-GB');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-  function clear(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)}
+  function clear(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);cancelAnimationFrame(praf)}
   function show(i){ims.forEach(function(d,j){d.classList.toggle('on',j===i);var vd=d.querySelector('video');if(vd){if(j===i){try{vd.currentTime=0;vd.play()}catch(e){}}else vd.pause()}});lns.forEach(function(p,j){p.classList.toggle('on',j===i);p.classList.toggle('out',j<i)});if(dk&&i===lns.length-1){dk.style.transition='opacity .9s ease';dk.style.opacity=X?1:.94;if(X!=='2c')lt.classList.add('on')}var em=lns[i]&&lns[i].querySelector('[data-n]');if(em&&V!=='1')count(em)}
   function end(){clear();if(dk){dk.style.transition='opacity 1.4s ease';dk.style.opacity=0;lt.classList.remove('on')}ims.forEach(function(d){d.classList.remove('on')});lns.forEach(function(p){p.classList.remove('on');p.classList.add('out')});top.classList.add('is-end');top.classList.remove('is-run')}
-  function run(){clear();top.classList.remove('is-end');lns.forEach(function(p){p.classList.remove('on','out')});if(dk){dk.style.transition='none';dk.style.opacity=1}pg.style.transition='none';pg.style.transform='scaleX(0)';void top.offsetWidth;
-   pg.style.transition='transform '+(150+L.length*STEP-STEP1+150)+'ms linear,opacity .4s';pg.style.transform='scaleX(1)';top.classList.add('is-run');
+  function run(){clear();top.classList.remove('is-end');lns.forEach(function(p){p.classList.remove('on','out')});if(dk){dk.style.transition='none';dk.style.opacity=1}pg.style.transform='scaleX(0)';void top.offsetWidth;
+   /* 14u38: driven frame by frame; a CSS transition did not always start while the page was still loading */var pt0=performance.now(),pdur=150+L.length*STEP-STEP1+150;cancelAnimationFrame(praf);(function pstep(now){var k=Math.min(1,Math.max(0,(now-pt0)/pdur));pg.style.transform='scaleX('+k.toFixed(4)+')';if(k<1&&!top.classList.contains('is-end'))praf=requestAnimationFrame(pstep)})(pt0);top.classList.add('is-run');
    if(dk){lt.classList.remove('on');
     if(X==='2c'){/* 14u13 (Glenn): open up quickly so the hospital photo shows, then stay nearly the same *//* 14u26: it must start dark: hold, then open up over a few seconds */timers.push(setTimeout(function(){dk.style.transition='opacity 3000ms cubic-bezier(.45,0,.55,1)';dk.style.opacity=.6},150+STEP-STEP1));
      timers.push(setTimeout(function(){dk.style.transition='opacity '+Math.max(800,(L.length-2)*STEP-3050)+'ms linear';dk.style.opacity=.5},150+STEP-STEP1+3050))}

@@ -8130,17 +8130,20 @@ main :is(a,button)>.og-ar{align-self:center!important;margin-top:0!important;mar
  /* the gap right of the circle equals the gap above and below it, also inside zoomed blocks */
  function fit(){[].forEach.call(document.querySelectorAll('main .og-ar'),function(i){var x=i.parentElement,r=x.getBoundingClientRect(),q=i.getBoundingClientRect();if(!r.height||!q.height)return;var cs=getComputedStyle(x),z=r.height/(parseFloat(cs.height)||r.height)||1,v=(q.top-r.top+r.bottom-q.bottom)/2,h=r.right-q.right;if(Math.abs(v-h)>.4)x.style.setProperty('padding-right',Math.max(0,parseFloat(cs.paddingRight)+(v-h)/z).toFixed(2)+'px','important')})}
  setInterval(fit,700);addEventListener('resize',fit)})();</script>
+<style>/* 30 dec 11u48 (Glenn): the science button sits bottom right in every card, the same gap to both edges */
+#human .hu-t{position:relative}
+#human .hu-sb:not(#z):not(#z){position:absolute!important;top:auto!important;left:auto!important;right:20px!important;bottom:20px!important;margin:0!important;transform:none}
+#human .hu-b .hu-l{padding-right:46px}
+#human .hu-fw>.hu-sb:not(#z):not(#z):not(#z){right:20px!important;bottom:20px!important}
+</style>
 <!--/TYP-->
 <!--VB-->
 <style>/* Variant B (Glenn, 30 dec 11u25): the addiction story no longer sits in the scroll; it opens on demand in a panel that slides up */
 html.pv-b #gap-wyx{display:none!important}
-html.pv-b #msl p[data-m]{display:flex;flex-direction:column;align-items:center;gap:6px}
-html.pv-b #msl p[data-m]>em{display:block;font:700 clamp(28px,min(2.9vw,5.2vh),44px)/1.1 Outfit,sans-serif!important;letter-spacing:-.03em}
-.vb-more{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(22px,4vh,38px);height:56px;padding:0 10px 0 26px;border-radius:99px;border:1px solid rgba(245,245,247,.28);background:rgba(245,245,247,.08);color:#F5F5F7;font:700 17px Outfit,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
-.vb-more:hover,.vb-more:focus-visible{background:rgba(245,245,247,.16);border-color:rgba(245,245,247,.5)}
-.vb-more small{font:600 14px Manrope,sans-serif;color:rgba(245,245,247,.62)}
-.vb-more i{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(90deg,#DB5A52,#B0427A)}
-.vb-more svg{width:16px;height:16px;fill:#fff}
+html.pv-b #msl p[data-m]{display:block;font:700 clamp(22px,min(2.2vw,4vh),32px)/1.3 Outfit,sans-serif!important;letter-spacing:-.02em}
+html.pv-b #msl p[data-m]>em{font:inherit!important;letter-spacing:inherit}
+.vb-more{display:inline-flex;align-items:center;margin-top:clamp(22px,4vh,38px);height:44px;padding:0 22px;border-radius:99px;border:1px solid rgba(245,245,247,.3);background:transparent;color:#F5F5F7;font:700 15px Outfit,sans-serif;cursor:pointer;transition:background .25s,border-color .25s}
+.vb-more:hover,.vb-more:focus-visible{background:rgba(245,245,247,.1);border-color:rgba(245,245,247,.55)}
 .vb-sh{position:fixed;inset:0;z-index:3000;display:flex;align-items:flex-end;background:rgba(8,12,18,.6);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .vb-sh.on{opacity:1;visibility:visible;transition:opacity .35s}
 .vb-pn{position:relative;width:100%;height:calc(100% - 20px);border-radius:28px 28px 0 0;overflow:hidden auto;overscroll-behavior:contain;background:#14212a;box-shadow:0 -20px 60px rgba(0,0,0,.4);transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
@@ -8153,20 +8156,22 @@ html.pv-b #msl p[data-m]>em{display:block;font:700 clamp(28px,min(2.9vw,5.2vh),4
 .vb-grab{position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(245,245,247,.25)}
 html.vb-lock,html.vb-lock body{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){.vb-pn,.vb-sh{transition:none}}
-@media (max-width:760px){.vb-more{height:52px;font-size:16px}.vb-pn{height:calc(100% - 12px)}}
+@media (max-width:760px){.vb-pn{height:calc(100% - 12px)}}
 </style>
 <script>(function(){var H=document.documentElement;H.classList.add('pv-b');var NL=/^nl/.test(H.lang);
  var t=setInterval(function(){var msl=document.getElementById('msl'),wx=document.getElementById('wyx'),p=msl&&msl.querySelector('p[data-m]');if(!p||!wx||!wx.querySelector('.wyx-pg button'))return;clearInterval(t);
   /* the button sits right under the answer, so the reader can choose to see why */
   var b=document.createElement('button');b.type='button';b.className='vb-more';b.setAttribute('aria-haspopup','dialog');
-  b.innerHTML=(NL?'Bekijk waarom':'See why')+' <small>± 30 sec</small><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>';
+  b.textContent=NL?'Bekijk waarom':'See why';
   p.insertAdjacentElement('afterend',b);
   /* the panel: the existing story moves in, so nothing has to be rebuilt */
   var sh=document.createElement('div');sh.className='vb-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',NL?'Waarom nicotine geen keuze is':'Why nicotine is not a choice');
   sh.innerHTML='<div class="vb-pn"><span class="vb-grab" aria-hidden="true"></span><button type="button" class="vb-x" aria-label="'+(NL?'Sluiten':'Close')+'"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
   document.body.appendChild(sh);var pn=sh.querySelector('.vb-pn'),x=sh.querySelector('.vb-x');pn.appendChild(wx);
   var last=null;
-  function open(){last=document.activeElement;sh.classList.add('on');H.classList.add('vb-lock');pn.scrollTop=0;setTimeout(function(){x.focus({preventScroll:true});var d=wx.querySelector('.wyx-pg button');if(d)d.click()},560)}
+  function open(){last=document.activeElement;sh.classList.add('on');H.classList.add('vb-lock');pn.scrollTop=0;setTimeout(function(){x.focus({preventScroll:true});var d=wx.querySelector('.wyx-pg button');if(d)d.click()},650);
+   /* autoplay: if anything paused the story while the panel slid in, start it again */
+   setTimeout(function(){var pp=wx.querySelector('.wyx-pp');if(sh.classList.contains('on')&&pp&&/Afspelen|Play/.test(pp.getAttribute('aria-label')||''))pp.click()},1300)}
   function close(){sh.classList.remove('on');H.classList.remove('vb-lock');var pp=wx.querySelector('.wyx-pp');if(pp&&/Pauzeren|Pause/.test(pp.getAttribute('aria-label')||''))pp.click();if(last&&last.focus)last.focus({preventScroll:true})}
   b.addEventListener('click',open);x.addEventListener('click',close);
   sh.addEventListener('click',function(e){if(e.target===sh)close()});

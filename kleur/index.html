@@ -8131,6 +8131,12 @@ main :is(a,button)>.og-ar{align-self:center!important;margin-top:0!important;mar
  /* the gap right of the circle equals the gap above and below it, also inside zoomed blocks */
  function fit(){[].forEach.call(document.querySelectorAll('main .og-ar'),function(i){var x=i.parentElement,r=x.getBoundingClientRect(),q=i.getBoundingClientRect();if(!r.height||!q.height)return;var cs=getComputedStyle(x),z=r.height/(parseFloat(cs.height)||r.height)||1,v=(q.top-r.top+r.bottom-q.bottom)/2,h=r.right-q.right;if(Math.abs(v-h)>.4)x.style.setProperty('padding-right',Math.max(0,parseFloat(cs.paddingRight)+(v-h)/z).toFixed(2)+'px','important')})}
  setInterval(fit,700);addEventListener('resize',fit)})();</script>
+<style>/* 30 dec 11u48 (Glenn): the science button sits bottom right in every card, the same gap to both edges */
+#human .hu-t{position:relative}
+#human .hu-sb:not(#z):not(#z){position:absolute!important;top:auto!important;left:auto!important;right:20px!important;bottom:20px!important;margin:0!important;transform:none}
+#human .hu-b .hu-l{padding-right:46px}
+#human .hu-fw>.hu-sb:not(#z):not(#z):not(#z){right:20px!important;bottom:20px!important}
+</style>
 <!--/TYP-->
 
 <style id="kp-live"></style>

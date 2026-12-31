@@ -9117,6 +9117,183 @@ html:not([data-usv="e"]) #usp>.vab.uxk{display:none}
 </script>
 
 <style>
+/* 31 dec 10u34 (Glenn): version F of 'Focus op maximale impact' — the journey the visitor just saw in De ervaring, told as a road.
+   Each chapter keeps its colour from De ervaring (Deelname turquoise · Voorbereiding lime · Veranderingsdag yellow · Ondersteuning coral · Impact magenta).
+   On desktop a winding road runs behind the chapters and fills as you scroll. Deelname tells its story with our own clay mascots:
+   klassiek = one pulse, once; Be the ripple = it keeps pulsing, every pulse makes people a step greener and a step closer to signing up.
+   F builds on E (same rows, same navigation); everything here only applies with html[data-uxv="f"] */
+html[data-uxv="f"] #usp>.vab.uxk{display:none}
+html[data-uxv="f"] .ux-ch[data-c="0"]{--cc:#55C7C7;--bt:#55C7C7;--bti:#12202a;--bta:#55C7C7;--btd:#163a41;--bth:#ffffff}
+html[data-uxv="f"] .ux-ch[data-c="1"]{--cc:#B9DD37;--bt:#B9DD37;--bti:#12202a;--bta:#B9DD37;--btd:#2b3519;--bth:#ffffff}
+html[data-uxv="f"] .ux-ch[data-c="2"]{--cc:#E8C547;--bt:#E8C547;--bti:#12202a;--bta:#E8C547;--btd:#3a331d;--bth:#ffffff}
+html[data-uxv="f"] .ux-ch[data-c="3"]{--cc:#F1714D;--bt:#F1714D;--bti:#12202a;--bta:#F1714D;--btd:#3e2520;--bth:#ffffff}
+html[data-uxv="f"] .ux-ch[data-c="4"]{--cc:#AE3F74;--bt:#AE3F74;--bti:#ffffff;--bta:#E07AAA;--btd:#3a2030;--bth:#FFD3E4}
+html[data-uxv="f"] .ux-h .n{background:var(--cc)!important;color:#12202a!important}
+html[data-uxv="f"] .ux-ch[data-c="4"] .ux-h .n{color:#fff!important}
+html[data-uxv="f"] .ux-dt button.on{background:var(--cc)}
+/* the VS card: Be the ripple sits on the deep tint of the chapter, the headline in the chapter colour */
+html[data-uxv="f"] .ux-vs .hf.b{background:var(--btd)!important}
+html[data-uxv="f"] .ux-vs .hf.b h4{color:var(--cc)!important}
+html[data-uxv="f"] .ux-vs .hf.b .sb{color:#e6eaee!important;opacity:1}
+html[data-uxv="f"] .ux-vs .eb.r,html[data-uxv="f"] .ux-vs .ebi{color:#f5f5f7!important}
+html[data-uxv="f"] .ux-vs .eb.r img,html[data-uxv="f"] .ux-vs .ebi img{filter:none!important}
+html[data-uxv="f"] .ux-vs .art.b{color:var(--cc)}
+html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .art{display:none}
+.mz{display:none}
+html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .mz{display:block;position:absolute;bottom:0;height:56%;z-index:1;pointer-events:none}
+.mz.k{left:0;width:47%}.mz.b{right:0;width:52%}
+.mz svg{width:100%;height:100%;display:block;overflow:visible}
+.mz .mzg{font:700 11px Manrope,sans-serif;letter-spacing:.04em}
+/* mascots in the answer cards */
+.vi.f{display:none}
+html[data-uxv="f"] .ux-ch[data-c="0"] .vi.f{display:block}
+html[data-uxv="f"] .ux-ch[data-c="0"] .vi.f~.vi:not(.f),html[data-uxv="f"] .ux-ch[data-c="0"] .vi.o{display:none}
+/* the road */
+.ux-rd{display:none}
+html[data-uxv="f"] .ux{position:relative}
+html[data-uxv="f"] .ux-rd{display:block;position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}
+html[data-uxv="f"] .ux-ch{position:relative;z-index:1}
+@media (max-width:760px){
+ html[data-uxv="f"] .ux-rd{display:none}
+ html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .mz{position:relative;height:150px;width:100%;bottom:auto;left:auto;right:auto;margin-top:6px}
+ html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .hf{padding-bottom:12px!important}
+ html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .hf.k{order:1}
+ html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .mz.k{order:1}
+ html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .vsb{order:2}
+ html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .hf.b{order:3}
+ html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .mz.b{order:3;background:var(--btd)}
+ html[data-uxv="f"] .ux-ch[data-c="0"] .ux-vs .mz.k{background:var(--gr)}
+}
+</style>
+<script>
+(function(){var H=document.documentElement,NL=/^nl/.test(H.lang),SV='http://www.w3.org/2000/svg';
+ /* readiness, far to ready: our gradient from red to green */
+ var P=['#AE3F74','#D65D75','#F1714D','#F3A23C','#E8C547','#B9DD37','#8AD26B'],GREY='#5b6068',HEAD='#d8ccbd';
+ var T=NL?{gate:'inschrijving',pulse:'infomoment'}:{gate:'sign-up',pulse:'info session'};
+ function hx(c){c=c.replace('#','');return [parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)]}
+ function mix(a,b,t){var A=hx(a),B=hx(b);return 'rgb('+A.map(function(v,i){return Math.round(v+(B[i]-v)*t)}).join(',')+')'}
+ /* one clay mascot: coloured body, clay head, matte shading and grain (the grain filter sits on the whole scene) */
+ var DEFS='<defs><radialGradient id="mzHL" cx=".32" cy=".26" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="mzSH" cx=".72" cy=".82" r=".8"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".6" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'+
+  '<filter id="mzClay" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.25" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.18" result="na"/><feComposite in="na" in2="SourceGraphic" operator="in" result="g"/><feBlend in="g" in2="SourceGraphic" mode="multiply"/></filter></defs>';
+ var BODY='M-11 -15 C-12 -30 -9 -38 0 -38 C9 -38 12 -30 11 -15 C10 -11 6 -10 0 -10 C-6 -10 -10 -11 -11 -15Z',HEADP='M0 -60 a11 11 0 1 0 0.01 0Z';
+ function parts(){return '<rect class="lg l" x="-8" y="-17" width="7" height="17" rx="3.5"/><rect class="lg r" x="1" y="-17" width="7" height="17" rx="3.5"/>'+
+  '<rect class="am l" x="-16" y="-35" width="6" height="15" rx="3" transform="rotate(14 -13 -33)"/><rect class="am r" x="10" y="-35" width="6" height="15" rx="3" transform="rotate(-14 13 -33)"/><path d="'+BODY+'"/>'}
+ function mascot(cap){var g=document.createElementNS(SV,'g');g.setAttribute('class','mzm');
+  g.innerHTML='<ellipse class="sd" cx="0" cy="1.5" rx="12" ry="2.6" fill="#000" opacity=".28"/>'+
+   '<g class="bd">'+'<g class="col">'+parts()+'</g><g fill="url(#mzSH)">'+parts()+'</g><g fill="url(#mzHL)">'+parts()+'</g>'+
+   '<circle cx="0" cy="-49" r="11" fill="'+HEAD+'"/><circle cx="0" cy="-49" r="11" fill="url(#mzSH)"/><circle cx="0" cy="-49" r="11" fill="url(#mzHL)"/>'+
+   '<circle cx="-3.8" cy="-50" r="1.35" fill="#2b2420"/><circle cx="3.8" cy="-50" r="1.35" fill="#2b2420"/><path d="M-3 -45.4 Q0 -43.6 3 -45.4" stroke="#2b2420" stroke-width="1.1" fill="none" stroke-linecap="round"/>'+
+   (cap?'<g class="cap"><path class="capc" d="M-11 -52 C-11 -63 11 -63 11 -52 Z"/><path d="M-11 -52 C-11 -63 11 -63 11 -52 Z" fill="url(#mzHL)"/><ellipse class="capc" cx="9" cy="-52" rx="8.5" ry="2.2"/></g>':'')+'</g>';
+  return g}
+ function paint(m,c){[].forEach.call(m.querySelectorAll('.col > *, .capc'),function(e){e.setAttribute('fill',c)})}
+ /* a small scene: ground, a source that pulses, a gate with 'inschrijving'; the same nine people in both halves */
+ /* x, readiness, cap, row (0 front, 1 back) */
+ var PEOPLE=[[40,0,0,1],[64,1,1,0],[100,0,0,1],[124,2,1,0],[158,1,0,1],[182,3,0,0],[214,0,1,1],[238,4,0,0],[270,6,1,1]];
+ function scene(box,mode){var W=400,Hh=200,G=176,GX=mode==='k'?318:334;
+  var s=document.createElementNS(SV,'svg');s.setAttribute('viewBox','0 0 '+W+' '+Hh);s.setAttribute('preserveAspectRatio','xMidYMax meet');s.style.overflow='hidden';
+  var acc=mode==='b'?'#55C7C7':'#8d939b';
+  s.innerHTML=DEFS.replace(/mz(HL|SH|Clay)/g,function(m){return m+mode})+
+   '<line x1="6" y1="'+G+'" x2="'+(W-4)+'" y2="'+G+'" stroke="'+(mode==='b'?'rgba(85,199,199,.28)':'rgba(255,255,255,.12)')+'" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>'+
+   '<g class="src" transform="translate(16,'+(G-36)+')"><circle r="6" fill="'+acc+'"/>'+(mode==='k'?'<text x="0" y="20" text-anchor="middle" style="font:700 10px Manrope,sans-serif" fill="#8d939b">1×</text>':'')+'</g><g class="rings"></g>'+
+   '<g class="gate"><rect x="'+(GX-16)+'" y="'+(G-74)+'" width="7" height="74" rx="3.5" fill="'+(mode==='b'?'#2c5d66':'#454a52')+'"/><rect x="'+(GX+16)+'" y="'+(G-74)+'" width="7" height="74" rx="3.5" fill="'+(mode==='b'?'#2c5d66':'#454a52')+'"/>'+
+   '<path class="arch" d="M'+(GX-12.5)+' '+(G-72)+' Q'+(GX+3.5)+' '+(G-92)+' '+(GX+19.5)+' '+(G-72)+'" fill="none" stroke="'+(mode==='b'?'#8AD26B':'#6b7079')+'" stroke-width="5" stroke-linecap="round"/>'+
+   '<text class="mzg" x="'+(GX+3.5)+'" y="'+(G+16)+'" text-anchor="middle" style="font:700 10px Manrope,sans-serif;letter-spacing:.03em" fill="'+(mode==='b'?'#cfeee9':'#8d939b')+'">'+T.gate+'</text></g>'+
+   '<g class="ppl" filter="url(#mzClay'+mode+')"></g>';
+  s.innerHTML=s.innerHTML.replace(/url\(#mz(HL|SH)\)/g,function(m,a){return 'url(#mz'+a+mode+')'});
+  box.appendChild(s);
+  var ppl=s.querySelector('.ppl'),rings=s.querySelector('.rings'),arch=s.querySelector('.arch');
+  var F=PEOPLE.map(function(p,i){var m=mascot(p[2]);if(p[3])ppl.insertBefore(m,ppl.firstChild);m.innerHTML=m.innerHTML.replace(/url\(#mz(HL|SH)\)/g,function(x,a){return 'url(#mz'+a+mode+')'});if(!p[3])ppl.appendChild(m);return {m:m,x0:p[0],r0:p[1],x:p[0],r:p[1],c:P[p[1]],tx:p[0],gone:0,ph:i*.7,fade:0,row:p[3]}});
+  function place(f,t){var walking=Math.abs(f.tx-f.x)>.5,bob=walking?-Math.abs(Math.sin(t*9+f.ph))*2.6:0,rot=walking?Math.sin(t*9+f.ph)*3:0,sc=f.row?.92:1.12,gy=f.row?G-13:G;
+   f.m.setAttribute('transform','translate('+f.x.toFixed(1)+','+(gy+bob).toFixed(1)+') scale('+sc+') rotate('+rot.toFixed(1)+')');
+   var o=Math.max(0,1-f.gone);f.m.setAttribute('opacity',o.toFixed(2))}
+  function ring(t0){var c=document.createElementNS(SV,'circle');c.setAttribute('cx','16');c.setAttribute('cy',String(G-36));c.setAttribute('fill','none');c.setAttribute('stroke',acc);c.setAttribute('stroke-width','2.2');c.dataset.t0=t0;rings.appendChild(c);return c}
+  var st={t0:0,run:false,raf:0,last:0,rs:[],pulses:0,done:false};
+  function reset(){F.forEach(function(f){f.x=f.x0;f.tx=f.x0;f.r=f.r0;f.c=P[f.r0];f.gone=0;f.fade=0;paint(f.m,f.c)});rings.innerHTML='';st.rs=[];st.pulses=0;st.done=false;arch.setAttribute('opacity','1')}
+  function step(f){/* one pulse reaches this person: a step greener, a step closer */
+   if(f.r<6)f.r++;var to=P[f.r],from=f.c;f.anim={a:from,b:to,t:0};f.c=to;
+   var pr=(f.r-f.r0)/Math.max(1,6-f.r0);f.tx=f.r>=6?GX+40:f.x0+((GX-34)-f.x0)*pr*.85}
+  function tick(now){var t=(now-st.t0)/1000,dt=Math.min(.05,(now-(st.last||now))/1000);st.last=now;
+   if(mode==='k'){/* one pulse, once: whoever is already green goes through, the rest fades */
+    if(t>.6&&!st.pulses){st.pulses=1;st.rs.push(ring(t))}
+    F.forEach(function(f){if(!f.hit&&st.pulses&&(t-.6)*150>f.x-16){f.hit=1;if(f.r>=6)f.tx=GX+40}});
+    if(t>3.4){F.forEach(function(f){if(f.r<6&&f.fade<1){f.fade=Math.min(1,f.fade+dt*.8);paint(f.m,mix(P[f.r],GREY,f.fade))}});arch.setAttribute('opacity',String(Math.max(.35,1-(t-3.4)*.4)))}
+   }else{/* it keeps pulsing */
+    var per=2.3,n=Math.floor((t-.4)/per)+1;if(t>.4&&n>st.pulses&&st.pulses<7){st.pulses=n;st.rs.push(ring(t));F.forEach(function(f){f.hitN=0})}
+    F.forEach(function(f){if(st.pulses&&!f.hitN&&f.gone<1){var rt=(t-.4)-(st.pulses-1)*per;if(rt*150>f.x-16){f.hitN=1;step(f)}}});
+    if(st.pulses>=7&&t>.4+7*per+1.6){reset();st.t0=now;F.forEach(function(f){f.hitN=0})}
+   }
+   F.forEach(function(f){if(f.anim){f.anim.t=Math.min(1,f.anim.t+dt*1.8);paint(f.m,mix(f.anim.a,f.anim.b,f.anim.t));if(f.anim.t>=1)f.anim=null}
+    var d=f.tx-f.x;if(Math.abs(d)>.5)f.x+=Math.sign(d)*Math.min(Math.abs(d),dt*46);
+    if(f.x>GX+6)f.gone=Math.min(1,(f.x-(GX+6))/22);place(f,t)});
+   st.rs.forEach(function(c){var a=t-parseFloat(c.dataset.t0),r=a*150;c.setAttribute('r',r.toFixed(1));c.setAttribute('opacity',Math.max(0,.75-a/2.6).toFixed(2))});
+   if(st.run)st.raf=requestAnimationFrame(tick)}
+  reset();F.forEach(function(f){place(f,0)});
+  /* still image when it is not playing: klassiek after its one moment, ours halfway */
+  function still(){if(mode==='k'){F.forEach(function(f){if(f.r>=6){f.x=GX+40;f.gone=1}else paint(f.m,mix(P[f.r],GREY,1));place(f,0)});arch.setAttribute('opacity','.35')}
+   else{F.forEach(function(f){f.r=Math.min(6,f.r0+3);f.c=P[f.r];paint(f.m,f.c);f.x=f.x0+((GX-34)-f.x0)*.4;f.tx=f.x;if(f.r>=6){f.x=GX+40;f.gone=1}place(f,0)})}}
+  still();
+  return {start:function(){if(st.run)return;st.run=true;reset();F.forEach(function(f){f.hit=0;f.hitN=0});st.t0=performance.now();st.last=0;if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.run=false;still();return}st.raf=requestAnimationFrame(tick)},
+          stop:function(){if(!st.run)return;st.run=false;cancelAnimationFrame(st.raf);reset();still()}}}
+ /* mascots in the answer cards: walking towards 'klaar' and over the hill, coloured by how close they are */
+ function walkers(){var g='<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">'+DEFS.replace(/mz(HL|SH|Clay)/g,'$&w')+'<line x1="10" y1="214" x2="360" y2="214" stroke="rgba(18,32,42,.28)" stroke-width="2" stroke-dasharray="3 6"/><g transform="translate(366,214)"><rect x="-1.5" y="-64" width="3" height="64" fill="#12202a"/><path d="M1.5 -64 L30 -55 L1.5 -46 Z" fill="#8AD26B"/></g><g filter="url(#mzClayw)">';
+  [20,62,104,146,188,230,272].forEach(function(x,i){var d=330-x-(i%3)*6,dur=(6+((i*37)%5)).toFixed(1),c=P[Math.min(6,Math.round(i*6/6))];
+   g+='<g class="mv wk" style="animation-duration:'+dur+'s;animation-timing-function:cubic-bezier(.4,.1,.3,1);animation-delay:'+((i*0.35)%2).toFixed(2)+'s;animation-direction:alternate;--d:'+d+'px"><g transform="translate('+x+',214) scale(1.15)">'+mascotStr(c,i%3===1,'w')+'</g></g>'});
+  return g+'</g></svg>'}
+ function climbers(){var P2='M10 200 C90 200 120 200 160 150 C185 116 215 116 240 150 C280 200 310 200 390 200',g='<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">'+DEFS.replace(/mz(HL|SH|Clay)/g,'$&h')+'<path d="'+P2+'" fill="none" stroke="rgba(85,199,199,.35)" stroke-width="3" stroke-linecap="round"/><g filter="url(#mzClayh)">';
+  [0,1.6,3.2].forEach(function(dl,i){g+='<g class="mv hp" style="offset-path:path(\''+P2+'\');offset-rotate:0deg;offset-distance:'+[8,30,74][i]+'%;animation-duration:6.5s;animation-timing-function:ease-in-out;animation-delay:'+dl+'s"><g transform="scale(1.05)">'+mascotStr([P[2],P[4],P[6]][i],i===1,'h')+'</g></g>'});
+  return g+'</g></svg>'}
+ function mascotStr(c,cap,sfx){var m=mascot(cap);paint(m,c);return m.outerHTML.replace(/url\(#mz(HL|SH)\)/g,function(x,a){return 'url(#mz'+a+sfx+')'})}
+ /* the road: winds through the margin and the space between the chapters, coloured per chapter, filled up to where you are */
+ function road(ux){var s=document.createElementNS(SV,'svg');s.setAttribute('class','ux-rd');ux.insertBefore(s,ux.firstChild);var base,fill,head,len=0;
+  function draw(){var chs=[].slice.call(ux.querySelectorAll('.ux-ch')),R=ux.getBoundingClientRect(),W=R.width;if(!chs.length||W<10)return;
+   var pts=chs.map(function(c){var n=c.querySelector('.ux-h .n').getBoundingClientRect(),nav=c.querySelector('.ux-nav').getBoundingClientRect(),tr=c.querySelector('.ux-tr').getBoundingClientRect();return {x:n.left-R.left+n.width/2,y:n.top-R.top+n.height/2,b:Math.max(nav.bottom,tr.bottom)-R.top,col:getComputedStyle(c).getPropertyValue('--cc').trim()||'#55C7C7'}});
+   var Hh=pts[pts.length-1].b+40,d='M'+(W*.5)+' '+(-110)+' C'+(W*.5)+' -40 '+pts[0].x+' '+(pts[0].y-90)+' '+pts[0].x+' '+(pts[0].y-26);
+   var xm=-Math.max(14,R.left/2);
+   for(var i=0;i<pts.length;i++){var p=pts[i],q=pts[i+1],x=xm,y1=p.y+22,yb=p.b+24;
+    d+=' M'+p.x+' '+y1+' Q'+p.x+' '+(y1+34)+' '+x+' '+(y1+64)+' L'+x+' '+(yb-30)+' Q'+x+' '+yb+' '+(x+40)+' '+yb;
+    if(q){var mid=(yb+q.y)/2;d+=' C'+(W*.55)+' '+yb+' '+(W*.92)+' '+(yb+10)+' '+(W*.9)+' '+mid+' C'+(W*.88)+' '+(q.y-30)+' '+(q.x+120)+' '+(q.y-70)+' '+q.x+' '+(q.y-26)}}
+   s.setAttribute('viewBox','0 0 '+W+' '+Hh);s.setAttribute('width',W);s.setAttribute('height',Hh);s.style.height=Hh+'px';
+   var stops=pts.map(function(p,i){return '<stop offset="'+(p.y/Hh).toFixed(3)+'" stop-color="'+p.col+'"/>'}).join('');
+   s.innerHTML='<defs><linearGradient id="rdG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="'+Hh+'">'+stops+'</linearGradient></defs>'+
+    '<path class="rb" d="'+d+'" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path class="rc" d="'+d+'" fill="none" stroke="url(#rdG)" stroke-opacity=".22" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>'+
+    '<path class="rf" d="'+d+'" fill="none" stroke="url(#rdG)" stroke-width="3.5" stroke-linecap="round"/><circle class="rh" r="7"/>';
+   fill=s.querySelector('.rf');head=s.querySelector('.rh');len=fill.getTotalLength();fill.style.strokeDasharray=len+' '+len;prog()}
+  function prog(){if(!fill||H.dataset.uxv!=='f'||innerWidth<=760)return;var R=ux.getBoundingClientRect(),y=innerHeight*.55-R.top,lo=0,hi=len,k=0;
+   /* find the point on the road at the reader's height */
+   for(var i=0;i<22;i++){var m=(lo+hi)/2,pt=fill.getPointAtLength(m);if(pt.y<y)lo=m;else hi=m}
+   var L=Math.max(0,Math.min(len,lo));fill.style.strokeDashoffset=(len-L).toFixed(1);var pt=fill.getPointAtLength(L);head.setAttribute('cx',pt.x.toFixed(1));head.setAttribute('cy',pt.y.toFixed(1));
+   var chs=ux.querySelectorAll('.ux-ch'),col='#55C7C7';[].forEach.call(chs,function(c){if(c.getBoundingClientRect().top-R.top<pt.y+40)col=getComputedStyle(c).getPropertyValue('--cc').trim()||col});head.setAttribute('fill',col)}
+  var rt=0;function later(){clearTimeout(rt);rt=setTimeout(draw,150)}
+  addEventListener('resize',later);addEventListener('scroll',prog,{passive:true});
+  return {draw:draw}}
+ function init(){var ux=document.querySelector('.ux'),sw=document.querySelector('#usp .vab.usv');if(!ux||!sw)return false;if(ux.dataset.f)return true;ux.dataset.f=1;
+  var ch0=ux.querySelector('.ux-ch[data-c="0"]'),vs=ch0.querySelector('.ux-vs');
+  var bk=document.createElement('div');bk.className='mz k';var bb=document.createElement('div');bb.className='mz b';vs.appendChild(bk);vs.appendChild(bb);
+  var SK=scene(bk,'k'),SB=scene(bb,'b');
+  /* answer cards with mascots */
+  var cards=ch0.querySelectorAll('.ux-c');[].forEach.call(cards,function(c){var v=c.querySelector('.vi');if(!v)return;
+   if(v.querySelector('.mv.wk')){var n=document.createElement('div');n.className='vi f';n.innerHTML=walkers();v.parentNode.insertBefore(n,v);v.classList.add('o')}
+   else if(v.querySelector('.mv.hp')){var n2=document.createElement('div');n2.className='vi f';n2.innerHTML=climbers();v.parentNode.insertBefore(n2,v);v.classList.add('o')}});
+  var RD=road(ux);
+  /* play the VS scene only while it is the active card of a row in view, in version F */
+  var playing=false;function chk(){var on=H.dataset.uxv==='f'&&vs.classList.contains('on')&&ch0.classList.contains('vis');if(on&&!playing){playing=true;SK.start();SB.start()}else if(!on&&playing){playing=false;SK.stop();SB.stop()}}
+  new MutationObserver(chk).observe(vs,{attributes:true,attributeFilter:['class']});new MutationObserver(chk).observe(ch0,{attributes:true,attributeFilter:['class']});
+  /* the switch gets F */
+  var bf=document.createElement('button');bf.type='button';bf.dataset.v='f';bf.textContent='F';sw.appendChild(bf);
+  function marks(){[].forEach.call(sw.children,function(b){var v=b.dataset.v;b.classList.toggle('on',H.dataset.uxv==='f'?v==='f':v===H.dataset.usv)})}
+  function setF(on){if(on){var be=sw.querySelector('button[data-v="e"]');if(H.dataset.usv!=='e'&&be)be.click();H.dataset.uxv='f';setTimeout(function(){RD.draw();marks();chk()},80)}else{delete H.dataset.uxv;chk()}marks()}
+  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.v==='f')setTimeout(function(){setF(true)},0);else{setTimeout(function(){setF(false);marks()},20)}});
+  var q=null;try{q=(location.search.match(/[?&]us=(a|d|e|f)/)||[])[1]}catch(x){}
+  if(!q||q==='f')setF(true);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){RD.draw()});setTimeout(RD.draw,1200);
+  return true}
+ if(!init()){var k=0,t=setInterval(function(){if(init()||++k>160)clearInterval(t)},250)}
+})();
+</script>
+
+<style>
 /* 30 dec 23u09 (Glenn): Neem actie — Je mensen and Je organisatie are slides of the same size, and the next slide already peeks in on the right (you can read part of the amount). Vlaanderen takes the full width */
 #results .res-p.pk{visibility:visible!important;cursor:pointer}
 #results .res-p.pk *{pointer-events:none}
